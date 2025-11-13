@@ -63,7 +63,7 @@ export const activityStreamData: ActivityType[] = [
     time: addOrSubtractDaysFromDate(1),
   },
   {
-    title: 'Larkon Application UI v2.0.0',
+    title: 'Screensy Application UI v2.0.0',
     variant: 'primary',
     content: 'Get access to over 20+ pages including a dashboard layout, charts, kanban board, calendar, and pre-order E-commerce & Marketing pages.',
     files: [{ name: 'Backup.zip' }],

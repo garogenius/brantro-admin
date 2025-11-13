@@ -1,17 +1,25 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { NextResponse } from "next/server";
+import type { NextRequest } from "next/server";
 
 export function middleware(request: NextRequest) {
-  const response = NextResponse.next()
+  const token = request.cookies.get("screensy-token")?.value;
 
-  if (request.nextUrl.pathname === '/') {
-    return NextResponse.redirect(new URL('/dashboard', request.url))
+  const isAuthRoute = request.nextUrl.pathname.startsWith("/auth");
+  const isDashboard = request.nextUrl.pathname.startsWith("/dashboard");
+
+  // If logged in → don't allow to open login/signup pages
+  if (token && isAuthRoute) {
+    return NextResponse.redirect(new URL("/dashboard", request.url));
   }
-  return response
+
+  // If no token → block dashboard
+  if (!token && isDashboard) {
+    return NextResponse.redirect(new URL("/auth/sign-in", request.url));
+  }
+
+  return NextResponse.next();
 }
 
-// See "Matching Paths" below to learn more
 export const config = {
-  matcher: '/',
-}
-
-export { default } from 'next-auth/middleware'
+  matcher: ["/dashboard/:path*", "/auth/:path*"],
+};

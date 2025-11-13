@@ -141,7 +141,7 @@ const ChatLeftSidebar = ({ users, onUserSelect, selectedUser }: ChatUsersProps) 
               </div>
               <h5 className="my-0 fs-14">Gaston Lapierre</h5>
               <p className="mt-1 mb-0 text-muted">
-                <span className="w-75">Hey there! I am using Larkon Chat.</span>
+                <span className="w-75">Hey there! I am using Screensy Chat.</span>
               </p>
             </div>
           </div>
@@ -169,7 +169,7 @@ const ChatLeftSidebar = ({ users, onUserSelect, selectedUser }: ChatUsersProps) 
                     </li>
                     <li className="mb-2">
                       <Link href="">
-                        <IconifyIcon icon="bx:check-Larkon" className="fs-18 me-2" />
+                        <IconifyIcon icon="bx:check-Screensy" className="fs-18 me-2" />
                         Security
                       </Link>
                     </li>

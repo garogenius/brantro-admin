@@ -1,54 +1,58 @@
-'use client'
-import { signIn } from 'next-auth/react'
-import { useRouter } from 'next/navigation'
-import { useState } from 'react'
-import { useForm } from 'react-hook-form'
-import * as yup from 'yup'
-import { yupResolver } from '@hookform/resolvers/yup'
+"use client";
 
-import { useNotificationContext } from '@/context/useNotificationContext'
-import useQueryParams from '@/hooks/useQueryParams'
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { loginSchema, LoginSchemaType } from "@/lib/validators/auth.schema";
+import { AuthAPI } from "@/lib/api/auth.api";
+import { useAuthStore } from "@/store/auth.store";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import toast from "react-hot-toast";
+import { logoutUser } from "@/utils/logout";
 
-const useSignIn = () => {
-  const [loading, setLoading] = useState(false)
-  const { push } = useRouter()
-  const { showNotification } = useNotificationContext()
+export default function useSignIn() {
+  const router = useRouter();
+  const setSession = useAuthStore((s) => s.setSession);
+  const [loading, setLoading] = useState(false);
 
-  const queryParams = useQueryParams()
-
-  const loginFormSchema = yup.object({
-    email: yup.string().email('Please enter a valid email').required('Please enter your email'),
-    password: yup.string().required('Please enter your password'),
-  })
-
-  const { control, handleSubmit } = useForm({
-    resolver: yupResolver(loginFormSchema),
+  const { control, handleSubmit } = useForm<LoginSchemaType>({
+    resolver: zodResolver(loginSchema),
     defaultValues: {
-      email: 'user@demo.com',
-      password: '123456',
+      username: "",
+      password: "",
+      authProvider: "INTERNAL",
     },
-  })
+  });
 
-  type LoginFormFields = yup.InferType<typeof loginFormSchema>
+  const login = handleSubmit(async (values) => {
+    try {
+      logoutUser();
+      setLoading(true);
 
-  const login = handleSubmit(async (values: LoginFormFields) => {
-    setLoading(true)
-    signIn('credentials', {
-      redirect: false,
-      email: values?.email,
-      password: values?.password,
-    }).then((res) => {
-      if (res?.ok) {
-        push(queryParams['redirectTo'] ?? '/dashboard')
-        showNotification({ message: 'Successfully logged in. Redirecting....', variant: 'success' })
-      } else {
-        showNotification({ message: res?.error ?? '', variant: 'danger' })
-      }
-    })
-    setLoading(false)
-  })
+      const res = await AuthAPI.login(values);
+      toast.success("Login successful!");
 
-  return { loading, login, control }
+      // Store in Zustand
+      setSession(res.payload.user, res.payload.accessToken);
+
+      // Store in COOKIE (required for middleware)
+      await fetch("/api/auth/cookie", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          token: res.payload.accessToken,
+        }),
+      });
+
+      router.push("/dashboard");
+    } catch (err: any) {
+      toast.error(err.message || "Something went wrong");
+    } finally {
+      setLoading(false);
+    }
+  });
+
+  return { control, loading, login };
 }
-
-export default useSignIn

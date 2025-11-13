@@ -1,15 +1,24 @@
-'use client'
-import TextFormInput from '@/components/form/TextFormInput'
-import Link from 'next/link'
-import { Button, FormCheck } from 'react-bootstrap'
-import useSignIn from './useSignIn'
-import PasswordFormInput from '@/components/form/PasswordFormInput'
+"use client";
 
-const LoginFrom = () => {
-  const { loading, login, control } = useSignIn()
+import TextFormInput from "@/components/form/TextFormInput";
+import PasswordFormInput from "@/components/form/PasswordFormInput";
+import useSignIn from "./useSignIn";
+import { Button, FormCheck, Spinner } from "react-bootstrap";
+import Link from "next/link";
+
+const LoginForm = () => {
+  const { loading, login, control } = useSignIn();
+
   return (
     <form className="authentication-form" onSubmit={login}>
-      <TextFormInput control={control} name="email" containerClassName="mb-3" label="Email" id="email-id" placeholder="Enter your email" />
+      <TextFormInput
+        control={control}
+        name="username"
+        containerClassName="mb-3"
+        label="Email"
+        id="username-id"
+        placeholder="Enter your email"
+      />
 
       <PasswordFormInput
         control={control}
@@ -19,25 +28,36 @@ const LoginFrom = () => {
         id="password-id"
         label={
           <>
-            <Link href="/auth/reset-pass" className="float-end text-muted text-unline-dashed ms-1">
+            <Link
+              href="/auth/reset-pass"
+              className="float-end text-muted text-unline-dashed ms-1"
+            >
               Reset password
             </Link>
-            <label className="form-label" htmlFor="example-password">
+            <label className="form-label" htmlFor="password-id">
               Password
             </label>
           </>
         }
       />
+
       <div className="mb-3">
         <FormCheck label="Remember me" id="sign-in" />
       </div>
-      <div className="mb-1 text-center d-grid">
+      <div className="d-grid w-100">
         <Button variant="primary" type="submit" disabled={loading}>
-          Sign In
+          {loading ? (
+            <div className="d-flex align-items-center justify-content-center gap-2">
+              <Spinner />
+              <span>Signing In...</span>
+            </div>
+          ) : (
+            "Sign In"
+          )}
         </Button>
       </div>
     </form>
-  )
-}
+  );
+};
 
-export default LoginFrom
+export default LoginForm;

@@ -1,24 +1,25 @@
-'use client'
-import logoDark from '@/assets/images/logo-dark.png'
-import logoLight from '@/assets/images/logo-light.png'
-import smallImg from '@/assets/images/small/img-10.jpg'
-import PasswordFormInput from '@/components/form/PasswordFormInput'
-import { yupResolver } from '@hookform/resolvers/yup'
-import Image from 'next/image'
-import Link from 'next/link'
-import { useEffect } from 'react'
-import { Button, Card, Col, Row } from 'react-bootstrap'
-import { useForm } from 'react-hook-form'
-import * as yup from 'yup'
+"use client";
+import logoDark from "@/assets/images/logo-dark.png";
+import logoLight from "@/assets/images/logo-light.png";
+import smallImg from "@/assets/images/small/img-10.jpg";
+import PasswordFormInput from "@/components/form/PasswordFormInput";
+import { yupResolver } from "@hookform/resolvers/yup";
+import Image from "next/image";
+import Link from "next/link";
+import { useEffect } from "react";
+import { Button, Card, Col, Row } from "react-bootstrap";
+import { useForm } from "react-hook-form";
+import * as yup from "yup";
+import SideAuthImage from "../../SideAuthImage";
 
 const LockScreen = () => {
   const lockScreenSchema = yup.object({
-    password: yup.string().required('Please enter your password'),
-  })
+    password: yup.string().required("Please enter your password"),
+  });
 
   const { control, handleSubmit } = useForm({
     resolver: yupResolver(lockScreenSchema),
-  })
+  });
   return (
     <div className="d-flex flex-column vh-100 p-3">
       <div className="d-flex flex-column flex-grow-1">
@@ -36,9 +37,14 @@ const LockScreen = () => {
                     </Link>
                   </div>
                   <h2 className="fw-bold fs-24">Hi ! Gaston</h2>
-                  <p className="text-muted mt-1 mb-4">Enter your password to access the admin.</p>
+                  <p className="text-muted mt-1 mb-4">
+                    Enter your password to access the admin.
+                  </p>
                   <div className="mb-5">
-                    <form className="authentication-form" onSubmit={handleSubmit(() => {})}>
+                    <form
+                      className="authentication-form"
+                      onSubmit={handleSubmit(() => {})}
+                    >
                       <PasswordFormInput
                         control={control}
                         name="password"
@@ -55,7 +61,10 @@ const LockScreen = () => {
                   </div>
                   <p className="text-danger text-center">
                     Not you? return
-                    <Link href="/auth/sign-up" className="text-dark fw-bold ms-1">
+                    <Link
+                      href="/auth/sign-up"
+                      className="text-dark fw-bold ms-1"
+                    >
                       Sign Up
                     </Link>
                   </p>
@@ -63,17 +72,16 @@ const LockScreen = () => {
               </Col>
             </Row>
           </Col>
-          <Col xxl={5} className="d-none d-xxl-flex">
-            <Card className="h-100 mb-0 overflow-hidden">
-              <div className="d-flex flex-column h-100">
-                <Image src={smallImg} alt="small-img" className="w-100 h-100" />
-              </div>
-            </Card>
+          <Col
+            xxl={5}
+            className="d-none d-xxl-flex position-relative p-0 h-100"
+          >
+            <SideAuthImage />
           </Col>
         </Row>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default LockScreen
+export default LockScreen;

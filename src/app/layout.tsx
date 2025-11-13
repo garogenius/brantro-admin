@@ -6,6 +6,7 @@ import Image from 'next/image'
 import NextTopLoader from 'nextjs-toploader'
 import '@/assets/scss/app.scss'
 import { DEFAULT_PAGE_TITLE } from '@/context/constants'
+import { Toaster } from "react-hot-toast";
 
 const play = Play({
   subsets: ['latin'],
@@ -60,6 +61,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
+        <link rel="icon" href="/favicon.png" sizes="any" />
         <style suppressHydrationWarning>{splashScreenStyles}</style>
       </head>
       <body className={play.className}>
@@ -68,6 +70,7 @@ export default function RootLayout({
         </div>
         <NextTopLoader color="#ff6c2f" showSpinner={false} />
         <div id="__next_splash">
+           <Toaster position="top-right" />
           <AppProvidersWrapper>{children}</AppProvidersWrapper>
         </div>
       </body>

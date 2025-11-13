@@ -1,46 +1,18 @@
 "use client";
 import logoDark from "@/assets/images/logo-dark.png";
 import logoLight from "@/assets/images/logo-light.png";
-import smallImg from "@/assets/images/signin-bg2.png";
 import IconifyIcon from "@/components/wrappers/IconifyIcon";
 import Image from "next/image";
 import LoginFrom from "./LoginFrom";
 import { Card, Col, Row } from "react-bootstrap";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import SideAuthImage from "../../SideAuthImage";
+import { useEffect } from "react";
+// import { logoutUser } from "@/utils/logout";
 
 const SignIn = () => {
-  const textList = [
-    "Run Your Digital Screen Ads Effortlessly",
-    "Advertise on Premium Screens with One Click",
-    "Grow Your Brand with Intelligent Screen Advertising",
-    "Your Screens. Your Ads. Fully Connected.",
-    "Control Campaigns Across Multiple Screens in Real Time",
-    "Seamless Advertising Across the City",
-    "Where Brands Meet Digital Screens",
-    "The Future of Outdoor Advertising Starts Here",
-    "Launch, Track, and Optimize Your Screen Ads",
-    "Monetize Your Screens with Zero Stress",
-    "Your Central Hub for Smart DOOH Campaigns",
-  ];
-
-  const [currentText, setCurrentText] = useState(textList[0]);
-  const [fade, setFade] = useState(true);
-
   useEffect(() => {
-    let index = 0;
-
-    const interval = setInterval(() => {
-      setFade(false); // start fade out
-
-      setTimeout(() => {
-        index = (index + 1) % textList.length;
-        setCurrentText(textList[index]);
-        setFade(true); // fade in
-      }, 500); // wait for fade out to complete
-    }, 5000);
-
-    return () => clearInterval(interval);
+    // logoutUser();
   }, []);
 
   return (
@@ -93,35 +65,12 @@ const SignIn = () => {
               </Col>
             </Row>
           </Col>
+
           <Col
             xxl={5}
             className="d-none d-xxl-flex position-relative p-0 h-100"
           >
-            <Card className="h-100 w-100 mb-0 p-0 border-0 overflow-hidden position-relative">
-              {/* Background image */}
-              <div className="position-relative h-100 w-100">
-                <Image
-                  src={smallImg}
-                  alt="small-img"
-                  fill
-                  className="object-fit-cover"
-                />
-              </div>
-
-              {/* Gradient overlay */}
-              <div className="gradient-bottom-up position-absolute bottom-0 start-0 w-100 h-100"></div>
-
-              {/* Rotating text */}
-              <div className="position-absolute top-50 start-0 p-5 text-white rotating-text-container">
-                <h2
-                  className={`fw-bold display-6 rotating-text ${
-                    fade ? "fade-in" : "fade-out"
-                  }`}
-                >
-                  {currentText}
-                </h2>
-              </div>
-            </Card>
+            <SideAuthImage />
           </Col>
         </Row>
       </div>
