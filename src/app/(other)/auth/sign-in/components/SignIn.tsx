@@ -8,11 +8,11 @@ import { Card, Col, Row } from "react-bootstrap";
 import Link from "next/link";
 import SideAuthImage from "../../SideAuthImage";
 import { useEffect } from "react";
-// import { logoutUser } from "@/utils/logout";
+import { logoutUser } from "@/utils/logout";
 
 const SignIn = () => {
   useEffect(() => {
-    // logoutUser();
+    logoutUser();
   }, []);
 
   return (
