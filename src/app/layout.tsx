@@ -15,10 +15,10 @@ const play = Play({
 
 export const metadata: Metadata = {
   title: {
-    template: '%s | Larkon Nextjs - Responsive Admin Dashboard Template',
+    template: '%s | Advertise on Digital Screens in Just a Few Clicks',
     default: DEFAULT_PAGE_TITLE,
   },
-  description: 'Bootstrap 5 based  Responsive Admin Dashboard Template',
+  description: 'Screensy connects brands to digital screen owners—making outdoor advertising as simple as running a social media ad.',
 }
 
 const splashScreenStyles = `
