@@ -66,7 +66,7 @@ html[data-bs-theme="dark"][data-menu-color="light"] {
 
 /* Topbar Light */
 html[data-topbar-color="light"] {
-    --#{$prefix}topbar-bg:                                 #f9f7f7;
+    --#{$prefix}topbar-bg:                                 #ffffff;
     --#{$prefix}topbar-item-color:                         #707793;
     --#{$prefix}topbar-search-bg:                          #eae8e8;
 }
