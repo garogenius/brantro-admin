@@ -1,7 +1,6 @@
 import AuthGuard from "@/components/AuthGuard";
 import FallbackLoading from "@/components/FallbackLoading";
 import Footer from "@/components/layout/Footer";
-import AuthProtectionWrapper from "@/components/wrappers/AuthProtectionWrapper";
 import { ChildrenType } from "@/types/component-props";
 import dynamic from "next/dynamic";
 import React, { Suspense } from "react";
@@ -16,7 +15,6 @@ const TopNavigationBar = dynamic(
 const AdminLayout = ({ children }: ChildrenType) => {
   return (
     <AuthGuard>
-      <AuthProtectionWrapper>
         <div className="wrapper">
           <Suspense>
             <TopNavigationBar />
@@ -31,7 +29,6 @@ const AdminLayout = ({ children }: ChildrenType) => {
             <Footer />
           </div>
         </div>
-      </AuthProtectionWrapper>
     </AuthGuard>
   );
 };

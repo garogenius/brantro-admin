@@ -1,6 +1,5 @@
 import React from 'react'
-import Category from './components/Category'
-import CategoryList from './components/CategoryList'
+import CategoryList from './contents/CategoryList'
 import PageTItle from '@/components/PageTItle'
 import { Metadata } from 'next'
 
@@ -10,7 +9,6 @@ const CategoryListPage = () => {
   return (
     <>
       <PageTItle title="CATEGORIES LIST" />
-      <Category />
       <CategoryList />
     </>
   )

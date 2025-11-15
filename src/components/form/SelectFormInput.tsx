@@ -1,10 +1,11 @@
-'use client'
-import { FormLabel } from 'react-bootstrap'
-import Feedback from 'react-bootstrap/esm/Feedback'
-import { Controller, FieldPath, FieldValues } from 'react-hook-form'
-import ReactSelect, { type Props } from 'react-select'
+"use client";
 
-import type { FormInputProps } from '@/types/component-props'
+import { FormLabel } from "react-bootstrap";
+import Feedback from "react-bootstrap/esm/Feedback";
+import { Controller, FieldPath, FieldValues } from "react-hook-form";
+import ReactSelect, { type Props } from "react-select";
+
+import type { FormInputProps } from "@/types/component-props";
 
 const SelectFormInput = <
   Option extends { value: string; label: string },
@@ -20,6 +21,7 @@ const SelectFormInput = <
   labelClassName,
   noValidate,
   options,
+  required = true, // 🔥 default required
   ...other
 }: FormInputProps<TFieldValues> & Props<Option>) => {
   return (
@@ -28,29 +30,40 @@ const SelectFormInput = <
       name={name as TName}
       render={({ field, fieldState }) => (
         <div className={containerClassName}>
+          {/* LABEL WITH REQUIRED STAR */}
           {label &&
-            (typeof label === 'string' ? (
+            (typeof label === "string" ? (
               <FormLabel htmlFor={id ?? name} className={labelClassName}>
                 {label}
+                {required && <span className="text-danger ms-1">*</span>}
               </FormLabel>
             ) : (
               <>{label}</>
             ))}
+
+          {/* react-select */}
           {/* @ts-ignore */}
           <ReactSelect<Option>
             {...other}
             {...field}
             options={options}
-            onChange={(e) => field.onChange(e!.value)}
-            value={Array.isArray(options) && options?.find((op) => 'value' in op && op.value == field.value)}
+            onChange={(e) => field.onChange(e?.value)}
+            value={
+              Array.isArray(options) &&
+              options?.find((op) => "value" in op && op.value == field.value)
+            }
             classNamePrefix="react-select"
             id={id ?? name}
           />
-          {!noValidate && fieldState.error?.message && <Feedback type="invalid">{fieldState.error?.message}</Feedback>}
+
+          {/* Error message */}
+          {!noValidate && fieldState.error?.message && (
+            <Feedback type="invalid">{fieldState.error?.message}</Feedback>
+          )}
         </div>
       )}
     />
-  )
-}
+  );
+};
 
-export default SelectFormInput
+export default SelectFormInput;

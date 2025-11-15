@@ -1,14 +1,14 @@
-type CurrencyType = '₹' | '$' | '€'
+type CurrencyType = '₦' | '$'
 
-export const currency: CurrencyType = '$'
+export const currency: CurrencyType = '₦'
 
 export const currentYear = new Date().getFullYear()
 
-export const developedByLink = 'https://techzaa.getappui.com/'
+export const developedByLink = 'https://syroltech.com/'
 
-export const developedBy = 'Techzaa'
+export const developedBy = 'Syrol Technologies Limited'
 
-export const contactUs = 'techzaastudio@gmail.com'
+export const contactUs = 'hello@syroltech.com'
 
 export const buyLink = ''
 

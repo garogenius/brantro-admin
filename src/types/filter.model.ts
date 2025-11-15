@@ -1,0 +1,8 @@
+export interface Filter {
+  categoryId?: number;
+  categoryName?: string;
+  rating?: number;
+  type?: string;
+  status?: string;
+  cost?: string;
+}

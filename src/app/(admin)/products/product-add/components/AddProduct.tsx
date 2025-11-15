@@ -9,7 +9,7 @@ import { Card, CardBody, CardHeader, CardTitle, Col, Row } from 'react-bootstrap
 const AddProduct = () => {
   return (
     <Col xl={9} lg={8}>
-      <FileUpload title="Add Product Photo" />
+      {/* <FileUpload title="Add Product Photo" /> */}
       <Card>
         <CardHeader>
           <CardTitle as={'h4'}>Product Information</CardTitle>

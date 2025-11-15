@@ -74,6 +74,7 @@ export type DropzoneFormInputProps = {
   iconProps?: IconProps
   text?: string
   textClassName?: string
+  accept?: string
   onFileUpload?: (files: UploadFileType[]) => void
 }
 

@@ -79,6 +79,30 @@ export type ProductType = {
   productStatus: 'Active' | 'Expired'
 }
 
+export type TemplateType = {
+  id: IdType
+  image: StaticImageData
+  title: string
+  price: number
+  sellPrice: number
+  rating: { star: number; review: number }
+  category: string
+  gender: 'men' | 'women' | 'kids'
+  date: Date
+  size: 's' | 'm' | 'l' | 'xl' | 'xxl'
+  stockLeft: number
+  stockSold: number
+  quantity: number
+  tex: number
+  color: string
+  total?: number
+  itemStatus: 'Published' | 'Pending' | 'Draft'
+  discount: string
+  code: string
+  endDate: Date
+  productStatus: 'Active' | 'Expired'
+}
+
 export type UserType = {
   id: IdType
   name: string

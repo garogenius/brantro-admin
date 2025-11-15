@@ -26,6 +26,7 @@
     "apexcharts": "5.3.6",
     "axios": "^1.13.2",
     "bootstrap": "^5.3.8",
+    "canvas-confetti": "^1.9.4",
     "choices.js": "^11.1.0",
     "clsx": "^2.1.1",
     "dayjs": "^1.11.19",

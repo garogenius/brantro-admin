@@ -1,41 +1,87 @@
-import { type InputHTMLAttributes } from 'react'
-import { FormControl, FormGroup, FormLabel, type FormControlProps } from 'react-bootstrap'
-import Feedback from 'react-bootstrap/esm/Feedback'
-import { Controller, type FieldPath, type FieldValues, type PathValue } from 'react-hook-form'
+"use client";
+import { type InputHTMLAttributes } from "react";
+import {
+  FormControl,
+  FormGroup,
+  FormLabel,
+  type FormControlProps,
+} from "react-bootstrap";
+import Feedback from "react-bootstrap/esm/Feedback";
+import {
+  Controller,
+  type FieldPath,
+  type FieldValues,
+  type PathValue,
+} from "react-hook-form";
 
-import type { FormInputProps } from '@/types/component-props'
+import type { FormInputProps } from "@/types/component-props";
 
-const TextFormInput = <TFieldValues extends FieldValues = FieldValues, TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>>({
+const TextIconFormInput = <
+  TFieldValues extends FieldValues = FieldValues,
+  TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
+>({
   name,
-  containerClassName: containerClass,
+  containerClassName,
   control,
   id,
+  labelClassName,
   label,
   noValidate,
-  labelClassName: labelClass,
+  icon,
+  required = true,
   ...other
-}: FormInputProps<TFieldValues> & FormControlProps & InputHTMLAttributes<HTMLInputElement>) => {
+}: FormInputProps<TFieldValues> &
+  FormControlProps &
+  InputHTMLAttributes<HTMLInputElement> & {
+    icon?: React.ReactNode;
+  }) => {
   return (
     <Controller<TFieldValues, TName>
       name={name as TName}
-      defaultValue={'' as PathValue<TFieldValues, TName>}
+      defaultValue={"" as PathValue<TFieldValues, TName>}
       control={control}
       render={({ field, fieldState }) => (
-        <FormGroup className={containerClass}>
-          {label &&
-            (typeof label === 'string' ? (
-              <FormLabel htmlFor={id ?? name} className={labelClass}>
-                {label}
-              </FormLabel>
-            ) : (
-              <>{label}</>
-            ))}
-          <FormControl id={id ?? name} {...other} {...field} isInvalid={Boolean(fieldState.error?.message)} />
-          {!noValidate && fieldState.error?.message && <Feedback type="invalid">{fieldState.error?.message}</Feedback>}
+        <FormGroup className={`mb-3 ${containerClassName ?? ""}`}>
+          {/* LABEL */}
+          {label && (
+            <FormLabel htmlFor={id ?? name} className={labelClassName}>
+              {label}
+              {required && <span className="text-danger ms-1">*</span>}
+            </FormLabel>
+          )}
+
+          {/* ICON INPUT */}
+          {icon ? (
+            <div className="input-group">
+              <span className="input-group-text">{icon}</span>
+
+              <FormControl
+                id={id ?? name}
+                {...other}
+                {...field}
+                // 🔥 Make text black & increase size
+                className={`${other.className ?? ""} text-dark`}
+                isInvalid={Boolean(fieldState.error?.message)}
+              />
+            </div>
+          ) : (
+            <FormControl
+              id={id ?? name}
+              {...other}
+              {...field}
+              className={`${other.className ?? ""} text-dark fs-6`}
+              isInvalid={Boolean(fieldState.error?.message)}
+            />
+          )}
+
+          {/* ERROR */}
+          {!noValidate && fieldState.error?.message && (
+            <Feedback type="invalid">{fieldState.error?.message}</Feedback>
+          )}
         </FormGroup>
       )}
     />
-  )
-}
+  );
+};
 
-export default TextFormInput
+export default TextIconFormInput;
