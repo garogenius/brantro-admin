@@ -212,7 +212,7 @@ export default function useTemplates() {
     } finally {
       setLoading(false);
     }
-  });
+  },);
 
   const deleteTemplate = useCallback(
     async (id: number) => {
