@@ -5,4 +5,6 @@ export interface Filter {
   type?: string;
   status?: string;
   cost?: string;
+  minPrice?: number;
+  maxPrice?: number;
 }

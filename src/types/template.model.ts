@@ -8,12 +8,17 @@ export interface Template {
   designUrl: string;
   fileUrl: string;
   thumbnail: string;
+  features?: string;
+  specifications?: string;
+  videoClip?: string;
   price?: number;
   discount?: number;
   ratingCount?: number;
+  averageRating?: number;
   ratingSum: number;
   downloads?: number;
   likes?: number;
+  totalLikes?: number;
   reviews?: number;
   tags?: string;
   status: string;

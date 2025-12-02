@@ -47,12 +47,38 @@ export default function useTemplates() {
       thumbnail: "",
       fileUrl: "",
       tags: "",
+      features: "",
+      specifications: "",
+      videoClip: "",
+      videoFile: undefined,
       price: 0,
       discount: 0,
       thumbnailFile: undefined,
       designFile: undefined,
     },
   });
+
+  useEffect(() => {
+    if (!template) return;
+    reset({
+      title: template.title ?? "",
+      description: template.description ?? "",
+      categoryId: template.categoryId ?? 0,
+      type: template.type ?? "",
+      designUrl: template.designUrl ?? "",
+      thumbnail: template.thumbnail ?? "",
+      fileUrl: template.fileUrl ?? "",
+      tags: template.tags ?? "",
+      features: template.features ?? "",
+      specifications: template.specifications ?? "",
+      videoClip: template.videoClip ?? "",
+      videoFile: undefined,
+      price: template.price ?? 0,
+      discount: template.discount ?? 0,
+      thumbnailFile: undefined,
+      designFile: undefined,
+    });
+  }, [template, reset]);
 
   // ---------------------------------------------------
   // GET TEMPLATES (ADMIN or USER)
@@ -146,8 +172,18 @@ export default function useTemplates() {
         values.fileUrl = fileRes.s3Key;
       }
 
+      // Video clip upload (optional)
+      if (values.videoFile) {
+        const videoRes: UploadedFileResponse = await FileAPI.uploadSingle(
+          values.videoFile,
+          { prefix: "template-video" }
+        );
+        values.videoClip = videoRes.s3Key;
+      }
+
       delete values.thumbnailFile;
       delete values.designFile;
+      delete values.videoFile;
 
       const response = await TemplateAPI.create(values);
       if (response.success) {
@@ -189,8 +225,18 @@ export default function useTemplates() {
         values.fileUrl = fileRes.s3Key;
       }
 
+      // Video clip upload
+      if (values.videoFile) {
+        const videoRes: UploadedFileResponse = await FileAPI.uploadSingle(
+          values.videoFile,
+          { prefix: "template-video" }
+        );
+        values.videoClip = videoRes.s3Key;
+      }
+
       delete values.thumbnailFile;
       delete values.designFile;
+      delete values.videoFile;
 
       if (template) {
         const payload = getDiff(template, values);

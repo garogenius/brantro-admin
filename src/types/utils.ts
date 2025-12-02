@@ -95,6 +95,19 @@ export function formatUrl(url: string): string {
   }
 }
 
+// Strip HTML tags for safe plain-text rendering
+export function stripHtml(input: string | undefined | null): string {
+  if (!input) return "";
+  try {
+    // Remove tags
+    const withoutTags = input.replace(/<[^>]*>/g, " ");
+    // Collapse whitespace
+    return withoutTags.replace(/\s+/g, " ").trim();
+  } catch {
+    return String(input);
+  }
+}
+
 type Enumerate<
   N extends number,
   Acc extends number[] = [],

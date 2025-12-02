@@ -1,0 +1,205 @@
+"use client";
+
+import { useCallback, useState } from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { serviceSchema, ServiceSchemaType } from "@/lib/validators/service.schema";
+import { ServiceAPI } from "@/lib/api/service.api";
+import { Service } from "@/types/service.model";
+import { toast } from "react-toastify";
+import { getDiff } from "@/types/utils";
+import { Filter } from "@/types/filter.model";
+import { FileAPI } from "@/lib/api/file.api";
+import { UploadedFileResponse } from "@/types/file.model";
+
+export default function useServices() {
+  const [services, setServices] = useState<Service[]>([]);
+  const [service, setService] = useState<Service | undefined>(undefined);
+  const [loading, setLoading] = useState(false);
+  const [fetching, setFetching] = useState(false);
+  const [success, setSuccess] = useState(false);
+  const [currentPage, setCurrentPage] = useState(0);
+  const [totalPages, setTotalPages] = useState(1);
+  const [search, setSearch] = useState("");
+  const [filter, setFilter] = useState<Filter | undefined>(undefined);
+  const limit = 20;
+
+  const { control, handleSubmit, reset, setValue, getValues } = useForm<ServiceSchemaType | any>({
+    resolver: zodResolver(serviceSchema),
+    defaultValues: {
+      title: "",
+      description: "",
+      type: "",
+      price: 0,
+      durationDays: 0,
+      sampleUrl: "",
+      thumbnail: "",
+      tags: "",
+      sampleFile: undefined,
+      thumbnailFile: undefined,
+    },
+  });
+
+  const getServices = useCallback(async () => {
+    try {
+      setFetching(true);
+
+      const response = search
+        ? await ServiceAPI.search({ page: currentPage, size: limit, q: search, filter })
+        : await ServiceAPI.list({ page: currentPage, limit, filter });
+
+      if (response?.success) {
+        setServices((response.payload as any)?.page || []);
+        setTotalPages((response.payload as any)?.totalPages || 1);
+      }
+    } catch (err: any) {
+      console.error("Fetch error", err.message);
+    } finally {
+      setFetching(false);
+    }
+  }, [currentPage, search, filter]);
+
+  const getServiceById = useCallback(async (id: number) => {
+    try {
+      setFetching(true);
+      const response = await ServiceAPI.getOne(id);
+      if (response.success) {
+        const payload = response.payload as Service;
+        setService((prev) => ({ ...(prev || {}), ...(payload || {}) }));
+      }
+    } catch (err: any) {
+      console.error("Fetch error", err.message);
+    } finally {
+      setFetching(false);
+    }
+  }, []);
+
+  const addService = handleSubmit(async (values: any) => {
+    try {
+      setLoading(true);
+      // Thumbnail required (mirror Template/Location behavior)
+      if (values.thumbnailFile) {
+        const thumbnailRes: UploadedFileResponse = await FileAPI.uploadSingle(values.thumbnailFile, {
+          prefix: "service-thumbnail",
+        });
+        values.thumbnail = thumbnailRes.s3Key;
+      } else {
+        toast.error("Thumbnail is required");
+        return;
+      }
+
+      // Sample file optional: if provided, upload and set sampleUrl
+      if (values.sampleFile) {
+        const sampleRes: UploadedFileResponse = await FileAPI.uploadSingle(values.sampleFile, {
+          prefix: "service-sample",
+        });
+        values.sampleUrl = sampleRes.s3Key;
+      }
+
+      delete values.thumbnailFile;
+      delete values.sampleFile;
+
+      const response = await ServiceAPI.create(values);
+      if (response.success) {
+        toast.success("Service created!");
+        setSuccess(true);
+        reset();
+      } else {
+        toast.error(response.message || "Unable to create service");
+      }
+    } catch (err: any) {
+      toast.error(err.message || "Something went wrong");
+    } finally {
+      setLoading(false);
+    }
+  });
+
+  const updateService = handleSubmit(async (values: any) => {
+    try {
+      if (!service) return toast.error("No service selected");
+      setLoading(true);
+
+      // Optional thumbnail change
+      if (values.thumbnailFile) {
+        const thumbnailRes: UploadedFileResponse = await FileAPI.uploadSingle(values.thumbnailFile, {
+          prefix: "service-thumbnail",
+        });
+        values.thumbnail = thumbnailRes.s3Key;
+      }
+      // Optional sample file change
+      if (values.sampleFile) {
+        const sampleRes: UploadedFileResponse = await FileAPI.uploadSingle(values.sampleFile, {
+          prefix: "service-sample",
+        });
+        values.sampleUrl = sampleRes.s3Key;
+      }
+
+      delete values.thumbnailFile;
+      delete values.sampleFile;
+
+      const payload = getDiff(service, values);
+      if (!payload) {
+        toast.warning("No changes to update");
+        return;
+      }
+
+      const response = await ServiceAPI.update(service.id, payload);
+      if (response.success) {
+        toast.success("Service updated!");
+        setSuccess(true);
+      } else {
+        toast.error(response.message || "Unable to update");
+      }
+    } catch (err: any) {
+      toast.error(err.message || "Something went wrong");
+    } finally {
+      setLoading(false);
+    }
+  });
+
+  const deleteService = useCallback(async (id: number) => {
+    try {
+      setLoading(true);
+      const response = await ServiceAPI.delete(id);
+      if (response.success) {
+        toast.success("Service deleted!");
+        await getServices();
+      }
+    } catch (err: any) {
+      console.error("Delete error:", err.message);
+    } finally {
+      setLoading(false);
+    }
+  }, [getServices]);
+
+  return {
+    // form
+    control,
+    reset,
+    setValue,
+    getValues,
+
+    // actions
+    addService,
+    updateService,
+    deleteService,
+    getServices,
+    getServiceById,
+
+    // state
+    services,
+    service,
+    setService,
+    loading,
+    fetching,
+    success,
+    setSuccess,
+    currentPage,
+    totalPages,
+    setCurrentPage,
+    search,
+    setSearch,
+    filter,
+    setFilter,
+  };
+}

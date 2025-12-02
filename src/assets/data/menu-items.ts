@@ -13,6 +13,12 @@ export const MENU_ITEMS: MenuItemType[] = [
     url: "/dashboard",
   },
   {
+    key: "users",
+    label: "Users",
+    icon: "solar:users-group-two-rounded-bold-duotone",
+    url: "/users",
+  },
+  {
     key: "category",
     icon: "solar:clipboard-list-bold-duotone",
     label: "Categories",
@@ -26,41 +32,56 @@ export const MENU_ITEMS: MenuItemType[] = [
   },
 
   {
-    key: "products",
-    label: "Products",
-    icon: "solar:t-shirt-bold-duotone",
-    children: [
-      {
-        key: "product-list",
-        label: "List",
-        url: "/products/product-list",
-        parentKey: "products",
-      },
-      {
-        key: "product-grid",
-        label: "Grid",
-        url: "/products/product-grid",
-        parentKey: "products",
-      },
-      {
-        key: "product-details",
-        label: "Details",
-        url: "/products/1",
-        parentKey: "products",
-      },
-      {
-        key: "product-edit",
-        label: "Edit",
-        url: "/products/product-edit",
-        parentKey: "products",
-      },
-      {
-        key: "product-add",
-        label: "Create",
-        url: "/products/product-add",
-        parentKey: "products",
-      },
-    ],
+    key: "creatives",
+    label: "Creatives",
+    icon: "bx:palette",
+    url: "/creatives",
+  },
+
+  {
+    key: "campaigns",
+    label: "Campaigns",
+    icon: "solar:bag-smile-bold-duotone",
+    url: "/campaigns",
+  },
+
+  {
+    key: "complaints",
+    label: "Complaints",
+    icon: "bx:message-dots",
+    url: "/complaints",
+  },
+
+  {
+    key: "services",
+    label: "Services",
+    icon: "solar:case-round-bold-duotone",
+    url: "/services",
+  },
+
+  {
+    key: "locations",
+    label: "Locations",
+    icon: "solar:streets-map-point-bold-duotone",
+    url: "/locations",
+  },
+  {
+    key: "faqs-admin",
+    label: "FAQs",
+    icon: "solar:question-circle-bold-duotone",
+    url: "/faqs",
+  },
+  {
+    key: "contacts",
+    label: "Contact Messages",
+    icon: "solar:mailbox-bold-duotone",
+    url: "/contacts",
+  },
+  {
+    key: "announcements",
+    label: "Announcements",
+    icon: "solar:bell-bing-bold-duotone",
+    url: "/announcements",
   },
   {
     key: "inventory",

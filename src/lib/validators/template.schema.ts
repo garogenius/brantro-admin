@@ -17,6 +17,10 @@ export const templateSchema = z
     fileUrl: z.string().optional(),
     thumbnail: z.string().optional(),
     tags: z.string().optional(),
+    features: z.string().optional(),
+    specifications: z.string().optional(),
+    videoClip: z.string().url().optional(),
+    videoFile: z.any().nullable(),
 
     // Accept 0, null, undefined — convert to number
     price: z.preprocess(

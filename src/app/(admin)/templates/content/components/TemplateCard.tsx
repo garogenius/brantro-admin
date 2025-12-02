@@ -23,7 +23,7 @@ interface TemplateCardProps {
 
 const TemplateCard = ({ template, onDelete }: TemplateCardProps) => {
   const { isTrue, toggle } = useToggle();
-  const { id, title, thumbnail, price, discount, ratingCount = 0 } = template;
+  const { id, title, thumbnail, price, discount, ratingCount = 0, averageRating, totalLikes } = template as any;
 
   return (
     <Card className="position-relative">
@@ -41,16 +41,23 @@ const TemplateCard = ({ template, onDelete }: TemplateCardProps) => {
         </Link>
 
         {/* RATING */}
-        <div className="my-1">
-          <ul className="d-flex text-warning fs-18 list-unstyled m-0">
-            {[1, 2, 3, 4, 5].map((i) => (
-              <li key={i}>
-                <IconifyIcon
-                  icon={i <= ratingCount ? "bxs:star" : "bxs:star-half"}
-                />
-              </li>
-            ))}
-          </ul>
+        <div className="d-flex align-items-center gap-2 mt-1">
+          {Array.from({ length: 5 }).map((_, i) => {
+            const rating = Number(averageRating ?? 0);
+            const filled = i < Math.round(rating);
+            return (
+              <IconifyIcon
+                key={i}
+                icon={filled ? 'solar:star-bold' : 'solar:star-linear'}
+                className={filled ? 'text-warning' : 'text-muted'}
+              />
+            );
+          })}
+          <span className="small text-muted">{Number(averageRating ?? 0).toFixed(1)}</span>
+          <span className="ms-2 d-inline-flex align-items-center gap-1 small">
+            <IconifyIcon icon="solar:heart-bold" className="text-danger" />
+            {totalLikes ?? 0}
+          </span>
         </div>
 
         {/* PRICE */}

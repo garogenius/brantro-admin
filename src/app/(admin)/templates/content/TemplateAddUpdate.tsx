@@ -15,6 +15,7 @@ import {
 import ThumbnailUpload from "@/components/ThumbnailUpload";
 import FileUpload from "@/components/FileUpload";
 import TextFormInput from "@/components/form/TextFormInput";
+import TextAreaFormInput from "@/components/form/TextAreaFormInput";
 import SelectFormInput from "@/components/form/SelectFormInput";
 import CategorySelectFormInput from "@/components/form/CategorySelectFormInput";
 import RichTextFormInput from "@/components/form/RichTextFormInput";
@@ -39,6 +40,7 @@ const TemplateAddUpdate = ({ id }: { id?: number }) => {
     template,
   } = useTemplates();
   const [activeTab, setActiveTab] = useState<"file" | "url">("file");
+  const [videoTab, setVideoTab] = useState<"file" | "url">("file");
 
   useEffect(() => {
     if (!id) return;
@@ -201,6 +203,39 @@ const TemplateAddUpdate = ({ id }: { id?: number }) => {
               </Row>
             </CardBody>
           </Card>
+
+          {/* Additional Details */}
+          <Card className="mt-3">
+            <CardHeader>
+              <CardTitle as="h4">Additional Details</CardTitle>
+            </CardHeader>
+            <CardBody>
+              <Row className="g-3">
+                <Col lg={12}>
+                  <RichTextFormInput
+                    name="features"
+                    label="Features (optional)"
+                    placeholder="e.g. Opening hours, demographic, estimated visitors..."
+                    control={control}
+                    minHeight={160}
+                    height={200}
+                    required={false}
+                  />
+                </Col>
+                <Col lg={12}>
+                  <RichTextFormInput
+                    name="specifications"
+                    label="Specifications (optional)"
+                    placeholder="e.g. No of screens, Dimensions, Orientation, Content format, Audio support, Estimated plays..."
+                    control={control}
+                    minHeight={160}
+                    height={220}
+                    required={false}
+                  />
+                </Col>
+              </Row>
+            </CardBody>
+          </Card>
         </Col>
 
         {/* RIGHT SECTION */}
@@ -278,6 +313,62 @@ const TemplateAddUpdate = ({ id }: { id?: number }) => {
                 )}
               </div>
 
+              {/* Video Clip Upload */}
+              <div className="mt-4">
+                <ul className="nav nav-tabs mb-3">
+                  <li className="nav-item">
+                    <button
+                      type="button"
+                      className={`nav-link ${
+                        videoTab === "file" ? "active" : ""
+                      }`}
+                      onClick={() => setVideoTab("file")}
+                    >
+                      Upload Video Clip
+                    </button>
+                  </li>
+
+                  <li className="nav-item">
+                    <button
+                      type="button"
+                      className={`nav-link ${
+                        videoTab === "url" ? "active" : ""
+                      }`}
+                      onClick={() => setVideoTab("url")}
+                    >
+                      Enter Video Clip URL
+                    </button>
+                  </li>
+                </ul>
+
+                {videoTab === "file" && (
+                  <Controller
+                    name="videoFile"
+                    control={control}
+                    render={({ field, fieldState }) => (
+                      <FileUpload
+                        title="Upload Video Clip (Optional)"
+                        type="videos"
+                        required={false}
+                        defaultUrl={id ? getValues("videoClip") : undefined}
+                        onChange={field.onChange}
+                        error={fieldState.error?.message}
+                      />
+                    )}
+                  />
+                )}
+
+                {videoTab === "url" && (
+                  <TextFormInput
+                    name="videoClip"
+                    label="Video Clip URL (optional)"
+                    placeholder="https://www.youtube.com/watch?v=example"
+                    control={control}
+                    required={false}
+                  />
+                )}
+              </div>
+
               <TermsSection name="terms" required={true} />
             </CardBody>
 
@@ -304,6 +395,7 @@ const TemplateAddUpdate = ({ id }: { id?: number }) => {
             </CardFooter>
           </Card>
         </Col>
+
       </Row>
     </form>
   );

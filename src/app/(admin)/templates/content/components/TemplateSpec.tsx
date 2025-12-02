@@ -3,8 +3,22 @@ import { Template } from "@/types/template.model";
 import Link from "next/link";
 import React from "react";
 import { Card, CardBody, CardHeader, CardTitle, Col } from "react-bootstrap";
+import EmptyState from "@/components/EmptyState";
 
 const TemplateSpec = ({ template }: { template: Template }) => {
+  const hasData = Boolean(
+    template?.category?.name ||
+      template?.type ||
+      (typeof template?.price !== 'undefined' && template?.price !== null) ||
+      (typeof template?.discount !== 'undefined' && template?.discount !== null) ||
+      (template?.tags && template?.tags.trim().length > 0) ||
+      typeof template?.downloads !== 'undefined' ||
+      typeof template?.likes !== 'undefined' ||
+      typeof template?.createdById !== 'undefined' ||
+      template?.createdAt ||
+      template?.updatedAt ||
+      template?.status
+  );
   return (
     <Col lg={6}>
       <Card>
@@ -13,6 +27,10 @@ const TemplateSpec = ({ template }: { template: Template }) => {
         </CardHeader>
 
         <CardBody>
+          {!hasData && (
+            <EmptyState title="Template Specifications" message="No specifications found for this template." />
+          )}
+          {hasData && (
           <ul className="d-flex flex-column gap-2 list-unstyled fs-14 text-muted mb-0">
             {/* CATEGORY */}
             <li>
@@ -96,23 +114,8 @@ const TemplateSpec = ({ template }: { template: Template }) => {
               {template.status}
             </li>
 
-            {/* UPDATE HISTORY */}
-            {template.updateHistory?.length > 0 && (
-              <li>
-                <span className="fw-medium text-dark">Update Logs</span>
-                <span className="mx-2">:</span>
-                <ul className="list-unstyled mt-1">
-                  {template.updateHistory.map((item, index) => (
-                    <li key={index}>
-                      • {item.actionType} by{" "}
-                      <strong>{item.actionByUser}</strong> on{" "}
-                      {new Date(item.actionDate).toLocaleString()}
-                    </li>
-                  ))}
-                </ul>
-              </li>
-            )}
           </ul>
+          )}
 
           <div className="mt-3">
             <Link

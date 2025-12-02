@@ -1,0 +1,124 @@
+"use client";
+
+import IconifyIcon from "@/components/wrappers/IconifyIcon";
+import Image from "next/image";
+import Link from "next/link";
+import { Button, Card, CardBody, Dropdown, DropdownMenu, DropdownToggle } from "react-bootstrap";
+import { formatCurrency, formatUrl } from "@/types/utils";
+import { LocationModel } from "@/types/location.model";
+
+interface LocationCardProps {
+  location: LocationModel;
+  onDelete?: (id: number) => void;
+  onView?: (id: number) => void;
+}
+
+const LocationCard = ({ location, onDelete, onView }: LocationCardProps) => {
+  const { id, title, address, thumbnail, rateAmount, rateUnit, city, state, country } = location;
+  const availableCount = (() => {
+    const v = (location as any)?.availableSlots;
+    if (typeof v === "number") return v;
+    if (v && typeof v === "object") return Object.keys(v).length;
+    return undefined;
+  })();
+
+  return (
+    <Card className="h-100 w-100 d-flex flex-column">
+      <Image
+        src={thumbnail ? formatUrl(thumbnail) : `https://picsum.photos/seed/location-${id}/500/300`}
+        alt={title}
+        className="img-fluid"
+        width={500}
+        height={300}
+      />
+      <CardBody className="bg-light-subtle rounded-bottom d-flex flex-column flex-grow-1">
+        <div className="d-flex justify-content-between align-items-start gap-2">
+          <Link href={`/locations/${id}`} className="text-dark fw-medium fs-16">
+            {title}
+          </Link>
+          {location as any && (location as any).owner?.status && (
+            <span className={`badge ${(location as any).owner.status === 'ACTIVE' ? 'bg-success' : 'bg-secondary'} text-light`}>{(location as any).owner.status}</span>
+          )}
+        </div>
+
+        {(address || city || state || country) && (
+          <p className="mb-0 text-muted mt-1">
+            {[address, city, state, country].filter(Boolean).join(", ")}
+          </p>
+        )}
+
+        {/* Rating & Likes */}
+        <div className="d-flex align-items-center gap-2 mt-2">
+          {Array.from({ length: 5 }).map((_, i) => {
+            const rating = Number((location as any)?.averageRating ?? 0);
+            const filled = i < Math.round(rating);
+            return (
+              <IconifyIcon
+                key={i}
+                icon={filled ? "solar:star-bold" : "solar:star-linear"}
+                className={filled ? "text-warning" : "text-muted"}
+              />
+            );
+          })}
+          <span className="small text-muted">{Number((location as any)?.averageRating ?? 0).toFixed(1)}</span>
+          <span className="ms-2 d-inline-flex align-items-center gap-1 small">
+            <IconifyIcon icon="solar:heart-bold" className="text-danger" />
+            {(location as any)?.totalLikes ?? 0}
+          </span>
+        </div>
+
+        {/* Price using Template formatter */}
+        {typeof rateAmount !== "undefined" && rateUnit && (
+          <h4 className="fw-semibold text-dark mt-2 d-flex align-items-center gap-2">
+            {formatCurrency(rateAmount)} <span className="text-muted">/ {rateUnit.toString().toLowerCase()}</span>
+          </h4>
+        )}
+
+        {(typeof location.totalSlots !== 'undefined' || typeof location.bookedSlots !== 'undefined' || typeof availableCount !== 'undefined') && (
+          <div className="text-muted mt-2 fs-14">
+            {typeof location.totalSlots !== 'undefined' && <span className="me-3">Total: {location.totalSlots}</span>}
+            {typeof location.bookedSlots !== 'undefined' && <span className="me-3">Booked: {location.bookedSlots}</span>}
+            {typeof availableCount !== 'undefined' && <span>Available: {availableCount}</span>}
+          </div>
+        )}
+
+        <div className="mt-3 d-flex gap-2 mt-auto">
+          <Dropdown>
+            <DropdownToggle
+              as={"a"}
+              className="btn btn-soft-primary border border-primary-subtle content-none"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+            >
+              <IconifyIcon icon="bx:dots-horizontal-rounded" />
+            </DropdownToggle>
+            <DropdownMenu>
+              <Link href={`/locations/update/${id}`} className="dropdown-item">
+                Edit
+              </Link>
+              <Link href={`/locations/${id}`} className="dropdown-item">
+                Overview
+              </Link>
+              <button onClick={() => onDelete && onDelete(id)} className="dropdown-item text-danger">
+                Delete
+              </button>
+            </DropdownMenu>
+          </Dropdown>
+          <button
+            onClick={() => onView && onView(id)}
+            className="btn btn-outline-dark border border-secondary-subtle d-flex align-items-center justify-content-center gap-1 w-100"
+          >
+            <IconifyIcon icon="bx:show" className="align-middle" /> View
+          </button>
+        </div>
+      </CardBody>
+      <span className="position-absolute top-0 end-0 p-3">
+        <span className="badge bg-primary text-light text-uppercase">
+          {String(location.type || "").toString()}
+        </span>
+      </span>
+    </Card>
+  );
+};
+
+export default LocationCard;

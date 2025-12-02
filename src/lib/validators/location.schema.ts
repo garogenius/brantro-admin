@@ -1,0 +1,54 @@
+import { z } from "zod";
+import { LocationType, RateUnit } from "@/types/enums/location.enums";
+
+export const locationSchema = z.object({
+  title: z.string().min(1, "Title is required"),
+  // BILLBOARD, SCREEN, WALL
+  type: z.nativeEnum(LocationType),
+  // Accepts 0 from defaultValues and coerces to number
+  categoryId: z.preprocess((val) => Number(val), z.number().min(1, "Category is required")),
+
+  description: z.string().min(1, "Description is required"),
+  features: z.string().optional(),
+
+  address: z.string().min(1, "Address is required"),
+  city: z.string().min(1, "City is required"),
+  state: z.string().min(1, "State is required"),
+  country: z.string().min(1, "Country is required"),
+
+  // Rate amount & unit
+  rateAmount: z.preprocess(
+    (val) => (val === null || val === undefined ? undefined : Number(val)),
+    z.number().min(0, "Rate amount is required")
+  ),
+  rateUnit: z.nativeEnum(RateUnit),
+
+  totalSlots: z.preprocess(
+    (val) => (val === null || val === undefined ? undefined : Number(val)),
+    z.number().min(0, "Total slots is required")
+  ),
+
+  // Optional server-managed fields
+  thumbnail: z.string().optional().nullable(),
+  latitude: z.preprocess(
+    (val) => (val === null || val === undefined || val === "" ? null : Number(val)),
+    z.number().nullable()
+  ),
+  longitude: z.preprocess(
+    (val) => (val === null || val === undefined || val === "" ? null : Number(val)),
+    z.number().nullable()
+  ),
+  // Include file field so zodResolver does not strip it
+  thumbnailFile: z.any().nullable().optional(),
+})
+  // Mirror template behavior: require either a new file or an existing thumbnail value
+  .refine(
+    (data) => !!data.thumbnailFile || (data.thumbnail && String(data.thumbnail).trim() !== ""),
+    {
+      message: "Thumbnail is required",
+      path: ["thumbnailFile"],
+    }
+  );
+
+export type LocationSchemaType = z.infer<typeof locationSchema>;
+

@@ -1,8 +1,9 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { Controller, FieldPath, FieldValues } from "react-hook-form";
 import { FormGroup, FormLabel } from "react-bootstrap";
+import useCategories from "@/hooks/useCategories";
 
 interface CategorySelectFormInputProps<
   TFieldValues extends FieldValues = FieldValues,
@@ -48,6 +49,21 @@ function CategorySelectFormInput<
 }: CategorySelectFormInputProps<TFieldValues, TName>) {
   const choicesRef = useRef<HTMLSelectElement>(null);
 
+  // Load categories from API and use when available
+  const { categories, getCategories, setFilter, setCurrentPage } = useCategories();
+
+  useEffect(() => {
+    // Reset to first page and filter by type
+    setCurrentPage(0);
+    setFilter({ type: type.toUpperCase() });
+    getCategories();
+  }, [type]);
+
+  const apiOptions = useMemo(() => {
+    if (!categories || categories.length === 0) return undefined;
+    return categories.map((c) => ({ id: c.id, value: String(c.id), label: c.name }));
+  }, [categories]);
+
   return (
     <Controller
       name={name}
@@ -68,11 +84,15 @@ function CategorySelectFormInput<
             className={`form-control ${fieldState.error ? "is-invalid" : ""}`}
             id={name as string}
             value={field.value ?? ""}
-            onChange={(e) => field.onChange(Number(e.target.value))} 
+            onChange={(e) => field.onChange(Number(e.target.value))}
+            disabled={!apiOptions || apiOptions.length === 0}
           >
-            <option value="">Choose a category</option>
-
-            {CATEGORY_OPTIONS[type].map((cat) => (
+            {!apiOptions || apiOptions.length === 0 ? (
+              <option value="">Loading categories...</option>
+            ) : (
+              <option value="">Choose a category</option>
+            )}
+            {(apiOptions ?? []).map((cat) => (
               <option key={cat.id} value={cat.id}>
                 {cat.label}
               </option>

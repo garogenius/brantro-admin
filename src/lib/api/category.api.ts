@@ -30,6 +30,7 @@ export const CategoryAPI = {
   list: async (params: {
     page?: number;
     limit?: number;
+    filter?: Filter;
   }): Promise<ApiResponse> => {
     const res = await api.get("/category/list", { params });
     return res.data;
@@ -39,8 +40,10 @@ export const CategoryAPI = {
     page?: number;
     limit?: number;
     search?: string;
+    filter?: Filter;
   }): Promise<ApiResponse> => {
     const res = await api.get("/category/search", { params });
     return res.data;
   },
 };
+

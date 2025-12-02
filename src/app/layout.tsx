@@ -7,6 +7,7 @@ import NextTopLoader from 'nextjs-toploader'
 import '@/assets/scss/app.scss'
 import { DEFAULT_PAGE_TITLE } from '@/context/constants'
 import { Toaster } from "react-hot-toast";
+import { ConfirmProvider } from '@/components/providers/ConfirmProvider'
 
 const play = Play({
   subsets: ['latin'],
@@ -71,7 +72,9 @@ export default function RootLayout({
         <NextTopLoader color="#ff6c2f" showSpinner={false} />
         <div id="__next_splash">
            <Toaster position="top-right" />
-          <AppProvidersWrapper>{children}</AppProvidersWrapper>
+           <ConfirmProvider>
+             <AppProvidersWrapper>{children}</AppProvidersWrapper>
+           </ConfirmProvider>
         </div>
       </body>
     </html>
