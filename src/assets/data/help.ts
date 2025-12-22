@@ -11,8 +11,8 @@ import avatar9 from '@/assets/images/users/avatar-9.jpg'
 
 export const helpData: HelpType[] = [
   {
-    title: 'Getting Started with Screensy',
-    description: 'Welcome to Screensy Dive into basic for a swift on boarding experience',
+    title: 'Getting Started with Brantro',
+    description: 'Welcome to Brantro Dive into basic for a swift on boarding experience',
     avatar: avatar1,
     icon: 'solar:round-arrow-right-bold',
     name: 'Aston Martin',

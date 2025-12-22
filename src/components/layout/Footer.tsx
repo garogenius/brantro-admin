@@ -7,7 +7,7 @@ const Footer = () => {
       <Container fluid>
         <Row>
           <Col xs={12} className="text-center">
-            © Screensy. Developed by{" "}
+            © Brantro. Developed by{" "}
             <a
               className="fw-bold footer-text"
               href="https://syroltech.com"

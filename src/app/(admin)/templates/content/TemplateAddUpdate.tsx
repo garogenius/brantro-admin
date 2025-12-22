@@ -90,7 +90,7 @@ const TemplateAddUpdate = ({ id }: { id?: number }) => {
         message={
           id
             ? "Your template has been successfully updated."
-            : "Your template has been successfully added to Screensy."
+            : "Your template has been successfully added to Brantro."
         }
         type="success"
       />

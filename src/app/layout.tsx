@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     template: '%s | Advertise on Digital Screens in Just a Few Clicks',
     default: DEFAULT_PAGE_TITLE,
   },
-  description: 'Screensy connects brands to digital screen owners—making outdoor advertising as simple as running a social media ad.',
+  description: 'Brantro connects brands to digital screen owners—making outdoor advertising as simple as running a social media ad.',
 }
 
 const splashScreenStyles = `
