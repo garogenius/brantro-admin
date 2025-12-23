@@ -46,6 +46,13 @@ export const MENU_ITEMS: MenuItemType[] = [
   },
 
   {
+    key: "social-accounts",
+    label: "Social Accounts",
+    icon: "solar:share-circle-bold-duotone",
+    url: "/social-accounts",
+  },
+
+  {
     key: "complaints",
     label: "Complaints",
     icon: "bx:message-dots",
