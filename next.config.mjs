@@ -12,7 +12,7 @@ const nextConfig = {
       },
       {
         protocol: "https",
-        hostname: "screensy.s3.amazonaws.com",
+        hostname: "brantro.s3.amazonaws.com",
         pathname: "/**",
       },
     ],

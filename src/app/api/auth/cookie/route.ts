@@ -5,7 +5,7 @@ export async function POST(req: Request) {
 
   const res = NextResponse.json({ success: true });
 
-  res.cookies.set("screensy-token", token, {
+  res.cookies.set("brantro-token", token, {
     httpOnly: false, // set true if you want server-only
     secure: true,
     sameSite: "strict",

@@ -18,6 +18,6 @@ export const useAuthStore = create<AuthState>()(
 
       clearSession: () => set(() => ({ user: null, accessToken: null })),
     }),
-    { name: "screensy-token" }
+    { name: "brantro-token" }
   )
 );

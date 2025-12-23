@@ -8,7 +8,7 @@ export const logoutUser = async () => {
   clearSession();
   const res = NextResponse.json({ success: true });
   // remove token cookie
-  res.cookies.set("screensy-token", "", {
+  res.cookies.set("brantro-token", "", {
     httpOnly: false,
     secure: true,
     path: "/",
@@ -16,5 +16,5 @@ export const logoutUser = async () => {
   });
 
   // optional: remove localStorage key entirely
-  localStorage.removeItem("screensy-token");
+  localStorage.removeItem("brantro-token");
 };

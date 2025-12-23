@@ -25,7 +25,7 @@ const TermsSection = ({
 
       <p className="text-muted">
         By uploading this template, you confirm you own full rights to the
-        design and agree to Screensy’s content policies, licensing rules, and
+        design and agree to Brantro’s content policies, licensing rules, and
         community standards.
       </p>
 
