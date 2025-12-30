@@ -53,7 +53,7 @@ const ComplaintAddUpdate = ({ id }: { id?: number }) => {
         <Col xl={8}>
           <Card>
             <CardHeader>
-              <CardTitle as="h4">{id ? "Edit Complaint" : "Complaint Information"}</CardTitle>
+              <CardTitle as="h4">{id ? "Update Complaint" : "Complaint Information"}</CardTitle>
             </CardHeader>
             <CardBody>
               <Row className="g-3">

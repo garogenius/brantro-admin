@@ -29,7 +29,7 @@ const AnnouncementModal: React.FC<Props> = ({ show, isEditing, onHide, onSubmit,
     <Modal show={show} onHide={loading ? undefined : onHide} centered>
       <Form onSubmit={onSubmit}>
         <Modal.Header closeButton={!loading}>
-          <Modal.Title className="fs-5">{isEditing ? "Edit Announcement" : "Add Announcement"}</Modal.Title>
+          <Modal.Title className="fs-5">{isEditing ? "Update Announcement" : "Add Announcement"}</Modal.Title>
         </Modal.Header>
 
         <Modal.Body>

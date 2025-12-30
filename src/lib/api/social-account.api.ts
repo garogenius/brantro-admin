@@ -1,8 +1,32 @@
 import api from "./axios";
 import { ApiResponse } from "@/types/api-response";
 import { Filter } from "@/types/filter.model";
+import { SocialAccountSchemaType } from "@/lib/validators/social-account.schema";
 
 export const SocialAccountAPI = {
+  create: async (payload: SocialAccountSchemaType): Promise<ApiResponse> => {
+    const res = await api.post("/social-account", payload);
+    return res.data;
+  },
+
+  update: async (
+    id: number,
+    payload: Partial<SocialAccountSchemaType>
+  ): Promise<ApiResponse> => {
+    const res = await api.put(`/social-account/${id}`, payload);
+    return res.data;
+  },
+
+  delete: async (id: number): Promise<ApiResponse> => {
+    const res = await api.delete(`/social-account/${id}`);
+    return res.data;
+  },
+
+  getOne: async (id: number): Promise<ApiResponse> => {
+    const res = await api.get(`/social-account/details/${id}`);
+    return res.data;
+  },
+
   list: async (params: {
     page?: number;
     size?: number;
@@ -22,6 +46,9 @@ export const SocialAccountAPI = {
     return res.data;
   },
 };
+
+
+
 
 
 

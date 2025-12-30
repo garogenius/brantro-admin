@@ -27,7 +27,7 @@ const EditServiceModal: React.FC<EditServiceModalProps> = ({
     <Modal show={show} onHide={loading ? undefined : onHide} centered>
       <Form onSubmit={onSubmit}>
         <Modal.Header closeButton={!loading}>
-          <Modal.Title className="fs-5">Edit Service</Modal.Title>
+          <Modal.Title className="fs-5">Update Service</Modal.Title>
         </Modal.Header>
 
         <Modal.Body>

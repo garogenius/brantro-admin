@@ -94,7 +94,7 @@ const LocationCard = ({ location, onDelete, onView }: LocationCardProps) => {
             </DropdownToggle>
             <DropdownMenu>
               <Link href={`/locations/update/${id}`} className="dropdown-item">
-                Edit
+                Update
               </Link>
               <Link href={`/locations/${id}`} className="dropdown-item">
                 Overview

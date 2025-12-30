@@ -80,7 +80,7 @@ const CreativeAddUpdate = ({ id }: { id?: number }) => {
         <Col xl={7} lg={8}>
           <Card>
             <CardHeader>
-              <CardTitle as="h4">{id ? "Edit Creative" : "Creative Information"}</CardTitle>
+              <CardTitle as="h4">{id ? "Update Creative" : "Creative Information"}</CardTitle>
             </CardHeader>
             <CardBody>
               <Row className="g-3">

@@ -102,7 +102,7 @@ const TemplateAddUpdate = ({ id }: { id?: number }) => {
           <Card>
             <CardHeader>
               <CardTitle as="h4">
-                {id ? "Edit Template Information" : "Template Information"}
+                {id ? "Update Template Information" : "Template Information"}
               </CardTitle>
             </CardHeader>
 

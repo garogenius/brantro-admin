@@ -66,7 +66,7 @@ const CategoryCard: React.FC<CategoryCardProps> = ({
             <DropdownMenu>
               <DropdownItem onClick={onEdit}>
                 <IconifyIcon icon="solar:pen-2-broken" className="me-2" />
-                Edit
+                Update
               </DropdownItem>
               <DropdownItem onClick={onDelete} className="text-danger">
                 <IconifyIcon

@@ -101,7 +101,7 @@ const CampaignAddUpdate = ({ id }: { id?: number }) => {
         <Col xl={7} lg={8}>
           <Card>
             <CardHeader>
-              <CardTitle as="h4">{id ? "Edit Campaign" : "Campaign Information"}</CardTitle>
+              <CardTitle as="h4">{id ? "Update Campaign" : "Campaign Information"}</CardTitle>
             </CardHeader>
             <CardBody>
               <Row className="g-3">

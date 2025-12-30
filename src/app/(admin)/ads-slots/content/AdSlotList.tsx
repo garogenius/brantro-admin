@@ -1,0 +1,352 @@
+"use client";
+
+import IconifyIcon from '@/components/wrappers/IconifyIcon'
+import { Card, CardHeader, CardTitle, Col, Row, Button, ButtonGroup, Table } from 'react-bootstrap'
+import EmptyState from '@/components/EmptyState'
+import Pagination from '@/components/Pagination'
+import FilterButton from '@/components/FilterButton'
+import SearchInput from '@/components/SearchInput'
+import ConfirmModal from '@/components/ConfirmModal'
+import { useEffect, useState, useCallback } from 'react'
+import useAdSlots from '@/hooks/useAdSlots'
+import AdSlotCard from './components/AdSlotCard'
+import AdSlotCardShimmer from './components/AdSlotCardShimmer'
+import AdSlotTableShimmer from './components/AdSlotTableShimmer'
+import CreateAdSlotModal from './components/CreateAdSlotModal'
+import UpdateAdSlotModal from './components/UpdateAdSlotModal'
+import AdSlotDetailsModal from './components/AdSlotDetailsModal'
+import FilterSummary from '@/components/FilterSummary'
+import { AdSlotModel } from '@/types/ad-slot.model'
+import { formatCurrency } from '@/types/utils'
+import { currency } from '@/context/constants'
+
+const AdSlotList = () => {
+  const {
+    adSlots,
+    fetching,
+    loading,
+    getAdSlots,
+    deleteAdSlot,
+    currentPage,
+    totalPages,
+    setCurrentPage,
+    search,
+    setSearch,
+    filter,
+    setFilter,
+    success,
+    setSuccess,
+  } = useAdSlots()
+
+  const [showCreateModal, setShowCreateModal] = useState(false)
+  const [showUpdateModal, setShowUpdateModal] = useState(false)
+  const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid')
+  const [showDetailsModal, setShowDetailsModal] = useState(false)
+  const [selectedSlot, setSelectedSlot] = useState<AdSlotModel | null>(null)
+  const [showConfirm, setShowConfirm] = useState(false)
+  const [deleteId, setDeleteId] = useState<number | null>(null)
+
+  useEffect(() => {
+    getAdSlots()
+  }, [getAdSlots])
+
+  useEffect(() => {
+    if (success) {
+      getAdSlots()
+      setSuccess(false)
+      setShowCreateModal(false)
+      setShowUpdateModal(false)
+    }
+  }, [success, getAdSlots, setSuccess])
+
+  const handleViewSlot = (slot: AdSlotModel) => {
+    setSelectedSlot(slot)
+    setShowDetailsModal(true)
+  }
+
+  const handleEditSlot = (slot: AdSlotModel) => {
+    setSelectedSlot(slot)
+    setShowUpdateModal(true)
+  }
+
+  const handleDeleteClick = useCallback((id: number) => {
+    setDeleteId(id)
+    setShowConfirm(true)
+  }, [])
+
+  const executeDelete = async () => {
+    if (deleteId != null) {
+      await deleteAdSlot(deleteId)
+      setShowConfirm(false)
+      setDeleteId(null)
+    }
+  }
+
+  const getPlatformIcon = (platform: string) => {
+    const platformLower = platform.toLowerCase();
+    if (platformLower.includes('instagram')) return 'bxl:instagram';
+    if (platformLower.includes('facebook')) return 'bxl:facebook';
+    if (platformLower.includes('twitter') || platformLower.includes('x')) return 'bxl:twitter';
+    if (platformLower.includes('tiktok')) return 'bxl:tiktok';
+    if (platformLower.includes('youtube')) return 'bxl:youtube';
+    if (platformLower.includes('linkedin')) return 'bxl:linkedin';
+    return 'bx:link';
+  };
+
+  const getPlatformColor = (platform: string) => {
+    const platformLower = platform.toLowerCase();
+    if (platformLower.includes('instagram')) return '#E4405F';
+    if (platformLower.includes('facebook')) return '#1877F2';
+    if (platformLower.includes('twitter') || platformLower.includes('x')) return '#1DA1F2';
+    if (platformLower.includes('tiktok')) return '#000000';
+    if (platformLower.includes('youtube')) return '#FF0000';
+    if (platformLower.includes('linkedin')) return '#0A66C2';
+    return '#6c757d';
+  };
+
+  const formatAudience = (audience: string | number): string => {
+    const num = typeof audience === 'string' ? parseFloat(audience.replace(/[^0-9.]/g, '')) : audience;
+    if (isNaN(num)) return audience.toString();
+    
+    if (num >= 1000000) {
+      const millions = num / 1000000;
+      return millions % 1 === 0 ? `${millions.toFixed(0)}M` : `${millions.toFixed(1)}M`;
+    } else if (num >= 1000) {
+      const thousands = num / 1000;
+      return thousands % 1 === 0 ? `${thousands.toFixed(0)}k` : `${thousands.toFixed(1)}k`;
+    }
+    return num.toString();
+  };
+
+  return (
+    <Row>
+      <CreateAdSlotModal
+        show={showCreateModal}
+        onHide={() => setShowCreateModal(false)}
+      />
+
+      <UpdateAdSlotModal
+        show={showUpdateModal}
+        slot={selectedSlot}
+        onHide={() => {
+          setShowUpdateModal(false)
+          setSelectedSlot(null)
+        }}
+      />
+
+      <AdSlotDetailsModal
+        show={showDetailsModal}
+        slot={selectedSlot}
+        onHide={() => {
+          setShowDetailsModal(false)
+          setSelectedSlot(null)
+        }}
+      />
+
+      <ConfirmModal
+        show={showConfirm}
+        title="Delete Ad Slot?"
+        message="Are you sure you want to delete this ad slot? This action cannot be undone."
+        loading={loading}
+        onConfirm={executeDelete}
+        onCancel={() => {
+          setShowConfirm(false)
+          setDeleteId(null)
+        }}
+      />
+
+      <Col lg={12}>
+        <Card className="border-0 shadow-sm mb-0">
+          <CardHeader className="d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <CardTitle as="h4" className="mb-0">All Ads Slots</CardTitle>
+
+            <div className="d-flex flex-wrap gap-2">
+              <SearchInput
+                placeholder="Search slots..."
+                value={search}
+                onChange={(val) => {
+                  setSearch(val)
+                  setCurrentPage(0)
+                }}
+                onSearch={() => getAdSlots()}
+              />
+
+              <FilterButton
+                title="Platform"
+                options={[
+                  { label: 'All', value: '' },
+                  { label: 'Instagram', value: 'Instagram' },
+                  { label: 'Facebook', value: 'Facebook' },
+                  { label: 'Twitter', value: 'Twitter' },
+                  { label: 'TikTok', value: 'TikTok' },
+                ]}
+                onSelect={(v) => {
+                  setFilter({ platform: v.toString() })
+                  setCurrentPage(0)
+                  getAdSlots()
+                }}
+              />
+
+              <FilterButton
+                title="Partner Type"
+                options={[
+                  { label: 'All', value: '' },
+                  { label: 'Influencer', value: 'INFLUENCER' },
+                  { label: 'Advertiser', value: 'ADVERTISER' },
+                ]}
+                onSelect={(v) => {
+                  setFilter({ ...filter, partnerType: v.toString() })
+                  setCurrentPage(0)
+                  getAdSlots()
+                }}
+              />
+
+              <ButtonGroup aria-label="View mode">
+                <Button
+                  variant={viewMode === 'list' ? 'primary' : 'light'}
+                  size="sm"
+                  onClick={() => setViewMode('list')}
+                >
+                  List
+                </Button>
+                <Button
+                  variant={viewMode === 'grid' ? 'primary' : 'light'}
+                  size="sm"
+                  onClick={() => setViewMode('grid')}
+                >
+                  Grid
+                </Button>
+              </ButtonGroup>
+
+              <Button size="sm" variant="primary" onClick={() => setShowCreateModal(true)}>
+                <IconifyIcon icon="bx:plus" /> Create Slot
+              </Button>
+            </div>
+          </CardHeader>
+        </Card>
+        <FilterSummary filter={filter} />
+
+        <div className="mt-3">
+          {fetching && (viewMode === 'grid' ? <AdSlotCardShimmer /> : <AdSlotTableShimmer />)}
+
+          {!fetching && adSlots.length === 0 && (
+            <EmptyState title="Ads Slots" message="No ad slots found" />
+          )}
+
+          {!fetching && adSlots.length > 0 && (
+            <>
+              {viewMode === 'grid' ? (
+                <div className="row g-3">
+                  {adSlots.map((item) => (
+                    <div key={item.id} className="col-md-6 col-xl-4 d-flex">
+                      <AdSlotCard
+                        slot={item}
+                        onView={handleViewSlot}
+                        onEdit={handleEditSlot}
+                        onDelete={handleDeleteClick}
+                      />
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <Card className="shadow-sm">
+                  <div className="table-responsive">
+                    <Table className="align-middle mb-0 table-hover table-centered">
+                      <thead className="bg-light-subtle">
+                        <tr>
+                          <th>Platform</th>
+                          <th>Content Type</th>
+                          <th>Partner Type</th>
+                          <th>Price</th>
+                          <th>Duration</th>
+                          <th>Audience</th>
+                          <th>Status</th>
+                          <th>Action</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {adSlots.map((item) => {
+                          const platformIcon = getPlatformIcon(item.platform);
+                          const platformColor = getPlatformColor(item.platform);
+                          return (
+                          <tr key={item.id}>
+                            <td className="fw-medium">
+                              <div className="d-flex align-items-center gap-2">
+                                <IconifyIcon
+                                  icon={platformIcon}
+                                  className="fs-18"
+                                  style={{ color: platformColor }}
+                                />
+                                <span>{item.platform}</span>
+                              </div>
+                            </td>
+                            <td>{item.contentType}</td>
+                            <td>
+                              <span className="badge bg-secondary-subtle text-secondary">
+                                {item.partnerType}
+                              </span>
+                            </td>
+                            <td>{formatCurrency(Number(item.price))}</td>
+                            <td>{item.duration}</td>
+                            <td>{formatAudience(item.audienceSize)}</td>
+                            <td>
+                              <span className={`badge bg-${item.isActive ? 'success' : 'secondary'}-subtle text-${item.isActive ? 'success' : 'secondary'}`}>
+                                {item.isActive ? 'Active' : 'Inactive'}
+                              </span>
+                            </td>
+                            <td>
+                              <div className="d-flex gap-2">
+                                <Button
+                                  size="sm"
+                                  variant="light"
+                                  onClick={() => handleViewSlot(item)}
+                                  title="View Details"
+                                >
+                                  <IconifyIcon icon="solar:eye-broken" className="align-middle fs-18" />
+                                </Button>
+                                <Button
+                                  size="sm"
+                                  variant="soft-primary"
+                                  onClick={() => handleEditSlot(item)}
+                                  title="Update"
+                                >
+                                  <IconifyIcon icon="solar:pen-2-broken" className="align-middle fs-18" />
+                                </Button>
+                                <Button
+                                  size="sm"
+                                  variant="soft-danger"
+                                  onClick={() => handleDeleteClick(item.id)}
+                                  title="Delete"
+                                >
+                                  <IconifyIcon icon="solar:trash-bin-minimalistic-2-broken" className="align-middle fs-18" />
+                                </Button>
+                              </div>
+                            </td>
+                          </tr>
+                          );
+                        })}
+                      </tbody>
+                    </Table>
+                  </div>
+                </Card>
+              )}
+            </>
+          )}
+
+          {!fetching && adSlots.length > 0 && totalPages > 1 && (
+            <Pagination
+              currentPage={currentPage + 1}
+              totalPages={totalPages}
+              onPageChange={(p) => {
+                setCurrentPage(p - 1)
+                getAdSlots()
+              }}
+            />
+          )}
+        </div>
+      </Col>
+    </Row>
+  )
+}
+
+export default AdSlotList

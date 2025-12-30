@@ -81,7 +81,7 @@ const TemplateCard = ({ template, onDelete }: TemplateCardProps) => {
 
             <DropdownMenu>
               <Link href={`/templates/update/${id}`} className="dropdown-item">
-                Edit
+                Update
               </Link>
               <Link href={`/templates/${id}`} className="dropdown-item">
                 Overview

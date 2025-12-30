@@ -54,6 +54,47 @@ const SelectFormInput = <
             }
             classNamePrefix="react-select"
             id={id ?? name}
+            styles={{
+              control: (base, state) => ({
+                ...base,
+                backgroundColor: 'var(--bs-body-bg)',
+                borderColor: state.isFocused ? 'var(--bs-input-focus-border-color)' : 'var(--bs-border-color)',
+                color: 'var(--bs-body-color)',
+                boxShadow: state.isFocused ? 'none' : base.boxShadow,
+                '&:hover': {
+                  borderColor: 'var(--bs-border-color)',
+                },
+              }),
+              menu: (base) => ({
+                ...base,
+                backgroundColor: 'var(--bs-body-bg)',
+                color: 'var(--bs-body-color)',
+              }),
+              option: (base, state) => ({
+                ...base,
+                backgroundColor: state.isSelected
+                  ? 'var(--bs-primary)'
+                  : state.isFocused
+                  ? 'var(--bs-primary-bg-subtle)'
+                  : 'transparent',
+                color: state.isSelected ? 'var(--bs-white)' : 'var(--bs-body-color)',
+                '&:hover': {
+                  backgroundColor: state.isSelected ? 'var(--bs-primary)' : 'var(--bs-primary-bg-subtle)',
+                },
+              }),
+              singleValue: (base) => ({
+                ...base,
+                color: 'var(--bs-body-color)',
+              }),
+              input: (base) => ({
+                ...base,
+                color: 'var(--bs-body-color)',
+              }),
+              placeholder: (base) => ({
+                ...base,
+                color: 'var(--bs-secondary-color)',
+              }),
+            }}
           />
 
           {/* Error message */}

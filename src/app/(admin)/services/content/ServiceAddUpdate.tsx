@@ -79,7 +79,7 @@ const ServiceAddUpdate = ({ id }: { id?: number }) => {
         <Col xl={7} lg={8}>
           <Card>
             <CardHeader>
-              <CardTitle as="h4">{id ? "Edit Service Information" : "Service Information"}</CardTitle>
+              <CardTitle as="h4">{id ? "Update Service Information" : "Service Information"}</CardTitle>
             </CardHeader>
             <CardBody>
               <Row className="g-3">

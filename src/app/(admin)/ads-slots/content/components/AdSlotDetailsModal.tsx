@@ -1,0 +1,319 @@
+"use client";
+
+import React from "react";
+import { Modal, Button, Row, Col, Badge } from "react-bootstrap";
+import Image from "next/image";
+import Link from "next/link";
+import IconifyIcon from "@/components/wrappers/IconifyIcon";
+import { AdSlotModel } from "@/types/ad-slot.model";
+import { currency } from "@/context/constants";
+
+interface AdSlotDetailsModalProps {
+  show: boolean;
+  slot: AdSlotModel | null;
+  onHide: () => void;
+}
+
+const AdSlotDetailsModal: React.FC<AdSlotDetailsModalProps> = ({
+  show,
+  slot,
+  onHide,
+}) => {
+  if (!slot) return null;
+
+  const getStatusBadge = () => {
+    switch (slot.status) {
+      case 'ACTIVE':
+        return <Badge bg="success">Active</Badge>;
+      case 'INACTIVE':
+        return <Badge bg="secondary">Inactive</Badge>;
+      case 'PENDING':
+        return <Badge bg="warning" className="text-dark">Pending</Badge>;
+      default:
+        return <Badge bg="secondary">{slot.status}</Badge>;
+    }
+  };
+
+  const getPartnerTypeBadge = () => {
+    switch (slot.partnerType) {
+      case 'INFLUENCER':
+        return <Badge bg="primary">Influencer</Badge>;
+      case 'BRAND':
+        return <Badge bg="info">Brand</Badge>;
+      case 'AGENCY':
+        return <Badge bg="warning" className="text-dark">Agency</Badge>;
+      default:
+        return <Badge bg="secondary">{slot.partnerType}</Badge>;
+    }
+  };
+
+  return (
+    <Modal show={show} onHide={onHide} centered size="lg">
+      <Modal.Header closeButton>
+        <Modal.Title className="fs-5">Ad Slot Details</Modal.Title>
+      </Modal.Header>
+
+      <Modal.Body>
+        <Row className="g-4">
+          {/* Basic Information */}
+          <Col md={12}>
+            <div className="border rounded p-3 bg-light-subtle">
+              <h6 className="mb-3 text-primary">
+                <IconifyIcon icon="solar:info-circle-bold-duotone" className="me-2" />
+                Basic Information
+              </h6>
+              <Row className="g-3">
+                <Col sm={6}>
+                  <div className="d-flex align-items-center gap-2">
+                    <div className="avatar-sm bg-light d-flex align-items-center justify-content-center rounded">
+                      <IconifyIcon icon="solar:monitor-bold-duotone" className="fs-20 text-secondary" />
+                    </div>
+                    <div>
+                      <small className="text-muted d-block">Platform</small>
+                      <span className="fw-medium">{slot.platform}</span>
+                    </div>
+                  </div>
+                </Col>
+                <Col sm={6}>
+                  <div className="d-flex align-items-center gap-2">
+                    <div className="avatar-sm bg-light d-flex align-items-center justify-content-center rounded">
+                      <IconifyIcon icon="solar:document-bold-duotone" className="fs-20 text-secondary" />
+                    </div>
+                    <div>
+                      <small className="text-muted d-block">Content Type</small>
+                      <span className="fw-medium">{slot.contentType}</span>
+                    </div>
+                  </div>
+                </Col>
+                <Col sm={6}>
+                  <div className="d-flex align-items-center gap-2">
+                    <div className="avatar-sm bg-light d-flex align-items-center justify-content-center rounded">
+                      <IconifyIcon icon="solar:users-group-rounded-bold-duotone" className="fs-20 text-secondary" />
+                    </div>
+                    <div>
+                      <small className="text-muted d-block">Partner Type</small>
+                      <span className="fw-medium">{getPartnerTypeBadge()}</span>
+                    </div>
+                  </div>
+                </Col>
+              </Row>
+            </div>
+          </Col>
+
+          {/* Pricing & Duration */}
+          <Col md={12}>
+            <div className="border rounded p-3 bg-light-subtle">
+              <h6 className="mb-3 text-success">
+                <IconifyIcon icon="solar:dollar-minimalistic-bold-duotone" className="me-2" />
+                Pricing & Duration
+              </h6>
+              <Row className="g-3">
+                <Col sm={6}>
+                  <div className="d-flex align-items-center gap-2">
+                    <div className="avatar-sm bg-light d-flex align-items-center justify-content-center rounded">
+                      <IconifyIcon icon="solar:dollar-minimalistic-bold-duotone" className="fs-20 text-secondary" />
+                    </div>
+                    <div>
+                      <small className="text-muted d-block">Price</small>
+                      <span className="fw-semibold fs-5 text-success">
+                        {currency}{Number(slot.price).toLocaleString()}
+                      </span>
+                    </div>
+                  </div>
+                </Col>
+                <Col sm={6}>
+                  <div className="d-flex align-items-center gap-2">
+                    <div className="avatar-sm bg-light d-flex align-items-center justify-content-center rounded">
+                      <IconifyIcon icon="solar:clock-circle-bold-duotone" className="fs-20 text-secondary" />
+                    </div>
+                    <div>
+                      <small className="text-muted d-block">Duration</small>
+                      <span className="fw-medium">{slot.duration}</span>
+                    </div>
+                  </div>
+                </Col>
+                <Col sm={6}>
+                  <div className="d-flex align-items-center gap-2">
+                    <div className="avatar-sm bg-light d-flex align-items-center justify-content-center rounded">
+                      <IconifyIcon icon="solar:refresh-bold-duotone" className="fs-20 text-secondary" />
+                    </div>
+                    <div>
+                      <small className="text-muted d-block">Max Revisions</small>
+                      <span className="fw-medium">{slot.maxRevisions}</span>
+                    </div>
+                  </div>
+                </Col>
+                <Col sm={6}>
+                  <div className="d-flex align-items-center gap-2">
+                    <div className="avatar-sm bg-light d-flex align-items-center justify-content-center rounded">
+                      <IconifyIcon icon="solar:check-circle-bold-duotone" className="fs-20 text-secondary" />
+                    </div>
+                    <div>
+                      <small className="text-muted d-block">Status</small>
+                      <span className="fw-medium">{getStatusBadge()}</span>
+                    </div>
+                  </div>
+                </Col>
+              </Row>
+            </div>
+          </Col>
+
+          {/* Audience & Coverage */}
+          <Col md={12}>
+            <div className="border rounded p-3 bg-light-subtle">
+              <h6 className="mb-3 text-info">
+                <IconifyIcon icon="solar:users-group-rounded-bold-duotone" className="me-2" />
+                Audience & Coverage
+              </h6>
+              <Row className="g-3">
+                <Col sm={6}>
+                  <div className="d-flex align-items-center gap-2">
+                    <div className="avatar-sm bg-light d-flex align-items-center justify-content-center rounded">
+                      <IconifyIcon icon="solar:users-group-rounded-bold-duotone" className="fs-20 text-secondary" />
+                    </div>
+                    <div>
+                      <small className="text-muted d-block">Audience Size</small>
+                      <span className="fw-medium">{slot.audienceSize}</span>
+                    </div>
+                  </div>
+                </Col>
+                <Col sm={6}>
+                  <div className="d-flex align-items-center gap-2">
+                    <div className="avatar-sm bg-light d-flex align-items-center justify-content-center rounded">
+                      <IconifyIcon icon="solar:map-point-bold-duotone" className="fs-20 text-secondary" />
+                    </div>
+                    <div>
+                      <small className="text-muted d-block">Coverage Area</small>
+                      <span className="fw-medium">{slot.coverageArea}</span>
+                    </div>
+                  </div>
+                </Col>
+                {slot.playbackMode && (
+                  <Col sm={6}>
+                    <div className="d-flex align-items-center gap-2">
+                      <div className="avatar-sm bg-light d-flex align-items-center justify-content-center rounded">
+                        <IconifyIcon icon="solar:play-circle-bold-duotone" className="fs-20 text-secondary" />
+                      </div>
+                      <div>
+                        <small className="text-muted d-block">Playback Mode</small>
+                        <span className="fw-medium">{slot.playbackMode}</span>
+                      </div>
+                    </div>
+                  </Col>
+                )}
+                <Col sm={6}>
+                  <div className="d-flex align-items-center gap-2">
+                    <div className="avatar-sm bg-light d-flex align-items-center justify-content-center rounded">
+                      <IconifyIcon icon="solar:check-circle-bold-duotone" className="fs-20 text-secondary" />
+                    </div>
+                    <div>
+                      <small className="text-muted d-block">Active Status</small>
+                      <Badge bg={slot.isActive ? "success" : "secondary"}>
+                        {slot.isActive ? "Active" : "Inactive"}
+                      </Badge>
+                    </div>
+                  </div>
+                </Col>
+              </Row>
+            </div>
+          </Col>
+
+          {/* Owner Information */}
+          {slot.user && (
+            <Col md={12}>
+              <div className="border rounded p-3 bg-light-subtle">
+                <h6 className="mb-3 text-warning">
+                  <IconifyIcon icon="solar:user-bold-duotone" className="me-2" />
+                  Owner Information
+                </h6>
+                <div className="d-flex align-items-center gap-3 mb-3">
+                  <div className="position-relative">
+                    {slot.user.avatarUrl ? (
+                      <Image 
+                        src={slot.user.avatarUrl} 
+                        alt={slot.user.name} 
+                        width={48} 
+                        height={48} 
+                        className="rounded-circle"
+                      />
+                    ) : (
+                      <div className="avatar-md bg-light d-flex align-items-center justify-content-center rounded-circle">
+                        <IconifyIcon icon="solar:user-bold-duotone" className="fs-20 text-secondary" />
+                      </div>
+                    )}
+                    {slot.user.isVerified && (
+                      <div className="position-absolute bottom-0 end-0">
+                        <IconifyIcon icon="bxs:badge-check" className="text-success fs-16" />
+                      </div>
+                    )}
+                  </div>
+                  <div>
+                    <h6 className="mb-1">{slot.user.name}</h6>
+                    <Badge bg={slot.user.status === 'ACTIVE' ? 'success' : 'secondary'}>
+                      {slot.user.status}
+                    </Badge>
+                  </div>
+                </div>
+
+                <Row className="g-2">
+                  <Col sm={6}>
+                    <div className="d-flex align-items-center gap-2">
+                      <div className="avatar-sm bg-light d-flex align-items-center justify-content-center rounded">
+                        <IconifyIcon icon="solar:letter-bold-duotone" className="fs-20 text-secondary" />
+                      </div>
+                      <div>
+                        <small className="text-muted d-block">Email</small>
+                        <span className="fw-medium small">{slot.user.emailAddress}</span>
+                      </div>
+                    </div>
+                  </Col>
+                  <Col sm={6}>
+                    <div className="d-flex align-items-center gap-2">
+                      <div className="avatar-sm bg-light d-flex align-items-center justify-content-center rounded">
+                        <IconifyIcon icon="solar:phone-bold-duotone" className="fs-20 text-secondary" />
+                      </div>
+                      <div>
+                        <small className="text-muted d-block">Phone</small>
+                        <span className="fw-medium small">{slot.user.phoneNumber}</span>
+                      </div>
+                    </div>
+                  </Col>
+                  <Col sm={12}>
+                    <div className="d-flex align-items-center gap-2">
+                      <div className="avatar-sm bg-light d-flex align-items-center justify-content-center rounded">
+                        <IconifyIcon icon="solar:map-point-bold-duotone" className="fs-20 text-secondary" />
+                      </div>
+                      <div>
+                        <small className="text-muted d-block">Location</small>
+                        <span className="fw-medium small">
+                          {[slot.user.city, slot.user.state, slot.user.country]
+                            .filter(Boolean)
+                            .join(', ')}
+                        </span>
+                      </div>
+                    </div>
+                  </Col>
+                </Row>
+              </div>
+            </Col>
+          )}
+
+        </Row>
+      </Modal.Body>
+
+      <Modal.Footer className="justify-content-between">
+        <Button variant="light" onClick={onHide}>
+          Close
+        </Button>
+        {slot.user && (
+          <Link href={`/users/${slot.user.id}`} className="btn btn-primary">
+            <IconifyIcon icon="bx:user" className="me-1" />
+            View Owner Profile
+          </Link>
+        )}
+      </Modal.Footer>
+    </Modal>
+  );
+};
+
+export default AdSlotDetailsModal;

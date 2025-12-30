@@ -69,7 +69,7 @@ const CampaignCard = ({
             </DropdownToggle>
             <DropdownMenu>
               <Link href={`/campaigns/update/${id}`} className="dropdown-item">
-                Edit
+                Update
               </Link>
               <Link href={`/campaigns/${id}`} className="dropdown-item">
                 Overview

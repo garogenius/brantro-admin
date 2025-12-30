@@ -31,7 +31,7 @@ const CategoryModal: React.FC<CategoryModalProps> = ({
       <Form onSubmit={onSubmit}>
         <Modal.Header closeButton={!loading}>
           <Modal.Title className="fs-5">
-            {isEditing ? "Edit Category" : "Add Category"}
+            {isEditing ? "Update Category" : "Add Category"}
           </Modal.Title>
         </Modal.Header>
 

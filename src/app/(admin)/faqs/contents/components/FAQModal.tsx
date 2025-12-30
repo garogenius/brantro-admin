@@ -22,7 +22,7 @@ const FAQModal: React.FC<FAQModalProps> = ({ show, isEditing, onHide, onSubmit, 
     <Modal show={show} onHide={loading ? undefined : onHide} centered>
       <Form onSubmit={onSubmit}>
         <Modal.Header closeButton={!loading}>
-          <Modal.Title className="fs-5">{isEditing ? "Edit FAQ" : "Add FAQ"}</Modal.Title>
+          <Modal.Title className="fs-5">{isEditing ? "Update FAQ" : "Add FAQ"}</Modal.Title>
         </Modal.Header>
         <Modal.Body>
           <Row className="g-3">

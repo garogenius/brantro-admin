@@ -72,7 +72,7 @@ const CreativeCard = ({
             </DropdownToggle>
             <DropdownMenu>
               <Link href={`/creatives/update/${id}`} className="dropdown-item">
-                Edit
+                Update
               </Link>
               <Link href={`/creatives/${id}`} className="dropdown-item">
                 Overview

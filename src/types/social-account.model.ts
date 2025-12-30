@@ -8,7 +8,16 @@ export interface SocialAccount {
   isActive: boolean;
   createdAt?: string;
   updatedAt?: string;
+  user?: {
+    id: number;
+    name: string;
+    avatarUrl?: string | null;
+    emailAddress?: string;
+  };
 }
+
+
+
 
 
 

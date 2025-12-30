@@ -63,7 +63,7 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ service, onEdit, onDelete, on
             </DropdownToggle>
             <DropdownMenu>
               <Link href={`/services/update/${id}`} className="dropdown-item">
-                Edit
+                Update
               </Link>
               <Link href={`/services/${id}`} className="dropdown-item">
                 Overview

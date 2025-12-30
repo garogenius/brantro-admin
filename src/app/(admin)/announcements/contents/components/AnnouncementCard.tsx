@@ -21,7 +21,7 @@ const AnnouncementCard = ({ announcement, onEdit, onDelete, onView }: { announce
             </DropdownToggle>
             <DropdownMenu>
               {onView && <button className="dropdown-item" onClick={onView}>View</button>}
-              <button className="dropdown-item" onClick={onEdit}>Edit</button>
+              <button className="dropdown-item" onClick={onEdit}>Update</button>
               <button className="dropdown-item text-danger" onClick={onDelete}>Delete</button>
             </DropdownMenu>
           </Dropdown>

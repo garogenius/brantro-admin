@@ -134,7 +134,7 @@ const LocationAddUpdate = ({ id }: { id?: number }) => {
         <Card className="border-0 shadow-sm mb-0">
           <CardHeader>
             <CardTitle as="h4" className="mb-0">
-              {id ? "Edit Location" : "Create Location"}
+              {id ? "Update Location" : "Create Location"}
             </CardTitle>
           </CardHeader>
           <CardBody>

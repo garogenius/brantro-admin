@@ -7,4 +7,6 @@ export interface Filter {
   cost?: string;
   minPrice?: number;
   maxPrice?: number;
+  platform?: string;
+  partnerType?: string;
 }

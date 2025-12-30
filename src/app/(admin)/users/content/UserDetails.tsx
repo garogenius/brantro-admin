@@ -14,6 +14,7 @@ import UserDetailsShimmer from "@/app/(admin)/users/content/components/UserDetai
 import { currency } from "@/context/constants";
 import useReviews from "@/hooks/useReviews";
 import Review from "@/app/(admin)/templates/content/components/Review";
+import UserSocialAccounts from "@/app/(admin)/users/content/components/UserSocialAccounts";
 
 const UserDetails = () => {
   const params = useParams<{ id: string }>();
@@ -219,66 +220,1166 @@ const UserDetails = () => {
           </Card>
 
           {additional && (
-            <Card className="mt-3">
+            <Card className="mt-3 border-0 shadow-sm">
               <CardHeader>
-                <CardTitle as={"h4"}>Additional Information</CardTitle>
+                <CardTitle as={"h4"}>Role-Specific Information</CardTitle>
               </CardHeader>
               <CardBody>
-                {bioText && (
-                  <div className="mb-3">
-                    <p className="mb-1 fw-medium">Bio</p>
-                    <p className="mb-0 text-muted">{bioText}</p>
-                  </div>
-                )}
-                {experienceLevel && (
-                  <div className="mb-3">
-                    <p className="mb-1 fw-medium">Experience level</p>
-                    <span className="badge bg-info-subtle text-info">{experienceLevel}</span>
-                  </div>
-                )}
-                {skillTags.length > 0 && (
-                  <div className="mb-3">
-                    <p className="mb-1 fw-medium">Skills</p>
-                    <div className="d-flex flex-wrap gap-2">
-                      {skillTags.map((tag) => (
-                        <span key={tag} className="badge bg-primary-subtle text-primary">{tag}</span>
-                      ))}
-                    </div>
-                  </div>
-                )}
-                {portfolioUrl && (
-                  <div className="mb-3">
-                    <p className="mb-1 fw-medium">Portfolio</p>
-                    <Link href={portfolioUrl} target="_blank" className="link-primary">
-                      {portfolioUrl}
-                    </Link>
-                  </div>
-                )}
-                {/* {(priceNumber !== null || pricingModel) && (
-                  <div className="mb-3 d-flex align-items-center gap-2 flex-wrap">
-                    {priceNumber !== null && (
-                      <h5 className="mb-0" style={{ color: '#ff6c2f' }}>
-                        {currency}
-                        {priceNumber.toLocaleString()}
-                      </h5>
-                    )}
-                    {pricingModel && (
-                      <span className="badge bg-secondary-subtle text-secondary">{pricingModel}</span>
-                    )}
-                  </div>
-                )} */}
-                <Row className="gy-2">
-                  {Object.entries(additional)
-                    .filter(([k]) => !['portfolioUrl', 'price', 'pricingModel', 'skillTags', 'bio', 'experienceLevel'].includes(k))
-                    .map(([k, v]) => (
-                    <Col md={6} key={k}>
-                      <div className="d-flex justify-content-between border rounded p-2">
-                        <span className="text-muted text-capitalize">{k.replace(/[A-Z]/g, (m) => " " + m.toLowerCase())}</span>
-                        <span className="text-dark">{String(v ?? "-")}</span>
-                      </div>
-                    </Col>
-                  ))}
-                </Row>
+                {/* Display role-specific information based on role */}
+                {(() => {
+                  const role = user?.role || rawPayload?.role;
+                  
+                  // Influencer
+                  if (role === 'INFLUENCER') {
+                    return (
+                      <Row className="gy-3">
+                        {additional.displayName && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-primary bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:user-bold-duotone" className="fs-16 text-primary" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">Display Name</p>
+                                <p className="text-dark fw-medium mb-0">{additional.displayName}</p>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                        {additional.primaryPlatform && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-info bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:monitor-bold-duotone" className="fs-16 text-info" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">Primary Platform</p>
+                                <p className="text-dark fw-medium mb-0">{additional.primaryPlatform}</p>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                        {additional.contentCategory && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-success bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:tag-bold-duotone" className="fs-16 text-success" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">Content Category</p>
+                                <p className="text-dark fw-medium mb-0">{additional.contentCategory}</p>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                        {additional.niche && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-warning bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:target-bold-duotone" className="fs-16 text-warning" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">Niche</p>
+                                <p className="text-dark fw-medium mb-0">{additional.niche}</p>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                        {additional.audienceSizeRange && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-danger bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:users-group-rounded-bold-duotone" className="fs-16 text-danger" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">Audience Size</p>
+                                <p className="text-dark fw-medium mb-0">{additional.audienceSizeRange}</p>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                        {additional.contentFormats && Array.isArray(additional.contentFormats) && additional.contentFormats.length > 0 && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-secondary bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:document-bold-duotone" className="fs-16 text-secondary" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">Content Formats</p>
+                                <div className="d-flex flex-wrap gap-1 mt-1">
+                                  {additional.contentFormats.map((format: string, idx: number) => (
+                                    <span key={idx} className="badge bg-primary-subtle text-primary small">{format}</span>
+                                  ))}
+                                </div>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                        {additional.portfolioLink && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-primary bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:link-bold-duotone" className="fs-16 text-primary" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">Portfolio</p>
+                                <Link href={additional.portfolioLink} target="_blank" className="link-primary small">
+                                  {additional.portfolioLink}
+                                </Link>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                        {additional.availabilityType && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-info bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:calendar-bold-duotone" className="fs-16 text-info" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">Availability</p>
+                                <p className="text-dark fw-medium mb-0">{additional.availabilityType}</p>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                      </Row>
+                    );
+                  }
+
+                  // Artist
+                  if (role === 'ARTIST') {
+                    return (
+                      <Row className="gy-3">
+                        {additional.stageName && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-primary bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:user-bold-duotone" className="fs-16 text-primary" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">Stage Name</p>
+                                <p className="text-dark fw-medium mb-0">{additional.stageName}</p>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                        {additional.primaryProfession && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-info bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:case-bold-duotone" className="fs-16 text-info" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">Profession</p>
+                                <p className="text-dark fw-medium mb-0">{additional.primaryProfession}</p>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                        {additional.specialization && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-success bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:target-bold-duotone" className="fs-16 text-success" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">Specialization</p>
+                                <p className="text-dark fw-medium mb-0">{additional.specialization}</p>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                        {additional.genres && Array.isArray(additional.genres) && additional.genres.length > 0 && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-warning bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:music-note-bold-duotone" className="fs-16 text-warning" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">Genres</p>
+                                <div className="d-flex flex-wrap gap-1 mt-1">
+                                  {additional.genres.map((genre: string, idx: number) => (
+                                    <span key={idx} className="badge bg-warning-subtle text-warning small">{genre}</span>
+                                  ))}
+                                </div>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                        {additional.yearsOfExperience && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-danger bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:calendar-bold-duotone" className="fs-16 text-danger" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">Years of Experience</p>
+                                <p className="text-dark fw-medium mb-0">{additional.yearsOfExperience} years</p>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                        {additional.numberOfProductions && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-secondary bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:document-bold-duotone" className="fs-16 text-secondary" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">Number of Productions</p>
+                                <p className="text-dark fw-medium mb-0">{additional.numberOfProductions}</p>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                        {additional.portfolioLink && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-primary bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:link-bold-duotone" className="fs-16 text-primary" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">Portfolio</p>
+                                <Link href={additional.portfolioLink} target="_blank" className="link-primary small">
+                                  {additional.portfolioLink}
+                                </Link>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                        {additional.availabilityType && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-info bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:clock-circle-bold-duotone" className="fs-16 text-info" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">Availability</p>
+                                <p className="text-dark fw-medium mb-0">{additional.availabilityType}</p>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                        {additional.managementType && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-success bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:users-group-rounded-bold-duotone" className="fs-16 text-success" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">Management Type</p>
+                                <p className="text-dark fw-medium mb-0">{additional.managementType}</p>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                      </Row>
+                    );
+                  }
+
+                  // Radio Station
+                  if (role === 'RADIO_STATION') {
+                    return (
+                      <Row className="gy-3">
+                        {additional.businessName && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-primary bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:buildings-bold-duotone" className="fs-16 text-primary" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">Business Name</p>
+                                <p className="text-dark fw-medium mb-0">{additional.businessName}</p>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                        {additional.businessAddress && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-info bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:map-point-bold-duotone" className="fs-16 text-info" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">Business Address</p>
+                                <p className="text-dark fw-medium mb-0">{additional.businessAddress}</p>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                        {additional.rcNumber && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-success bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:document-text-bold-duotone" className="fs-16 text-success" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">RC Number</p>
+                                <p className="text-dark fw-medium mb-0">{additional.rcNumber}</p>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                        {additional.tinNumber && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-warning bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:document-bold-duotone" className="fs-16 text-warning" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">TIN Number</p>
+                                <p className="text-dark fw-medium mb-0">{additional.tinNumber}</p>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                        {additional.contactPhone && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-danger bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:phone-bold-duotone" className="fs-16 text-danger" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">Contact Phone</p>
+                                <p className="text-dark fw-medium mb-0">{additional.contactPhone}</p>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                        {additional.businessWebsite && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-primary bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:link-bold-duotone" className="fs-16 text-primary" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">Website</p>
+                                <Link href={additional.businessWebsite} target="_blank" className="link-primary small">
+                                  {additional.businessWebsite}
+                                </Link>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                        {additional.operatingRegions && Array.isArray(additional.operatingRegions) && additional.operatingRegions.length > 0 && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-info bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:map-bold-duotone" className="fs-16 text-info" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">Operating Regions</p>
+                                <div className="d-flex flex-wrap gap-1 mt-1">
+                                  {additional.operatingRegions.map((region: string, idx: number) => (
+                                    <span key={idx} className="badge bg-info-subtle text-info small">{region}</span>
+                                  ))}
+                                </div>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                        {additional.yearsOfOperation && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-success bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:calendar-bold-duotone" className="fs-16 text-success" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">Years of Operation</p>
+                                <p className="text-dark fw-medium mb-0">{additional.yearsOfOperation} years</p>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                        {additional.broadcastBand && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-warning bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:radio-bold-duotone" className="fs-16 text-warning" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">Broadcast Band</p>
+                                <p className="text-dark fw-medium mb-0">{additional.broadcastBand}</p>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                        {additional.primaryLanguage && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-danger bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:chat-round-bold-duotone" className="fs-16 text-danger" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">Primary Language</p>
+                                <p className="text-dark fw-medium mb-0">{additional.primaryLanguage}</p>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                        {additional.contentFocus && Array.isArray(additional.contentFocus) && additional.contentFocus.length > 0 && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-secondary bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:document-bold-duotone" className="fs-16 text-secondary" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">Content Focus</p>
+                                <div className="d-flex flex-wrap gap-1 mt-1">
+                                  {additional.contentFocus.map((focus: string, idx: number) => (
+                                    <span key={idx} className="badge bg-secondary-subtle text-secondary small">{focus}</span>
+                                  ))}
+                                </div>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                        {additional.averageDailyListenership && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-primary bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:users-group-rounded-bold-duotone" className="fs-16 text-primary" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">Average Daily Listenership</p>
+                                <p className="text-dark fw-medium mb-0">{additional.averageDailyListenership.toLocaleString()}</p>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                      </Row>
+                    );
+                  }
+
+                  // TV Station
+                  if (role === 'TV_STATION') {
+                    return (
+                      <Row className="gy-3">
+                        {additional.businessName && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-primary bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:buildings-bold-duotone" className="fs-16 text-primary" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">Business Name</p>
+                                <p className="text-dark fw-medium mb-0">{additional.businessName}</p>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                        {additional.businessAddress && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-info bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:map-point-bold-duotone" className="fs-16 text-info" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">Business Address</p>
+                                <p className="text-dark fw-medium mb-0">{additional.businessAddress}</p>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                        {additional.rcNumber && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-success bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:document-text-bold-duotone" className="fs-16 text-success" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">RC Number</p>
+                                <p className="text-dark fw-medium mb-0">{additional.rcNumber}</p>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                        {additional.tinNumber && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-warning bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:document-bold-duotone" className="fs-16 text-warning" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">TIN Number</p>
+                                <p className="text-dark fw-medium mb-0">{additional.tinNumber}</p>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                        {additional.contactPhone && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-danger bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:phone-bold-duotone" className="fs-16 text-danger" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">Contact Phone</p>
+                                <p className="text-dark fw-medium mb-0">{additional.contactPhone}</p>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                        {additional.businessWebsite && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-primary bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:link-bold-duotone" className="fs-16 text-primary" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">Website</p>
+                                <Link href={additional.businessWebsite} target="_blank" className="link-primary small">
+                                  {additional.businessWebsite}
+                                </Link>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                        {additional.operatingRegions && Array.isArray(additional.operatingRegions) && additional.operatingRegions.length > 0 && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-info bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:map-bold-duotone" className="fs-16 text-info" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">Operating Regions</p>
+                                <div className="d-flex flex-wrap gap-1 mt-1">
+                                  {additional.operatingRegions.map((region: string, idx: number) => (
+                                    <span key={idx} className="badge bg-info-subtle text-info small">{region}</span>
+                                  ))}
+                                </div>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                        {additional.broadcastType && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-success bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:tv-bold-duotone" className="fs-16 text-success" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">Broadcast Type</p>
+                                <p className="text-dark fw-medium mb-0">{additional.broadcastType}</p>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                        {additional.channelType && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-warning bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:tv-minimalistic-bold-duotone" className="fs-16 text-warning" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">Channel Type</p>
+                                <p className="text-dark fw-medium mb-0">{additional.channelType}</p>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                        {additional.contentFocus && Array.isArray(additional.contentFocus) && additional.contentFocus.length > 0 && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-danger bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:document-bold-duotone" className="fs-16 text-danger" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">Content Focus</p>
+                                <div className="d-flex flex-wrap gap-1 mt-1">
+                                  {additional.contentFocus.map((focus: string, idx: number) => (
+                                    <span key={idx} className="badge bg-danger-subtle text-danger small">{focus}</span>
+                                  ))}
+                                </div>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                        {additional.averageDailyViewership && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-primary bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:users-group-rounded-bold-duotone" className="fs-16 text-primary" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">Average Daily Viewership</p>
+                                <p className="text-dark fw-medium mb-0">{additional.averageDailyViewership.toLocaleString()}</p>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                        {additional.yearsOfOperation && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-secondary bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:calendar-bold-duotone" className="fs-16 text-secondary" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">Years of Operation</p>
+                                <p className="text-dark fw-medium mb-0">{additional.yearsOfOperation} years</p>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                      </Row>
+                    );
+                  }
+
+                  // Media House
+                  if (role === 'MEDIA_HOUSE') {
+                    return (
+                      <Row className="gy-3">
+                        {additional.businessName && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-primary bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:buildings-bold-duotone" className="fs-16 text-primary" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">Business Name</p>
+                                <p className="text-dark fw-medium mb-0">{additional.businessName}</p>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                        {additional.businessAddress && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-info bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:map-point-bold-duotone" className="fs-16 text-info" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">Business Address</p>
+                                <p className="text-dark fw-medium mb-0">{additional.businessAddress}</p>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                        {additional.rcNumber && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-success bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:document-text-bold-duotone" className="fs-16 text-success" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">RC Number</p>
+                                <p className="text-dark fw-medium mb-0">{additional.rcNumber}</p>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                        {additional.tinNumber && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-warning bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:document-bold-duotone" className="fs-16 text-warning" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">TIN Number</p>
+                                <p className="text-dark fw-medium mb-0">{additional.tinNumber}</p>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                        {additional.contactPhone && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-danger bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:phone-bold-duotone" className="fs-16 text-danger" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">Contact Phone</p>
+                                <p className="text-dark fw-medium mb-0">{additional.contactPhone}</p>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                        {additional.businessWebsite && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-primary bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:link-bold-duotone" className="fs-16 text-primary" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">Website</p>
+                                <Link href={additional.businessWebsite} target="_blank" className="link-primary small">
+                                  {additional.businessWebsite}
+                                </Link>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                        {additional.operatingRegions && Array.isArray(additional.operatingRegions) && additional.operatingRegions.length > 0 && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-info bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:map-bold-duotone" className="fs-16 text-info" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">Operating Regions</p>
+                                <div className="d-flex flex-wrap gap-1 mt-1">
+                                  {additional.operatingRegions.map((region: string, idx: number) => (
+                                    <span key={idx} className="badge bg-info-subtle text-info small">{region}</span>
+                                  ))}
+                                </div>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                        {additional.mediaTypes && Array.isArray(additional.mediaTypes) && additional.mediaTypes.length > 0 && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-success bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:monitor-bold-duotone" className="fs-16 text-success" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">Media Types</p>
+                                <div className="d-flex flex-wrap gap-1 mt-1">
+                                  {additional.mediaTypes.map((type: string, idx: number) => (
+                                    <span key={idx} className="badge bg-success-subtle text-success small">{type}</span>
+                                  ))}
+                                </div>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                        {additional.contentFocus && Array.isArray(additional.contentFocus) && additional.contentFocus.length > 0 && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-warning bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:document-bold-duotone" className="fs-16 text-warning" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">Content Focus</p>
+                                <div className="d-flex flex-wrap gap-1 mt-1">
+                                  {additional.contentFocus.map((focus: string, idx: number) => (
+                                    <span key={idx} className="badge bg-warning-subtle text-warning small">{focus}</span>
+                                  ))}
+                                </div>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                        {additional.estimatedMonthlyReach && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-danger bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:users-group-rounded-bold-duotone" className="fs-16 text-danger" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">Estimated Monthly Reach</p>
+                                <p className="text-dark fw-medium mb-0">{additional.estimatedMonthlyReach.toLocaleString()}</p>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                        {additional.yearsOfOperation && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-secondary bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:calendar-bold-duotone" className="fs-16 text-secondary" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">Years of Operation</p>
+                                <p className="text-dark fw-medium mb-0">{additional.yearsOfOperation} years</p>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                      </Row>
+                    );
+                  }
+
+                  // Producer
+                  if (role === 'PRODUCER') {
+                    return (
+                      <Row className="gy-3">
+                        {additional.businessName && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-primary bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:buildings-bold-duotone" className="fs-16 text-primary" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">Business Name</p>
+                                <p className="text-dark fw-medium mb-0">{additional.businessName}</p>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                        {additional.businessAddress && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-info bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:map-point-bold-duotone" className="fs-16 text-info" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">Business Address</p>
+                                <p className="text-dark fw-medium mb-0">{additional.businessAddress}</p>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                        {additional.businessWebsite && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-success bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:link-bold-duotone" className="fs-16 text-success" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">Website</p>
+                                <Link href={additional.businessWebsite} target="_blank" className="link-primary small">
+                                  {additional.businessWebsite}
+                                </Link>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                        {additional.idType && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-warning bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:document-text-bold-duotone" className="fs-16 text-warning" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">ID Type</p>
+                                <p className="text-dark fw-medium mb-0">{additional.idType}</p>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                        {additional.idNumber && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-danger bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:document-bold-duotone" className="fs-16 text-danger" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">ID Number</p>
+                                <p className="text-dark fw-medium mb-0">{additional.idNumber}</p>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                        {additional.tinNumber && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-secondary bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:document-bold-duotone" className="fs-16 text-secondary" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">TIN Number</p>
+                                <p className="text-dark fw-medium mb-0">{additional.tinNumber}</p>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                        {additional.serviceTypes && Array.isArray(additional.serviceTypes) && additional.serviceTypes.length > 0 && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-primary bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:case-bold-duotone" className="fs-16 text-primary" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">Service Types</p>
+                                <div className="d-flex flex-wrap gap-1 mt-1">
+                                  {additional.serviceTypes.map((type: string, idx: number) => (
+                                    <span key={idx} className="badge bg-primary-subtle text-primary small">{type}</span>
+                                  ))}
+                                </div>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                        {additional.yearsOfExperience && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-info bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:calendar-bold-duotone" className="fs-16 text-info" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">Years of Experience</p>
+                                <p className="text-dark fw-medium mb-0">{additional.yearsOfExperience} years</p>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                        {additional.numberOfProductions && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-success bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:document-bold-duotone" className="fs-16 text-success" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">Number of Productions</p>
+                                <p className="text-dark fw-medium mb-0">{additional.numberOfProductions}</p>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                        {additional.portfolioLink && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-warning bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:link-bold-duotone" className="fs-16 text-warning" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">Portfolio</p>
+                                <Link href={additional.portfolioLink} target="_blank" className="link-primary small">
+                                  {additional.portfolioLink}
+                                </Link>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                      </Row>
+                    );
+                  }
+
+                  // UGC Creator
+                  if (role === 'UGC_CREATOR') {
+                    return (
+                      <Row className="gy-3">
+                        {additional.displayName && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-primary bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:user-bold-duotone" className="fs-16 text-primary" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">Display Name</p>
+                                <p className="text-dark fw-medium mb-0">{additional.displayName}</p>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                        {additional.contentStyle && Array.isArray(additional.contentStyle) && additional.contentStyle.length > 0 && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-info bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:document-bold-duotone" className="fs-16 text-info" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">Content Style</p>
+                                <div className="d-flex flex-wrap gap-1 mt-1">
+                                  {additional.contentStyle.map((style: string, idx: number) => (
+                                    <span key={idx} className="badge bg-info-subtle text-info small">{style}</span>
+                                  ))}
+                                </div>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                        {additional.niches && Array.isArray(additional.niches) && additional.niches.length > 0 && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-success bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:tag-bold-duotone" className="fs-16 text-success" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">Niches</p>
+                                <div className="d-flex flex-wrap gap-1 mt-1">
+                                  {additional.niches.map((niche: string, idx: number) => (
+                                    <span key={idx} className="badge bg-success-subtle text-success small">{niche}</span>
+                                  ))}
+                                </div>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                        {additional.contentFormats && Array.isArray(additional.contentFormats) && additional.contentFormats.length > 0 && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-warning bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:document-bold-duotone" className="fs-16 text-warning" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">Content Formats</p>
+                                <div className="d-flex flex-wrap gap-1 mt-1">
+                                  {additional.contentFormats.map((format: string, idx: number) => (
+                                    <span key={idx} className="badge bg-warning-subtle text-warning small">{format}</span>
+                                  ))}
+                                </div>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                        {additional.yearsOfExperience && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-danger bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:calendar-bold-duotone" className="fs-16 text-danger" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">Years of Experience</p>
+                                <p className="text-dark fw-medium mb-0">{additional.yearsOfExperience} years</p>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                        {additional.portfolioLink && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-primary bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:link-bold-duotone" className="fs-16 text-primary" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">Portfolio</p>
+                                <Link href={additional.portfolioLink} target="_blank" className="link-primary small">
+                                  {additional.portfolioLink}
+                                </Link>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                        {additional.availabilityType && (
+                          <Col md={6}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-secondary bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:clock-circle-bold-duotone" className="fs-16 text-secondary" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0">Availability</p>
+                                <p className="text-dark fw-medium mb-0">{additional.availabilityType}</p>
+                              </div>
+                            </div>
+                          </Col>
+                        )}
+                      </Row>
+                    );
+                  }
+
+                  // Advertiser - fallback to generic display
+                  if (role === 'ADVERTISER') {
+                    return (
+                      <Row className="gy-3">
+                        {Object.entries(additional)
+                          .filter(([k, v]) => v != null && v !== '')
+                          .map(([k, v]) => (
+                            <Col md={6} key={k}>
+                              <div className="d-flex align-items-start gap-2">
+                                <div className="avatar-sm bg-primary bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                  <IconifyIcon icon="solar:document-bold-duotone" className="fs-16 text-primary" />
+                                </div>
+                                <div className="flex-grow-1">
+                                  <p className="text-muted small mb-0 text-capitalize">{k.replace(/[A-Z]/g, (m) => " " + m.toLowerCase())}</p>
+                                  <p className="text-dark fw-medium mb-0">
+                                    {Array.isArray(v) ? (
+                                      <div className="d-flex flex-wrap gap-1 mt-1">
+                                        {v.map((item: string, idx: number) => (
+                                          <span key={idx} className="badge bg-primary-subtle text-primary small">{item}</span>
+                                        ))}
+                                      </div>
+                                    ) : (
+                                      String(v)
+                                    )}
+                                  </p>
+                                </div>
+                              </div>
+                            </Col>
+                          ))}
+                      </Row>
+                    );
+                  }
+
+                  // Host - fallback to generic display
+                  if (role === 'USER' || role === 'HOST') {
+                    return (
+                      <Row className="gy-3">
+                        {Object.entries(additional)
+                          .filter(([k, v]) => v != null && v !== '')
+                          .map(([k, v]) => (
+                            <Col md={6} key={k}>
+                              <div className="d-flex align-items-start gap-2">
+                                <div className="avatar-sm bg-primary bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                  <IconifyIcon icon="solar:document-bold-duotone" className="fs-16 text-primary" />
+                                </div>
+                                <div className="flex-grow-1">
+                                  <p className="text-muted small mb-0 text-capitalize">{k.replace(/[A-Z]/g, (m) => " " + m.toLowerCase())}</p>
+                                  <p className="text-dark fw-medium mb-0">
+                                    {Array.isArray(v) ? (
+                                      <div className="d-flex flex-wrap gap-1 mt-1">
+                                        {v.map((item: string, idx: number) => (
+                                          <span key={idx} className="badge bg-primary-subtle text-primary small">{item}</span>
+                                        ))}
+                                      </div>
+                                    ) : (
+                                      String(v)
+                                    )}
+                                  </p>
+                                </div>
+                              </div>
+                            </Col>
+                          ))}
+                      </Row>
+                    );
+                  }
+
+                  // Talent Manager - fallback to generic display
+                  if (role === 'TALENT_MANAGER') {
+                    return (
+                      <Row className="gy-3">
+                        {Object.entries(additional)
+                          .filter(([k, v]) => v != null && v !== '')
+                          .map(([k, v]) => (
+                            <Col md={6} key={k}>
+                              <div className="d-flex align-items-start gap-2">
+                                <div className="avatar-sm bg-primary bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                  <IconifyIcon icon="solar:document-bold-duotone" className="fs-16 text-primary" />
+                                </div>
+                                <div className="flex-grow-1">
+                                  <p className="text-muted small mb-0 text-capitalize">{k.replace(/[A-Z]/g, (m) => " " + m.toLowerCase())}</p>
+                                  <p className="text-dark fw-medium mb-0">
+                                    {Array.isArray(v) ? (
+                                      <div className="d-flex flex-wrap gap-1 mt-1">
+                                        {v.map((item: string, idx: number) => (
+                                          <span key={idx} className="badge bg-primary-subtle text-primary small">{item}</span>
+                                        ))}
+                                      </div>
+                                    ) : (
+                                      String(v)
+                                    )}
+                                  </p>
+                                </div>
+                              </div>
+                            </Col>
+                          ))}
+                      </Row>
+                    );
+                  }
+
+                  // Generic fallback for any other role
+                  return (
+                    <Row className="gy-3">
+                      {Object.entries(additional)
+                        .filter(([k, v]) => v != null && v !== '')
+                        .map(([k, v]) => (
+                          <Col md={6} key={k}>
+                            <div className="d-flex align-items-start gap-2">
+                              <div className="avatar-sm bg-primary bg-opacity-10 d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                                <IconifyIcon icon="solar:document-bold-duotone" className="fs-16 text-primary" />
+                              </div>
+                              <div className="flex-grow-1">
+                                <p className="text-muted small mb-0 text-capitalize">{k.replace(/[A-Z]/g, (m) => " " + m.toLowerCase())}</p>
+                                <p className="text-dark fw-medium mb-0">
+                                  {Array.isArray(v) ? (
+                                    <div className="d-flex flex-wrap gap-1 mt-1">
+                                      {v.map((item: string, idx: number) => (
+                                        <span key={idx} className="badge bg-primary-subtle text-primary small">{item}</span>
+                                      ))}
+                                    </div>
+                                  ) : (
+                                    String(v)
+                                  )}
+                                </p>
+                              </div>
+                            </div>
+                          </Col>
+                        ))}
+                    </Row>
+                  );
+                })()}
               </CardBody>
             </Card>
           )}
@@ -420,6 +1521,13 @@ const UserDetails = () => {
               })()}
             </CardBody>
           </Card>
+
+          {/* Social Media Accounts */}
+          {user.id && (
+            <div className="mt-3">
+              <UserSocialAccounts userId={user.id} />
+            </div>
+          )}
         </Col>
       </Row>
 

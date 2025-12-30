@@ -166,7 +166,7 @@ const AnnouncementList: React.FC = () => {
                             <td>
                               <div className="d-flex gap-2">
                                 <button className="btn btn-light btn-sm" onClick={() => { setActiveIndex(idx); setShowView(true); }}>View</button>
-                                <button className="btn btn-soft-primary btn-sm" onClick={() => handleEdit(a)}>Edit</button>
+                                <button className="btn btn-soft-primary btn-sm" onClick={() => handleEdit(a)}>Update</button>
                                 <button className="btn btn-soft-danger btn-sm" onClick={() => handleDelete(a)}>Delete</button>
                               </div>
                             </td>

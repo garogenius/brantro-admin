@@ -109,7 +109,7 @@ const TemplateDetails = ({ id }: { id: number }) => {
                       href={`/dashboard/templates/${id}/edit`}
                       className="btn btn-primary d-flex align-items-center justify-content-center gap-2 w-100"
                     >
-                      <IconifyIcon icon="bx:edit" className="fs-18" /> Edit
+                      <IconifyIcon icon="bx:edit" className="fs-18" /> Update
                     </Link>
                   </Col>
 

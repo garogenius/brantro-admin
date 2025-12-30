@@ -71,7 +71,7 @@ const CreativeDetails = ({ id }: { id: number }) => {
                 <Row className="g-2">
                   <Col lg={5}>
                     <Link href={`/creatives/update/${id}`} className="btn btn-primary d-flex align-items-center justify-content-center gap-2 w-100">
-                      <IconifyIcon icon="bx:edit" className="fs-18" /> Edit
+                      <IconifyIcon icon="bx:edit" className="fs-18" /> Update
                     </Link>
                   </Col>
                   <Col lg={5}>

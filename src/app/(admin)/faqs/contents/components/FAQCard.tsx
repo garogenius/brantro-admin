@@ -19,7 +19,7 @@ const FAQCard = ({ faq, onEdit, onDelete, onView }: { faq: Faq; onEdit: () => vo
             </DropdownToggle>
 
             <DropdownMenu>
-              <button className="dropdown-item" onClick={onEdit}>Edit</button>
+              <button className="dropdown-item" onClick={onEdit}>Update</button>
               <button className="dropdown-item" onClick={onView}>Overview</button>
               <button className="dropdown-item text-danger" onClick={onDelete}>Delete</button>
             </DropdownMenu>
