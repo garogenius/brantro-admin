@@ -47,10 +47,25 @@ const SelectFormInput = <
             {...other}
             {...field}
             options={options}
-            onChange={(e) => field.onChange(e?.value)}
+            onChange={(e) => {
+              if (other.isMulti) {
+                // Multi-select: return array of values
+                const selectedValues = Array.isArray(e) ? e.map(item => item.value) : [];
+                field.onChange(selectedValues);
+              } else {
+                // Single select: return single value
+                field.onChange(e?.value);
+              }
+            }}
             value={
-              Array.isArray(options) &&
-              options?.find((op) => "value" in op && op.value == field.value)
+              other.isMulti
+                ? // Multi-select: return array of option objects
+                  (Array.isArray(field.value)
+                    ? options?.filter((op) => "value" in op && field.value.includes(op.value))
+                    : [])
+                : // Single select: return single option object
+                  (Array.isArray(options) &&
+                    options?.find((op) => "value" in op && op.value == field.value))
             }
             classNamePrefix="react-select"
             id={id ?? name}

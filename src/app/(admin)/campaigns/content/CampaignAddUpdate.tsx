@@ -203,7 +203,27 @@ const CampaignAddUpdate = ({ id }: { id?: number }) => {
               <Button variant="outline-secondary" disabled={loading} onClick={() => reset()}>
                 Reset
               </Button>
-              <Button variant="primary" disabled={loading} type="submit">
+              <Button 
+                disabled={loading} 
+                type="submit"
+                style={{ 
+                  backgroundColor: '#003380',
+                  borderColor: '#003380',
+                  color: '#ffffff',
+                }}
+                onMouseEnter={(e) => {
+                  if (!loading) {
+                    e.currentTarget.style.backgroundColor = '#002966';
+                    e.currentTarget.style.borderColor = '#002966';
+                  }
+                }}
+                onMouseLeave={(e) => {
+                  if (!loading) {
+                    e.currentTarget.style.backgroundColor = '#003380';
+                    e.currentTarget.style.borderColor = '#003380';
+                  }
+                }}
+              >
                 {loading ? "Please wait..." : id ? "Update Campaign" : "Create Campaign"}
               </Button>
             </CardFooter>

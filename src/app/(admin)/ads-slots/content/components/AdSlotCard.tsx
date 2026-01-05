@@ -15,7 +15,18 @@ interface AdSlotCardProps {
 const AdSlotCard = ({ slot, onView, onEdit, onDelete }: AdSlotCardProps) => {
   const { id, platform, contentType, price, duration, audienceSize, partnerType, status, maxRevisions } = slot;
 
-  const getPlatformIcon = (platform: string) => {
+  // Handle platform as string or array
+  const platformArray = Array.isArray(platform) 
+    ? platform 
+    : (platform ? [platform] : []);
+  
+  // Handle contentType as string or array
+  const contentTypeValue = Array.isArray(contentType)
+    ? (contentType.length > 0 ? contentType.join(', ') : null)
+    : contentType;
+
+  const getPlatformIcon = (platform?: string | null) => {
+    if (!platform) return 'bx:link';
     const platformLower = platform.toLowerCase();
     if (platformLower.includes('instagram')) return 'bxl:instagram';
     if (platformLower.includes('facebook')) return 'bxl:facebook';
@@ -23,10 +34,12 @@ const AdSlotCard = ({ slot, onView, onEdit, onDelete }: AdSlotCardProps) => {
     if (platformLower.includes('tiktok')) return 'bxl:tiktok';
     if (platformLower.includes('youtube')) return 'bxl:youtube';
     if (platformLower.includes('linkedin')) return 'bxl:linkedin';
+    if (platformLower.includes('snapchat')) return 'bxl:snapchat';
     return 'bx:link';
   };
 
-  const getPlatformColor = (platform: string) => {
+  const getPlatformColor = (platform?: string | null) => {
+    if (!platform) return '#6c757d';
     const platformLower = platform.toLowerCase();
     if (platformLower.includes('instagram')) return '#E4405F';
     if (platformLower.includes('facebook')) return '#1877F2';
@@ -34,6 +47,7 @@ const AdSlotCard = ({ slot, onView, onEdit, onDelete }: AdSlotCardProps) => {
     if (platformLower.includes('tiktok')) return '#000000';
     if (platformLower.includes('youtube')) return '#FF0000';
     if (platformLower.includes('linkedin')) return '#0A66C2';
+    if (platformLower.includes('snapchat')) return '#FFFC00';
     return '#6c757d';
   };
 
@@ -51,30 +65,46 @@ const AdSlotCard = ({ slot, onView, onEdit, onDelete }: AdSlotCardProps) => {
     return num.toString();
   };
 
-  const platformIcon = getPlatformIcon(platform);
-  const platformColor = getPlatformColor(platform);
+  // Get first 2 platforms for icon display
+  const displayPlatforms = platformArray.slice(0, 2);
+  
+  // Display platform text - show first platform or all if multiple
+  const displayPlatformText = platformArray.length > 0
+    ? platformArray.length > 1 ? `${platformArray[0]} +${platformArray.length - 1}` : platformArray[0]
+    : 'N/A';
 
   return (
     <Card className="position-relative h-100 w-100 d-flex flex-column">
       <CardBody className="bg-light-subtle d-flex flex-column flex-grow-1">
-        {/* Platform with Icon and Status */}
+        {/* Platform with Icons and Status */}
         <div className="d-flex align-items-center justify-content-between gap-2 mb-3">
           <div className="d-flex align-items-center gap-2">
-            <IconifyIcon
-              icon={platformIcon}
-              className="fs-24"
-              style={{ color: platformColor }}
-            />
-            <span className="text-dark fw-semibold fs-18">{platform}</span>
+            {displayPlatforms.length > 0 ? (
+              displayPlatforms.map((platform, index) => (
+                <IconifyIcon
+                  key={index}
+                  icon={getPlatformIcon(platform)}
+                  className="fs-24"
+                  style={{ color: getPlatformColor(platform) }}
+                />
+              ))
+            ) : (
+              <IconifyIcon
+                icon="bx:link"
+                className="fs-24"
+                style={{ color: '#6c757d' }}
+              />
+            )}
+            <span className="text-dark fw-semibold fs-18">{displayPlatformText}</span>
           </div>
-          <Badge bg={status === 'ACTIVE' ? 'success' : status === 'INACTIVE' ? 'secondary' : 'warning'}>
+          <Badge style={status === 'ACTIVE' ? { backgroundColor: '#198754', color: '#fff' } : status === 'INACTIVE' ? { backgroundColor: '#6c757d', color: '#fff' } : { backgroundColor: '#003380', color: '#fff' }}>
             {status}
           </Badge>
         </div>
 
         {/* Content Type and Type - Same Line */}
         <div className="d-flex align-items-center justify-content-between gap-2 mb-3">
-          <span className="text-muted">{contentType}</span>
+          <span className="text-muted">{contentTypeValue || 'N/A'}</span>
           <div className="d-flex align-items-center gap-2">
             <span className="text-muted small">Type:</span>
             <span className="text-dark fw-medium small">{partnerType}</span>
@@ -139,8 +169,21 @@ const AdSlotCard = ({ slot, onView, onEdit, onDelete }: AdSlotCardProps) => {
           )}
           {onEdit && (
             <Button
-              variant="outline-primary"
-              className="border border-primary-subtle d-flex align-items-center justify-content-center gap-1 flex-grow-1"
+              variant="primary"
+              className="d-flex align-items-center justify-content-center gap-1 flex-grow-1"
+              style={{ 
+                backgroundColor: '#003380',
+                borderColor: '#003380',
+                color: '#ffffff',
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.backgroundColor = '#002966';
+                e.currentTarget.style.borderColor = '#002966';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.backgroundColor = '#003380';
+                e.currentTarget.style.borderColor = '#003380';
+              }}
               onClick={() => onEdit(slot)}
             >
               <IconifyIcon icon="bx:edit" className="align-middle" /> Update

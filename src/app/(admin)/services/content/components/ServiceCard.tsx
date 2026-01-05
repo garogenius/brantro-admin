@@ -16,16 +16,62 @@ interface ServiceCardProps {
 }
 
 const ServiceCard: React.FC<ServiceCardProps> = ({ service, onEdit, onDelete, onView }) => {
-  const { id, title, thumbnail, type, price, durationDays, tags } = service;
+  const { id, title, thumbnail, type, price, deliveryDays, durationDays, pricingUnit, tags } = service;
+
+  // Convert service type enum to user-friendly text
+  const getFriendlyTypeName = (serviceType: string): string => {
+    const typeMap: Record<string, string> = {
+      // Design Services
+      LOGO_DESIGN: "Logo Design",
+      BRAND_IDENTITY: "Brand Identity",
+      BRAND_GUIDELINES: "Brand Guidelines",
+      BANNER_DESIGN: "Banner Design",
+      FLYER_DESIGN: "Flyer Design",
+      POSTER_DESIGN: "Poster Design",
+      UI_UX_DESIGN: "UI/UX Design",
+      PACKAGING_DESIGN: "Packaging Design",
+      PRINT_DESIGN: "Print Design",
+      
+      // Writing Services
+      CAPTION_WRITING: "Caption Writing",
+      
+      // Video Services
+      VIDEO_AD: "Video Ad",
+      VIDEO_EDITING: "Video Editing",
+      MOTION_GRAPHICS: "Motion Graphics",
+      ANIMATED_AD: "Animated Ad",
+      SHORT_FORM_VIDEO: "Short Form Video",
+      LONG_FORM_VIDEO: "Long Form Video",
+      EXPLAINER_VIDEO: "Explainer Video",
+      
+      // UGC Services
+      UGC_VIDEO: "UGC Video",
+      UGC_PHOTO: "UGC Photo",
+      PRODUCT_REVIEW: "Product Review",
+      TESTIMONIAL_VIDEO: "Testimonial Video",
+      LIFESTYLE_CONTENT: "Lifestyle Content",
+      UNBOXING_VIDEO: "Unboxing Video",
+      
+      // Audio Services
+      VOICE_OVER: "Voice Over",
+      AUDIO_AD: "Audio Ad",
+      JINGLE_PRODUCTION: "Jingle Production",
+      SOUND_DESIGN: "Sound Design",
+    };
+
+    return typeMap[serviceType] || serviceType.replace(/_/g, " ").replace(/\b\w/g, (l) => l.toUpperCase());
+  };
   return (
     <Card className="h-100 w-100 d-flex flex-column position-relative">
-      <Image
-        src={thumbnail ? formatUrl(thumbnail) : `https://picsum.photos/seed/service-${id}/500/300`}
-        alt={title}
-        className="img-fluid"
-        width={500}
-        height={300}
-      />
+      <div className="position-relative w-100 overflow-hidden" style={{ height: '200px', backgroundColor: '#f8f9fa' }}>
+        <Image
+          src={thumbnail ? formatUrl(thumbnail) : '/favicon.png'}
+          alt={title}
+          fill
+          className="shadow-sm"
+          style={{ objectFit: 'cover' }}
+        />
+      </div>
 
       <CardBody className="bg-light-subtle rounded-bottom d-flex flex-column flex-grow-1">
         {/* Title */}
@@ -38,14 +84,16 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ service, onEdit, onDelete, on
         {/* Price & duration */}
         <h4 className="fw-semibold text-dark mt-2 d-flex align-items-center gap-2">
           {typeof price !== 'undefined' ? formatCurrency(price) : 0}
-          <span className="text-muted">/ {durationDays} days</span>
+          <span className="text-muted">
+            / {service.pricingUnit || `${service.deliveryDays || durationDays || 0} days`}
+          </span>
         </h4>
 
         {/* Tags */}
         {tags && (
-          <div className="text-muted mt-2 fs-14 text-truncate" title={tags}>
-            {tags.split(',').slice(0,3).map((t, i) => (
-              <span key={i} className="me-2">#{t.trim()}</span>
+          <div className="text-muted mt-2 fs-14 text-truncate" title={Array.isArray(tags) ? tags.join(', ') : tags}>
+            {(Array.isArray(tags) ? tags : tags.split(',')).slice(0,3).map((t, i) => (
+              <span key={i} className="me-2">#{String(t).trim()}</span>
             ))}
           </div>
         )}
@@ -63,27 +111,30 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ service, onEdit, onDelete, on
             </DropdownToggle>
             <DropdownMenu>
               <Link href={`/services/update/${id}`} className="dropdown-item">
+                <IconifyIcon icon="bx:edit" className="me-2" />
                 Update
               </Link>
               <Link href={`/services/${id}`} className="dropdown-item">
-                Overview
+                <IconifyIcon icon="bx:show" className="me-2" />
+                View
               </Link>
               <button onClick={() => onDelete && onDelete(id)} className="dropdown-item text-danger">
+                <IconifyIcon icon="bx:trash" className="me-2" />
                 Delete
               </button>
             </DropdownMenu>
           </Dropdown>
-          <button
-            onClick={() => onView && onView(id)}
+          <Link
+            href={`/service-orders?serviceId=${id}`}
             className="btn btn-outline-dark border border-secondary-subtle d-flex align-items-center justify-content-center gap-1 w-100"
           >
-            <IconifyIcon icon="bx:show" className="align-middle" /> View
-          </button>
+            <IconifyIcon icon="bx:shopping-bag" className="align-middle" /> View Orders
+          </Link>
         </div>
 
         {/* Top-right type badge */}
         <span className="position-absolute top-0 end-0 p-3">
-          <span className="badge bg-primary text-light text-uppercase">{String(type || "").toString()}</span>
+          <span className="badge bg-primary text-light">{getFriendlyTypeName(type || "")}</span>
         </span>
       </CardBody>
     </Card>

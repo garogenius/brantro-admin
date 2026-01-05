@@ -191,16 +191,16 @@ const AdPlacementList = () => {
 
               <ButtonGroup aria-label="View mode">
                 <Button
-                  variant={viewMode === 'list' ? 'primary' : 'light'}
                   size="sm"
                   onClick={() => setViewMode('list')}
+                  style={viewMode === 'list' ? { backgroundColor: '#003380', borderColor: '#003380', color: '#fff' } : {}}
                 >
                   List
                 </Button>
                 <Button
-                  variant={viewMode === 'grid' ? 'primary' : 'light'}
                   size="sm"
                   onClick={() => setViewMode('grid')}
+                  style={viewMode === 'grid' ? { backgroundColor: '#003380', borderColor: '#003380', color: '#fff' } : {}}
                 >
                   Grid
                 </Button>

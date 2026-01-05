@@ -28,7 +28,7 @@ const AdSlotDetailsModal: React.FC<AdSlotDetailsModalProps> = ({
       case 'INACTIVE':
         return <Badge bg="secondary">Inactive</Badge>;
       case 'PENDING':
-        return <Badge bg="warning" className="text-dark">Pending</Badge>;
+        return <Badge style={{ backgroundColor: '#003380', color: '#fff' }}>Pending</Badge>;
       default:
         return <Badge bg="secondary">{slot.status}</Badge>;
     }
@@ -41,7 +41,7 @@ const AdSlotDetailsModal: React.FC<AdSlotDetailsModalProps> = ({
       case 'BRAND':
         return <Badge bg="info">Brand</Badge>;
       case 'AGENCY':
-        return <Badge bg="warning" className="text-dark">Agency</Badge>;
+        return <Badge style={{ backgroundColor: '#003380', color: '#fff' }}>Agency</Badge>;
       default:
         return <Badge bg="secondary">{slot.partnerType}</Badge>;
     }

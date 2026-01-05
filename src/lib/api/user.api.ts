@@ -4,12 +4,44 @@ import { UsersListResponsePayload, UserStatusUpdatePayload } from "@/types/user.
 
 export const UserAPI = {
   list: async (params: { page?: number; limit?: number; filter?: any }): Promise<ApiResponse<UsersListResponsePayload>> => {
-    const res = await api.get(`/user/list`, { params });
+    // Flatten filter object into query parameters
+    const { filter, ...restParams } = params;
+    const queryParams: Record<string, any> = {
+      ...restParams,
+    };
+    
+    // Add filter properties as direct query params (exclude empty values)
+    if (filter) {
+      Object.keys(filter).forEach((key) => {
+        const value = filter[key];
+        if (value !== undefined && value !== null && value !== '') {
+          queryParams[key] = value;
+        }
+      });
+    }
+    
+    const res = await api.get(`/user/list`, { params: queryParams });
     return res.data;
   },
 
   search: async (params: { q: string; page?: number; size?: number; filter?: any }): Promise<ApiResponse<UsersListResponsePayload>> => {
-    const res = await api.get(`/user/search`, { params });
+    // Flatten filter object into query parameters
+    const { filter, ...restParams } = params;
+    const queryParams: Record<string, any> = {
+      ...restParams,
+    };
+    
+    // Add filter properties as direct query params (exclude empty values)
+    if (filter) {
+      Object.keys(filter).forEach((key) => {
+        const value = filter[key];
+        if (value !== undefined && value !== null && value !== '') {
+          queryParams[key] = value;
+        }
+      });
+    }
+    
+    const res = await api.get(`/user/search`, { params: queryParams });
     return res.data;
   },
 

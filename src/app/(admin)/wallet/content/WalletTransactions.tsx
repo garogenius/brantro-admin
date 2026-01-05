@@ -53,7 +53,7 @@ const WalletTransactions = () => {
   const getStatusBadge = (status?: string) => {
     switch (status) {
       case 'PENDING':
-        return <Badge bg="warning" className="text-dark">Pending</Badge>;
+        return <Badge style={{ backgroundColor: '#003380', color: '#fff' }}>Pending</Badge>;
       case 'COMPLETED':
         return <Badge bg="success">Completed</Badge>;
       case 'FAILED':

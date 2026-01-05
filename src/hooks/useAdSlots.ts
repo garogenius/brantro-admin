@@ -21,18 +21,20 @@ export default function useAdSlots() {
   const [filter, setFilter] = useState<Filter | undefined>(undefined);
   const limit = 20;
 
-  const { control, handleSubmit, reset, setValue, getValues } = useForm<AdSlotSchemaType>({
+  const { control, handleSubmit, reset, setValue, getValues, watch } = useForm<AdSlotSchemaType>({
     resolver: zodResolver(adSlotSchema),
     defaultValues: {
       partnerType: "",
-      platform: "",
-      contentType: "",
+      platform: [],
+      contentType: [],
       price: 0,
       duration: "",
       maxRevisions: 1,
       coverageArea: "",
       audienceSize: "",
       timeWindow: "",
+      selectedStates: [],
+      selectedCities: [],
     },
   });
 
@@ -124,6 +126,7 @@ export default function useAdSlots() {
     reset,
     setValue,
     getValues,
+    watch,
     addAdSlot,
     updateAdSlot,
     deleteAdSlot,

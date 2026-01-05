@@ -14,7 +14,7 @@ const MessageCard = ({ message, onReply, onView }: { message: ContactMessage; on
             <h5 className="mb-1 text-primary">{message.subject || "Message"}</h5>
             <div className="text-muted small">From: {message.name} {message.emailAddress ? `• ${message.emailAddress}` : ""}</div>
           </div>
-          <Badge bg={message.status === 'REPLIED' ? 'success' : 'warning'}>{message.status || 'PENDING'}</Badge>
+          <Badge style={message.status === 'REPLIED' ? { backgroundColor: '#198754', color: '#fff' } : { backgroundColor: '#003380', color: '#fff' }}>{message.status || 'PENDING'}</Badge>
         </div>
         <p className="mb-2 flex-grow-1" style={{ minHeight: 48 }}>{message.message}</p>
         <div className="text-muted small mb-3">{message.createdAt && new Date(message.createdAt).toLocaleString()}</div>

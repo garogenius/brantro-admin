@@ -4,10 +4,17 @@ export interface Service {
   description?: string;
   type: string;
   price: number;
-  durationDays: number;
+  discount?: number;
+  pricingUnit?: string;
+  deliveryDays: number;
+  revisionCount?: number;
+  deliveryFormats?: string[];
+  features?: string[];
+  requirements?: string[];
   sampleUrl?: string;
   thumbnail?: string;
-  tags?: string;
+  gallery?: string[];
+  tags?: string | string[];
   createdAt?: string;
   updatedAt?: string;
 }

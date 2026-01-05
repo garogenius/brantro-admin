@@ -60,7 +60,7 @@ const SocialAccountList = () => {
       platform: "",
       handle: "",
       profileUrl: "",
-      followers: 0,
+      followers: "1", // Default to first range option
       isPrimary: false,
       isActive: true,
     })
@@ -71,11 +71,28 @@ const SocialAccountList = () => {
     (account: SocialAccount) => {
       setEditingAccount(account)
       setSocialAccount(account)
+      // Map follower count to range selector value
+      const getFollowerRangeValue = (count: number): string => {
+        if (count < 1000) return "1";
+        if (count < 3000) return "1000";
+        if (count < 5000) return "3000";
+        if (count < 10000) return "5000";
+        if (count < 50000) return "10000";
+        if (count < 100000) return "50000";
+        if (count < 500000) return "100000";
+        if (count < 1000000) return "500000";
+        if (count < 1500000) return "1000000";
+        if (count < 2000000) return "1500000";
+        if (count < 2500000) return "2000000";
+        if (count < 3000000) return "2500000";
+        return "3000000";
+      };
+      
       reset({
         platform: account.platform || "",
         handle: account.handle || "",
         profileUrl: account.profileUrl || "",
-        followers: account.followers || 0,
+        followers: account.followers ? getFollowerRangeValue(account.followers) : "1",
         isPrimary: account.isPrimary || false,
         isActive: account.isActive !== undefined ? account.isActive : true,
       })
@@ -166,22 +183,28 @@ const SocialAccountList = () => {
 
               <ButtonGroup aria-label="View mode">
                 <Button
-                  variant={viewMode === 'list' ? 'primary' : 'light'}
                   size="sm"
                   onClick={() => setViewMode('list')}
+                  style={viewMode === 'list' ? { backgroundColor: '#003380', borderColor: '#003380', color: '#fff' } : {}}
                 >
                   List
                 </Button>
                 <Button
-                  variant={viewMode === 'grid' ? 'primary' : 'light'}
                   size="sm"
                   onClick={() => setViewMode('grid')}
+                  style={viewMode === 'grid' ? { backgroundColor: '#003380', borderColor: '#003380', color: '#fff' } : {}}
                 >
                   Grid
                 </Button>
               </ButtonGroup>
 
-              <Button size="sm" variant="primary" onClick={handleAddClick}>
+              <Button 
+                size="sm" 
+                onClick={handleAddClick}
+                style={{ backgroundColor: '#003380', borderColor: '#003380', color: '#fff' }}
+                onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#002966'; e.currentTarget.style.borderColor = '#002966'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#003380'; e.currentTarget.style.borderColor = '#003380'; }}
+              >
                 <IconifyIcon icon="solar:add-square-bold-duotone" className="me-1" />
                 Add Social Account
               </Button>

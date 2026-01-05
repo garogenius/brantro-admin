@@ -1,3 +1,6 @@
+import { UserModel } from "./user.model";
+import { AdSlotModel } from "./ad-slot.model";
+
 export interface AdPlacementModel {
   id: number;
   advertiserId: number;
@@ -9,41 +12,10 @@ export interface AdPlacementModel {
   status: string;
   description?: string;
   attachments?: any;
-  updateHistory?: Array<{
-    by: number;
-    date: string;
-    action: string;
-  }>;
+  updateHistory?: any[];
   createdById: number;
   createdAt: string;
   updatedAt: string;
-  advertiser?: {
-    id: number;
-    name: string;
-    phoneNumber: string;
-    emailAddress: string;
-    role: string;
-    avatarUrl?: string;
-    country?: string;
-    state?: string;
-    city?: string;
-    address?: string;
-    isVerified: boolean;
-    status: string;
-  };
-  adSlot?: {
-    id: number;
-    userId: number;
-    locationId?: number;
-    partnerType: string;
-    platform: string;
-    contentType: string;
-    price: string;
-    duration: string;
-    maxRevisions: number;
-    isActive: boolean;
-    coverageArea: string;
-    audienceSize: string;
-    status: string;
-  };
+  advertiser?: UserModel;
+  adSlot?: AdSlotModel;
 }

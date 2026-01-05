@@ -70,7 +70,23 @@ const CreativeDetails = ({ id }: { id: number }) => {
               <CardFooter className="border-top">
                 <Row className="g-2">
                   <Col lg={5}>
-                    <Link href={`/creatives/update/${id}`} className="btn btn-primary d-flex align-items-center justify-content-center gap-2 w-100">
+                    <Link 
+                      href={`/creatives/update/${id}`} 
+                      className="btn d-flex align-items-center justify-content-center gap-2 w-100"
+                      style={{ 
+                        backgroundColor: '#003380',
+                        borderColor: '#003380',
+                        color: '#ffffff',
+                      }}
+                      onMouseEnter={(e) => {
+                        e.currentTarget.style.backgroundColor = '#002966';
+                        e.currentTarget.style.borderColor = '#002966';
+                      }}
+                      onMouseLeave={(e) => {
+                        e.currentTarget.style.backgroundColor = '#003380';
+                        e.currentTarget.style.borderColor = '#003380';
+                      }}
+                    >
                       <IconifyIcon icon="bx:edit" className="fs-18" /> Update
                     </Link>
                   </Col>

@@ -96,7 +96,13 @@ const CampaignList = () => {
                 }}
               />
 
-              <Button size="sm" variant="primary" onClick={() => router.push(`/campaigns/upload`)}>
+              <Button 
+                size="sm" 
+                onClick={() => router.push(`/campaigns/upload`)}
+                style={{ backgroundColor: '#003380', borderColor: '#003380', color: '#fff' }}
+                onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#002966'; e.currentTarget.style.borderColor = '#002966'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#003380'; e.currentTarget.style.borderColor = '#003380'; }}
+              >
                 <IconifyIcon icon="bx:upload" /> Create Campaign
               </Button>
             </div>

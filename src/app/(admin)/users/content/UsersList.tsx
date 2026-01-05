@@ -94,7 +94,7 @@ const UsersList = () => {
                         List
                       </Button>
                       <Button
-                        style={{ backgroundColor: '#ff6c2f', borderColor: '#ff6c2f', color: '#fff' }}
+                        style={{ backgroundColor: '#003380', borderColor: '#003380', color: '#fff' }}
                         size="sm"
                         onClick={() => setViewMode('grid')}
                       >
@@ -164,10 +164,18 @@ const UsersList = () => {
                     }}
                   />
                   <ButtonGroup aria-label="View mode">
-                    <Button style={{ backgroundColor: '#ff6c2f', borderColor: '#ff6c2f', color: '#fff' }} size="sm" onClick={() => setViewMode('list')}>
+                    <Button 
+                      style={viewMode === 'list' ? { backgroundColor: '#003380', borderColor: '#003380', color: '#fff' } : {}} 
+                      size="sm" 
+                      onClick={() => setViewMode('list')}
+                    >
                       List
                     </Button>
-                    <Button variant={'light'} size="sm" onClick={() => setViewMode('grid')}>
+                    <Button 
+                      style={viewMode === 'grid' ? { backgroundColor: '#003380', borderColor: '#003380', color: '#fff' } : {}} 
+                      size="sm" 
+                      onClick={() => setViewMode('grid')}
+                    >
                       Grid
                     </Button>
                   </ButtonGroup>
@@ -224,7 +232,7 @@ const UsersList = () => {
                             <td>{u.emailAddress}</td>
                             <td>{u.role}</td>
                             <td>
-                              <span className={`badge bg-${u.status === 'ACTIVE' ? 'success' : u.status === 'PENDING' ? 'warning' : 'secondary'}-subtle text-${u.status === 'ACTIVE' ? 'success' : u.status === 'PENDING' ? 'warning' : 'secondary'} py-1 px-2`}>
+                              <span className={`badge py-1 px-2`} style={u.status === 'ACTIVE' ? { backgroundColor: '#d1e7dd', color: '#0f5132' } : u.status === 'PENDING' ? { backgroundColor: '#003380', color: '#fff' } : { backgroundColor: '#6c757d', color: '#fff' }}>
                                 {u.status}
                               </span>
                             </td>

@@ -82,7 +82,8 @@ const AdSlotList = () => {
     }
   }
 
-  const getPlatformIcon = (platform: string) => {
+  const getPlatformIcon = (platform?: string | null) => {
+    if (!platform) return 'solar:monitor-bold-duotone';
     const platformLower = platform.toLowerCase();
     if (platformLower.includes('instagram')) return 'bxl:instagram';
     if (platformLower.includes('facebook')) return 'bxl:facebook';
@@ -90,10 +91,15 @@ const AdSlotList = () => {
     if (platformLower.includes('tiktok')) return 'bxl:tiktok';
     if (platformLower.includes('youtube')) return 'bxl:youtube';
     if (platformLower.includes('linkedin')) return 'bxl:linkedin';
-    return 'bx:link';
+    if (platformLower.includes('snapchat')) return 'bxl:snapchat';
+    if (platformLower.includes('radio')) return 'solar:radio-bold-duotone';
+    if (platformLower.includes('tv') || platformLower.includes('television')) return 'solar:tv-bold-duotone';
+    if (platformLower.includes('media') || platformLower.includes('house')) return 'solar:newspaper-bold-duotone';
+    return 'solar:monitor-bold-duotone';
   };
 
-  const getPlatformColor = (platform: string) => {
+  const getPlatformColor = (platform?: string | null) => {
+    if (!platform) return '#6c757d';
     const platformLower = platform.toLowerCase();
     if (platformLower.includes('instagram')) return '#E4405F';
     if (platformLower.includes('facebook')) return '#1877F2';
@@ -101,6 +107,10 @@ const AdSlotList = () => {
     if (platformLower.includes('tiktok')) return '#000000';
     if (platformLower.includes('youtube')) return '#FF0000';
     if (platformLower.includes('linkedin')) return '#0A66C2';
+    if (platformLower.includes('snapchat')) return '#FFFC00';
+    if (platformLower.includes('radio')) return '#ff6c2f';
+    if (platformLower.includes('tv') || platformLower.includes('television')) return '#ff6c2f';
+    if (platformLower.includes('media') || platformLower.includes('house')) return '#ff6c2f';
     return '#6c757d';
   };
 
@@ -203,22 +213,28 @@ const AdSlotList = () => {
 
               <ButtonGroup aria-label="View mode">
                 <Button
-                  variant={viewMode === 'list' ? 'primary' : 'light'}
                   size="sm"
                   onClick={() => setViewMode('list')}
+                  style={viewMode === 'list' ? { backgroundColor: '#003380', borderColor: '#003380', color: '#fff' } : {}}
                 >
                   List
                 </Button>
                 <Button
-                  variant={viewMode === 'grid' ? 'primary' : 'light'}
                   size="sm"
                   onClick={() => setViewMode('grid')}
+                  style={viewMode === 'grid' ? { backgroundColor: '#003380', borderColor: '#003380', color: '#fff' } : {}}
                 >
                   Grid
                 </Button>
               </ButtonGroup>
 
-              <Button size="sm" variant="primary" onClick={() => setShowCreateModal(true)}>
+              <Button 
+                size="sm" 
+                onClick={() => setShowCreateModal(true)}
+                style={{ backgroundColor: '#003380', borderColor: '#003380', color: '#fff' }}
+                onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#002966'; e.currentTarget.style.borderColor = '#002966'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#003380'; e.currentTarget.style.borderColor = '#003380'; }}
+              >
                 <IconifyIcon icon="bx:plus" /> Create Slot
               </Button>
             </div>
@@ -266,21 +282,48 @@ const AdSlotList = () => {
                       </thead>
                       <tbody>
                         {adSlots.map((item) => {
-                          const platformIcon = getPlatformIcon(item.platform);
-                          const platformColor = getPlatformColor(item.platform);
+                          // Handle platform as string or array
+                          const platformArray = Array.isArray(item.platform) 
+                            ? item.platform 
+                            : (item.platform ? [item.platform] : []);
+                          
+                          // Get first 2 platforms for icon display
+                          const displayPlatforms = platformArray.slice(0, 2);
+                          
+                          // Display platform text
+                          const displayPlatformText = platformArray.length > 0
+                            ? platformArray.length > 1 ? `${platformArray[0]} +${platformArray.length - 1}` : platformArray[0]
+                            : 'N/A';
+                          
+                          // Handle contentType as string or array
+                          const contentTypeValue = Array.isArray(item.contentType)
+                            ? (item.contentType.length > 0 ? item.contentType.join(', ') : 'N/A')
+                            : item.contentType || 'N/A';
+                          
                           return (
                           <tr key={item.id}>
                             <td className="fw-medium">
                               <div className="d-flex align-items-center gap-2">
-                                <IconifyIcon
-                                  icon={platformIcon}
-                                  className="fs-18"
-                                  style={{ color: platformColor }}
-                                />
-                                <span>{item.platform}</span>
+                                {displayPlatforms.length > 0 ? (
+                                  displayPlatforms.map((platform, index) => (
+                                    <IconifyIcon
+                                      key={index}
+                                      icon={getPlatformIcon(platform)}
+                                      className="fs-18"
+                                      style={{ color: getPlatformColor(platform) }}
+                                    />
+                                  ))
+                                ) : (
+                                  <IconifyIcon
+                                    icon="bx:link"
+                                    className="fs-18"
+                                    style={{ color: '#6c757d' }}
+                                  />
+                                )}
+                                <span>{displayPlatformText}</span>
                               </div>
                             </td>
-                            <td>{item.contentType}</td>
+                            <td>{contentTypeValue}</td>
                             <td>
                               <span className="badge bg-secondary-subtle text-secondary">
                                 {item.partnerType}

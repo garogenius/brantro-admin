@@ -400,7 +400,7 @@ const UserDetails = () => {
                                 <p className="text-muted small mb-0">Genres</p>
                                 <div className="d-flex flex-wrap gap-1 mt-1">
                                   {additional.genres.map((genre: string, idx: number) => (
-                                    <span key={idx} className="badge bg-warning-subtle text-warning small">{genre}</span>
+                                    <span key={idx} className="badge small" style={{ backgroundColor: '#003380', color: '#fff' }}>{genre}</span>
                                   ))}
                                 </div>
                               </div>
@@ -954,7 +954,7 @@ const UserDetails = () => {
                                 <p className="text-muted small mb-0">Content Focus</p>
                                 <div className="d-flex flex-wrap gap-1 mt-1">
                                   {additional.contentFocus.map((focus: string, idx: number) => (
-                                    <span key={idx} className="badge bg-warning-subtle text-warning small">{focus}</span>
+                                    <span key={idx} className="badge small" style={{ backgroundColor: '#003380', color: '#fff' }}>{focus}</span>
                                   ))}
                                 </div>
                               </div>
@@ -1198,7 +1198,7 @@ const UserDetails = () => {
                                 <p className="text-muted small mb-0">Content Formats</p>
                                 <div className="d-flex flex-wrap gap-1 mt-1">
                                   {additional.contentFormats.map((format: string, idx: number) => (
-                                    <span key={idx} className="badge bg-warning-subtle text-warning small">{format}</span>
+                                    <span key={idx} className="badge small" style={{ backgroundColor: '#003380', color: '#fff' }}>{format}</span>
                                   ))}
                                 </div>
                               </div>

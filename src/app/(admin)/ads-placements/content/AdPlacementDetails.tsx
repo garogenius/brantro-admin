@@ -115,7 +115,7 @@ const AdPlacementDetails = () => {
   const getStatusBadge = (status?: string) => {
     switch (status) {
       case 'PENDING':
-        return <Badge bg="warning" className="text-dark">Pending</Badge>;
+        return <Badge style={{ backgroundColor: '#003380', color: '#fff' }}>Pending</Badge>;
       case 'APPROVED':
         return <Badge bg="success">Approved</Badge>;
       case 'REJECTED':
@@ -357,7 +357,13 @@ const AdPlacementDetails = () => {
           <Card className="mt-3">
             <CardHeader className="d-flex flex-wrap justify-content-between align-items-center gap-2">
               <CardTitle as="h4" className="mb-0">Campaign Proofs</CardTitle>
-              <Button size="sm" variant="primary" onClick={() => setShowUploadProof(true)}>
+              <Button 
+                size="sm" 
+                onClick={() => setShowUploadProof(true)}
+                style={{ backgroundColor: '#003380', borderColor: '#003380', color: '#fff' }}
+                onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#002966'; e.currentTarget.style.borderColor = '#002966'; }}
+                onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#003380'; e.currentTarget.style.borderColor = '#003380'; }}
+              >
                 <IconifyIcon icon="bx:upload" /> Upload Proof
               </Button>
             </CardHeader>

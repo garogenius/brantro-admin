@@ -1,3 +1,5 @@
+import { UserModel } from "./user.model";
+
 export interface AdSlotModel {
   id: number;
   userId: number;
@@ -16,34 +18,5 @@ export interface AdSlotModel {
   createdById: number;
   createdAt?: string;
   updatedAt?: string;
-  user?: {
-    id: number;
-    name: string;
-    phoneNumber: string;
-    emailAddress: string;
-    role: string;
-    authProvider: string;
-    authToken?: string | null;
-    password: string;
-    avatarUrl?: string | null;
-    country: string;
-    state: string;
-    city: string;
-    address: string;
-    isVerified: boolean;
-    status: string;
-    averageRating: number;
-    totalLikes: number;
-    lastLoginAt?: string | null;
-    notificationToken?: string | null;
-    notificationDeviceType?: string | null;
-    additionalInfo?: any;
-    updateHistory?: any;
-    referredId: number;
-    referredById?: number | null;
-    walletId: number;
-    createdById?: number | null;
-    createdAt: string;
-    updatedAt: string;
-  };
+  user?: UserModel;
 }

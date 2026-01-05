@@ -63,13 +63,14 @@ const ServiceDetails = ({ id }: { id: number }) => {
           <Col lg={4}>
             <Card>
               <CardBody className="text-start">
-                <Image
-                  src={service.thumbnail ? `${formatUrl(service.thumbnail)}` : `https://picsum.photos/seed/service-${service.id}/400/300`}
-                  alt={service.title}
-                  className="img-fluid bg-light rounded"
-                  width={400}
-                  height={300}
-                />
+                <div className="position-relative w-100 overflow-hidden rounded bg-light shadow-sm" style={{ height: '300px' }}>
+                  <Image
+                    src={service.thumbnail ? `${formatUrl(service.thumbnail)}` : '/favicon.png'}
+                    alt={service.title}
+                    fill
+                    style={{ objectFit: 'cover' }}
+                  />
+                </div>
 
                 <div className="mt-3 d-flex gap-2 flex-wrap align-items-center">
                   <Badge bg="info">{service.type}</Badge>
@@ -81,12 +82,11 @@ const ServiceDetails = ({ id }: { id: number }) => {
                 </div>
 
                 <div className="mt-2">
-                  {service.tags &&
-                    service.tags.split(",").map((t: string, idx: number) => (
-                      <Badge key={idx} bg="light" text="dark" className="me-1">
-                        #{t.trim()}
-                      </Badge>
-                    ))}
+                  {service.tags && (Array.isArray(service.tags) ? service.tags : service.tags.split(",")).map((t: string, idx: number) => (
+                    <Badge key={idx} bg="light" text="dark" className="me-1">
+                      #{String(t).trim()}
+                    </Badge>
+                  ))}
                 </div>
 
                 {/* Creator */}
@@ -118,7 +118,23 @@ const ServiceDetails = ({ id }: { id: number }) => {
               <CardFooter className="border-top">
                 <Row className="g-2">
                   <Col lg={5}>
-                    <Link href={`/services/update/${id}`} className="btn btn-primary d-flex align-items-center justify-content-center gap-2 w-100">
+                    <Link 
+                      href={`/services/update/${id}`} 
+                      className="btn d-flex align-items-center justify-content-center gap-2 w-100"
+                      style={{ 
+                        backgroundColor: '#003380',
+                        borderColor: '#003380',
+                        color: '#ffffff',
+                      }}
+                      onMouseEnter={(e) => {
+                        e.currentTarget.style.backgroundColor = '#002966';
+                        e.currentTarget.style.borderColor = '#002966';
+                      }}
+                      onMouseLeave={(e) => {
+                        e.currentTarget.style.backgroundColor = '#003380';
+                        e.currentTarget.style.borderColor = '#003380';
+                      }}
+                    >
                       <IconifyIcon icon="bx:edit" className="fs-18" /> Update
                     </Link>
                   </Col>
@@ -149,12 +165,113 @@ const ServiceDetails = ({ id }: { id: number }) => {
                 <h4 className="fw-medium my-3">
                   {currency}
                   {Number(service.price).toLocaleString()}
-                  <small className="text-muted ms-2">/ {service.durationDays} days</small>
+                  {service.discount && service.discount > 0 && (
+                    <span className="text-danger ms-2">
+                      <del className="text-muted">{currency}{(Number(service.price) + Number(service.discount)).toLocaleString()}</del>
+                      {' '}-{currency}{Number(service.discount).toLocaleString()} discount
+                    </span>
+                  )}
+                  {service.pricingUnit ? (
+                    <small className="text-muted ms-2">/ {service.pricingUnit}</small>
+                  ) : (
+                    <small className="text-muted ms-2">/ {service.deliveryDays || service.durationDays} days</small>
+                  )}
                 </h4>
 
                 {/* Description */}
-                <h4 className="text-dark fw-medium mt-3">Description</h4>
-                <div className="text-muted" dangerouslySetInnerHTML={{ __html: service.description || "" }} />
+                {service.description && (
+                  <>
+                    <h4 className="text-dark fw-medium mt-3">Description</h4>
+                    <div className="text-muted" dangerouslySetInnerHTML={{ __html: service.description || "" }} />
+                  </>
+                )}
+
+                {/* Pricing Details */}
+                <div className="mt-4">
+                  <Row className="g-3">
+                    {service.deliveryDays && (
+                      <Col md={6}>
+                        <div className="p-3 border rounded bg-light-subtle">
+                          <div className="text-muted small mb-1">Delivery Days</div>
+                          <div className="fw-medium">{service.deliveryDays}</div>
+                        </div>
+                      </Col>
+                    )}
+                    {service.revisionCount !== undefined && service.revisionCount !== null && (
+                      <Col md={6}>
+                        <div className="p-3 border rounded bg-light-subtle">
+                          <div className="text-muted small mb-1">Revision Count</div>
+                          <div className="fw-medium">{service.revisionCount}</div>
+                        </div>
+                      </Col>
+                    )}
+                  </Row>
+                </div>
+
+                {/* Delivery Formats */}
+                {service.deliveryFormats && service.deliveryFormats.length > 0 && (
+                  <div className="mt-4">
+                    <h5 className="fw-medium mb-2">Delivery Formats</h5>
+                    <div className="d-flex flex-wrap gap-2">
+                      {service.deliveryFormats.map((format, idx) => (
+                        <Badge key={idx} bg="info" className="px-3 py-2">
+                          {format}
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Features */}
+                {service.features && (Array.isArray(service.features) ? service.features.length > 0 : service.features.trim()) && (
+                  <div className="mt-4">
+                    <h5 className="fw-medium mb-2">Features</h5>
+                    <ul className="list-unstyled">
+                      {(Array.isArray(service.features) ? service.features : service.features.split(',').map(f => f.trim())).map((feature, idx) => (
+                        <li key={idx} className="d-flex align-items-start gap-2 mb-2">
+                          <IconifyIcon icon="bx:check-circle" className="text-success mt-1" />
+                          <span className="text-muted">{String(feature).trim()}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                {/* Requirements */}
+                {service.requirements && (Array.isArray(service.requirements) ? service.requirements.length > 0 : String(service.requirements).trim()) && (
+                  <div className="mt-4">
+                    <h5 className="fw-medium mb-2">Requirements</h5>
+                    <ul className="list-unstyled">
+                      {(Array.isArray(service.requirements) ? service.requirements : String(service.requirements).split(',').map(r => r.trim())).map((requirement, idx) => (
+                        <li key={idx} className="d-flex align-items-start gap-2 mb-2">
+                          <IconifyIcon icon="bx:info-circle" className="text-primary mt-1" />
+                          <span className="text-muted">{String(requirement).trim()}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                {/* Gallery */}
+                {service.gallery && service.gallery.length > 0 && (
+                  <div className="mt-4">
+                    <h5 className="fw-medium mb-3">Gallery</h5>
+                    <Row className="g-3">
+                      {service.gallery.map((imageUrl, idx) => (
+                        <Col md={4} key={idx}>
+                          <div className="position-relative border rounded overflow-hidden shadow-sm" style={{ aspectRatio: '16/9' }}>
+                            <Image
+                              src={formatUrl(imageUrl)}
+                              alt={`Gallery ${idx + 1}`}
+                              fill
+                              className="object-fit-cover"
+                            />
+                          </div>
+                        </Col>
+                      ))}
+                    </Row>
+                  </div>
+                )}
 
                 {/* Sample URL */}
                 {service.sampleUrl && (

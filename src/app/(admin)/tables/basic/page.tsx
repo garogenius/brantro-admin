@@ -1286,7 +1286,7 @@ const NestingTable2 = () => {
                         </div>
                       </td>
                       <td>
-                        <span className="badge bg-warning-subtle text-warning py-1 px-2">Pending</span>
+                        <span className="badge py-1 px-2" style={{ backgroundColor: '#003380', color: '#fff' }}>Pending</span>
                       </td>
                     </tr>
                     <tr>

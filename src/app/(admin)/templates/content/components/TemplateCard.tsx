@@ -97,7 +97,20 @@ const TemplateCard = ({ template, onDelete }: TemplateCardProps) => {
 
           <Link
             href={`/templates/update/${id}`}
-            className="btn btn-outline-dark border-secondary-subtle w-100 d-flex align-items-center gap-1"
+            className="btn w-100 d-flex align-items-center gap-1"
+            style={{ 
+              backgroundColor: '#003380',
+              borderColor: '#003380',
+              color: '#ffffff',
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.backgroundColor = '#002966';
+              e.currentTarget.style.borderColor = '#002966';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.backgroundColor = '#003380';
+              e.currentTarget.style.borderColor = '#003380';
+            }}
           >
             <IconifyIcon icon="bx:edit" /> Update
           </Link>

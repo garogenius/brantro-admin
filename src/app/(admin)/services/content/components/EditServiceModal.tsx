@@ -132,7 +132,24 @@ const EditServiceModal: React.FC<EditServiceModalProps> = ({
           <Button variant="light" onClick={onHide} disabled={loading}>
             Cancel
           </Button>
-          <Button variant="primary" type="submit" disabled={loading}>
+          <Button 
+            variant="primary" 
+            type="submit" 
+            disabled={loading}
+            style={{ 
+              backgroundColor: '#003380',
+              borderColor: '#003380',
+              color: '#ffffff',
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.backgroundColor = '#002966';
+              e.currentTarget.style.borderColor = '#002966';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.backgroundColor = '#003380';
+              e.currentTarget.style.borderColor = '#003380';
+            }}
+          >
             {loading && <Spinner />}
             Update Service
           </Button>

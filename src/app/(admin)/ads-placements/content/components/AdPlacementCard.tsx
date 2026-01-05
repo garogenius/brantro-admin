@@ -27,9 +27,9 @@ const AdPlacementCard = ({
   const getStatusBadge = () => {
     switch (status) {
       case 'REQUESTED':
-        return <Badge bg="warning" className="text-dark">Requested</Badge>;
+        return <Badge style={{ backgroundColor: '#003380', color: '#fff' }}>Requested</Badge>;
       case 'PENDING':
-        return <Badge bg="warning" className="text-dark">Pending</Badge>;
+        return <Badge style={{ backgroundColor: '#003380', color: '#fff' }}>Pending</Badge>;
       case 'ACCEPTED':
         return <Badge bg="success">Accepted</Badge>;
       case 'REJECTED':

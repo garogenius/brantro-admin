@@ -375,7 +375,27 @@ const TemplateAddUpdate = ({ id }: { id?: number }) => {
             <CardFooter className="bg-light-subtle">
               <Row>
                 <Col>
-                  <button className="btn btn-primary w-100" disabled={loading}>
+                  <button 
+                    className="btn w-100" 
+                    disabled={loading}
+                    style={{ 
+                      backgroundColor: '#003380',
+                      borderColor: '#003380',
+                      color: '#ffffff',
+                    }}
+                    onMouseEnter={(e) => {
+                      if (!loading) {
+                        e.currentTarget.style.backgroundColor = '#002966';
+                        e.currentTarget.style.borderColor = '#002966';
+                      }
+                    }}
+                    onMouseLeave={(e) => {
+                      if (!loading) {
+                        e.currentTarget.style.backgroundColor = '#003380';
+                        e.currentTarget.style.borderColor = '#003380';
+                      }
+                    }}
+                  >
                     <IconifyIcon icon="bxs:next" className="fs-18 text-white" />
                     {loading ? (
                       <div className="d-flex align-items-center justify-content-center gap-2">

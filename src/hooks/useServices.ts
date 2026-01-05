@@ -24,16 +24,23 @@ export default function useServices() {
   const [filter, setFilter] = useState<Filter | undefined>(undefined);
   const limit = 20;
 
-  const { control, handleSubmit, reset, setValue, getValues } = useForm<ServiceSchemaType | any>({
+  const { control, handleSubmit, reset, setValue, getValues, watch } = useForm<ServiceSchemaType | any>({
     resolver: zodResolver(serviceSchema),
     defaultValues: {
       title: "",
       description: "",
       type: "",
       price: 0,
-      durationDays: 0,
+      discount: null,
+      pricingUnit: "",
+      deliveryDays: 0,
+      revisionCount: null,
+      deliveryFormats: [],
+      features: [],
+      requirements: [],
       sampleUrl: "",
       thumbnail: "",
+      gallery: [],
       tags: "",
       sampleFile: undefined,
       thumbnailFile: undefined,
@@ -99,6 +106,13 @@ export default function useServices() {
       delete values.thumbnailFile;
       delete values.sampleFile;
 
+      // Convert tags from comma-separated string to array
+      if (typeof values.tags === 'string' && values.tags.trim()) {
+        values.tags = values.tags.split(',').map(t => t.trim()).filter(Boolean);
+      } else if (!values.tags) {
+        values.tags = [];
+      }
+
       const response = await ServiceAPI.create(values);
       if (response.success) {
         toast.success("Service created!");
@@ -136,6 +150,13 @@ export default function useServices() {
 
       delete values.thumbnailFile;
       delete values.sampleFile;
+
+      // Convert tags from comma-separated string to array
+      if (typeof values.tags === 'string' && values.tags.trim()) {
+        values.tags = values.tags.split(',').map(t => t.trim()).filter(Boolean);
+      } else if (!values.tags) {
+        values.tags = [];
+      }
 
       const payload = getDiff(service, values);
       if (!payload) {
@@ -178,6 +199,7 @@ export default function useServices() {
     reset,
     setValue,
     getValues,
+    watch,
 
     // actions
     addService,

@@ -11,16 +11,20 @@ import {
   Spinner,
   Button,
 } from "react-bootstrap";
-import { useEffect, useState } from "react";
-import { Controller } from "react-hook-form";
+import { useEffect, useState, useMemo } from "react";
+import { Controller, useWatch } from "react-hook-form";
 import AlertModal from "@/components/AlertModal";
 import TextFormInput from "@/components/form/TextFormInput";
 import SelectFormInput from "@/components/form/SelectFormInput";
+import MultiSelectFormInput from "@/components/form/MultiSelectFormInput";
 import RichTextFormInput from "@/components/form/RichTextFormInput";
 import ThumbnailUpload from "@/components/ThumbnailUpload";
 import FileUpload from "@/components/FileUpload";
 import useServices from "@/hooks/useServices";
 import ServiceFormShimmer from "./components/ServiceFormShimmer";
+import { ServiceType } from "@/types/enums/service-type.enum";
+import { SERVICE_FEATURES } from "@/lib/constants/service-features";
+import { SERVICE_REQUIREMENTS } from "@/lib/constants/service-requirements";
 
 const ServiceAddUpdate = ({ id }: { id?: number }) => {
   const {
@@ -34,15 +38,42 @@ const ServiceAddUpdate = ({ id }: { id?: number }) => {
     setSuccess,
     reset,
     getValues,
+    setValue,
     service,
   } = useServices();
 
   const [activeTab, setActiveTab] = useState<"file" | "url">("file");
 
+  // Watch the service type to filter features and requirements
+  const selectedType = useWatch({ control, name: "type" }) as ServiceType | string;
+
+  // Get filtered features and requirements based on selected type
+  const availableFeatures = useMemo(() => {
+    if (!selectedType || !Object.values(ServiceType).includes(selectedType as ServiceType)) {
+      return [];
+    }
+    return SERVICE_FEATURES[selectedType as ServiceType] || [];
+  }, [selectedType]);
+
+  const availableRequirements = useMemo(() => {
+    if (!selectedType || !Object.values(ServiceType).includes(selectedType as ServiceType)) {
+      return [];
+    }
+    return SERVICE_REQUIREMENTS[selectedType as ServiceType] || [];
+  }, [selectedType]);
+
   useEffect(() => {
     if (!id) return;
     getServiceById(id);
   }, [id, getServiceById]);
+
+  // Reset features and requirements when type changes
+  useEffect(() => {
+    if (!selectedType) {
+      setValue("features", []);
+      setValue("requirements", []);
+    }
+  }, [selectedType, setValue]);
 
   useEffect(() => {
     if (!service) return;
@@ -51,10 +82,17 @@ const ServiceAddUpdate = ({ id }: { id?: number }) => {
       description: service.description ?? "",
       type: service.type ?? "",
       price: service.price ?? 0,
-      durationDays: service.durationDays ?? 0,
+      discount: service.discount ?? null,
+      pricingUnit: service.pricingUnit ?? "",
+      deliveryDays: service.deliveryDays ?? 0,
+      revisionCount: service.revisionCount ?? null,
+      deliveryFormats: service.deliveryFormats ?? [],
+      features: service.features ?? [],
+      requirements: service.requirements ?? [],
       sampleUrl: service.sampleUrl ?? "",
       thumbnail: service.thumbnail ?? "",
-      tags: service.tags ?? "",
+      gallery: service.gallery ?? [],
+      tags: Array.isArray(service.tags) ? service.tags.join(', ') : (service.tags || ''),
       sampleFile: undefined,
       thumbnailFile: undefined,
     });
@@ -91,13 +129,11 @@ const ServiceAddUpdate = ({ id }: { id?: number }) => {
                     name="type"
                     label="Type"
                     control={control}
-                    options={[
-                      { value: "LOGO_DESIGN", label: "Logo Design" },
-                      { value: "BRANDING", label: "Branding" },
-                      { value: "UI_UX", label: "UI/UX" },
-                      { value: "WEB_DESIGN", label: "Web Design" },
-                      { value: "OTHER", label: "Other" },
-                    ]}
+                    options={Object.values(ServiceType).map(value => ({
+                      value,
+                      label: value.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase())
+                    }))}
+                    required={true}
                   />
                 </Col>
 
@@ -112,21 +148,102 @@ const ServiceAddUpdate = ({ id }: { id?: number }) => {
                   />
                 </Col>
 
-                <Col lg={6}>
-                  <TextFormInput name="price" label="Price" type="number" placeholder="25000" control={control} />
+                <Col lg={4}>
+                  <TextFormInput name="price" label="Price" type="number" placeholder="25000" control={control} required={true} />
                 </Col>
+                <Col lg={4}>
+                  <TextFormInput
+                    name="discount"
+                    label="Discount"
+                    type="number"
+                    placeholder="5000"
+                    control={control}
+                    required={false}
+                  />
+                </Col>
+                <Col lg={4}>
+                  <TextFormInput
+                    name="pricingUnit"
+                    label="Pricing Unit"
+                    placeholder="per video"
+                    control={control}
+                    required={false}
+                  />
+                </Col>
+
                 <Col lg={6}>
                   <TextFormInput
-                    name="durationDays"
-                    label="Duration (days)"
+                    name="deliveryDays"
+                    label="Delivery Days"
                     type="number"
                     placeholder="3"
                     control={control}
+                    required={true}
+                  />
+                </Col>
+                <Col lg={6}>
+                  <TextFormInput
+                    name="revisionCount"
+                    label="Revision Count"
+                    type="number"
+                    placeholder="1"
+                    control={control}
+                    required={false}
+                  />
+                </Col>
+
+                <Col lg={6}>
+                  <MultiSelectFormInput
+                    name="deliveryFormats"
+                    label="Delivery Formats"
+                    control={control}
+                    options={[
+                      { value: "MP4", label: "MP4" },
+                      { value: "MOV", label: "MOV" },
+                      { value: "AVI", label: "AVI" },
+                      { value: "PNG", label: "PNG" },
+                      { value: "JPG", label: "JPG" },
+                      { value: "PDF", label: "PDF" },
+                      { value: "AI", label: "AI" },
+                      { value: "PSD", label: "PSD" },
+                      { value: "Figma", label: "Figma" },
+                    ]}
+                    required={false}
                   />
                 </Col>
 
                 <Col lg={12}>
-                  <TextFormInput name="tags" label="Tags" placeholder="branding,logo,design" control={control} required={false} />
+                  <TextFormInput
+                    name="tags"
+                    label="Tags (comma-separated)"
+                    placeholder="ugc, tiktok, review, video"
+                    control={control}
+                    required={false}
+                  />
+                </Col>
+
+                <Col lg={12}>
+                  <MultiSelectFormInput
+                    name="features"
+                    label="Features"
+                    control={control}
+                    options={availableFeatures.map(f => ({ value: f, label: f }))}
+                    required={false}
+                    isDisabled={!selectedType || availableFeatures.length === 0}
+                    placeholder={!selectedType ? "Select a service type first" : availableFeatures.length === 0 ? "No features available" : "Select features..."}
+                  />
+                </Col>
+
+                <Col lg={12}>
+                  <MultiSelectFormInput
+                    name="requirements"
+                    label="Requirements"
+                    control={control}
+                    options={availableRequirements.map(r => ({ value: r, label: r }))}
+                    required={false}
+                    isDisabled={!selectedType || availableRequirements.length === 0}
+                    placeholder={!selectedType ? "Select a service type first" : availableRequirements.length === 0 ? "No requirements available" : "Select requirements..."}
+                  />
                 </Col>
               </Row>
             </CardBody>
@@ -210,7 +327,28 @@ const ServiceAddUpdate = ({ id }: { id?: number }) => {
               <Button variant="outline-secondary" disabled={loading} onClick={() => reset()}>
                 Reset
               </Button>
-              <Button variant="primary" disabled={loading} type="submit">
+              <Button 
+                variant="primary" 
+                disabled={loading} 
+                type="submit"
+                style={{ 
+                  backgroundColor: '#003380',
+                  borderColor: '#003380',
+                  color: '#ffffff',
+                }}
+                onMouseEnter={(e) => {
+                  if (!loading) {
+                    e.currentTarget.style.backgroundColor = '#002966';
+                    e.currentTarget.style.borderColor = '#002966';
+                  }
+                }}
+                onMouseLeave={(e) => {
+                  if (!loading) {
+                    e.currentTarget.style.backgroundColor = '#003380';
+                    e.currentTarget.style.borderColor = '#003380';
+                  }
+                }}
+              >
                 {loading ? "Please wait..." : id ? "Update Service" : "Create Service"}
               </Button>
             </CardFooter>

@@ -34,7 +34,7 @@ const ViewSocialAccountModal: React.FC<ViewSocialAccountModalProps> = ({ show, a
             </div>
             <div className="mb-2 d-flex gap-2">
               <span className={`badge bg-${account.isActive ? 'success' : 'secondary'}`}>{account.isActive ? 'Active' : 'Inactive'}</span>
-              {account.isPrimary && <span className="badge bg-warning text-dark">Primary</span>}
+              {account.isPrimary && <span className="badge" style={{ backgroundColor: '#003380', color: '#fff' }}>Primary</span>}
             </div>
           </Col>
 

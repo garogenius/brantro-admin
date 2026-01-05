@@ -11,7 +11,7 @@ export default function MessageViewModal({ show, onHide, message }: { show: bool
         <Modal.Title className="d-flex align-items-center gap-2">
           <span className="fs-5">{message ? `Message from ${message.name}` : "Message Details"}</span>
           {message?.status && (
-            <Badge bg={message.status === "REPLIED" ? "success" : "warning"} className="text-uppercase">
+            <Badge className="text-uppercase" style={message.status === "REPLIED" ? { backgroundColor: '#198754', color: '#fff' } : { backgroundColor: '#003380', color: '#fff' }}>
               {message.status}
             </Badge>
           )}

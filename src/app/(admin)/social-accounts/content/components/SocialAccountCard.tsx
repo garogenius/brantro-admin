@@ -157,8 +157,21 @@ const SocialAccountCard = ({
         <div className="mt-auto d-flex gap-2" onClick={(e) => e.stopPropagation()}>
           {onEdit && (
             <Button
-              variant="outline-dark"
-              className="border border-secondary-subtle d-flex align-items-center justify-content-center gap-1 flex-grow-1"
+              variant="primary"
+              className="d-flex align-items-center justify-content-center gap-1 flex-grow-1"
+              style={{ 
+                backgroundColor: '#003380',
+                borderColor: '#003380',
+                color: '#ffffff',
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.backgroundColor = '#002966';
+                e.currentTarget.style.borderColor = '#002966';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.backgroundColor = '#003380';
+                e.currentTarget.style.borderColor = '#003380';
+              }}
               onClick={() => onEdit(socialAccount)}
             >
               <IconifyIcon icon="bx:edit" className="align-middle" /> Update

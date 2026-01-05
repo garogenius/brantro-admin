@@ -98,21 +98,27 @@ const AnnouncementList: React.FC = () => {
                 />
                 <ButtonGroup aria-label="View mode">
                   <Button
-                    variant={viewMode === 'list' ? 'primary' : 'light'}
                     size="sm"
                     onClick={() => setViewMode('list')}
+                    style={viewMode === 'list' ? { backgroundColor: '#003380', borderColor: '#003380', color: '#fff' } : {}}
                   >
                     List
                   </Button>
                   <Button
-                    variant={viewMode === 'grid' ? 'primary' : 'light'}
                     size="sm"
                     onClick={() => setViewMode('grid')}
+                    style={viewMode === 'grid' ? { backgroundColor: '#003380', borderColor: '#003380', color: '#fff' } : {}}
                   >
                     Grid
                   </Button>
                 </ButtonGroup>
-                <Button size="sm" variant="primary" onClick={handleAdd}>
+                <Button 
+                  size="sm" 
+                  onClick={handleAdd}
+                  style={{ backgroundColor: '#003380', borderColor: '#003380', color: '#fff' }}
+                  onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#002966'; e.currentTarget.style.borderColor = '#002966'; }}
+                  onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#003380'; e.currentTarget.style.borderColor = '#003380'; }}
+                >
                   <IconifyIcon icon="solar:add-square-bold-duotone" className="me-1" />
                   Add Announcement
                 </Button>

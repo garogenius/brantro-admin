@@ -16,7 +16,13 @@ export default function CategoryEmptyState({ onAdd }: { onAdd: () => void }) {
       />
 
       <div className="text-center mt-3">
-        <Button variant="primary" size="sm" onClick={onAdd}>
+        <Button 
+          size="sm" 
+          onClick={onAdd}
+          style={{ backgroundColor: '#003380', borderColor: '#003380', color: '#fff' }}
+          onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#002966'; e.currentTarget.style.borderColor = '#002966'; }}
+          onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#003380'; e.currentTarget.style.borderColor = '#003380'; }}
+        >
           <IconifyIcon icon="solar:add-square-bold-duotone" className="me-1" />
           Add Category
         </Button>

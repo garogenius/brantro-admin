@@ -25,7 +25,7 @@ const ProofPreviewModal: React.FC<ProofPreviewModalProps> = ({
   const getStatusBadge = () => {
     switch (proof.status) {
       case 'PENDING':
-        return <Badge bg="warning" className="text-dark">Pending</Badge>;
+        return <Badge style={{ backgroundColor: '#003380', color: '#fff' }}>Pending</Badge>;
       case 'APPROVED':
         return <Badge bg="success">Approved</Badge>;
       case 'REJECTED':

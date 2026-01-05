@@ -27,7 +27,7 @@ export default function useSocialAccounts() {
       platform: "",
       handle: "",
       profileUrl: "",
-      followers: 0,
+      followers: "1", // Default to first range option
       isPrimary: false,
       isActive: true,
     },
@@ -66,11 +66,26 @@ export default function useSocialAccounts() {
   const addSocialAccount = handleSubmit(async (values: any) => {
     try {
       setLoading(true);
+      
+      // If setting as primary, unset other primary accounts
+      if (values.isPrimary) {
+        const primaryAccounts = socialAccounts.filter(acc => acc.isPrimary);
+        for (const account of primaryAccounts) {
+          try {
+            await SocialAccountAPI.update(account.id, { isPrimary: false });
+          } catch (err) {
+            console.error(`Failed to unset primary for account ${account.id}:`, err);
+          }
+        }
+      }
+      
       const res = await SocialAccountAPI.create(values);
       if (res.success) {
         toast.success("Social account created!");
         setSuccess(true);
         reset();
+        // Refresh the list to show updated primary status
+        await getSocialAccounts();
       } else {
         toast.error(res.message || "Unable to create social account");
       }
@@ -84,10 +99,25 @@ export default function useSocialAccounts() {
   const updateSocialAccount = (id: number) => handleSubmit(async (values: any) => {
     try {
       setLoading(true);
+      
+      // If setting as primary, unset other primary accounts
+      if (values.isPrimary) {
+        const primaryAccounts = socialAccounts.filter(acc => acc.isPrimary && acc.id !== id);
+        for (const account of primaryAccounts) {
+          try {
+            await SocialAccountAPI.update(account.id, { isPrimary: false });
+          } catch (err) {
+            console.error(`Failed to unset primary for account ${account.id}:`, err);
+          }
+        }
+      }
+      
       const res = await SocialAccountAPI.update(id, values);
       if (res.success) {
         toast.success("Social account updated!");
         setSuccess(true);
+        // Refresh the list to show updated primary status
+        await getSocialAccounts();
       } else {
         toast.error(res.message || "Unable to update social account");
       }

@@ -1,0 +1,34 @@
+"use client";
+
+import { Card, CardBody } from "react-bootstrap";
+import { Col, Row } from "react-bootstrap";
+
+const ServiceOrderCardShimmer = () => {
+  return (
+    <Row className="g-3">
+      {[1, 2, 3, 4, 5, 6].map((i) => (
+        <Col key={i} xs={12} md={6} xl={4}>
+          <Card className="h-100">
+            <div className="bg-light" style={{ height: 140 }} />
+            <CardBody>
+              <div className="placeholder-glow">
+                <span className="placeholder col-6"></span>
+                <span className="placeholder col-4 ms-2"></span>
+                <span className="placeholder col-8 mt-2"></span>
+                <span className="placeholder col-5 mt-2"></span>
+                <span className="placeholder col-7 mt-2"></span>
+              </div>
+            </CardBody>
+          </Card>
+        </Col>
+      ))}
+    </Row>
+  );
+};
+
+export default ServiceOrderCardShimmer;
+
+
+
+
+

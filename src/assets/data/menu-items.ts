@@ -132,6 +132,12 @@ export const MENU_ITEMS: MenuItemType[] = [
     icon: "solar:case-round-bold-duotone",
     url: "/services",
   },
+  {
+    key: "service-orders",
+    label: "Service Orders",
+    icon: "bx:shopping-bag",
+    url: "/service-orders",
+  },
 
   {
     key: "locations",

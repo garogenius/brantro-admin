@@ -49,7 +49,7 @@ const ComplaintCard = ({
             )}
             <div className="d-flex flex-wrap gap-1 mt-1">
               <Badge bg="secondary" pill>{department}</Badge>
-              {status && <Badge bg="warning" pill>{status}</Badge>}
+              {status && <Badge pill style={{ backgroundColor: '#003380', color: '#fff' }}>{status}</Badge>}
             </div>
           </div>
 
