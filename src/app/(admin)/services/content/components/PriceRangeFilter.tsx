@@ -81,7 +81,20 @@ const PriceRangeFilter: React.FC<PriceRangeFilterProps> = ({
       </CardBody>
       <CardFooter>
         <button
-          className="btn btn-primary w-100"
+          className="btn w-100"
+          style={{ 
+            backgroundColor: '#003380',
+            borderColor: '#003380',
+            color: '#ffffff',
+          }}
+          onMouseEnter={(e) => {
+            e.currentTarget.style.backgroundColor = '#002966';
+            e.currentTarget.style.borderColor = '#002966';
+          }}
+          onMouseLeave={(e) => {
+            e.currentTarget.style.backgroundColor = '#003380';
+            e.currentTarget.style.borderColor = '#003380';
+          }}
           onClick={() => onChange(selectedValue[0], selectedValue[1])}
         >
           Apply

@@ -99,7 +99,7 @@ const SocialAccountCard = ({
             )}
           </div>
           {isPrimary && (
-            <Badge bg="primary" className="text-light">
+            <Badge className="text-light" style={{ backgroundColor: '#003380' }}>
               Primary
             </Badge>
           )}

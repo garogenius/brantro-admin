@@ -9,7 +9,7 @@ export const ServiceOrderAPI = {
     size?: number;
     filter?: Filter;
   }): Promise<ApiResponse> => {
-    const res = await api.get(`/service-order/all`, { params });
+    const res = await api.get(`/service-order/list`, { params });
     return res.data;
   },
 
@@ -87,6 +87,8 @@ export const ServiceOrderAPI = {
     return res.data;
   },
 };
+
+
 
 
 

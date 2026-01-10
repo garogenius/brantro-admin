@@ -35,7 +35,7 @@ const AdPlacementCard = ({
       case 'REJECTED':
         return <Badge bg="danger">Rejected</Badge>;
       case 'COMPLETED':
-        return <Badge bg="primary">Completed</Badge>;
+        return <Badge style={{ backgroundColor: '#003380', color: '#fff' }}>Completed</Badge>;
       default:
         return <Badge bg="secondary">{status}</Badge>;
     }

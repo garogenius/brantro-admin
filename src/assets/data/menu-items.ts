@@ -116,6 +116,30 @@ export const MENU_ITEMS: MenuItemType[] = [
     icon: "solar:widget-4-bold-duotone",
     url: "/ads-slots",
   },
+  {
+    key: "vetting-plans",
+    label: "Vetting Plans",
+    icon: "solar:clipboard-list-bold-duotone",
+    url: "/vetting-plans",
+  },
+  {
+    key: "vetting-requests",
+    label: "Vetting Requests",
+    icon: "solar:document-bold-duotone",
+    url: "/vetting-requests",
+  },
+  {
+    key: "kyc",
+    label: "KYC",
+    icon: "solar:shield-user-bold-duotone",
+    url: "/kyc",
+  },
+  {
+    key: "kyc-admin",
+    label: "KYC Admin",
+    icon: "solar:shield-user-bold-duotone",
+    url: "/kyc/admin",
+  },
 
   {
     key: "wallet",

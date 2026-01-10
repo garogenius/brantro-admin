@@ -184,8 +184,9 @@ const SocialAccountList = () => {
               <ButtonGroup aria-label="View mode">
                 <Button
                   size="sm"
+                  variant="light"
+                  className={viewMode === 'list' ? 'btn-view-mode-list' : ''}
                   onClick={() => setViewMode('list')}
-                  style={viewMode === 'list' ? { backgroundColor: '#003380', borderColor: '#003380', color: '#fff' } : {}}
                 >
                   List
                 </Button>
@@ -274,7 +275,7 @@ const SocialAccountList = () => {
                               <td>
                                 <div className="d-flex flex-wrap gap-1">
                                   {item.isPrimary && (
-                                    <Badge bg="primary">Primary</Badge>
+                                    <Badge style={{ backgroundColor: '#003380', color: '#fff' }}>Primary</Badge>
                                   )}
                                   <Badge bg={item.isActive ? 'success' : 'secondary'}>
                                     {item.isActive ? 'Active' : 'Inactive'}

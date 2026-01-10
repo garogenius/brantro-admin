@@ -214,8 +214,9 @@ const AdSlotList = () => {
               <ButtonGroup aria-label="View mode">
                 <Button
                   size="sm"
+                  variant="light"
+                  className={viewMode === 'list' ? 'btn-view-mode-list' : ''}
                   onClick={() => setViewMode('list')}
-                  style={viewMode === 'list' ? { backgroundColor: '#003380', borderColor: '#003380', color: '#fff' } : {}}
                 >
                   List
                 </Button>

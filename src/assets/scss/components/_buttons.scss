@@ -165,6 +165,23 @@ $value in $theme-colors {
     --#{$prefix}btn-active-border-color: var(--#{$prefix}dark);
 }
 
+// View Mode Toggle - Remove orange color from List button
+.btn-view-mode-list {
+    background-color: #f8f9fa !important;
+    border-color: #dee2e6 !important;
+    color: #212529 !important;
+    
+    &:hover,
+    &:focus,
+    &:active,
+    &.active {
+        background-color: #f8f9fa !important;
+        border-color: #dee2e6 !important;
+        color: #212529 !important;
+        box-shadow: none !important;
+    }
+}
+
 // Dark Mode
 html[data-bs-theme="dark"] {
     .btn-light {
@@ -177,5 +194,20 @@ html[data-bs-theme="dark"] {
         --#{$prefix}btn-active-color: var(--#{$prefix}light);
         --#{$prefix}btn-active-bg: var(--#{$prefix}tertiary-color);
         --#{$prefix}btn-active-border-color: var(--#{$prefix}tertiary-color);
+    }
+    
+    .btn-view-mode-list {
+        background-color: #f8f9fa !important;
+        border-color: #dee2e6 !important;
+        color: #212529 !important;
+        
+        &:hover,
+        &:focus,
+        &:active,
+        &.active {
+            background-color: #f8f9fa !important;
+            border-color: #dee2e6 !important;
+            color: #212529 !important;
+        }
     }
 }

@@ -103,7 +103,7 @@ const UserSocialAccounts = ({ userId }: UserSocialAccountsProps) => {
     <Card>
       <CardHeader className="d-flex justify-content-between align-items-center">
         <CardTitle as="h4" className="mb-0">Social Media Accounts</CardTitle>
-        <Badge bg="primary-subtle" text="primary" className="d-flex align-items-center gap-1 px-3 py-2">
+        <Badge className="d-flex align-items-center gap-1 px-3 py-2" style={{ backgroundColor: 'rgba(0, 51, 128, 0.1)', color: '#003380' }}>
           <IconifyIcon icon="solar:map-arrow-up-bold-duotone" className="fs-18" />
           <span className="fw-semibold">{formatFollowers(totalFollowers)}</span>
           <span className="text-muted small">Total Followers</span>
@@ -147,8 +147,8 @@ const UserSocialAccounts = ({ userId }: UserSocialAccountsProps) => {
                 />
                 {account.isPrimary && (
                   <span
-                    className="position-absolute top-0 end-0 translate-middle badge rounded-pill bg-primary"
-                    style={{ fontSize: '8px', padding: '2px 4px' }}
+                    className="position-absolute top-0 end-0 translate-middle badge rounded-pill"
+                    style={{ fontSize: '8px', padding: '2px 4px', backgroundColor: '#003380', color: '#fff' }}
                   >
                     <IconifyIcon icon="bxs:star" />
                   </span>
@@ -180,7 +180,7 @@ const UserSocialAccounts = ({ userId }: UserSocialAccountsProps) => {
                   <div className="d-flex align-items-center gap-2 mb-1">
                     <h6 className="mb-0 fw-semibold">{account.platform}</h6>
                     {account.isPrimary && (
-                      <Badge bg="primary" className="text-light">
+                      <Badge className="text-light" style={{ backgroundColor: '#003380' }}>
                         Primary
                       </Badge>
                     )}

@@ -86,15 +86,15 @@ const UsersList = () => {
                     />
                     <ButtonGroup aria-label="View mode">
                       <Button
-                        variant={'light'}
-                        className={''}
                         size="sm"
+                        variant="light"
+                        className={viewMode === 'list' ? 'btn-view-mode-list' : ''}
                         onClick={() => setViewMode('list')}
                       >
                         List
                       </Button>
                       <Button
-                        style={{ backgroundColor: '#003380', borderColor: '#003380', color: '#fff' }}
+                        style={viewMode === 'grid' ? { backgroundColor: '#003380', borderColor: '#003380', color: '#fff' } : {}}
                         size="sm"
                         onClick={() => setViewMode('grid')}
                       >
@@ -165,7 +165,8 @@ const UsersList = () => {
                   />
                   <ButtonGroup aria-label="View mode">
                     <Button 
-                      style={viewMode === 'list' ? { backgroundColor: '#003380', borderColor: '#003380', color: '#fff' } : {}} 
+                      variant="light"
+                      className={viewMode === 'list' ? 'btn-view-mode-list' : ''}
                       size="sm" 
                       onClick={() => setViewMode('list')}
                     >

@@ -37,7 +37,7 @@ const AdSlotDetailsModal: React.FC<AdSlotDetailsModalProps> = ({
   const getPartnerTypeBadge = () => {
     switch (slot.partnerType) {
       case 'INFLUENCER':
-        return <Badge bg="primary">Influencer</Badge>;
+        return <Badge style={{ backgroundColor: '#003380', color: '#fff' }}>Influencer</Badge>;
       case 'BRAND':
         return <Badge bg="info">Brand</Badge>;
       case 'AGENCY':

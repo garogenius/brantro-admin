@@ -59,7 +59,7 @@ export default function MessageViewModal({ show, onHide, message }: { show: bool
             {message.replies && message.replies.length > 0 && (
               <div>
                 <div className="d-flex align-items-center gap-2 mb-2">
-                  <span className="badge bg-primary">Previous Replies</span>
+                  <span className="badge" style={{ backgroundColor: '#003380', color: '#fff' }}>Previous Replies</span>
                 </div>
                 <ListGroup variant="flush" className="border rounded">
                   {message.replies.map((r, idx) => (

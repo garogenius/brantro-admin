@@ -45,7 +45,6 @@ const SubmitRequirementsModal: React.FC<SubmitRequirementsModalProps> = ({
         prefix: "service-order-requirements",
       });
       
-      // Update the requirement at this index with the file URL
       const currentRequirements = control.getValues("requirements");
       const updatedRequirements = [...currentRequirements];
       updatedRequirements[index] = {
@@ -63,15 +62,14 @@ const SubmitRequirementsModal: React.FC<SubmitRequirementsModalProps> = ({
   }, [control]);
 
   return (
-    <Modal show={show} onHide={loading ? undefined : onHide} centered size="lg">
+    <Modal show={show} onHide={loading ? undefined : onHide} centered dialogClassName="modal-600">
       <Form onSubmit={handleSubmit(onSubmit)}>
         <Modal.Header closeButton={!loading}>
           <Modal.Title className="fs-5">Submit Requirements</Modal.Title>
         </Modal.Header>
 
-        <Modal.Body>
+        <Modal.Body style={{ maxHeight: '50vh', overflowY: 'auto', padding: '1rem' }}>
           <Row className="g-3">
-            {/* Dynamic Requirements */}
             <Col xs={12}>
               <label className="form-label fw-semibold">
                 Requirements <span className="text-danger">*</span>
@@ -93,7 +91,7 @@ const SubmitRequirementsModal: React.FC<SubmitRequirementsModalProps> = ({
                     )}
                   </div>
                   <Row className="g-2">
-                    <Col xs={12}>
+                    <Col xs={12} md={6}>
                       <TextFormInput
                         control={control}
                         name={`requirements.${index}.title`}
@@ -102,7 +100,7 @@ const SubmitRequirementsModal: React.FC<SubmitRequirementsModalProps> = ({
                         required={true}
                       />
                     </Col>
-                    <Col xs={12}>
+                    <Col xs={12} md={6}>
                       <TextFormInput
                         control={control}
                         name={`requirements.${index}.value`}
@@ -154,13 +152,12 @@ const SubmitRequirementsModal: React.FC<SubmitRequirementsModalProps> = ({
               </Button>
             </Col>
 
-            {/* Requirements Note */}
             <Col xs={12}>
               <TextAreaFormInput
                 control={control}
                 name="requirementsNote"
                 label="Requirements Note (Optional)"
-                rows={4}
+                rows={3}
                 placeholder="Please follow brand tone..."
                 required={false}
               />
@@ -172,7 +169,27 @@ const SubmitRequirementsModal: React.FC<SubmitRequirementsModalProps> = ({
           <Button variant="light" onClick={onHide} disabled={loading}>
             Cancel
           </Button>
-          <Button variant="primary" type="submit" disabled={loading}>
+          <Button 
+            type="submit" 
+            disabled={loading}
+            style={{ 
+              backgroundColor: '#003380',
+              borderColor: '#003380',
+              color: '#ffffff',
+            }}
+            onMouseEnter={(e) => {
+              if (!loading) {
+                e.currentTarget.style.backgroundColor = '#002966';
+                e.currentTarget.style.borderColor = '#002966';
+              }
+            }}
+            onMouseLeave={(e) => {
+              if (!loading) {
+                e.currentTarget.style.backgroundColor = '#003380';
+                e.currentTarget.style.borderColor = '#003380';
+              }
+            }}
+          >
             {loading && <Spinner />}
             Submit Requirements
           </Button>

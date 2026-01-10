@@ -1,10 +1,12 @@
 "use client";
 
 import IconifyIcon from "@/components/wrappers/IconifyIcon";
-import { formatCurrency } from "@/types/utils";
+import { formatCurrency, formatUrl } from "@/types/utils";
 import { Card, CardBody, Badge } from "react-bootstrap";
 import { ServiceOrderModel } from "@/types/service-order.model";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
+import Link from "next/link";
 
 interface ServiceOrderCardProps {
   order: ServiceOrderModel;
@@ -22,7 +24,22 @@ const ServiceOrderCard = ({
   onComplete,
 }: ServiceOrderCardProps) => {
   const router = useRouter();
-  const { id, amount, status, buyer, creator, services, createdAt, paymentRef } = order;
+  const { id, amount, status, buyer, creator, services, createdAt, paymentRef, currency, method, remark, deliveryDays } = order;
+  // API returns 'user' for buyer, fallback to 'buyer'
+  const buyerData = (order as any).user || buyer;
+  
+  // Get first service for display
+  const primaryService = services && services.length > 0 ? services[0] : null;
+  const serviceThumbnail = primaryService?.thumbnail;
+  const serviceTitle = primaryService?.title;
+  const serviceType = primaryService?.type;
+  const serviceDeliveryDays = primaryService?.deliveryDays || deliveryDays;
+
+  // Format service type for display
+  const formatServiceType = (type: string | undefined): string => {
+    if (!type) return '';
+    return type.replace(/_/g, ' ').replace(/\b\w/g, (l) => l.toUpperCase());
+  };
 
   const getStatusBadge = () => {
     switch (status) {
@@ -52,57 +69,157 @@ const ServiceOrderCard = ({
       onClick={handleCardClick}
       style={{ cursor: "pointer" }}
     >
-      <div className="bg-light rounded-top overflow-hidden" style={{ height: 140 }}>
-        <div className="d-flex h-100 align-items-center justify-content-center text-secondary">
-          <IconifyIcon icon="solar:case-round-bold-duotone" className="fs-1" />
-        </div>
+      {/* Service Thumbnail or Icon */}
+      <div className="position-relative bg-light rounded-top overflow-hidden" style={{ height: 120 }}>
+        {serviceThumbnail ? (
+          <Image
+            src={formatUrl(serviceThumbnail)}
+            alt={serviceTitle || "Service"}
+            fill
+            style={{ objectFit: 'cover' }}
+          />
+        ) : (
+          <div className="d-flex h-100 align-items-center justify-content-center text-secondary">
+            <IconifyIcon icon="solar:case-round-bold-duotone" className="fs-1" />
+          </div>
+        )}
       </div>
 
-      <CardBody className="bg-light-subtle rounded-bottom d-flex flex-column flex-grow-1" style={{ minHeight: 200 }}>
-        <div className="d-flex justify-content-between align-items-start gap-2">
-          <div className="text-dark fw-medium fs-16">Order #{id}</div>
+      <CardBody className="bg-light-subtle rounded-bottom d-flex flex-column flex-grow-1 p-3">
+        {/* Service Title and Total Amount - Side by Side */}
+        <div className="d-flex justify-content-between align-items-start gap-2 mb-2">
+          <div className="flex-grow-1">
+            {serviceTitle && (
+              <h6 className="text-dark fw-semibold mb-1" style={{ fontSize: '15px', lineHeight: '1.3' }}>
+                {serviceTitle}
+              </h6>
+            )}
+            {serviceType && (
+              <Badge bg="light" text="dark" className="small px-2 py-1">
+                {formatServiceType(serviceType)}
+              </Badge>
+            )}
+          </div>
+          <div className="text-end flex-shrink-0">
+            <div className="text-muted small mb-1">Total Amount</div>
+            <div className="d-flex align-items-baseline gap-1 justify-content-end">
+              <span className="text-muted small">{currency || 'NGN'}</span>
+              <h4 className="mb-0 fw-bold text-dark" style={{ fontSize: '20px' }}>{formatCurrency(amount)}</h4>
+            </div>
+          </div>
         </div>
 
-        {/* Buyer/Creator Info */}
-        {buyer && (
-          <div className="mt-2">
-            <small className="text-muted d-block">
-              Buyer: <span className="text-dark fw-medium">{buyer.name}</span>
-            </small>
+        {/* Payment Method and Delivery Days */}
+        <div className="mb-2 d-flex justify-content-between align-items-center">
+          {method && (
+            <div className="d-flex align-items-center gap-1">
+              <IconifyIcon icon="solar:card-bold-duotone" className="fs-14" style={{ color: '#003380' }} />
+              <div>
+                <div className="text-muted small" style={{ fontSize: '11px' }}>Payment</div>
+                <div className="text-dark fw-medium small">{method}</div>
+              </div>
+            </div>
+          )}
+          {serviceDeliveryDays && (
+            <div className="text-end">
+              <div className="text-muted small mb-1" style={{ fontSize: '11px' }}>Delivery</div>
+              <div className="d-flex align-items-center gap-1 justify-content-end">
+                <IconifyIcon icon="solar:calendar-bold-duotone" className="fs-18" style={{ color: '#003380' }} />
+                <h5 className="mb-0 fw-bold text-dark" style={{ fontSize: '18px' }}>{serviceDeliveryDays} days</h5>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {/* Remark - Compact */}
+        {remark && (
+          <div className="mb-2">
+            <div className="d-flex align-items-start gap-1">
+              <IconifyIcon icon="solar:notes-bold-duotone" className="fs-14 mt-1" style={{ color: '#003380' }} />
+              <div className="flex-grow-1">
+                <div className="text-muted small mb-1" style={{ fontSize: '11px' }}>Note</div>
+                <div className="text-dark small">{remark}</div>
+              </div>
+            </div>
           </div>
         )}
+
+        {/* Creator Info - Compact */}
         {creator && (
-          <div className="mt-1">
-            <small className="text-muted d-block">
-              Creator: <span className="text-dark fw-medium">{creator.name}</span>
-            </small>
+          <div className="mb-2">
+            <div className="text-muted small mb-1" style={{ fontSize: '11px' }}>Creator</div>
+            <div className="d-flex align-items-center gap-2">
+              {creator.avatarUrl ? (
+                <Image
+                  src={formatUrl(creator.avatarUrl)}
+                  alt={creator.name || "Creator"}
+                  width={40}
+                  height={40}
+                  className="rounded-circle"
+                  style={{ objectFit: 'cover' }}
+                />
+              ) : (
+                <div className="rounded-circle bg-light-subtle d-flex align-items-center justify-content-center" style={{ width: 40, height: 40 }}>
+                  <IconifyIcon icon="solar:user-bold-duotone" className="text-muted fs-18" />
+                </div>
+              )}
+              <div className="flex-grow-1">
+                <Link 
+                  href={`/users/${creator.id}`}
+                  className="text-dark fw-medium small text-decoration-none d-inline-block"
+                  onClick={(e) => e.stopPropagation()}
+                  style={{ fontSize: '13px' }}
+                >
+                  {creator.name}
+                  <IconifyIcon icon="bx:show" className="ms-1 fs-12" style={{ color: '#003380' }} />
+                </Link>
+                <div className="d-flex align-items-center gap-2 mt-1">
+                  <div className="d-flex align-items-center gap-1">
+                    <div className="d-flex align-items-center" style={{ gap: '1px' }}>
+                      {Array.from({ length: 5 }).map((_, i) => {
+                        const rating = Number((creator as any)?.averageRating ?? 0);
+                        const filled = i < Math.round(rating);
+                        return (
+                          <IconifyIcon
+                            key={i}
+                            icon={filled ? "solar:star-bold" : "solar:star-linear"}
+                            className={filled ? "text-warning" : "text-muted"}
+                            style={{ fontSize: '10px' }}
+                          />
+                        );
+                      })}
+                    </div>
+                    <span className="text-muted" style={{ fontSize: '10px' }}>
+                      {Number((creator as any)?.averageRating ?? 0).toFixed(1)}
+                    </span>
+                  </div>
+                  <div className="d-flex align-items-center gap-1">
+                    <IconifyIcon 
+                      icon="solar:heart-bold" 
+                      className="text-danger" 
+                      style={{ fontSize: '11px' }} 
+                    />
+                    <span className="text-muted" style={{ fontSize: '10px' }}>
+                      {(creator as any)?.totalLikes ?? 0}
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         )}
 
-        {/* Services */}
-        {services && services.length > 0 && (
-          <div className="mt-2">
-            <small className="text-muted d-block">
-              Services: <span className="text-dark">{services.length} item(s)</span>
-            </small>
-          </div>
-        )}
-
-        <div className="d-flex align-items-center justify-content-between mt-2 flex-wrap gap-2">
-          <div className="d-flex align-items-center gap-2">
-            <h4 className="mb-0 fw-semibold text-dark">{formatCurrency(amount)}</h4>
-          </div>
-          <div className="text-muted small">
-            {new Date(createdAt).toLocaleDateString()}
+        {/* Date and Reference - Compact */}
+        <div className="mt-auto pt-2 border-top">
+          <div className="d-flex align-items-center justify-content-between">
+            <div className="text-muted small">
+              {new Date(createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+            </div>
+            {paymentRef && (
+              <div className="text-muted small">Ref: {paymentRef}</div>
+            )}
           </div>
         </div>
-
-        {/* Payment Ref */}
-        {paymentRef && (
-          <div className="mt-2">
-            <small className="text-muted">Ref: {paymentRef}</small>
-          </div>
-        )}
 
         {/* Action buttons */}
         <div className="mt-3 d-flex gap-2 mt-auto">
@@ -112,7 +229,20 @@ const ServiceOrderCard = ({
                 e.stopPropagation();
                 onSubmitRequirements(id);
               }}
-              className="btn btn-primary d-flex align-items-center justify-content-center gap-1 flex-grow-1"
+              className="btn d-flex align-items-center justify-content-center gap-1 flex-grow-1"
+              style={{ 
+                backgroundColor: '#003380',
+                borderColor: '#003380',
+                color: '#ffffff',
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.backgroundColor = '#002966';
+                e.currentTarget.style.borderColor = '#002966';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.backgroundColor = '#003380';
+                e.currentTarget.style.borderColor = '#003380';
+              }}
             >
               <IconifyIcon icon="bx:file" className="align-middle" /> Submit Requirements
             </button>

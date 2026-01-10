@@ -4,7 +4,7 @@ import IconifyIcon from "@/components/wrappers/IconifyIcon";
 import { currency } from "@/context/constants";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { Card, CardBody, CardFooter, Col, Row, Spinner, Badge } from "react-bootstrap";
 import ConfirmModal from "@/components/ConfirmModal";
 import EmptyState from "@/components/EmptyState";
@@ -12,15 +12,23 @@ import { formatUrl } from "@/types/utils";
 import useServices from "@/hooks/useServices";
 import ServiceDetailsShimmer from "./components/ServiceDetailsShimmer";
 import { UserAPI } from "@/lib/api/user.api";
+import useReviews from "@/hooks/useReviews";
 
 const ServiceDetails = ({ id }: { id: number }) => {
   const [showConfirm, setShowConfirm] = useState<boolean>(false);
   const { getServiceById, deleteService, service, fetching, loading } = useServices();
   const [creator, setCreator] = useState<any | null>(null);
+  const { analytics, getAnalytics } = useReviews();
 
   useEffect(() => {
     getServiceById(id);
   }, [id, getServiceById]);
+
+  useEffect(() => {
+    if (id) {
+      getAnalytics({ targetType: "SERVICE", targetId: id });
+    }
+  }, [id, getAnalytics]);
 
   useEffect(() => {
     const createdById = (service as any)?.createdById;
@@ -35,6 +43,18 @@ const ServiceDetails = ({ id }: { id: number }) => {
       })();
     }
   }, [service?.id]);
+
+  const avgRating = useMemo(() => {
+    return Number(analytics?.averageRating ?? (service as any)?.averageRating ?? 0);
+  }, [analytics, service]);
+
+  const totalReviews = useMemo(() => {
+    return Number(analytics?.totalReviews ?? (service as any)?.ratingCount ?? 0);
+  }, [analytics, service]);
+
+  const totalLikes = useMemo(() => {
+    return Number((service as any)?.totalLikes ?? 0);
+  }, [service]);
 
   // Loading
   if (fetching) return <ServiceDetailsShimmer />;
@@ -151,6 +171,53 @@ const ServiceDetails = ({ id }: { id: number }) => {
                   </Col>
                 </Row>
               </CardFooter>
+            </Card>
+
+            {/* Reviews Summary */}
+            <Card className="mt-3">
+              <CardBody>
+                <h4 className="mb-0 text-dark fw-medium text-center">Reviews Summary</h4>
+                <div className="p-2 d-flex gap-3 bg-light align-items-center justify-content-center mt-3 rounded">
+                  <ul className="d-flex text-warning m-0 fs-24 list-unstyled">
+                    {Array.from({ length: 5 }).map((_, index) => {
+                      const full = index + 1 <= Math.floor(avgRating);
+                      const half = !full && index < avgRating;
+                      return (
+                        <li key={index}>
+                          <IconifyIcon icon={full ? 'bxs:star' : half ? 'bxs:star-half' : 'bx:star'} />
+                        </li>
+                      );
+                    })}
+                  </ul>
+                  <p className="mb-0 text-dark fw-medium fs-16">{avgRating.toFixed(1)} Out of 5</p>
+                </div>
+                <p className="text-primary mt-2 fw-medium text-center">Based on {totalReviews.toLocaleString()} Review{totalReviews === 1 ? '' : 's'}</p>
+                <div className="my-3">
+                  {[
+                    { star: 5, count: Number(analytics?.fiveStar ?? 0) },
+                    { star: 4, count: Number(analytics?.fourStar ?? 0) },
+                    { star: 3, count: Number(analytics?.threeStar ?? 0) },
+                    { star: 2, count: Number(analytics?.twoStar ?? 0) },
+                    { star: 1, count: Number(analytics?.oneStar ?? 0) },
+                  ].map((item) => {
+                    const pct = totalReviews > 0 ? Math.min(100, Math.round((item.count / totalReviews) * 100)) : 0;
+                    return (
+                      <div className="d-flex align-items-center gap-3 my-2" key={item.star}>
+                        <h6 className="mb-0 flex-shrink-0">{item.star}&nbsp;star :</h6>
+                        <div className="w-100">
+                          <div className="progress rounded" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
+                            <div className="progress-bar bg-warning" style={{ width: `${pct}%` }} />
+                          </div>
+                        </div>
+                        <span className="text-muted small flex-shrink-0" style={{ minWidth: 48, textAlign: 'right' }}>{item.count}</span>
+                      </div>
+                    );
+                  })}
+                </div>
+                <div className="text-center mt-2">
+                  <span className="badge bg-light text-dark">Total Likes: {totalLikes.toLocaleString()}</span>
+                </div>
+              </CardBody>
             </Card>
           </Col>
 

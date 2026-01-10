@@ -113,7 +113,7 @@ const LocationCard = ({ location, onDelete, onView }: LocationCardProps) => {
         </div>
       </CardBody>
       <span className="position-absolute top-0 end-0 p-3">
-        <span className="badge bg-primary text-light text-uppercase">
+        <span className="badge text-light text-uppercase" style={{ backgroundColor: '#003380' }}>
           {String(location.type || "").toString()}
         </span>
       </span>

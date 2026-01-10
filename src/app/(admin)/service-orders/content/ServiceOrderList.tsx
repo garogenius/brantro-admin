@@ -12,7 +12,9 @@ import useServiceOrders from "@/hooks/useServiceOrders";
 import ServiceOrderCard from "./components/ServiceOrderCard";
 import ServiceOrderCardShimmer from "./components/ServiceOrderCardShimmer";
 import FilterSummary from "@/components/FilterSummary";
-import { formatCurrency } from "@/types/utils";
+import { formatCurrency, formatUrl } from "@/types/utils";
+import Image from "next/image";
+import Link from "next/link";
 import SubmitRequirementsModal from "./components/SubmitRequirementsModal";
 import SubmitDeliveryModal from "./components/SubmitDeliveryModal";
 import CompleteOrderModal from "./components/CompleteOrderModal";
@@ -225,8 +227,9 @@ const ServiceOrderList = ({ mode = "admin" }: ServiceOrderListProps) => {
               <ButtonGroup aria-label="View mode">
                 <Button
                   size="sm"
+                  variant="light"
+                  className={viewMode === "list" ? 'btn-view-mode-list' : ''}
                   onClick={() => setViewMode("list")}
-                  style={viewMode === "list" ? { backgroundColor: '#003380', borderColor: '#003380', color: '#fff' } : {}}
                 >
                   List
                 </Button>
@@ -259,18 +262,30 @@ const ServiceOrderList = ({ mode = "admin" }: ServiceOrderListProps) => {
                       <ServiceOrderCard
                         order={order}
                         onView={(id) => router.push(`/service-orders/${id}`)}
-                        onSubmitRequirements={(id) => {
-                          setSelectedOrderId(id);
-                          setShowRequirementsModal(true);
-                        }}
-                        onSubmitDelivery={(id) => {
-                          setSelectedOrderId(id);
-                          setShowDeliveryModal(true);
-                        }}
-                        onComplete={(id) => {
-                          setSelectedOrderId(id);
-                          setShowCompleteModal(true);
-                        }}
+                        onSubmitRequirements={
+                          mode === "buyer" || mode === "admin"
+                            ? (id) => {
+                                setSelectedOrderId(id);
+                                setShowRequirementsModal(true);
+                              }
+                            : undefined
+                        }
+                        onSubmitDelivery={
+                          mode === "creator" || mode === "admin"
+                            ? (id) => {
+                                setSelectedOrderId(id);
+                                setShowDeliveryModal(true);
+                              }
+                            : undefined
+                        }
+                        onComplete={
+                          mode === "buyer" || mode === "admin"
+                            ? (id) => {
+                                setSelectedOrderId(id);
+                                setShowCompleteModal(true);
+                              }
+                            : undefined
+                        }
                       />
                     </div>
                   ))}
@@ -291,11 +306,74 @@ const ServiceOrderList = ({ mode = "admin" }: ServiceOrderListProps) => {
                         </tr>
                       </thead>
                       <tbody>
-                        {serviceOrders.map((order) => (
+                        {serviceOrders.map((order) => {
+                          const buyer = (order as any).user || order.buyer;
+                          return (
                           <tr key={order.id}>
                             <td>#{order.id}</td>
-                            <td>{order.buyer?.name || "N/A"}</td>
-                            <td>{order.creator?.name || "N/A"}</td>
+                            <td>{buyer?.name || "N/A"}</td>
+                            <td>
+                              {order.creator ? (
+                                <div className="d-flex align-items-center gap-2">
+                                  {order.creator.avatarUrl ? (
+                                    <Image
+                                      src={formatUrl(order.creator.avatarUrl)}
+                                      alt={order.creator.name || "Creator"}
+                                      width={32}
+                                      height={32}
+                                      className="rounded-circle"
+                                      style={{ objectFit: 'cover' }}
+                                    />
+                                  ) : (
+                                    <div className="rounded-circle bg-light-subtle d-flex align-items-center justify-content-center" style={{ width: 32, height: 32 }}>
+                                      <IconifyIcon icon="solar:user-bold-duotone" className="text-muted fs-14" />
+                                    </div>
+                                  )}
+                                  <div>
+                                    <Link 
+                                      href={`/users/${order.creator.id}`}
+                                      className="text-dark fw-medium text-decoration-none d-inline-flex align-items-center gap-1"
+                                    >
+                                      {order.creator.name}
+                                      <IconifyIcon icon="bx:show" className="fs-12" style={{ color: '#003380' }} />
+                                    </Link>
+                                    <div className="d-flex align-items-center gap-2 mt-1">
+                                      <div className="d-flex align-items-center gap-1">
+                                        <div className="d-flex align-items-center" style={{ gap: '1px' }}>
+                                          {Array.from({ length: 5 }).map((_, i) => {
+                                            const rating = Number((order.creator as any)?.averageRating ?? 0);
+                                            const filled = i < Math.round(rating);
+                                            return (
+                                              <IconifyIcon
+                                                key={i}
+                                                icon={filled ? "solar:star-bold" : "solar:star-linear"}
+                                                className={filled ? "text-warning" : "text-muted"}
+                                                style={{ fontSize: '10px' }}
+                                              />
+                                            );
+                                          })}
+                                        </div>
+                                        <span className="text-muted" style={{ fontSize: '10px' }}>
+                                          {Number((order.creator as any)?.averageRating ?? 0).toFixed(1)}
+                                        </span>
+                                      </div>
+                                      <div className="d-flex align-items-center gap-1">
+                                        <IconifyIcon 
+                                          icon="solar:heart-bold" 
+                                          className="text-danger" 
+                                          style={{ fontSize: '10px' }} 
+                                        />
+                                        <span className="text-muted" style={{ fontSize: '10px' }}>
+                                          {(order.creator as any)?.totalLikes ?? 0}
+                                        </span>
+                                      </div>
+                                    </div>
+                                  </div>
+                                </div>
+                              ) : (
+                                "N/A"
+                              )}
+                            </td>
                             <td className="fw-semibold text-dark">{formatCurrency(order.amount)}</td>
                             <td>{getStatusBadge(order.status)}</td>
                             <td>{new Date(order.createdAt).toLocaleDateString()}</td>
@@ -303,39 +381,47 @@ const ServiceOrderList = ({ mode = "admin" }: ServiceOrderListProps) => {
                               <div className="d-flex gap-2">
                                 <button
                                   onClick={() => router.push(`/service-orders/${order.id}`)}
-                                  className="btn btn-sm btn-outline-primary"
+                                  className="btn btn-sm btn-outline-dark"
+                                  title="View Details"
                                 >
                                   <IconifyIcon icon="bx:show" />
                                 </button>
-                                {order.status === "PENDING" && !order.requirements && mode === "buyer" && (
+                                {/* Submit Requirements - Buyer action */}
+                                {order.status === "PENDING" && !order.requirements && (mode === "buyer" || mode === "admin") && (
                                   <button
                                     onClick={() => {
                                       setSelectedOrderId(order.id);
                                       setShowRequirementsModal(true);
                                     }}
-                                    className="btn btn-sm btn-primary"
+                                    className="btn btn-sm"
+                                    style={{ backgroundColor: '#003380', borderColor: '#003380', color: '#fff' }}
+                                    title="Submit Requirements"
                                   >
                                     <IconifyIcon icon="bx:file" />
                                   </button>
                                 )}
-                                {order.status === "PENDING" && order.requirements && mode === "creator" && (
+                                {/* Submit Delivery - Creator action */}
+                                {order.status === "PENDING" && order.requirements && (mode === "creator" || mode === "admin") && (
                                   <button
                                     onClick={() => {
                                       setSelectedOrderId(order.id);
                                       setShowDeliveryModal(true);
                                     }}
                                     className="btn btn-sm btn-info"
+                                    title="Submit Delivery"
                                   >
                                     <IconifyIcon icon="bx:upload" />
                                   </button>
                                 )}
-                                {order.status === "SUBMITTED" && mode === "buyer" && (
+                                {/* Complete Order - Buyer action */}
+                                {order.status === "SUBMITTED" && (mode === "buyer" || mode === "admin") && (
                                   <button
                                     onClick={() => {
                                       setSelectedOrderId(order.id);
                                       setShowCompleteModal(true);
                                     }}
                                     className="btn btn-sm btn-success"
+                                    title="Complete Order"
                                   >
                                     <IconifyIcon icon="bx:check-circle" />
                                   </button>
@@ -343,7 +429,8 @@ const ServiceOrderList = ({ mode = "admin" }: ServiceOrderListProps) => {
                               </div>
                             </td>
                           </tr>
-                        ))}
+                          );
+                        })}
                       </tbody>
                     </Table>
                   </div>

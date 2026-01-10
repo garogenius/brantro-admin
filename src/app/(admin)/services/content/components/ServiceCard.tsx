@@ -81,6 +81,42 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ service, onEdit, onDelete, on
           </Link>
         </div>
 
+        {/* Rating & Likes */}
+        <div className="d-flex align-items-center gap-3 mt-2">
+          {/* Rating Section */}
+          <div className="d-flex align-items-center gap-1">
+            <div className="d-flex align-items-center" style={{ gap: '2px' }}>
+              {Array.from({ length: 5 }).map((_, i) => {
+                const rating = Number((service as any)?.averageRating ?? 0);
+                const filled = i < Math.round(rating);
+                return (
+                  <IconifyIcon
+                    key={i}
+                    icon={filled ? "solar:star-bold" : "solar:star-linear"}
+                    className={filled ? "text-warning" : "text-muted"}
+                    style={{ fontSize: '14px' }}
+                  />
+                );
+              })}
+            </div>
+            <span className="small text-muted fw-medium ms-1" style={{ fontSize: '13px' }}>
+              {Number((service as any)?.averageRating ?? 0).toFixed(1)}
+            </span>
+          </div>
+
+          {/* Likes Section */}
+          <div className="d-flex align-items-center gap-1">
+            <IconifyIcon 
+              icon="solar:heart-bold" 
+              className="text-danger" 
+              style={{ fontSize: '15px' }} 
+            />
+            <span className="small text-muted fw-medium" style={{ fontSize: '13px' }}>
+              {(service as any)?.totalLikes ?? 0}
+            </span>
+          </div>
+        </div>
+
         {/* Price & duration */}
         <h4 className="fw-semibold text-dark mt-2 d-flex align-items-center gap-2">
           {typeof price !== 'undefined' ? formatCurrency(price) : 0}
@@ -126,7 +162,20 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ service, onEdit, onDelete, on
           </Dropdown>
           <Link
             href={`/service-orders?serviceId=${id}`}
-            className="btn btn-outline-dark border border-secondary-subtle d-flex align-items-center justify-content-center gap-1 w-100"
+            className="btn d-flex align-items-center justify-content-center gap-1 w-100"
+            style={{ 
+              backgroundColor: '#003380',
+              borderColor: '#003380',
+              color: '#ffffff',
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.backgroundColor = '#002966';
+              e.currentTarget.style.borderColor = '#002966';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.backgroundColor = '#003380';
+              e.currentTarget.style.borderColor = '#003380';
+            }}
           >
             <IconifyIcon icon="bx:shopping-bag" className="align-middle" /> View Orders
           </Link>
@@ -134,7 +183,7 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ service, onEdit, onDelete, on
 
         {/* Top-right type badge */}
         <span className="position-absolute top-0 end-0 p-3">
-          <span className="badge bg-primary text-light">{getFriendlyTypeName(type || "")}</span>
+          <span className="badge text-light" style={{ backgroundColor: '#003380' }}>{getFriendlyTypeName(type || "")}</span>
         </span>
       </CardBody>
     </Card>

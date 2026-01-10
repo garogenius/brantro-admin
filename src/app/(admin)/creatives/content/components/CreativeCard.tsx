@@ -91,7 +91,7 @@ const CreativeCard = ({
         </div>
 
         <span className="position-absolute top-0 end-0 p-3">
-          {status && <span className="badge bg-primary text-light text-uppercase">{status}</span>}
+          {status && <span className="badge text-light text-uppercase" style={{ backgroundColor: '#003380' }}>{status}</span>}
         </span>
       </CardBody>
     </Card>

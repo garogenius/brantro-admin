@@ -104,24 +104,30 @@ const UserCard: React.FC<UserCardProps> = ({ user, onEdit, onDelete, onView }) =
         <div>
           {user.address && (
             <p className="d-flex align-items-center gap-2 mb-1 small text-muted">
-              <IconifyIcon icon="solar:point-on-map-bold-duotone" className="fs-18 text-primary" />
+              <IconifyIcon icon="solar:point-on-map-bold-duotone" className="fs-18" style={{ color: '#003380' }} />
               {user.address}
             </p>
           )}
           {user.phoneNumber && (
             <p className="d-flex align-items-center gap-2 mb-1 small text-muted">
-              <IconifyIcon icon="solar:outgoing-call-rounded-bold-duotone" className="fs-18 text-primary" />
+              <IconifyIcon icon="solar:outgoing-call-rounded-bold-duotone" className="fs-18" style={{ color: '#003380' }} />
               {user.phoneNumber}
             </p>
           )}
           <p className="d-flex align-items-center gap-2 mb-0 small text-muted">
-            <IconifyIcon icon="solar:calendar-bold-duotone" className="fs-18 text-primary" />
+            <IconifyIcon icon="solar:calendar-bold-duotone" className="fs-18" style={{ color: '#003380' }} />
             Joined {user.createdAt ? new Date(user.createdAt).toLocaleDateString() : '-'}
           </p>
         </div>
       </CardBody>
       <CardFooter className="border-top gap-1 hstack">
-        <Button variant="primary" className="w-100" onClick={onView}>
+        <Button 
+          className="w-100" 
+          onClick={onView}
+          style={{ backgroundColor: '#003380', borderColor: '#003380', color: '#fff' }}
+          onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#002966'; e.currentTarget.style.borderColor = '#002966'; }}
+          onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#003380'; e.currentTarget.style.borderColor = '#003380'; }}
+        >
           View Profile
         </Button>
         <Button variant={isBlocked ? 'success' : 'light'} className="w-100" onClick={onEdit}>
