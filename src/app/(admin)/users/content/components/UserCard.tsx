@@ -22,6 +22,7 @@ const UserCard: React.FC<UserCardProps> = ({ user, onEdit, onDelete, onView }) =
   const additional: any = (user as any)?.additionalInfo || (user as any)?.designerInfo || null
   const pricingModel: string | null = additional?.pricingModel ?? null
   const priceNumber: number | null = additional?.price != null && !isNaN(Number(additional?.price)) ? Number(additional?.price) : null
+  const displayName = user.role === 'MEDIA_HOUSE' ? (additional?.businessName || user.name) : user.name
 
   return (
     <Card className="h-100 shadow-sm border-0">
@@ -51,8 +52,10 @@ const UserCard: React.FC<UserCardProps> = ({ user, onEdit, onDelete, onView }) =
         <div className="d-flex flex-wrap justify-content-between my-3">
           <div>
             <h5 className="mb-1">
-              {user.name}
-              <span className="text-muted fs-13 ms-1">({user.role})</span>
+              {displayName}
+              {user.role !== 'MEDIA_HOUSE' && (
+                <span className="text-muted fs-13 ms-1">({user.role})</span>
+              )}
             </h5>
             <div className="text-break small">
               {user.emailAddress}

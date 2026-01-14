@@ -23,20 +23,22 @@ export const KycAPI = {
   },
 
   adminStats: async (): Promise<ApiResponse> => {
-    const res = await api.get("/admin/kyc/stats");
+    const res = await api.get("/kyc/stats");
     return res.data;
   },
 
   adminList: async (params: { page?: number; size?: number; q?: string; filter?: any }): Promise<ApiResponse> => {
-    const res = await api.get("/admin/kyc/list", { params });
+    const res = await api.get("/kyc/list", { params });
     return res.data;
   },
 
   adminOverride: async (id: number, payload: any): Promise<ApiResponse> => {
-    const res = await api.put(`/admin/kyc/${id}/override`, payload);
+    const res = await api.put(`/kyc/${id}/override`, payload);
     return res.data;
   },
 };
+
+
 
 
 

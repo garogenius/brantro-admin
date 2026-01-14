@@ -124,6 +124,19 @@ const RoleBasedUsersList = ({ roleKey }: RoleBasedUsersListProps) => {
                         Grid
                       </Button>
                     </ButtonGroup>
+
+                    {roleKey === 'influencer' && (
+                      <Button
+                        size="sm"
+                        onClick={() => router.push('/users/influencer/upload')}
+                        style={{ backgroundColor: '#003380', borderColor: '#003380', color: '#fff' }}
+                        onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#002966'; e.currentTarget.style.borderColor = '#002966'; }}
+                        onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#003380'; e.currentTarget.style.borderColor = '#003380'; }}
+                      >
+                        <IconifyIcon icon="bx:plus" className="me-1" />
+                        Add Influencer
+                      </Button>
+                    )}
                   </div>
                 </CardHeader>
               </Card>
@@ -217,6 +230,19 @@ const RoleBasedUsersList = ({ roleKey }: RoleBasedUsersListProps) => {
                       Grid
                     </Button>
                   </ButtonGroup>
+
+                  {roleKey === 'influencer' && (
+                    <Button
+                      size="sm"
+                      onClick={() => router.push('/users/influencer/upload')}
+                      style={{ backgroundColor: '#003380', borderColor: '#003380', color: '#fff' }}
+                      onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#002966'; e.currentTarget.style.borderColor = '#002966'; }}
+                      onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#003380'; e.currentTarget.style.borderColor = '#003380'; }}
+                    >
+                      <IconifyIcon icon="bx:plus" className="me-1" />
+                      Add Influencer
+                    </Button>
+                  )}
                 </div>
               </div>
 

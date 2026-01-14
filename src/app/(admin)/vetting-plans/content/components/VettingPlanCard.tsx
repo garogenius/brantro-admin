@@ -9,10 +9,11 @@ interface VettingPlanCardProps {
   plan: VettingPlanModel;
   onView?: (id: number) => void;
   onEdit?: (plan: VettingPlanModel) => void;
+  onViewRequests?: (id: number) => void;
   onDelete?: (id: number) => void;
 }
 
-const VettingPlanCard = ({ plan, onView, onEdit, onDelete }: VettingPlanCardProps) => {
+const VettingPlanCard = ({ plan, onView, onEdit, onViewRequests, onDelete }: VettingPlanCardProps) => {
   return (
     <Card className="position-relative h-100 w-100 d-flex flex-column">
       <CardBody className="bg-light-subtle d-flex flex-column flex-grow-1">
@@ -46,6 +47,12 @@ const VettingPlanCard = ({ plan, onView, onEdit, onDelete }: VettingPlanCardProp
               <IconifyIcon icon="bx:dots-horizontal-rounded" />
             </DropdownToggle>
             <DropdownMenu>
+              {onView && (
+                <button className="dropdown-item" onClick={() => onView(plan.id)}>
+                  <IconifyIcon icon="bx:show" className="me-2" />
+                  View
+                </button>
+              )}
               {onDelete && (
                 <button
                   className="dropdown-item text-danger"
@@ -58,38 +65,38 @@ const VettingPlanCard = ({ plan, onView, onEdit, onDelete }: VettingPlanCardProp
             </DropdownMenu>
           </Dropdown>
 
-          {onView && (
-            <Button
-              variant="outline-dark"
-              className="border border-secondary-subtle flex-grow-1"
-              onClick={() => onView(plan.id)}
-            >
-              <IconifyIcon icon="bx:show" className="me-1 align-middle" />
-              View
-            </Button>
-          )}
-
           {onEdit && (
             <Button
-              variant="primary"
-              className="d-flex align-items-center justify-content-center gap-1 flex-grow-1"
-              style={{
-                backgroundColor: '#003380',
-                borderColor: '#003380',
-                color: '#ffffff',
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.backgroundColor = '#002966';
-                e.currentTarget.style.borderColor = '#002966';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.backgroundColor = '#003380';
-                e.currentTarget.style.borderColor = '#003380';
-              }}
+              variant="outline-dark"
+              className="border border-secondary-subtle d-flex align-items-center justify-content-center gap-1 flex-grow-1"
               onClick={() => onEdit(plan)}
             >
               <IconifyIcon icon="bx:edit" className="align-middle" />
               Edit
+            </Button>
+          )}
+
+          {onViewRequests && (
+            <Button
+              variant="primary"
+              className="d-flex align-items-center justify-content-center gap-1 flex-grow-1"
+              style={{
+                backgroundColor: "#003380",
+                borderColor: "#003380",
+                color: "#ffffff",
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.backgroundColor = "#002966";
+                e.currentTarget.style.borderColor = "#002966";
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.backgroundColor = "#003380";
+                e.currentTarget.style.borderColor = "#003380";
+              }}
+              onClick={() => onViewRequests(plan.id)}
+            >
+              <IconifyIcon icon="bx:edit" className="align-middle me-1" />
+              View Requests
             </Button>
           )}
         </div>

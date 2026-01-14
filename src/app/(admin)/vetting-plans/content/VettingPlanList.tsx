@@ -223,6 +223,7 @@ const VettingPlanList = () => {
                         plan={plan}
                         onView={() => router.push(`/vetting-plans/${plan.id}`)}
                         onEdit={handleEdit}
+                        onViewRequests={() => router.push(`/vetting-requests?vettingId=${plan.id}`)}
                         onDelete={handleDelete}
                       />
                     </div>

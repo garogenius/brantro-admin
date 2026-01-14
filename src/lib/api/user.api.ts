@@ -3,6 +3,11 @@ import { ApiResponse } from "@/types/api-response";
 import { UsersListResponsePayload, UserStatusUpdatePayload } from "@/types/user.model";
 
 export const UserAPI = {
+  signup: async (payload: Record<string, any>): Promise<ApiResponse> => {
+    const res = await api.post(`/user/signup`, payload);
+    return res.data;
+  },
+
   list: async (params: { page?: number; limit?: number; filter?: any }): Promise<ApiResponse<UsersListResponsePayload>> => {
     // Flatten filter object into query parameters
     const { filter, ...restParams } = params;
@@ -67,7 +72,7 @@ export const UserAPI = {
   },
 
   detail: async (id: number): Promise<ApiResponse> => {
-    const res = await api.get(`/user/detail`, { params: { id } });
+    const res = await api.get(`/user/details`, { params: { id } });
     return res.data;
   },
 };

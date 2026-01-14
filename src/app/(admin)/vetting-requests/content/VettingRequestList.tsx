@@ -13,10 +13,12 @@ import VettingRequestCardShimmer from "./components/VettingRequestCardShimmer";
 import VettingRequestTableShimmer from "./components/VettingRequestTableShimmer";
 import VettingRequestFormModal from "./components/VettingRequestFormModal";
 import VettingRequestStatusModal from "./components/VettingRequestStatusModal";
+import ViewVettingDocumentsModal from "./components/ViewVettingDocumentsModal";
 import useVettingRequests from "@/hooks/useVettingRequests";
 import { useAuthStore } from "@/store/auth.store";
 import { VettingRequestModel } from "@/types/vetting-request.model";
 import { formatCurrency } from "@/types/utils";
+import { useSearchParams } from "next/navigation";
 
 const STATUS_FILTERS = [
   { label: "All", value: "" },
@@ -42,6 +44,8 @@ const statusBadgeMap: Record<string, { bg: string; text: string }> = {
 };
 
 const VettingRequestList = () => {
+  const searchParams = useSearchParams();
+  const vettingIdParam = searchParams.get("vettingId");
   const user = useAuthStore((state) => state.user);
   const isAdmin = user?.role === "ADMIN" || user?.role === "SUPER_ADMIN";
   const isAdvertiser = user?.role === "ADVERTISER";
@@ -70,6 +74,16 @@ const VettingRequestList = () => {
   const [formRequest, setFormRequest] = useState<VettingRequestModel | null>(null);
   const [showStatusModal, setShowStatusModal] = useState(false);
   const [statusTarget, setStatusTarget] = useState<VettingRequestModel | null>(null);
+  const [showDocsModal, setShowDocsModal] = useState(false);
+  const [docsTarget, setDocsTarget] = useState<VettingRequestModel | null>(null);
+
+  useEffect(() => {
+    if (!vettingIdParam) return;
+    const n = Number(vettingIdParam);
+    if (Number.isNaN(n)) return;
+    setFilter((prev) => ({ ...(prev || {}), vettingId: n } as any));
+    setCurrentPage(0);
+  }, [vettingIdParam, setFilter, setCurrentPage]);
 
   const fetchRequests = useMemo(() => {
     return () => {
@@ -120,6 +134,11 @@ const VettingRequestList = () => {
   const openStatusModal = (request: VettingRequestModel) => {
     setStatusTarget(request);
     setShowStatusModal(true);
+  };
+
+  const openDocsModal = (request: VettingRequestModel) => {
+    setDocsTarget(request);
+    setShowDocsModal(true);
   };
 
   const handleFormSubmit = async (values: any) => {
@@ -197,6 +216,15 @@ const VettingRequestList = () => {
         initialFeedback={statusTarget?.feedback}
       />
 
+      <ViewVettingDocumentsModal
+        show={showDocsModal}
+        onHide={() => {
+          setShowDocsModal(false);
+          setDocsTarget(null);
+        }}
+        request={docsTarget}
+      />
+
       <Col lg={12}>
         <Card className="border-0 shadow-sm mb-0">
           <CardHeader className="d-flex flex-wrap justify-content-between align-items-center gap-2">
@@ -270,15 +298,9 @@ const VettingRequestList = () => {
                     <div key={request.id} className="col-md-6 col-xl-4 d-flex">
                       <VettingRequestCard
                         request={request}
+                        onViewDocuments={openDocsModal}
                         onEdit={isAdvertiser && canAdvertiserEdit(request.status) ? openUpdateModal : undefined}
-                        adminActions={
-                          isAdmin
-                            ? [{ label: "Manage Status", type: "manage" }]
-                            : undefined
-                        }
-                        onAdminAction={(type) => {
-                          if (type === "manage") openStatusModal(request);
-                        }}
+                        onUpdateStatus={isAdmin ? openStatusModal : undefined}
                       />
                     </div>
                   ))}
@@ -313,6 +335,13 @@ const VettingRequestList = () => {
                             </td>
                             <td>
                               <div className="d-flex gap-2 flex-wrap">
+                                <Button
+                                  variant="outline-dark"
+                                  size="sm"
+                                  onClick={() => openDocsModal(request)}
+                                >
+                                  View Docs
+                                </Button>
                                 {isAdmin && (
                                   <Button
                                     variant="soft-primary"

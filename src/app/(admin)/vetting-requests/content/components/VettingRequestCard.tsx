@@ -1,9 +1,10 @@
 "use client";
 
-import { Card, CardBody, Button, Badge, Dropdown, DropdownMenu, DropdownToggle } from "react-bootstrap";
+import { Card, CardBody, Button, Badge } from "react-bootstrap";
 import IconifyIcon from "@/components/wrappers/IconifyIcon";
 import { VettingRequestModel } from "@/types/vetting-request.model";
-import { formatCurrency } from "@/types/utils";
+import { formatCurrency, formatUrl } from "@/types/utils";
+import Image from "next/image";
 
 interface AdminAction {
   label: string;
@@ -12,10 +13,9 @@ interface AdminAction {
 
 interface VettingRequestCardProps {
   request: VettingRequestModel;
-  onView?: (id: number) => void;
+  onViewDocuments?: (request: VettingRequestModel) => void;
   onEdit?: (request: VettingRequestModel) => void;
-  adminActions?: AdminAction[];
-  onAdminAction?: (type: string, request: VettingRequestModel) => void;
+  onUpdateStatus?: (request: VettingRequestModel) => void;
 }
 
 const statusVariants: Record<string, { bg: string; text: string }> = {
@@ -29,54 +29,108 @@ const statusVariants: Record<string, { bg: string; text: string }> = {
   CANCELLED: { bg: "#6c757d", text: "#fff" },
 };
 
-const VettingRequestCard = ({ request, onView, onEdit, adminActions, onAdminAction }: VettingRequestCardProps) => {
+const VettingRequestCard = ({ request, onViewDocuments, onEdit, onUpdateStatus }: VettingRequestCardProps) => {
   const currentStatus = request.status || "PENDING_PAYMENT";
 
   const badgeStyle = statusVariants[currentStatus] || { bg: "#6c757d", text: "#fff" };
 
-  const handleAdminAction = (type: string) => {
-    if (onAdminAction) {
-      onAdminAction(type, request);
-    }
-  };
+  const planTitle = request.vetting?.title || `Plan #${request.vettingId}`;
+  const durationHours = Number((request.vetting as any)?.durationHours ?? 0);
+  const durationDays = Number((request.vetting as any)?.durationDays ?? 0) || (durationHours ? Math.round(durationHours / 24) : 0);
 
   return (
-    <Card className="position-relative h-100">
-      <CardBody className="d-flex flex-column h-100">
-        <div className="d-flex justify-content-between align-items-start mb-3">
-          <div>
-            <h5 className="mb-1">{request.vetting?.title || `Plan #${request.vettingId}`}</h5>
-            <p className="text-muted small mb-1">
-              Request #{request.id} • {request.advertiser?.name || "Advertiser"}
-            </p>
+    <Card className="position-relative h-100 w-100 d-flex flex-column">
+      <CardBody className="bg-light-subtle d-flex flex-column flex-grow-1">
+        {/* Header: Advertiser + Status */}
+        <div className="d-flex justify-content-between align-items-start gap-2 mb-3">
+          <div className="d-flex align-items-center gap-2">
+            {request.advertiser?.avatarUrl ? (
+              <Image
+                src={formatUrl(request.advertiser.avatarUrl)}
+                alt={request.advertiser.name || "Advertiser"}
+                width={44}
+                height={44}
+                className="rounded-circle"
+                style={{ objectFit: "cover" }}
+              />
+            ) : (
+              <div
+                className="rounded-circle bg-light d-flex align-items-center justify-content-center flex-shrink-0"
+                style={{ width: 44, height: 44 }}
+              >
+                <IconifyIcon icon="solar:user-bold-duotone" className="fs-22 text-muted" />
+              </div>
+            )}
+            <div>
+              <div className="fw-semibold text-dark">{request.advertiser?.name || "Advertiser"}</div>
+              <div className="text-muted small">
+                {request.advertiser?.emailAddress || "-"}
+              </div>
+            </div>
           </div>
           <Badge style={{ backgroundColor: badgeStyle.bg, color: badgeStyle.text }}>
             {currentStatus.replace(/_/g, " ")}
           </Badge>
         </div>
 
-        <p className="text-muted small mb-1">Amount</p>
-        <p className="fw-bold mb-3">{formatCurrency(Number(request.amount || request.vetting?.price || 0))}</p>
+        {/* Plan */}
+        <div className="d-flex align-items-center justify-content-between gap-2 mb-2">
+          <div>
+            <div className="text-muted small mb-1">Vetting Plan</div>
+            <div className="fw-bold text-dark">{planTitle}</div>
+            <div className="text-muted small mt-1">
+              Requested Date:{" "}
+              {request.createdAt ? new Date(request.createdAt).toLocaleDateString() : "-"}
+            </div>
+          </div>
+          {durationDays > 0 && (
+            <Badge bg="primary" className="text-uppercase">
+              {durationDays}d
+            </Badge>
+          )}
+        </div>
 
-        <p className="text-muted small mb-1">Documents</p>
-        <p className="fw-medium mb-3">{request.documents?.length || 0} document{request.documents?.length === 1 ? "" : "s"}</p>
+        {/* Request meta */}
+        <div className="d-flex align-items-center justify-content-between gap-2 mb-3">
+          <div>
+            <div className="text-muted small mb-1">Amount</div>
+            <div className="fw-bold" style={{ color: "#ff6c2f" }}>
+              {formatCurrency(Number((request as any)?.amount || (request.vetting as any)?.price || 0))}
+            </div>
+          </div>
+          <div className="text-end">
+            <div className="text-muted small mb-1">Duration</div>
+            <div className="fw-semibold text-dark">
+              {durationHours ? `${durationHours} hrs` : "-"}
+            </div>
+          </div>
+        </div>
 
-        <div className="mt-auto d-flex gap-2 flex-wrap">
-          {onView && (
+        <div className="mt-auto d-flex gap-2">
+          {onViewDocuments && (
             <Button
               variant="outline-dark"
-              size="sm"
-              className="flex-grow-1"
-              onClick={() => onView?.(request.id)}
+              className="border border-secondary-subtle flex-grow-1 d-flex align-items-center justify-content-center gap-1"
+              onClick={() => onViewDocuments(request)}
             >
-              <IconifyIcon icon="bx:show" className="me-1" /> View
+              <IconifyIcon icon="bx:file" className="align-middle" /> Documents
             </Button>
           )}
+
           {onEdit && (
             <Button
+              variant="outline-dark"
+              className="border border-secondary-subtle flex-grow-1 d-flex align-items-center justify-content-center gap-1"
+              onClick={() => onEdit(request)}
+            >
+              <IconifyIcon icon="bx:edit" className="align-middle" /> Update
+            </Button>
+          )}
+
+          {onUpdateStatus && (
+            <Button
               variant="primary"
-              size="sm"
-              className="flex-grow-1"
+              className="d-flex align-items-center justify-content-center gap-1 flex-grow-1"
               style={{
                 backgroundColor: "#003380",
                 borderColor: "#003380",
@@ -90,29 +144,10 @@ const VettingRequestCard = ({ request, onView, onEdit, adminActions, onAdminActi
                 e.currentTarget.style.backgroundColor = "#003380";
                 e.currentTarget.style.borderColor = "#003380";
               }}
-              onClick={() => onEdit(request)}
+              onClick={() => onUpdateStatus(request)}
             >
-              <IconifyIcon icon="bx:pen" className="me-1" /> Update
+              <IconifyIcon icon="bx:refresh" className="align-middle" /> Update Status
             </Button>
-          )}
-
-          {adminActions && adminActions.length > 0 && (
-            <Dropdown>
-              <DropdownToggle as="a" className="btn btn-soft-primary border border-primary-subtle">
-                <IconifyIcon icon="bx:dots-horizontal-rounded" />
-              </DropdownToggle>
-              <DropdownMenu>
-                {adminActions.map((action) => (
-                  <button
-                    key={action.type}
-                    className="dropdown-item"
-                    onClick={() => handleAdminAction(action.type)}
-                  >
-                    {action.label}
-                  </button>
-                ))}
-              </DropdownMenu>
-            </Dropdown>
           )}
         </div>
       </CardBody>
