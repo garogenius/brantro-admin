@@ -14,8 +14,7 @@ export const UserAPI = {
     const queryParams: Record<string, any> = {
       ...restParams,
     };
-    
-    // Add filter properties as direct query params (exclude empty values)
+
     if (filter) {
       Object.keys(filter).forEach((key) => {
         const value = filter[key];
