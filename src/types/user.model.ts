@@ -20,8 +20,16 @@ export interface UserModel {
   address?: string;
   isVerified: boolean;
   status: string;
+  averageRating?: number;
+  totalLikes?: number;
   lastLoginAt?: string | null;
+  bio?: string | null;
+  alias?: string | null;
+  walletId?: number | null;
   referredId?: number | null;
+  referredById?: number | null;
+  notificationToken?: string | null;
+  notificationDeviceType?: string | null;
   createdAt?: string;
   updatedAt?: string;
 }

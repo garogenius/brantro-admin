@@ -12,29 +12,32 @@ import { NGStateAPI } from "@/lib/api/ngstate.api";
 interface CreateAdSlotModalProps {
   show: boolean;
   onHide: () => void;
+  onSuccess?: () => void;
 }
 
 const CreateAdSlotModal: React.FC<CreateAdSlotModalProps> = ({
   show,
   onHide,
+  onSuccess,
 }) => {
   const { control, addAdSlot, loading, success, reset, watch, setValue } = useAdSlots();
   const [selectedStates, setSelectedStates] = useState<string[]>([]);
   const [selectedCities, setSelectedCities] = useState<string[]>([]);
   const [cityOptions, setCityOptions] = useState<{ value: string; label: string }[]>([]);
-  
+
   const coverageArea = watch("coverageArea");
   const selectedStateValues = watch("selectedStates");
 
   useEffect(() => {
     if (success && show) {
+      onSuccess?.();
       reset();
       setSelectedStates([]);
       setSelectedCities([]);
       setCityOptions([]);
       onHide();
     }
-  }, [success, show, onHide, reset]);
+  }, [success, show, onHide, reset, onSuccess]);
 
   useEffect(() => {
     if (coverageArea === "State") {
@@ -89,15 +92,29 @@ const CreateAdSlotModal: React.FC<CreateAdSlotModalProps> = ({
 
         <Modal.Body>
           <Row className="g-3">
+            <Col md={12}>
+              <TextFormInput
+                control={control as any}
+                name="title"
+                label="Ad Slot Title"
+                placeholder="e.g. Premium Instagram Story Placement"
+                required={true}
+              />
+            </Col>
+
             <Col md={6}>
               <SelectFormInput
-                control={control}
+                control={control as any}
                 name="partnerType"
                 label="Partner Type"
                 options={[
-                  { value: "INFLUENCER", label: "INFLUENCER" },
-                  { value: "UGC_CREATOR", label: "UGC_CREATOR" },
-                  { value: "CREATOR", label: "CREATOR" },
+                  { value: "INFLUENCER", label: "Influencer" },
+                  { value: "ARTIST", label: "Artist" },
+                  { value: "RADIO_STATION", label: "Radio Station" },
+                  { value: "TV_STATION", label: "TV Station" },
+                  { value: "MEDIA_HOUSE", label: "Media House" },
+                  { value: "SCREEN", label: "Screen" },
+                  { value: "BILLBOARD", label: "Billboard" },
                 ]}
                 placeholder="Select partner type"
                 required={true}
@@ -106,9 +123,9 @@ const CreateAdSlotModal: React.FC<CreateAdSlotModalProps> = ({
 
             <Col md={6}>
               <SelectFormInput
-                control={control}
-                name="platform"
-                label="Platform"
+                control={control as any}
+                name="platforms"
+                label="Platforms"
                 isMulti={true}
                 options={[
                   { value: "Instagram", label: "Instagram" },
@@ -125,9 +142,9 @@ const CreateAdSlotModal: React.FC<CreateAdSlotModalProps> = ({
 
             <Col md={6}>
               <SelectFormInput
-                control={control}
-                name="contentType"
-                label="Content Type"
+                control={control as any}
+                name="contentTypes"
+                label="Content Types"
                 isMulti={true}
                 options={[
                   { value: "Post", label: "Post" },
@@ -146,8 +163,26 @@ const CreateAdSlotModal: React.FC<CreateAdSlotModalProps> = ({
             </Col>
 
             <Col md={6}>
+              <SelectFormInput
+                control={control as any}
+                name="features"
+                label="Features"
+                isMulti={true}
+                options={[
+                  { value: "Link in Bio", label: "Link in Bio" },
+                  { value: "Swipe Up", label: "Swipe Up" },
+                  { value: "Shoutout", label: "Shoutout" },
+                  { value: "Tagged Post", label: "Tagged Post" },
+                  { value: "Product Integration", label: "Product Integration" },
+                ]}
+                placeholder="Select feature(s)"
+                required={true}
+              />
+            </Col>
+
+            <Col md={6}>
               <TextFormInput
-                control={control}
+                control={control as any}
                 name="price"
                 type="number"
                 label="Price (NGN)"
@@ -158,7 +193,7 @@ const CreateAdSlotModal: React.FC<CreateAdSlotModalProps> = ({
 
             <Col md={6}>
               <SelectFormInput
-                control={control}
+                control={control as any}
                 name="duration"
                 label="Duration"
                 options={[
@@ -176,7 +211,7 @@ const CreateAdSlotModal: React.FC<CreateAdSlotModalProps> = ({
 
             <Col md={6}>
               <TextFormInput
-                control={control}
+                control={control as any}
                 name="maxRevisions"
                 type="number"
                 label="Max Revisions"
@@ -187,7 +222,7 @@ const CreateAdSlotModal: React.FC<CreateAdSlotModalProps> = ({
 
             <Col md={6}>
               <SelectFormInput
-                control={control}
+                control={control as any}
                 name="coverageArea"
                 label="Coverage Area"
                 options={[
@@ -204,7 +239,7 @@ const CreateAdSlotModal: React.FC<CreateAdSlotModalProps> = ({
             {coverageArea === "State" && (
               <Col md={6}>
                 <SelectFormInput
-                  control={control}
+                  control={control as any}
                   name="selectedStates"
                   label="Select States"
                   isMulti={true}
@@ -219,7 +254,7 @@ const CreateAdSlotModal: React.FC<CreateAdSlotModalProps> = ({
               <>
                 <Col md={6}>
                   <SelectFormInput
-                    control={control}
+                    control={control as any}
                     name="selectedStates"
                     label="Select States (to load cities)"
                     isMulti={true}
@@ -231,7 +266,7 @@ const CreateAdSlotModal: React.FC<CreateAdSlotModalProps> = ({
                 {cityOptions.length > 0 && (
                   <Col md={6}>
                     <SelectFormInput
-                      control={control}
+                      control={control as any}
                       name="selectedCities"
                       label="Select Cities"
                       isMulti={true}
@@ -246,7 +281,7 @@ const CreateAdSlotModal: React.FC<CreateAdSlotModalProps> = ({
 
             <Col md={6}>
               <SelectFormInput
-                control={control}
+                control={control as any}
                 name="audienceSize"
                 label="Audience Size"
                 options={[
@@ -264,7 +299,7 @@ const CreateAdSlotModal: React.FC<CreateAdSlotModalProps> = ({
 
             <Col md={6}>
               <SelectFormInput
-                control={control}
+                control={control as any}
                 name="timeWindow"
                 label="Time Window"
                 options={[
@@ -285,7 +320,7 @@ const CreateAdSlotModal: React.FC<CreateAdSlotModalProps> = ({
           <Button variant="light" onClick={handleHide} disabled={loading}>
             Cancel
           </Button>
-          <Button variant="primary" type="submit" disabled={loading}>
+          <Button variant="primary" type="submit" disabled={loading} style={{ backgroundColor: '#003380', borderColor: '#003380', color: '#fff' }}>
             {loading && <Spinner />}
             Create Slot
           </Button>
@@ -296,3 +331,4 @@ const CreateAdSlotModal: React.FC<CreateAdSlotModalProps> = ({
 };
 
 export default CreateAdSlotModal;
+

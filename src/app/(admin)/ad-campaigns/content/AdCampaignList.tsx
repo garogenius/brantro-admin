@@ -1,0 +1,261 @@
+"use client";
+
+import IconifyIcon from "@/components/wrappers/IconifyIcon";
+import { Card, CardHeader, CardTitle, Col, Row, Button, ButtonGroup, Table, Badge } from "react-bootstrap";
+import EmptyState from "@/components/EmptyState";
+import Pagination from "@/components/Pagination";
+import FilterButton from "@/components/FilterButton";
+import SearchInput from "@/components/SearchInput";
+import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import useAdCampaigns from "@/hooks/useAdCampaigns";
+import AdCampaignCard from "./components/AdCampaignCard";
+import AdCampaignCardShimmer from "./components/AdCampaignCardShimmer";
+import FilterSummary from "@/components/FilterSummary";
+import { formatCurrency } from "@/types/utils";
+
+interface AdCampaignListProps {
+    mode?: "admin" | "advertiser";
+}
+
+const AdCampaignList = ({ mode = "admin" }: AdCampaignListProps) => {
+    const {
+        adCampaigns,
+        fetching,
+        loading,
+        getAllCampaigns,
+        getMyCampaigns,
+        currentPage,
+        totalPages,
+        setCurrentPage,
+        search,
+        setSearch,
+        filter,
+        setFilter,
+        pauseCampaign,
+        resumeCampaign,
+        cancelCampaign,
+        adminCancelCampaign,
+    } = useAdCampaigns();
+
+    const router = useRouter();
+    const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
+
+    useEffect(() => {
+        if (mode === "admin") {
+            getAllCampaigns();
+        } else {
+            getMyCampaigns();
+        }
+    }, [mode, getAllCampaigns, getMyCampaigns]);
+
+    const handlePageChange = (page: number) => {
+        setCurrentPage(page - 1);
+    };
+
+    const refreshList = () => {
+        if (mode === "admin") {
+            getAllCampaigns();
+        } else {
+            getMyCampaigns();
+        }
+    };
+
+    const getStatusBadge = (status: string) => {
+        switch (status) {
+            case "PENDING":
+                return <Badge style={{ backgroundColor: '#003380', color: '#fff' }}>Pending</Badge>;
+            case "ACTIVE":
+                return <Badge bg="success">Active</Badge>;
+            case "PAUSED":
+                return <Badge bg="warning">Paused</Badge>;
+            case "CANCELLED":
+                return <Badge bg="danger">Cancelled</Badge>;
+            default:
+                return <Badge bg="secondary">{status}</Badge>;
+        }
+    };
+
+    return (
+        <Row>
+            <Col lg={12}>
+                <Card className="border-0 shadow-sm mb-0">
+                    <CardHeader className="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                        <CardTitle as="h4" className="mb-0">
+                            {mode === "admin" ? "All Ad Campaigns" : "My Ad Campaigns"}
+                        </CardTitle>
+
+                        <div className="d-flex flex-wrap gap-2">
+                            <SearchInput
+                                placeholder="Search campaigns..."
+                                value={search}
+                                onChange={(val) => {
+                                    setSearch(val);
+                                    setCurrentPage(0);
+                                }}
+                                onSearch={() => {
+                                    if (mode === "admin") getAllCampaigns();
+                                    else getMyCampaigns();
+                                }}
+                            />
+
+                            <FilterButton
+                                title="Status"
+                                options={[
+                                    { label: "All", value: "" },
+                                    { label: "Pending", value: "PENDING" },
+                                    { label: "Active", value: "ACTIVE" },
+                                    { label: "Paused", value: "PAUSED" },
+                                    { label: "Cancelled", value: "CANCELLED" },
+                                ]}
+                                onSelect={(v) => {
+                                    setFilter({ status: v.toString() });
+                                    setCurrentPage(0);
+                                }}
+                            />
+
+                            <ButtonGroup aria-label="View mode">
+                                <Button
+                                    size="sm"
+                                    variant="light"
+                                    className={viewMode === "list" ? 'btn-view-mode-list' : ''}
+                                    onClick={() => setViewMode("list")}
+                                >
+                                    List
+                                </Button>
+                                <Button
+                                    size="sm"
+                                    onClick={() => setViewMode("grid")}
+                                    style={viewMode === "grid" ? { backgroundColor: '#003380', borderColor: '#003380', color: '#fff' } : {}}
+                                >
+                                    Grid
+                                </Button>
+                            </ButtonGroup>
+                        </div>
+                    </CardHeader>
+                </Card>
+                <FilterSummary filter={filter} />
+
+                <div className="mt-3">
+                    {fetching && <AdCampaignCardShimmer />}
+
+                    {!fetching && adCampaigns.length === 0 && (
+                        <EmptyState title="Ad Campaigns" message="No campaigns found" />
+                    )}
+
+                    {!fetching && adCampaigns.length > 0 && (
+                        <>
+                            {viewMode === "grid" ? (
+                                <div className="row g-3">
+                                    {adCampaigns.map((campaign) => (
+                                        <div key={campaign.id} className="col-md-6 col-xl-4 d-flex">
+                                            <AdCampaignCard
+                                                campaign={campaign}
+                                                mode={mode}
+                                                onView={(id) => router.push(`/ad-campaigns/${id}`)}
+                                                onPause={(id) => pauseCampaign(id, undefined, refreshList)}
+                                                onResume={(id) => resumeCampaign(id, refreshList)}
+                                                onCancel={(id) => cancelCampaign(id, undefined, refreshList)}
+                                                onAdminCancel={(id) => {
+                                                    // TODO: Show modal to get reason and refund option
+                                                    const reason = prompt("Enter cancellation reason:");
+                                                    if (reason) {
+                                                        const refund = confirm("Issue refund?");
+                                                        adminCancelCampaign(id, reason, refund, refreshList);
+                                                    }
+                                                }}
+                                            />
+                                        </div>
+                                    ))}
+                                </div>
+                            ) : (
+                                <Card className="shadow-sm">
+                                    <div className="table-responsive">
+                                        <Table className="align-middle mb-0 table-hover table-centered">
+                                            <thead className="bg-light-subtle">
+                                                <tr>
+                                                    <th>Campaign ID</th>
+                                                    <th>Reference</th>
+                                                    <th>Advertiser</th>
+                                                    <th>Amount</th>
+                                                    <th>Status</th>
+                                                    <th>Created At</th>
+                                                    <th>Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                {adCampaigns.map((campaign) => (
+                                                    <tr key={campaign.id}>
+                                                        <td>#{campaign.id}</td>
+                                                        <td>{campaign.reference}</td>
+                                                        <td>{campaign.user?.name || "N/A"}</td>
+                                                        <td className="fw-semibold text-dark">{formatCurrency(campaign.amount)}</td>
+                                                        <td>{getStatusBadge(campaign.status)}</td>
+                                                        <td>{new Date(campaign.createdAt).toLocaleDateString()}</td>
+                                                        <td>
+                                                            <div className="d-flex gap-2">
+                                                                <button
+                                                                    onClick={() => router.push(`/ad-campaigns/${campaign.id}`)}
+                                                                    className="btn btn-sm btn-outline-dark"
+                                                                    title="View Details"
+                                                                >
+                                                                    <IconifyIcon icon="bx:show" />
+                                                                </button>
+                                                                {campaign.status === "ACTIVE" && (
+                                                                    <button
+                                                                        onClick={() => pauseCampaign(campaign.id, undefined, refreshList)}
+                                                                        className="btn btn-sm btn-warning"
+                                                                        title="Pause Campaign"
+                                                                        disabled={loading}
+                                                                    >
+                                                                        <IconifyIcon icon="bx:pause" />
+                                                                    </button>
+                                                                )}
+                                                                {campaign.status === "PAUSED" && (
+                                                                    <button
+                                                                        onClick={() => resumeCampaign(campaign.id, refreshList)}
+                                                                        className="btn btn-sm btn-success"
+                                                                        title="Resume Campaign"
+                                                                        disabled={loading}
+                                                                    >
+                                                                        <IconifyIcon icon="bx:play" />
+                                                                    </button>
+                                                                )}
+                                                                {campaign.status !== "CANCELLED" && (
+                                                                    <button
+                                                                        onClick={() => cancelCampaign(campaign.id, undefined, refreshList)}
+                                                                        className="btn btn-sm btn-outline-danger"
+                                                                        title="Cancel Campaign"
+                                                                        disabled={loading}
+                                                                    >
+                                                                        <IconifyIcon icon="bx:x-circle" />
+                                                                    </button>
+                                                                )}
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                ))}
+                                            </tbody>
+                                        </Table>
+                                    </div>
+                                </Card>
+                            )}
+                        </>
+                    )}
+
+                    {adCampaigns.length > 0 && totalPages > 1 && (
+                        <div className="mt-3">
+                            <Pagination
+                                currentPage={currentPage + 1}
+                                totalPages={totalPages}
+                                onPageChange={handlePageChange}
+                            />
+                        </div>
+                    )}
+                </div>
+            </Col>
+        </Row>
+    );
+};
+
+export default AdCampaignList;

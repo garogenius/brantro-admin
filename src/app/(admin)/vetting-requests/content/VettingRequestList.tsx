@@ -18,6 +18,7 @@ import useVettingRequests from "@/hooks/useVettingRequests";
 import { useAuthStore } from "@/store/auth.store";
 import { VettingRequestModel } from "@/types/vetting-request.model";
 import { formatCurrency } from "@/types/utils";
+import { getStatusBadge } from "@/utils/other";
 import { useSearchParams } from "next/navigation";
 
 const STATUS_FILTERS = [
@@ -32,16 +33,6 @@ const STATUS_FILTERS = [
   { label: "Cancelled", value: "CANCELLED" },
 ];
 
-const statusBadgeMap: Record<string, { bg: string; text: string }> = {
-  PENDING_PAYMENT: { bg: "#ffc107", text: "#000" },
-  PAID: { bg: "#0dcaf0", text: "#000" },
-  SUBMITTED: { bg: "#0d6efd", text: "#fff" },
-  IN_REVIEW: { bg: "#0dcaf0", text: "#000" },
-  APPROVED: { bg: "#198754", text: "#fff" },
-  REJECTED: { bg: "#dc3545", text: "#fff" },
-  REQUIRES_UPDATE: { bg: "#fd7e14", text: "#fff" },
-  CANCELLED: { bg: "#6c757d", text: "#fff" },
-};
 
 const VettingRequestList = () => {
   const searchParams = useSearchParams();
@@ -106,11 +97,12 @@ const VettingRequestList = () => {
     }
   }, [success, fetchRequests, setSuccess]);
 
-  const handleStatusFilter = (value: string) => {
-    if (!value) {
+  const handleStatusFilter = (value: string | number) => {
+    const statusValue = String(value);
+    if (!statusValue) {
       setFilter(undefined);
     } else {
-      setFilter({ status: value });
+      setFilter({ status: statusValue });
     }
     setCurrentPage(0);
     fetchRequests();
@@ -183,15 +175,6 @@ const VettingRequestList = () => {
     return Boolean(status && !["APPROVED", "CANCELLED"].includes(status));
   };
 
-  const getStatusBadge = (status?: string) => {
-    const key = status || "PENDING_PAYMENT";
-    const variant = statusBadgeMap[key] || { bg: "#6c757d", text: "#fff" };
-    return (
-      <Badge style={{ backgroundColor: variant.bg, color: variant.text }}>
-        {key.replace(/_/g, " ")}
-      </Badge>
-    );
-  };
 
   return (
     <Row>

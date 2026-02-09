@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Button, Card, CardBody, Dropdown, DropdownMenu, DropdownToggle } from "react-bootstrap";
 import { formatCurrency, formatUrl } from "@/types/utils";
+import { getStatusBadge } from "@/utils/other";
 import { LocationModel } from "@/types/location.model";
 
 interface LocationCardProps {
@@ -36,9 +37,7 @@ const LocationCard = ({ location, onDelete, onView }: LocationCardProps) => {
           <Link href={`/locations/${id}`} className="text-dark fw-medium fs-16">
             {title}
           </Link>
-          {location as any && (location as any).owner?.status && (
-            <span className={`badge ${(location as any).owner.status === 'ACTIVE' ? 'bg-success' : 'bg-secondary'} text-light`}>{(location as any).owner.status}</span>
-          )}
+          {location as any && (location as any).owner?.status && getStatusBadge((location as any).owner.status)}
         </div>
 
         {(address || city || state || country) && (

@@ -4,6 +4,7 @@ import IconifyIcon from "@/components/wrappers/IconifyIcon";
 import { formatCurrency } from "@/types/utils";
 import { Card, CardBody, Button, Badge, Dropdown, DropdownMenu, DropdownToggle } from "react-bootstrap";
 import { AdSlotModel } from "@/types/ad-slot.model";
+import { getStatusBadge } from "@/utils/other";
 
 interface AdSlotCardProps {
   slot: AdSlotModel;
@@ -13,17 +14,17 @@ interface AdSlotCardProps {
 }
 
 const AdSlotCard = ({ slot, onView, onEdit, onDelete }: AdSlotCardProps) => {
-  const { id, platform, contentType, price, duration, audienceSize, partnerType, status, maxRevisions } = slot;
+  const { id, platforms, contentTypes, price, duration, audienceSize, partnerType, status, maxRevisions, title, features } = slot;
 
-  // Handle platform as string or array
-  const platformArray = Array.isArray(platform) 
-    ? platform 
-    : (platform ? [platform] : []);
-  
-  // Handle contentType as string or array
-  const contentTypeValue = Array.isArray(contentType)
-    ? (contentType.length > 0 ? contentType.join(', ') : null)
-    : contentType;
+  // Handle platforms as array
+  const platformArray = Array.isArray(platforms)
+    ? platforms
+    : (platforms ? [platforms] : []);
+
+  // Handle contentTypes as array
+  const contentTypeValue = Array.isArray(contentTypes)
+    ? (contentTypes.length > 0 ? contentTypes.join(', ') : null)
+    : contentTypes;
 
   const getPlatformIcon = (platform?: string | null) => {
     if (!platform) return 'bx:link';
@@ -51,23 +52,17 @@ const AdSlotCard = ({ slot, onView, onEdit, onDelete }: AdSlotCardProps) => {
     return '#6c757d';
   };
 
-  const formatAudience = (audience: string | number): string => {
-    const num = typeof audience === 'string' ? parseFloat(audience.replace(/[^0-9.]/g, '')) : audience;
-    if (isNaN(num)) return audience.toString();
-    
-    if (num >= 1000000) {
-      const millions = num / 1000000;
-      return millions % 1 === 0 ? `${millions.toFixed(0)}M` : `${millions.toFixed(1)}M`;
-    } else if (num >= 1000) {
-      const thousands = num / 1000;
-      return thousands % 1 === 0 ? `${thousands.toFixed(0)}k` : `${thousands.toFixed(1)}k`;
-    }
-    return num.toString();
+  const formatPartnerType = (type: string) => {
+    if (!type) return "N/A";
+    return type
+      .split('_')
+      .map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+      .join(' ');
   };
 
   // Get first 2 platforms for icon display
   const displayPlatforms = platformArray.slice(0, 2);
-  
+
   // Display platform text - show first platform or all if multiple
   const displayPlatformText = platformArray.length > 0
     ? platformArray.length > 1 ? `${platformArray[0]} +${platformArray.length - 1}` : platformArray[0]
@@ -97,9 +92,12 @@ const AdSlotCard = ({ slot, onView, onEdit, onDelete }: AdSlotCardProps) => {
             )}
             <span className="text-dark fw-semibold fs-18">{displayPlatformText}</span>
           </div>
-          <Badge style={status === 'ACTIVE' ? { backgroundColor: '#198754', color: '#fff' } : status === 'INACTIVE' ? { backgroundColor: '#6c757d', color: '#fff' } : { backgroundColor: '#003380', color: '#fff' }}>
-            {status}
-          </Badge>
+          {getStatusBadge(status)}
+        </div>
+
+        {/* Title */}
+        <div className="mb-2">
+          <h5 className="text-dark fw-bold mb-0">{title}</h5>
         </div>
 
         {/* Content Type and Type - Same Line */}
@@ -107,7 +105,7 @@ const AdSlotCard = ({ slot, onView, onEdit, onDelete }: AdSlotCardProps) => {
           <span className="text-muted">{contentTypeValue || 'N/A'}</span>
           <div className="d-flex align-items-center gap-2">
             <span className="text-muted small">Type:</span>
-            <span className="text-dark fw-medium small">{partnerType}</span>
+            <span className="text-dark fw-medium small">{formatPartnerType(partnerType)}</span>
           </div>
         </div>
 
@@ -139,7 +137,7 @@ const AdSlotCard = ({ slot, onView, onEdit, onDelete }: AdSlotCardProps) => {
           </div>
           <div className="d-flex align-items-center gap-2">
             <span className="text-muted small">Audience:</span>
-            <span className="text-dark fw-bold fs-16">{formatAudience(audienceSize)}</span>
+            <span className="text-dark fw-bold fs-16">{audienceSize}</span>
           </div>
         </div>
 
@@ -171,7 +169,7 @@ const AdSlotCard = ({ slot, onView, onEdit, onDelete }: AdSlotCardProps) => {
             <Button
               variant="primary"
               className="d-flex align-items-center justify-content-center gap-1 flex-grow-1"
-              style={{ 
+              style={{
                 backgroundColor: '#003380',
                 borderColor: '#003380',
                 color: '#ffffff',
@@ -196,3 +194,4 @@ const AdSlotCard = ({ slot, onView, onEdit, onDelete }: AdSlotCardProps) => {
 };
 
 export default AdSlotCard;
+

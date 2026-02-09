@@ -5,6 +5,7 @@ import { Modal, Button, Row, Col, Badge } from "react-bootstrap";
 import Image from "next/image";
 import Link from "next/link";
 import IconifyIcon from "@/components/wrappers/IconifyIcon";
+import { getStatusBadge } from "@/utils/other";
 import { AdSlotModel } from "@/types/ad-slot.model";
 import { currency } from "@/context/constants";
 
@@ -21,18 +22,6 @@ const AdSlotDetailsModal: React.FC<AdSlotDetailsModalProps> = ({
 }) => {
   if (!slot) return null;
 
-  const getStatusBadge = () => {
-    switch (slot.status) {
-      case 'ACTIVE':
-        return <Badge bg="success">Active</Badge>;
-      case 'INACTIVE':
-        return <Badge bg="secondary">Inactive</Badge>;
-      case 'PENDING':
-        return <Badge style={{ backgroundColor: '#003380', color: '#fff' }}>Pending</Badge>;
-      default:
-        return <Badge bg="secondary">{slot.status}</Badge>;
-    }
-  };
 
   const getPartnerTypeBadge = () => {
     switch (slot.partnerType) {
@@ -54,6 +43,19 @@ const AdSlotDetailsModal: React.FC<AdSlotDetailsModalProps> = ({
       </Modal.Header>
 
       <Modal.Body>
+        <div className="mb-4">
+          <h4 className="fw-bold text-dark">{slot.title}</h4>
+          {slot.features && slot.features.length > 0 && (
+            <div className="d-flex flex-wrap gap-1 mt-2">
+              {slot.features.map((feature, index) => (
+                <Badge key={index} bg="soft-info" text="info" className="fw-normal">
+                  {feature}
+                </Badge>
+              ))}
+            </div>
+          )}
+        </div>
+
         <Row className="g-4">
           {/* Basic Information */}
           <Col md={12}>
@@ -69,8 +71,10 @@ const AdSlotDetailsModal: React.FC<AdSlotDetailsModalProps> = ({
                       <IconifyIcon icon="solar:monitor-bold-duotone" className="fs-20 text-secondary" />
                     </div>
                     <div>
-                      <small className="text-muted d-block">Platform</small>
-                      <span className="fw-medium">{slot.platform}</span>
+                      <small className="text-muted d-block">Platforms</small>
+                      <span className="fw-medium">
+                        {Array.isArray(slot.platforms) ? slot.platforms.join(', ') : slot.platforms}
+                      </span>
                     </div>
                   </div>
                 </Col>
@@ -80,8 +84,10 @@ const AdSlotDetailsModal: React.FC<AdSlotDetailsModalProps> = ({
                       <IconifyIcon icon="solar:document-bold-duotone" className="fs-20 text-secondary" />
                     </div>
                     <div>
-                      <small className="text-muted d-block">Content Type</small>
-                      <span className="fw-medium">{slot.contentType}</span>
+                      <small className="text-muted d-block">Content Types</small>
+                      <span className="fw-medium">
+                        {Array.isArray(slot.contentTypes) ? slot.contentTypes.join(', ') : slot.contentTypes}
+                      </span>
                     </div>
                   </div>
                 </Col>
@@ -93,6 +99,17 @@ const AdSlotDetailsModal: React.FC<AdSlotDetailsModalProps> = ({
                     <div>
                       <small className="text-muted d-block">Partner Type</small>
                       <span className="fw-medium">{getPartnerTypeBadge()}</span>
+                    </div>
+                  </div>
+                </Col>
+                <Col sm={6}>
+                  <div className="d-flex align-items-center gap-2">
+                    <div className="avatar-sm bg-light d-flex align-items-center justify-content-center rounded">
+                      <IconifyIcon icon="solar:clock-circle-bold-duotone" className="fs-20 text-secondary" />
+                    </div>
+                    <div>
+                      <small className="text-muted d-block">Time Window</small>
+                      <span className="fw-medium">{slot.timeWindow}</span>
                     </div>
                   </div>
                 </Col>
@@ -150,7 +167,7 @@ const AdSlotDetailsModal: React.FC<AdSlotDetailsModalProps> = ({
                     </div>
                     <div>
                       <small className="text-muted d-block">Status</small>
-                      <span className="fw-medium">{getStatusBadge()}</span>
+                      <span className="fw-medium">{getStatusBadge(slot.status)}</span>
                     </div>
                   </div>
                 </Col>
@@ -229,11 +246,11 @@ const AdSlotDetailsModal: React.FC<AdSlotDetailsModalProps> = ({
                 <div className="d-flex align-items-center gap-3 mb-3">
                   <div className="position-relative">
                     {slot.user.avatarUrl ? (
-                      <Image 
-                        src={slot.user.avatarUrl} 
-                        alt={slot.user.name} 
-                        width={48} 
-                        height={48} 
+                      <Image
+                        src={slot.user.avatarUrl}
+                        alt={slot.user.name}
+                        width={48}
+                        height={48}
                         className="rounded-circle"
                       />
                     ) : (

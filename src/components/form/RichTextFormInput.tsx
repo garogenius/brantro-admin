@@ -47,18 +47,24 @@ const RichTextFormInput = <
           )}
 
           {/* Editor */}
-          <ReactQuill
-            id={id ?? name}
-            theme="snow"
-            value={field.value || ""}
-            onChange={(val) => field.onChange(val)}
-            placeholder={placeholder}
-            style={{
-              minHeight,
-              height: height ?? undefined,
-            }}
-            {...other}
-          />
+          <div className="quill-editor-wrapper">
+            <style>{`
+              .quill-editor-wrapper .ql-editor {
+                min-height: ${minHeight}px;
+              }
+            `}</style>
+            <ReactQuill
+              id={id ?? name}
+              theme="snow"
+              value={field.value || ""}
+              onChange={(val) => field.onChange(val)}
+              placeholder={placeholder}
+              style={{
+                height: height ?? undefined,
+              }}
+              {...other}
+            />
+          </div>
 
           {/* Error */}
           {!noValidate && fieldState.error?.message && (

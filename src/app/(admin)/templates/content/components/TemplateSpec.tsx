@@ -8,29 +8,28 @@ import EmptyState from "@/components/EmptyState";
 const TemplateSpec = ({ template }: { template: Template }) => {
   const hasData = Boolean(
     template?.category?.name ||
-      template?.type ||
-      (typeof template?.price !== 'undefined' && template?.price !== null) ||
-      (typeof template?.discount !== 'undefined' && template?.discount !== null) ||
-      (template?.tags && template?.tags.trim().length > 0) ||
-      typeof template?.downloads !== 'undefined' ||
-      typeof template?.likes !== 'undefined' ||
-      typeof template?.createdById !== 'undefined' ||
-      template?.createdAt ||
-      template?.updatedAt ||
-      template?.status
+    template?.type ||
+    (typeof template?.price !== 'undefined' && template?.price !== null) ||
+    (typeof template?.discount !== 'undefined' && template?.discount !== null) ||
+    (template?.tags && template?.tags.trim().length > 0) ||
+    typeof template?.downloads !== 'undefined' ||
+    typeof template?.totalLikes !== 'undefined' ||
+    typeof template?.createdById !== 'undefined' ||
+    template?.createdAt ||
+    template?.updatedAt ||
+    template?.status
   );
   return (
-    <Col lg={6}>
-      <Card>
-        <CardHeader>
-          <CardTitle as="h4">Template Specifications</CardTitle>
-        </CardHeader>
+    <Card>
+      <CardHeader>
+        <CardTitle as="h4">Template Specifications</CardTitle>
+      </CardHeader>
 
-        <CardBody>
-          {!hasData && (
-            <EmptyState title="Template Specifications" message="No specifications found for this template." />
-          )}
-          {hasData && (
+      <CardBody>
+        {!hasData && (
+          <EmptyState title="Template Specifications" message="No specifications found for this template." />
+        )}
+        {hasData && (
           <ul className="d-flex flex-column gap-2 list-unstyled fs-14 text-muted mb-0">
             {/* CATEGORY */}
             <li>
@@ -66,9 +65,9 @@ const TemplateSpec = ({ template }: { template: Template }) => {
               <span className="mx-2">:</span>
               {template.tags
                 ? template.tags
-                    .split(",")
-                    .map((t) => t.trim())
-                    .join(", ")
+                  .split(",")
+                  .map((t) => t.trim())
+                  .join(", ")
                 : "N/A"}
             </li>
 
@@ -83,7 +82,7 @@ const TemplateSpec = ({ template }: { template: Template }) => {
             <li>
               <span className="fw-medium text-dark">Likes</span>
               <span className="mx-2">:</span>
-              {template.likes}
+              {template.totalLikes ?? 0}
             </li>
 
             {/* CREATED BY */}
@@ -100,13 +99,6 @@ const TemplateSpec = ({ template }: { template: Template }) => {
               {new Date(template.createdAt).toLocaleString()}
             </li>
 
-            {/* UPDATED DATE */}
-            <li>
-              <span className="fw-medium text-dark">Last Updated</span>
-              <span className="mx-2">:</span>
-              {new Date(template.updatedAt).toLocaleString()}
-            </li>
-
             {/* STATUS */}
             <li>
               <span className="fw-medium text-dark">Status</span>
@@ -115,23 +107,22 @@ const TemplateSpec = ({ template }: { template: Template }) => {
             </li>
 
           </ul>
-          )}
+        )}
 
-          <div className="mt-3">
-            <Link
-              href="#"
-              className="link-primary text-decoration-underline link-offset-2"
-            >
-              View All Details{" "}
-              <IconifyIcon
-                icon="bx:arrow-to-right"
-                className="align-middle fs-16"
-              />
-            </Link>
-          </div>
-        </CardBody>
-      </Card>
-    </Col>
+        <div className="mt-3">
+          <Link
+            href="#"
+            className="link-primary text-decoration-underline link-offset-2"
+          >
+            View All Details{" "}
+            <IconifyIcon
+              icon="bx:arrow-to-right"
+              className="align-middle fs-16"
+            />
+          </Link>
+        </div>
+      </CardBody>
+    </Card>
   );
 };
 

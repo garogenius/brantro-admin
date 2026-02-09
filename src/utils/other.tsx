@@ -1,4 +1,6 @@
+import React from "react";
 import type { BootstrapVariantType } from '@/types/component-props'
+import { Badge } from 'react-bootstrap';
 
 type StockStatusType = {
   variant: BootstrapVariantType
@@ -36,3 +38,37 @@ export const getRatingStatus = (rating: number) => {
   else if (rating > 3 && rating <= 4) ratingStatus = 'Best'
   return ratingStatus
 }
+
+export const getStatusBadge = (status?: string) => {
+  if (!status) return <Badge bg="secondary" > Unknown </Badge>;
+
+  const statusUpper = status.toUpperCase();
+
+  switch (statusUpper) {
+    case "PENDING":
+      return <Badge style={{ backgroundColor: '#003380', color: '#fff' }}> Pending </Badge>;
+    case "PAID":
+    case "COMPLETED":
+    case "SUCCESS":
+    case "ACTIVE":
+    case "SETTLED":
+      return <Badge bg="success" > {statusUpper.charAt(0) + statusUpper.slice(1).toLowerCase()} </Badge>;
+    case "CANCELLED":
+    case "FAILED":
+    case "REJECTED":
+    case "INACTIVE":
+      return <Badge bg="danger" > {statusUpper.charAt(0) + statusUpper.slice(1).toLowerCase()} </Badge>;
+    case "PAUSED":
+      return <Badge bg="warning" text="dark" > Paused </Badge>;
+    case "APPROVED":
+    case "SUBMITTED":
+      return <Badge bg="success">{statusUpper.charAt(0) + statusUpper.slice(1).toLowerCase().replace(/_/g, ' ')}</Badge>;
+    case "IN_REVIEW":
+      return <Badge bg="info" text="white">{statusUpper.replace(/_/g, ' ')}</Badge>;
+    case "PENDING_PAYMENT":
+    case "REQUIRES_UPDATE":
+      return <Badge bg="warning" text="dark">{statusUpper.replace(/_/g, ' ')}</Badge>;
+    default:
+      return <Badge bg="secondary">{statusUpper.replace(/_/g, ' ')}</Badge>;
+  }
+};

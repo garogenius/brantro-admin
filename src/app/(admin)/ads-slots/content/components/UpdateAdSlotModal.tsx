@@ -14,50 +14,53 @@ interface UpdateAdSlotModalProps {
   show: boolean;
   slot: AdSlotModel | null;
   onHide: () => void;
+  onSuccess?: () => void;
 }
 
 const UpdateAdSlotModal: React.FC<UpdateAdSlotModalProps> = ({
   show,
   slot,
   onHide,
+  onSuccess,
 }) => {
   const { control, updateAdSlot, loading, success, setValue, reset, getValues, watch } = useAdSlots();
   const [cityOptions, setCityOptions] = useState<{ value: string; label: string }[]>([]);
-  
+
   const coverageArea = watch("coverageArea");
   const selectedStateValues = watch("selectedStates");
 
   useEffect(() => {
     if (slot && show) {
-      // Handle platform and contentType as arrays or strings
-      const platformValue = Array.isArray(slot.platform) 
-        ? slot.platform 
-        : (slot.platform ? [slot.platform] : []);
-      
-      const contentTypeValue = Array.isArray(slot.contentType)
-        ? slot.contentType
-        : (slot.contentType ? [slot.contentType] : []);
-      
+      // Handle platforms and contentTypes as arrays or strings
+      const platformValue = Array.isArray(slot.platforms)
+        ? slot.platforms
+        : (slot.platforms ? [slot.platforms] : []);
+
+      const contentTypeValue = Array.isArray(slot.contentTypes)
+        ? slot.contentTypes
+        : (slot.contentTypes ? [slot.contentTypes] : []);
+
+      setValue("title", slot.title || "");
       setValue("partnerType", slot.partnerType || "");
-      setValue("platform", platformValue);
-      setValue("contentType", contentTypeValue);
+      setValue("features", slot.features || []);
+      setValue("platforms", platformValue);
+      setValue("contentTypes", contentTypeValue);
       setValue("price", Number(slot.price) || 0);
       setValue("duration", slot.duration || "");
       setValue("maxRevisions", slot.maxRevisions || 0);
       setValue("coverageArea", slot.coverageArea || "");
       setValue("audienceSize", slot.audienceSize || "");
       setValue("timeWindow", slot.timeWindow || "");
-      
+
       // Handle selectedStates and selectedCities if they exist in the slot data
-      // You may need to parse these from a string or get them from the API response
-      if ((slot as any).selectedStates) {
-        setValue("selectedStates", Array.isArray((slot as any).selectedStates) 
-          ? (slot as any).selectedStates 
+      if (slot.selectedStates) {
+        setValue("selectedStates", Array.isArray(slot.selectedStates)
+          ? slot.selectedStates
           : []);
       }
-      if ((slot as any).selectedCities) {
-        setValue("selectedCities", Array.isArray((slot as any).selectedCities)
-          ? (slot as any).selectedCities
+      if (slot.selectedCities) {
+        setValue("selectedCities", Array.isArray(slot.selectedCities)
+          ? slot.selectedCities
           : []);
       }
     }
@@ -100,11 +103,12 @@ const UpdateAdSlotModal: React.FC<UpdateAdSlotModalProps> = ({
 
   useEffect(() => {
     if (success && show) {
+      onSuccess?.();
       reset();
       setCityOptions([]);
       onHide();
     }
-  }, [success, show, onHide, reset]);
+  }, [success, show, onHide, reset, onSuccess]);
 
   const handleHide = () => {
     if (!loading) {
@@ -116,7 +120,7 @@ const UpdateAdSlotModal: React.FC<UpdateAdSlotModalProps> = ({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!slot) return;
-    
+
     const values = getValues();
     await updateAdSlot(slot.id, values);
   };
@@ -132,15 +136,29 @@ const UpdateAdSlotModal: React.FC<UpdateAdSlotModalProps> = ({
 
         <Modal.Body>
           <Row className="g-3">
+            <Col md={12}>
+              <TextFormInput
+                control={control as any}
+                name="title"
+                label="Ad Slot Title"
+                placeholder="e.g. Premium Instagram Story Placement"
+                required={true}
+              />
+            </Col>
+
             <Col md={6}>
               <SelectFormInput
-                control={control}
+                control={control as any}
                 name="partnerType"
                 label="Partner Type"
                 options={[
-                  { value: "INFLUENCER", label: "INFLUENCER" },
-                  { value: "UGC_CREATOR", label: "UGC_CREATOR" },
-                  { value: "CREATOR", label: "CREATOR" },
+                  { value: "INFLUENCER", label: "Influencer" },
+                  { value: "ARTIST", label: "Artist" },
+                  { value: "RADIO_STATION", label: "Radio Station" },
+                  { value: "TV_STATION", label: "TV Station" },
+                  { value: "MEDIA_HOUSE", label: "Media House" },
+                  { value: "SCREEN", label: "Screen" },
+                  { value: "BILLBOARD", label: "Billboard" },
                 ]}
                 placeholder="Select partner type"
                 required={true}
@@ -149,9 +167,9 @@ const UpdateAdSlotModal: React.FC<UpdateAdSlotModalProps> = ({
 
             <Col md={6}>
               <SelectFormInput
-                control={control}
-                name="platform"
-                label="Platform"
+                control={control as any}
+                name="platforms"
+                label="Platforms"
                 isMulti={true}
                 options={[
                   { value: "Instagram", label: "Instagram" },
@@ -168,9 +186,9 @@ const UpdateAdSlotModal: React.FC<UpdateAdSlotModalProps> = ({
 
             <Col md={6}>
               <SelectFormInput
-                control={control}
-                name="contentType"
-                label="Content Type"
+                control={control as any}
+                name="contentTypes"
+                label="Content Types"
                 isMulti={true}
                 options={[
                   { value: "Post", label: "Post" },
@@ -189,8 +207,26 @@ const UpdateAdSlotModal: React.FC<UpdateAdSlotModalProps> = ({
             </Col>
 
             <Col md={6}>
+              <SelectFormInput
+                control={control as any}
+                name="features"
+                label="Features"
+                isMulti={true}
+                options={[
+                  { value: "Link in Bio", label: "Link in Bio" },
+                  { value: "Swipe Up", label: "Swipe Up" },
+                  { value: "Shoutout", label: "Shoutout" },
+                  { value: "Tagged Post", label: "Tagged Post" },
+                  { value: "Product Integration", label: "Product Integration" },
+                ]}
+                placeholder="Select feature(s)"
+                required={true}
+              />
+            </Col>
+
+            <Col md={6}>
               <TextFormInput
-                control={control}
+                control={control as any}
                 name="price"
                 type="number"
                 label="Price (NGN)"
@@ -201,7 +237,7 @@ const UpdateAdSlotModal: React.FC<UpdateAdSlotModalProps> = ({
 
             <Col md={6}>
               <SelectFormInput
-                control={control}
+                control={control as any}
                 name="duration"
                 label="Duration"
                 options={[
@@ -219,7 +255,7 @@ const UpdateAdSlotModal: React.FC<UpdateAdSlotModalProps> = ({
 
             <Col md={6}>
               <TextFormInput
-                control={control}
+                control={control as any}
                 name="maxRevisions"
                 type="number"
                 label="Max Revisions"
@@ -230,7 +266,7 @@ const UpdateAdSlotModal: React.FC<UpdateAdSlotModalProps> = ({
 
             <Col md={6}>
               <SelectFormInput
-                control={control}
+                control={control as any}
                 name="coverageArea"
                 label="Coverage Area"
                 options={[
@@ -247,7 +283,7 @@ const UpdateAdSlotModal: React.FC<UpdateAdSlotModalProps> = ({
             {coverageArea === "State" && (
               <Col md={6}>
                 <SelectFormInput
-                  control={control}
+                  control={control as any}
                   name="selectedStates"
                   label="Select States"
                   isMulti={true}
@@ -262,7 +298,7 @@ const UpdateAdSlotModal: React.FC<UpdateAdSlotModalProps> = ({
               <>
                 <Col md={6}>
                   <SelectFormInput
-                    control={control}
+                    control={control as any}
                     name="selectedStates"
                     label="Select States (to load cities)"
                     isMulti={true}
@@ -274,7 +310,7 @@ const UpdateAdSlotModal: React.FC<UpdateAdSlotModalProps> = ({
                 {cityOptions.length > 0 && (
                   <Col md={6}>
                     <SelectFormInput
-                      control={control}
+                      control={control as any}
                       name="selectedCities"
                       label="Select Cities"
                       isMulti={true}
@@ -289,7 +325,7 @@ const UpdateAdSlotModal: React.FC<UpdateAdSlotModalProps> = ({
 
             <Col md={6}>
               <SelectFormInput
-                control={control}
+                control={control as any}
                 name="audienceSize"
                 label="Audience Size"
                 options={[
@@ -307,7 +343,7 @@ const UpdateAdSlotModal: React.FC<UpdateAdSlotModalProps> = ({
 
             <Col md={6}>
               <SelectFormInput
-                control={control}
+                control={control as any}
                 name="timeWindow"
                 label="Time Window"
                 options={[
@@ -328,20 +364,20 @@ const UpdateAdSlotModal: React.FC<UpdateAdSlotModalProps> = ({
           <Button variant="light" onClick={handleHide} disabled={loading}>
             Cancel
           </Button>
-          <Button 
-            variant="primary" 
-            type="submit" 
+          <Button
+            variant="primary"
+            type="submit"
             disabled={loading}
-            style={{ 
+            style={{
               backgroundColor: '#003380',
               borderColor: '#003380',
               color: '#ffffff',
             }}
-            onMouseEnter={(e) => {
+            onMouseEnter={(e: React.MouseEvent<HTMLElement>) => {
               e.currentTarget.style.backgroundColor = '#002966';
               e.currentTarget.style.borderColor = '#002966';
             }}
-            onMouseLeave={(e) => {
+            onMouseLeave={(e: React.MouseEvent<HTMLElement>) => {
               e.currentTarget.style.backgroundColor = '#003380';
               e.currentTarget.style.borderColor = '#003380';
             }}
@@ -356,4 +392,5 @@ const UpdateAdSlotModal: React.FC<UpdateAdSlotModalProps> = ({
 };
 
 export default UpdateAdSlotModal;
+
 

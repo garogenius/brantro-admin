@@ -264,9 +264,8 @@ const TemplateAddUpdate = ({ id }: { id?: number }) => {
                   <li className="nav-item">
                     <button
                       type="button"
-                      className={`nav-link ${
-                        activeTab === "file" ? "active" : ""
-                      }`}
+                      className={`nav-link ${activeTab === "file" ? "active" : ""
+                        }`}
                       onClick={() => setActiveTab("file")}
                     >
                       Upload File
@@ -276,9 +275,8 @@ const TemplateAddUpdate = ({ id }: { id?: number }) => {
                   <li className="nav-item">
                     <button
                       type="button"
-                      className={`nav-link ${
-                        activeTab === "url" ? "active" : ""
-                      }`}
+                      className={`nav-link ${activeTab === "url" ? "active" : ""
+                        }`}
                       onClick={() => setActiveTab("url")}
                     >
                       Enter Design URL
@@ -319,9 +317,8 @@ const TemplateAddUpdate = ({ id }: { id?: number }) => {
                   <li className="nav-item">
                     <button
                       type="button"
-                      className={`nav-link ${
-                        videoTab === "file" ? "active" : ""
-                      }`}
+                      className={`nav-link ${videoTab === "file" ? "active" : ""
+                        }`}
                       onClick={() => setVideoTab("file")}
                     >
                       Upload Video Clip
@@ -331,9 +328,8 @@ const TemplateAddUpdate = ({ id }: { id?: number }) => {
                   <li className="nav-item">
                     <button
                       type="button"
-                      className={`nav-link ${
-                        videoTab === "url" ? "active" : ""
-                      }`}
+                      className={`nav-link ${videoTab === "url" ? "active" : ""
+                        }`}
                       onClick={() => setVideoTab("url")}
                     >
                       Enter Video Clip URL
@@ -375,10 +371,10 @@ const TemplateAddUpdate = ({ id }: { id?: number }) => {
             <CardFooter className="bg-light-subtle">
               <Row>
                 <Col>
-                  <button 
-                    className="btn w-100" 
+                  <button
+                    className="btn w-100"
                     disabled={loading}
-                    style={{ 
+                    style={{
                       backgroundColor: '#003380',
                       borderColor: '#003380',
                       color: '#ffffff',

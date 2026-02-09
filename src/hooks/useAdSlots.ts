@@ -22,11 +22,13 @@ export default function useAdSlots() {
   const limit = 20;
 
   const { control, handleSubmit, reset, setValue, getValues, watch } = useForm<AdSlotSchemaType>({
-    resolver: zodResolver(adSlotSchema),
+    resolver: zodResolver(adSlotSchema) as any,
     defaultValues: {
+      title: "",
+      features: [],
+      platforms: [],
+      contentTypes: [],
       partnerType: "",
-      platform: [],
-      contentType: [],
       price: 0,
       duration: "",
       maxRevisions: 1,
@@ -68,7 +70,7 @@ export default function useAdSlots() {
     }
   }, []);
 
-  const addAdSlot = handleSubmit(async (values: any) => {
+  const addAdSlot = handleSubmit(async (values: AdSlotSchemaType) => {
     try {
       setLoading(true);
       const res = await AdSlotAPI.create(values);
@@ -86,7 +88,7 @@ export default function useAdSlots() {
     }
   });
 
-  const updateAdSlot = useCallback(async (id: number, values: any) => {
+  const updateAdSlot = useCallback(async (id: number, values: AdSlotSchemaType) => {
     try {
       setLoading(true);
       const res = await AdSlotAPI.update(id, values);

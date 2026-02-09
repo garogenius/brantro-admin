@@ -4,6 +4,7 @@ import { Card, CardBody, Button, Badge } from "react-bootstrap";
 import IconifyIcon from "@/components/wrappers/IconifyIcon";
 import { VettingRequestModel } from "@/types/vetting-request.model";
 import { formatCurrency, formatUrl } from "@/types/utils";
+import { getStatusBadge } from "@/utils/other";
 import Image from "next/image";
 
 interface AdminAction {
@@ -18,21 +19,8 @@ interface VettingRequestCardProps {
   onUpdateStatus?: (request: VettingRequestModel) => void;
 }
 
-const statusVariants: Record<string, { bg: string; text: string }> = {
-  PENDING_PAYMENT: { bg: "#ffc107", text: "#000" },
-  PAID: { bg: "#0dcaf0", text: "#000" },
-  SUBMITTED: { bg: "#3b80ff", text: "#fff" },
-  IN_REVIEW: { bg: "#0dcaf0", text: "#000" },
-  APPROVED: { bg: "#198754", text: "#fff" },
-  REJECTED: { bg: "#dc3545", text: "#fff" },
-  REQUIRES_UPDATE: { bg: "#fd7e14", text: "#fff" },
-  CANCELLED: { bg: "#6c757d", text: "#fff" },
-};
 
 const VettingRequestCard = ({ request, onViewDocuments, onEdit, onUpdateStatus }: VettingRequestCardProps) => {
-  const currentStatus = request.status || "PENDING_PAYMENT";
-
-  const badgeStyle = statusVariants[currentStatus] || { bg: "#6c757d", text: "#fff" };
 
   const planTitle = request.vetting?.title || `Plan #${request.vettingId}`;
   const durationHours = Number((request.vetting as any)?.durationHours ?? 0);
@@ -68,9 +56,7 @@ const VettingRequestCard = ({ request, onViewDocuments, onEdit, onUpdateStatus }
               </div>
             </div>
           </div>
-          <Badge style={{ backgroundColor: badgeStyle.bg, color: badgeStyle.text }}>
-            {currentStatus.replace(/_/g, " ")}
-          </Badge>
+          {getStatusBadge(request.status)}
         </div>
 
         {/* Plan */}

@@ -19,7 +19,7 @@ export const templateSchema = z
     tags: z.string().optional(),
     features: z.string().optional(),
     specifications: z.string().optional(),
-    videoClip: z.string().url().optional(),
+    videoClip: z.string().url().or(z.literal("")).optional(),
     videoFile: z.any().nullable(),
 
     // Accept 0, null, undefined — convert to number

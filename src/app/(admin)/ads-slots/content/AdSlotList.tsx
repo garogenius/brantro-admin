@@ -117,7 +117,7 @@ const AdSlotList = () => {
   const formatAudience = (audience: string | number): string => {
     const num = typeof audience === 'string' ? parseFloat(audience.replace(/[^0-9.]/g, '')) : audience;
     if (isNaN(num)) return audience.toString();
-    
+
     if (num >= 1000000) {
       const millions = num / 1000000;
       return millions % 1 === 0 ? `${millions.toFixed(0)}M` : `${millions.toFixed(1)}M`;
@@ -133,6 +133,7 @@ const AdSlotList = () => {
       <CreateAdSlotModal
         show={showCreateModal}
         onHide={() => setShowCreateModal(false)}
+        onSuccess={() => getAdSlots()}
       />
 
       <UpdateAdSlotModal
@@ -142,6 +143,7 @@ const AdSlotList = () => {
           setShowUpdateModal(false)
           setSelectedSlot(null)
         }}
+        onSuccess={() => getAdSlots()}
       />
 
       <AdSlotDetailsModal
@@ -229,8 +231,8 @@ const AdSlotList = () => {
                 </Button>
               </ButtonGroup>
 
-              <Button 
-                size="sm" 
+              <Button
+                size="sm"
                 onClick={() => setShowCreateModal(true)}
                 style={{ backgroundColor: '#003380', borderColor: '#003380', color: '#fff' }}
                 onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#002966'; e.currentTarget.style.borderColor = '#002966'; }}
@@ -271,6 +273,7 @@ const AdSlotList = () => {
                     <Table className="align-middle mb-0 table-hover table-centered">
                       <thead className="bg-light-subtle">
                         <tr>
+                          <th>Title</th>
                           <th>Platform</th>
                           <th>Content Type</th>
                           <th>Partner Type</th>
@@ -283,90 +286,91 @@ const AdSlotList = () => {
                       </thead>
                       <tbody>
                         {adSlots.map((item) => {
-                          // Handle platform as string or array
-                          const platformArray = Array.isArray(item.platform) 
-                            ? item.platform 
-                            : (item.platform ? [item.platform] : []);
-                          
+                          // Handle platforms as array
+                          const platformArray = Array.isArray(item.platforms)
+                            ? item.platforms
+                            : (item.platforms ? [item.platforms] : []);
+
                           // Get first 2 platforms for icon display
                           const displayPlatforms = platformArray.slice(0, 2);
-                          
+
                           // Display platform text
                           const displayPlatformText = platformArray.length > 0
                             ? platformArray.length > 1 ? `${platformArray[0]} +${platformArray.length - 1}` : platformArray[0]
                             : 'N/A';
-                          
-                          // Handle contentType as string or array
-                          const contentTypeValue = Array.isArray(item.contentType)
-                            ? (item.contentType.length > 0 ? item.contentType.join(', ') : 'N/A')
-                            : item.contentType || 'N/A';
-                          
+
+                          // Handle contentTypes as array
+                          const contentTypeValue = Array.isArray(item.contentTypes)
+                            ? (item.contentTypes.length > 0 ? item.contentTypes.join(', ') : 'N/A')
+                            : item.contentTypes || 'N/A';
+
                           return (
-                          <tr key={item.id}>
-                            <td className="fw-medium">
-                              <div className="d-flex align-items-center gap-2">
-                                {displayPlatforms.length > 0 ? (
-                                  displayPlatforms.map((platform, index) => (
+                            <tr key={item.id}>
+                              <td className="fw-medium text-dark">{item.title}</td>
+                              <td className="fw-medium">
+                                <div className="d-flex align-items-center gap-2">
+                                  {displayPlatforms.length > 0 ? (
+                                    displayPlatforms.map((platform, index) => (
+                                      <IconifyIcon
+                                        key={index}
+                                        icon={getPlatformIcon(platform)}
+                                        className="fs-18"
+                                        style={{ color: getPlatformColor(platform) }}
+                                      />
+                                    ))
+                                  ) : (
                                     <IconifyIcon
-                                      key={index}
-                                      icon={getPlatformIcon(platform)}
+                                      icon="bx:link"
                                       className="fs-18"
-                                      style={{ color: getPlatformColor(platform) }}
+                                      style={{ color: '#6c757d' }}
                                     />
-                                  ))
-                                ) : (
-                                  <IconifyIcon
-                                    icon="bx:link"
-                                    className="fs-18"
-                                    style={{ color: '#6c757d' }}
-                                  />
-                                )}
-                                <span>{displayPlatformText}</span>
-                              </div>
-                            </td>
-                            <td>{contentTypeValue}</td>
-                            <td>
-                              <span className="badge bg-secondary-subtle text-secondary">
-                                {item.partnerType}
-                              </span>
-                            </td>
-                            <td>{formatCurrency(Number(item.price))}</td>
-                            <td>{item.duration}</td>
-                            <td>{formatAudience(item.audienceSize)}</td>
-                            <td>
-                              <span className={`badge bg-${item.isActive ? 'success' : 'secondary'}-subtle text-${item.isActive ? 'success' : 'secondary'}`}>
-                                {item.isActive ? 'Active' : 'Inactive'}
-                              </span>
-                            </td>
-                            <td>
-                              <div className="d-flex gap-2">
-                                <Button
-                                  size="sm"
-                                  variant="light"
-                                  onClick={() => handleViewSlot(item)}
-                                  title="View Details"
-                                >
-                                  <IconifyIcon icon="solar:eye-broken" className="align-middle fs-18" />
-                                </Button>
-                                <Button
-                                  size="sm"
-                                  variant="soft-primary"
-                                  onClick={() => handleEditSlot(item)}
-                                  title="Update"
-                                >
-                                  <IconifyIcon icon="solar:pen-2-broken" className="align-middle fs-18" />
-                                </Button>
-                                <Button
-                                  size="sm"
-                                  variant="soft-danger"
-                                  onClick={() => handleDeleteClick(item.id)}
-                                  title="Delete"
-                                >
-                                  <IconifyIcon icon="solar:trash-bin-minimalistic-2-broken" className="align-middle fs-18" />
-                                </Button>
-                              </div>
-                            </td>
-                          </tr>
+                                  )}
+                                  <span>{displayPlatformText}</span>
+                                </div>
+                              </td>
+                              <td>{contentTypeValue}</td>
+                              <td>
+                                <span className="badge bg-secondary-subtle text-secondary">
+                                  {item.partnerType.split('_').map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()).join(' ')}
+                                </span>
+                              </td>
+                              <td>{formatCurrency(Number(item.price))}</td>
+                              <td>{item.duration}</td>
+                              <td>{item.audienceSize}</td>
+                              <td>
+                                <span className={`badge bg-${item.isActive ? 'success' : 'secondary'}-subtle text-${item.isActive ? 'success' : 'secondary'}`}>
+                                  {item.isActive ? 'Active' : 'Inactive'}
+                                </span>
+                              </td>
+                              <td>
+                                <div className="d-flex gap-2">
+                                  <Button
+                                    size="sm"
+                                    variant="light"
+                                    onClick={() => handleViewSlot(item)}
+                                    title="View Details"
+                                  >
+                                    <IconifyIcon icon="solar:eye-broken" className="align-middle fs-18" />
+                                  </Button>
+                                  <Button
+                                    size="sm"
+                                    variant="soft-primary"
+                                    onClick={() => handleEditSlot(item)}
+                                    title="Update"
+                                  >
+                                    <IconifyIcon icon="solar:pen-2-broken" className="align-middle fs-18" />
+                                  </Button>
+                                  <Button
+                                    size="sm"
+                                    variant="soft-danger"
+                                    onClick={() => handleDeleteClick(item.id)}
+                                    title="Delete"
+                                  >
+                                    <IconifyIcon icon="solar:trash-bin-minimalistic-2-broken" className="align-middle fs-18" />
+                                  </Button>
+                                </div>
+                              </td>
+                            </tr>
                           );
                         })}
                       </tbody>

@@ -126,7 +126,7 @@ const TemplateList = () => {
                   template={item}
                   onDelete={(id) => {
                     setDeleteId(id);
-                    setShowConfirm(false);
+                    setShowConfirm(true);
                   }}
                 />
               </div>

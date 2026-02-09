@@ -1,10 +1,10 @@
 "use client";
-
-import { useEffect } from "react";
+import React, { useEffect } from "react";
 import { Modal, Button, Form, Row, Col } from "react-bootstrap";
 import Spinner from "@/components/Spinner";
 import TextFormInput from "@/components/form/TextFormInput";
 import TextAreaFormInput from "@/components/form/TextAreaFormInput";
+import RichTextFormInput from "@/components/form/RichTextFormInput";
 import useVettingPlans from "@/hooks/useVettingPlans";
 import { VettingPlanModel } from "@/types/vetting-plan.model";
 
@@ -15,14 +15,14 @@ interface UpdateVettingPlanModalProps {
   onSuccess?: () => void;
 }
 
-const UpdateVettingPlanModal = ({ show, onHide, plan }: UpdateVettingPlanModalProps) => {
+const UpdateVettingPlanModal = ({ show, onHide, plan, onSuccess }: UpdateVettingPlanModalProps) => {
   const { control, setValue, reset, handleSubmit, handleUpdateVettingPlan, loading } = useVettingPlans();
 
   useEffect(() => {
     if (plan) {
       setValue("title", plan.title);
       setValue("description", plan.description);
-      setValue("price", plan.price);
+      setValue("price", Number(plan.price));
       setValue("durationHours", plan.durationHours);
       setValue("note", plan.note || "");
     } else {
@@ -56,24 +56,15 @@ const UpdateVettingPlanModal = ({ show, onHide, plan }: UpdateVettingPlanModalPr
           <Row className="g-3">
             <Col xs={12}>
               <TextFormInput
-                control={control}
+                control={control as any}
                 name="title"
                 label="Title"
               />
             </Col>
 
-            <Col xs={12}>
-              <TextAreaFormInput
-                control={control}
-                name="description"
-                label="Description"
-                rows={3}
-              />
-            </Col>
-
             <Col md={6}>
               <TextFormInput
-                control={control}
+                control={control as any}
                 name="price"
                 label="Price (NGN)"
                 type="number"
@@ -82,7 +73,7 @@ const UpdateVettingPlanModal = ({ show, onHide, plan }: UpdateVettingPlanModalPr
 
             <Col md={6}>
               <TextFormInput
-                control={control}
+                control={control as any}
                 name="durationHours"
                 label="Duration (hours)"
                 type="number"
@@ -90,8 +81,16 @@ const UpdateVettingPlanModal = ({ show, onHide, plan }: UpdateVettingPlanModalPr
             </Col>
 
             <Col xs={12}>
+              <RichTextFormInput
+                control={control as any}
+                name="description"
+                label="Description"
+              />
+            </Col>
+
+            <Col xs={12}>
               <TextAreaFormInput
-                control={control}
+                control={control as any}
                 name="note"
                 label="Note (Optional)"
                 rows={3}
@@ -114,13 +113,13 @@ const UpdateVettingPlanModal = ({ show, onHide, plan }: UpdateVettingPlanModalPr
               borderColor: "#003380",
               color: "#ffffff",
             }}
-            onMouseEnter={(e) => {
+            onMouseEnter={(e: React.MouseEvent<HTMLElement>) => {
               if (!loading) {
                 e.currentTarget.style.backgroundColor = "#002966";
                 e.currentTarget.style.borderColor = "#002966";
               }
             }}
-            onMouseLeave={(e) => {
+            onMouseLeave={(e: React.MouseEvent<HTMLElement>) => {
               if (!loading) {
                 e.currentTarget.style.backgroundColor = "#003380";
                 e.currentTarget.style.borderColor = "#003380";
@@ -137,4 +136,5 @@ const UpdateVettingPlanModal = ({ show, onHide, plan }: UpdateVettingPlanModalPr
 };
 
 export default UpdateVettingPlanModal;
+
 

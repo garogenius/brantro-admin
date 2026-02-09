@@ -1,6 +1,5 @@
 "use client";
-
-import { useEffect, useMemo, useRef } from "react";
+import React, { useEffect, useMemo, useRef } from "react";
 import { Controller, FieldPath, FieldValues } from "react-hook-form";
 import { FormGroup, FormLabel } from "react-bootstrap";
 import useCategories from "@/hooks/useCategories";
@@ -50,14 +49,20 @@ function CategorySelectFormInput<
   const choicesRef = useRef<HTMLSelectElement>(null);
 
   // Load categories from API and use when available
-  const { categories, getCategories, setFilter, setCurrentPage } = useCategories();
+  const { categories, getCategories, setFilter, setCurrentPage, filter, currentPage } = useCategories();
 
   useEffect(() => {
-    // Reset to first page and filter by type
+    // Reset to first page and set filter
     setCurrentPage(0);
     setFilter({ type: type.toUpperCase() });
-    getCategories();
-  }, [type]);
+  }, [type, setCurrentPage, setFilter]);
+
+  // Separate effect to fetch when filter or page changes
+  useEffect(() => {
+    if (filter) {
+      getCategories();
+    }
+  }, [filter, currentPage, getCategories]);
 
   const apiOptions = useMemo(() => {
     if (!categories || categories.length === 0) return undefined;
@@ -84,7 +89,7 @@ function CategorySelectFormInput<
             className={`form-control ${fieldState.error ? "is-invalid" : ""}`}
             id={name as string}
             value={field.value ?? ""}
-            onChange={(e) => field.onChange(Number(e.target.value))}
+            onChange={(e: React.ChangeEvent<HTMLSelectElement>) => field.onChange(Number(e.target.value))}
             disabled={!apiOptions || apiOptions.length === 0}
           >
             {!apiOptions || apiOptions.length === 0 ? (

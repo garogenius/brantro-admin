@@ -58,6 +58,7 @@ const CreativeAddUpdate = ({ id }: { id?: number }) => {
       fileSizeMB: creative.fileSizeMB ?? undefined,
       fileFile: undefined,
       thumbnailFile: undefined,
+      price: (creative as any).price ?? 0,
     });
   }, [creative, reset]);
 
@@ -118,6 +119,10 @@ const CreativeAddUpdate = ({ id }: { id?: number }) => {
 
                 <Col lg={6}>
                   <TextFormInput name="durationInSeconds" type="number" label="Duration (seconds)" placeholder="15" control={control} />
+                </Col>
+
+                <Col lg={6}>
+                  <TextFormInput name="price" type="number" label="Price" placeholder="0" control={control} required={true} />
                 </Col>
 
                 <Col lg={6}>
@@ -219,10 +224,10 @@ const CreativeAddUpdate = ({ id }: { id?: number }) => {
               <Button variant="outline-secondary" disabled={loading} onClick={() => reset()}>
                 Reset
               </Button>
-              <Button 
-                disabled={loading} 
+              <Button
+                disabled={loading}
                 type="submit"
-                style={{ 
+                style={{
                   backgroundColor: '#003380',
                   borderColor: '#003380',
                   color: '#ffffff',

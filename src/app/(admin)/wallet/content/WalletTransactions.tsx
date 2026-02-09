@@ -68,29 +68,29 @@ const WalletTransactions = () => {
     const totalCredits = transactions
       .filter(txn => txn.type === 'CREDIT')
       .reduce((sum, txn) => sum + txn.amount, 0);
-    
+
     const totalDebits = transactions
       .filter(txn => txn.type === 'DEBIT')
       .reduce((sum, txn) => sum + txn.amount, 0);
-    
+
     const totalTransactions = transactions.length;
-    
+
     return { totalCredits, totalDebits, totalTransactions };
   }, [transactions]);
 
   // Prepare chart data - group by month
   const chartData = useMemo(() => {
     const monthlyData: { [key: string]: { credit: number; debit: number } } = {};
-    
+
     transactions.forEach(txn => {
       if (!txn.createdAt) return;
       const date = new Date(txn.createdAt);
       const monthKey = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}`;
-      
+
       if (!monthlyData[monthKey]) {
         monthlyData[monthKey] = { credit: 0, debit: 0 };
       }
-      
+
       if (txn.type === 'CREDIT') {
         monthlyData[monthKey].credit += txn.amount;
       } else if (txn.type === 'DEBIT') {
@@ -100,10 +100,10 @@ const WalletTransactions = () => {
 
     const sortedMonths = Object.keys(monthlyData).sort();
     const last6Months = sortedMonths.length > 0 ? sortedMonths.slice(-6) : []; // Get last 6 months
-    
+
     const creditData = last6Months.map(month => monthlyData[month]?.credit || 0);
     const debitData = last6Months.map(month => monthlyData[month]?.debit || 0);
-    
+
     const monthLabels = last6Months.map(month => {
       const [year, monthNum] = month.split('-');
       const date = new Date(parseInt(year), parseInt(monthNum) - 1);
@@ -327,85 +327,83 @@ const WalletTransactions = () => {
 
           <CardBody>
             <div className="mt-3">
-          {fetching && (
-            <Card className="border-0 shadow-sm">
-              <CardBody className="placeholder-glow">
-                <div className="placeholder col-12 mb-2" />
-                <div className="placeholder col-10 mb-2" />
-                <div className="placeholder col-8" />
-              </CardBody>
-            </Card>
-          )}
+              {fetching && (
+                <Card className="border-0 shadow-sm">
+                  <CardBody className="placeholder-glow">
+                    <div className="placeholder col-12 mb-2" />
+                    <div className="placeholder col-10 mb-2" />
+                    <div className="placeholder col-8" />
+                  </CardBody>
+                </Card>
+              )}
 
-          {!fetching && transactions.length === 0 && (
-            <EmptyState title="Transactions" message="No transactions found" />
-          )}
+              {!fetching && transactions.length === 0 && (
+                <EmptyState title="Transactions" message="No transactions found" />
+              )}
 
-          {!fetching && transactions.length > 0 && (
-            <Card className="border-0 shadow-sm">
-              <CardBody className="p-0">
-                <div className="table-responsive">
-                  <Table className="align-middle mb-0 table-hover">
-                    <thead className="bg-light-subtle">
-                      <tr>
-                        <th className="fw-semibold">ID</th>
-                        <th className="fw-semibold">Type</th>
-                        <th className="fw-semibold">Amount</th>
-                        <th className="fw-semibold">Reference</th>
-                        <th className="fw-semibold">Status</th>
-                        <th className="fw-semibold">Date</th>
-                        <th className="fw-semibold text-end">Actions</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {transactions.map((txn) => (
-                        <tr key={txn.id}>
-                          <td className="fw-medium">#{txn.id}</td>
-                          <td>{getTypeBadge(txn.type)}</td>
-                          <td>
-                            <span className={`fw-semibold ${txn.type === 'CREDIT' ? 'text-success' : 'text-danger'}`}>
-                              {txn.type === 'CREDIT' ? '+' : '-'}{formatCurrency(txn.amount)}
-                            </span>
-                          </td>
-                          <td>
-                            <code className="small bg-light-subtle px-2 py-1 rounded">{txn.reference}</code>
-                          </td>
-                          <td>{getStatusBadge(txn.status)}</td>
-                          <td className="text-muted">
-                            {txn.createdAt ? new Date(txn.createdAt).toLocaleDateString('en-US', {
-                              year: 'numeric',
-                              month: 'short',
-                              day: 'numeric'
-                            }) : '-'}
-                          </td>
-                          <td className="text-end">
-                            <button
-                              className="btn btn-sm btn-outline-primary"
-                              onClick={() => handleViewDetails(txn.id)}
-                            >
-                              <IconifyIcon icon="bx:show" className="align-middle me-1" />
-                              View
-                            </button>
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </Table>
-                </div>
-              </CardBody>
-            </Card>
-          )}
+              {!fetching && transactions.length > 0 && (
+                <Card className="border-0 shadow-sm">
+                  <CardBody className="p-0">
+                    <div className="table-responsive">
+                      <Table className="align-middle mb-0 table-hover">
+                        <thead className="bg-light-subtle">
+                          <tr>
+                            <th className="fw-semibold">ID</th>
+                            <th className="fw-semibold">Type</th>
+                            <th className="fw-semibold">Amount</th>
+                            <th className="fw-semibold">Reference</th>
+                            <th className="fw-semibold">Date</th>
+                            <th className="fw-semibold text-end">Actions</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {transactions.map((txn) => (
+                            <tr key={txn.id}>
+                              <td className="fw-medium">#{txn.id}</td>
+                              <td>{getTypeBadge(txn.type)}</td>
+                              <td>
+                                <span className={`fw-semibold ${txn.type === 'CREDIT' ? 'text-success' : 'text-danger'}`}>
+                                  {txn.type === 'CREDIT' ? '+' : '-'}{formatCurrency(txn.amount)}
+                                </span>
+                              </td>
+                              <td>
+                                <code className="small bg-light-subtle px-2 py-1 rounded">{txn.reference}</code>
+                              </td>
+                              <td className="text-muted">
+                                {txn.createdAt ? new Date(txn.createdAt).toLocaleDateString('en-US', {
+                                  year: 'numeric',
+                                  month: 'short',
+                                  day: 'numeric'
+                                }) : '-'}
+                              </td>
+                              <td className="text-end">
+                                <button
+                                  className="btn btn-sm btn-outline-primary"
+                                  onClick={() => handleViewDetails(txn.id)}
+                                >
+                                  <IconifyIcon icon="bx:show" className="align-middle me-1" />
+                                  View
+                                </button>
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </Table>
+                    </div>
+                  </CardBody>
+                </Card>
+              )}
 
-          {!fetching && transactions.length > 0 && totalPages > 1 && (
-            <Pagination
-              currentPage={currentPage + 1}
-              totalPages={totalPages}
-              onPageChange={(p) => {
-                setCurrentPage(p - 1)
-                getTransactions()
-              }}
-            />
-          )}
+              {!fetching && transactions.length > 0 && totalPages > 1 && (
+                <Pagination
+                  currentPage={currentPage + 1}
+                  totalPages={totalPages}
+                  onPageChange={(p) => {
+                    setCurrentPage(p - 1)
+                    getTransactions()
+                  }}
+                />
+              )}
             </div>
           </CardBody>
         </Card>

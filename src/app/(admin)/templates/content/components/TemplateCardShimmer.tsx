@@ -13,13 +13,13 @@ const TemplateCardShimmer: React.FC = () => {
             <div
               className="placeholder-glow w-100"
               style={{
-                height: 200,
+                height: 220,
                 background: "#e9ecef",
               }}
             >
               <span
                 className="placeholder rounded w-100 h-100 d-block"
-                style={{ height: "200px" }}
+                style={{ height: "220px" }}
               />
             </div>
 

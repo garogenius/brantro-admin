@@ -27,13 +27,16 @@ const TemplateCard = ({ template, onDelete }: TemplateCardProps) => {
 
   return (
     <Card className="position-relative">
-      <Image
-        src={formatUrl(thumbnail)}
-        alt={title}
-        width={500}
-        height={300}
-        className="img-fluid"
-      />
+      <div style={{ height: '220px', width: '100%', overflow: 'hidden' }}>
+        <Image
+          src={formatUrl(thumbnail)}
+          alt={title}
+          width={500}
+          height={220}
+          className="w-100 h-100"
+          style={{ objectFit: 'cover' }}
+        />
+      </div>
 
       <CardBody className="bg-light-subtle rounded-bottom">
         <Link href={`/templates/${id}`} className="text-dark fw-medium fs-16">
@@ -98,7 +101,7 @@ const TemplateCard = ({ template, onDelete }: TemplateCardProps) => {
           <Link
             href={`/templates/update/${id}`}
             className="btn w-100 d-flex align-items-center gap-1"
-            style={{ 
+            style={{
               backgroundColor: '#003380',
               borderColor: '#003380',
               color: '#ffffff',

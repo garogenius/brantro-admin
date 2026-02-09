@@ -10,6 +10,7 @@ export interface CreativeModel {
   width?: number | null;
   height?: number | null;
   fileSizeMB?: number | null;
+  price?: number;
   approvalStatus?: string;
   status?: string;
   ownerId?: number;

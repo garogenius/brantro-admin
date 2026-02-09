@@ -17,7 +17,7 @@ import { getDiff } from "@/types/utils";
 import { useAuthStore } from "@/store/auth.store";
 
 export default function useTemplates() {
-  const authenticatedUser = useAuthStore.getState().user;
+  const authenticatedUser = useAuthStore((state) => state.user);
 
   const isAdmin =
     authenticatedUser?.role === "ADMIN" ||
@@ -84,6 +84,7 @@ export default function useTemplates() {
   // GET TEMPLATES (ADMIN or USER)
   // ---------------------------------------------------
   const getTemplates = useCallback(async () => {
+    if (!authenticatedUser) return;
     try {
       setFetching(true);
 
@@ -92,31 +93,31 @@ export default function useTemplates() {
       if (isAdmin) {
         response = search
           ? await TemplateAPI.search({
-              page: currentPage,
-              limit,
-              search,
-              ...filter,
-            })
+            page: currentPage,
+            limit,
+            search,
+            ...filter,
+          })
           : await TemplateAPI.list({
-              page: currentPage,
-              limit,
-              ...filter,
-            });
+            page: currentPage,
+            limit,
+            ...filter,
+          });
       } else {
         response = search
           ? await TemplateAPI.searchByUserId({
-              userId: authenticatedUser.id,
-              page: currentPage,
-              limit,
-              search,
-              ...filter,
-            })
+            userId: authenticatedUser.id,
+            page: currentPage,
+            limit,
+            search,
+            ...filter,
+          })
           : await TemplateAPI.listByUserId({
-              userId: authenticatedUser.id,
-              page: currentPage,
-              limit,
-              filter,
-            });
+            userId: authenticatedUser.id,
+            page: currentPage,
+            limit,
+            filter,
+          });
       }
       if (response?.success) {
         console.log("template:", response.payload?.page || []);
@@ -128,7 +129,7 @@ export default function useTemplates() {
     } finally {
       setFetching(false);
     }
-  }, [currentPage, search, filter, authenticatedUser?.id, isAdmin]);
+  }, [currentPage, search, filter, authenticatedUser, isAdmin]);
 
   // ---------------------------------------------------
   // GET SINGLE TEMPLATE

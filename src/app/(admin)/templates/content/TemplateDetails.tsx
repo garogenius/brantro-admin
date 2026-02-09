@@ -108,7 +108,7 @@ const TemplateDetails = ({ id }: { id: number }) => {
                     <Link
                       href={`/dashboard/templates/${id}/edit`}
                       className="btn d-flex align-items-center justify-content-center gap-2 w-100"
-                      style={{ 
+                      style={{
                         backgroundColor: '#003380',
                         borderColor: '#003380',
                         color: '#ffffff',
@@ -258,7 +258,7 @@ const TemplateDetails = ({ id }: { id: number }) => {
                         {(
                           Number(template.price) +
                           Number(template.price) *
-                            (Number(template.discount) / 100)
+                          (Number(template.discount) / 100)
                         ).toLocaleString()}
                       </span>
                       <small className="text-danger ms-2">
@@ -289,7 +289,7 @@ const TemplateDetails = ({ id }: { id: number }) => {
                 {/* SPECIFICATIONS (optional) */}
                 {template.specifications && (
                   <div className="mt-3">
-                  c  <h4 className="text-dark fw-medium">Specifications</h4>
+                    <h4 className="text-dark fw-medium">Specifications</h4>
                     <div
                       className="text-muted"
                       dangerouslySetInnerHTML={{ __html: template.specifications }}
@@ -355,12 +355,12 @@ const TemplateDetails = ({ id }: { id: number }) => {
                 {/* UPDATE HISTORY removed as requested */}
               </CardBody>
             </Card>
+            <TemplateSpec template={template} />
           </Col>
         </Row>
         <Step />
         <Row>
-          <TemplateSpec template={template} />
-          <Review targetId={id} />
+          <Review targetId={id} fullWidth={true} />
         </Row>
       </div>
     </>

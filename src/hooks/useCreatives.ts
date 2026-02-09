@@ -38,6 +38,7 @@ export default function useCreatives() {
       fileSizeMB: undefined,
       fileFile: undefined,
       thumbnailFile: undefined,
+      price: 0,
     },
   });
 

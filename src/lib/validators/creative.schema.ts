@@ -7,6 +7,7 @@ export const creativeSchema = z.object({
   format: z.string().min(1, "Format is required"), // STANDARD, RICH, etc.
   fileUrl: z.string().optional().or(z.literal("")),
   thumbnail: z.string().optional().or(z.literal("")),
+  price: z.coerce.number().min(0, "Price must not be less than 0"),
   durationInSeconds: z.coerce.number().min(0, "Duration must be >= 0"),
   width: z.coerce.number().optional().nullable(),
   height: z.coerce.number().optional().nullable(),

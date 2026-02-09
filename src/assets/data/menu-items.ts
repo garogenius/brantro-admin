@@ -76,17 +76,43 @@ export const MENU_ITEMS: MenuItemType[] = [
     url: "/categories",
   },
   {
-    key: "templates",
+    key: "templates-group",
     label: "Templates",
     icon: "solar:t-shirt-bold-duotone",
-    url: "/templates",
+    children: [
+      {
+        key: "templates-list",
+        label: "Marketplace",
+        url: "/templates",
+        parentKey: "templates-group",
+      },
+      {
+        key: "template-orders",
+        label: "Orders",
+        url: "/template-orders",
+        parentKey: "templates-group",
+      },
+    ],
   },
 
   {
-    key: "creatives",
+    key: "creatives-group",
     label: "Creatives",
     icon: "bx:palette",
-    url: "/creatives",
+    children: [
+      {
+        key: "creatives-list",
+        label: "Marketplace",
+        url: "/creatives",
+        parentKey: "creatives-group",
+      },
+      {
+        key: "creative-orders",
+        label: "Orders",
+        url: "/creative-orders",
+        parentKey: "creatives-group",
+      },
+    ],
   },
 
   // {
@@ -104,17 +130,29 @@ export const MENU_ITEMS: MenuItemType[] = [
   },
 
   {
-    key: "ads-placement",
-    label: "Ads Placement",
-    icon: "solar:bag-smile-bold-duotone",
-    url: "/ads-placements",
-  },
-
-  {
-    key: "ads-slot",
-    label: "Ads Slot",
-    icon: "solar:widget-4-bold-duotone",
-    url: "/ads-slots",
+    key: "ads-group",
+    label: "Ads",
+    icon: "solar:videocamera-record-bold-duotone",
+    children: [
+      {
+        key: "ads-placement",
+        label: "Placements",
+        url: "/ads-placements",
+        parentKey: "ads-group",
+      },
+      {
+        key: "ads-slot",
+        label: "Slots",
+        url: "/ads-slots",
+        parentKey: "ads-group",
+      },
+      {
+        key: "ad-campaigns",
+        label: "Campaigns",
+        url: "/ad-campaigns",
+        parentKey: "ads-group",
+      },
+    ],
   },
   {
     key: "vetting-plans",
@@ -151,16 +189,23 @@ export const MENU_ITEMS: MenuItemType[] = [
 
 
   {
-    key: "services",
+    key: "services-group",
     label: "Services",
     icon: "solar:case-round-bold-duotone",
-    url: "/services",
-  },
-  {
-    key: "service-orders",
-    label: "Service Orders",
-    icon: "bx:shopping-bag",
-    url: "/service-orders",
+    children: [
+      {
+        key: "services-list",
+        label: "Marketplace",
+        url: "/services",
+        parentKey: "services-group",
+      },
+      {
+        key: "service-orders",
+        label: "Orders",
+        url: "/service-orders",
+        parentKey: "services-group",
+      },
+    ],
   },
 
   {
