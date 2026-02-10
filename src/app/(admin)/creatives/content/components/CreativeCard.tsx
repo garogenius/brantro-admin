@@ -82,12 +82,25 @@ const CreativeCard = ({
               </button>
             </DropdownMenu>
           </Dropdown>
-          <button
-            onClick={() => onView && onView(id)}
-            className="btn btn-outline-dark border border-secondary-subtle d-flex align-items-center justify-content-center gap-1 w-100"
+          <Link
+            href={`/creative-orders?creativeId=${id}`}
+            className="btn d-flex align-items-center justify-content-center gap-1 w-100"
+            style={{
+              backgroundColor: '#003380',
+              borderColor: '#003380',
+              color: '#ffffff',
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.backgroundColor = '#002966';
+              e.currentTarget.style.borderColor = '#002966';
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.backgroundColor = '#003380';
+              e.currentTarget.style.borderColor = '#003380';
+            }}
           >
-            <IconifyIcon icon="bx:show" className="align-middle" /> View
-          </button>
+            <IconifyIcon icon="bx:shopping-bag" className="align-middle" /> View Orders
+          </Link>
         </div>
 
         <span className="position-absolute top-0 end-0 p-3">

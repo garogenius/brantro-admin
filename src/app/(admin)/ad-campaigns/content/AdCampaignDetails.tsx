@@ -9,12 +9,17 @@ import type { AdCampaignModel, AdCampaignPlacement } from "@/types/ad-campaign.m
 import { formatCurrency, formatUrl } from "@/types/utils";
 import { getStatusBadge } from "@/utils/other";
 import Image from "next/image";
+import { useAuthStore } from "@/store/auth.store";
+import AdCampaignAdminCancelModal from "./components/AdCampaignAdminCancelModal";
 
 const AdCampaignDetails = () => {
     const params = useParams<{ id: string }>();
     const router = useRouter();
-    const { getCampaignById, adCampaign, fetching, loading, pauseCampaign, resumeCampaign, cancelCampaign } = useAdCampaigns();
+    const { user } = useAuthStore();
+    const isAdmin = user?.role === "ADMIN" || user?.role === "SUPER_ADMIN";
+    const { getCampaignById, adCampaign, fetching, loading, pauseCampaign, resumeCampaign, cancelCampaign, adminCancelCampaign, approveCampaign } = useAdCampaigns();
     const [campaign, setCampaign] = useState<AdCampaignModel | null>(null);
+    const [showCancelModal, setShowCancelModal] = useState(false);
 
     useEffect(() => {
         if (params?.id) {
@@ -162,13 +167,34 @@ const AdCampaignDetails = () => {
                                     Pause Campaign
                                 </Button>
                             )}
+                            {campaign.status === "PENDING" && isAdmin && (
+                                <Button
+                                    onClick={() => approveCampaign(campaign.id)}
+                                    disabled={loading}
+                                    style={{ backgroundColor: '#003380', borderColor: '#003380', color: '#fff' }}
+                                    onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#002966'; e.currentTarget.style.borderColor = '#002966'; }}
+                                    onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#003380'; e.currentTarget.style.borderColor = '#003380'; }}
+                                >
+                                    Approve Campaign
+                                </Button>
+                            )}
                             {campaign.status === "PAUSED" && (
                                 <Button variant="success" onClick={() => resumeCampaign(campaign.id)} disabled={loading}>
                                     Resume Campaign
                                 </Button>
                             )}
-                            {campaign.status !== "CANCELLED" && (
-                                <Button variant="danger" onClick={() => cancelCampaign(campaign.id)} disabled={loading}>
+                            {campaign.status !== "CANCELLED" && (isAdmin || campaign.status === "PENDING") && (
+                                <Button
+                                    variant="danger"
+                                    onClick={() => {
+                                        if (isAdmin) {
+                                            setShowCancelModal(true);
+                                        } else {
+                                            cancelCampaign(campaign.id);
+                                        }
+                                    }}
+                                    disabled={loading}
+                                >
                                     Cancel Campaign
                                 </Button>
                             )}
@@ -252,6 +278,17 @@ const AdCampaignDetails = () => {
                     </CardBody>
                 </Card>
             </Col>
+            <AdCampaignAdminCancelModal
+                show={showCancelModal}
+                onHide={() => setShowCancelModal(false)}
+                loading={loading}
+                onSubmit={async (values) => {
+                    await adminCancelCampaign(campaign.id, values.reason, values.refund, () => {
+                        setShowCancelModal(false);
+                        getCampaignById(campaign.id);
+                    });
+                }}
+            />
         </Row>
     );
 };

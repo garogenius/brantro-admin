@@ -157,6 +157,24 @@ export default function useAdCampaigns() {
         }
     }, [getCampaignById]);
 
+    const approveCampaign = useCallback(async (id: number, onSuccess?: () => void) => {
+        try {
+            setLoading(true);
+            const res = await AdCampaignAPI.approve(id);
+            if (res.success) {
+                toast.success("Campaign approved successfully!");
+                await getCampaignById(id);
+                if (onSuccess) onSuccess();
+            } else {
+                toast.error(res.message || "Unable to approve campaign");
+            }
+        } catch (err: any) {
+            toast.error(err.message || "Something went wrong");
+        } finally {
+            setLoading(false);
+        }
+    }, [getCampaignById]);
+
     return {
         adCampaigns,
         adCampaign,
@@ -177,5 +195,6 @@ export default function useAdCampaigns() {
         resumeCampaign,
         cancelCampaign,
         adminCancelCampaign,
+        approveCampaign,
     };
 }

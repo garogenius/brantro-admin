@@ -17,6 +17,7 @@ interface AdCampaignCardProps {
     onResume?: (id: number) => void;
     onCancel?: (id: number) => void;
     onAdminCancel?: (id: number) => void;
+    onApprove?: (id: number) => void;
 }
 
 const AdCampaignCard = ({
@@ -27,6 +28,7 @@ const AdCampaignCard = ({
     onResume,
     onCancel,
     onAdminCancel,
+    onApprove,
 }: AdCampaignCardProps) => {
     const router = useRouter();
     const { id, reference, amount, status, user, items, createdAt, paymentRef, currency, method, remark } = campaign;
@@ -55,6 +57,7 @@ const AdCampaignCard = ({
     const isCancelled = status === "CANCELLED";
     const isPaused = status === "PAUSED";
     const isActive = status === "ACTIVE";
+    const isPending = status === "PENDING";
 
     return (
         <Card
@@ -194,8 +197,9 @@ const AdCampaignCard = ({
                         </Dropdown.Menu>
                     </Dropdown>
 
-                    {/* Cancel Button - Uses admin cancel for admins */}
-                    {!isCancelled && (onCancel || onAdminCancel) && (
+                    {/* Cancel Button - Restricted for advertisers once approved */}
+                    {/* Cancel Button - Restricted for advertisers once approved */}
+                    {!isCancelled && (mode === "admin" || isPending) && (onCancel || onAdminCancel) && (
                         <button
                             onClick={(e) => {
                                 e.stopPropagation();
@@ -256,6 +260,30 @@ const AdCampaignCard = ({
                                     }}
                                 >
                                     <IconifyIcon icon="bx:pause-circle" className="align-middle" /> Pause
+                                </button>
+                            )}
+                            {isPending && mode === "admin" && onApprove && (
+                                <button
+                                    onClick={(e) => {
+                                        e.stopPropagation();
+                                        onApprove(id);
+                                    }}
+                                    className="btn d-flex align-items-center justify-content-center gap-1 flex-grow-1"
+                                    style={{
+                                        backgroundColor: '#003380',
+                                        borderColor: '#003380',
+                                        color: '#ffffff',
+                                    }}
+                                    onMouseEnter={(e) => {
+                                        e.currentTarget.style.backgroundColor = '#002966';
+                                        e.currentTarget.style.borderColor = '#002966';
+                                    }}
+                                    onMouseLeave={(e) => {
+                                        e.currentTarget.style.backgroundColor = '#003380';
+                                        e.currentTarget.style.borderColor = '#003380';
+                                    }}
+                                >
+                                    <IconifyIcon icon="bx:check-circle" className="align-middle" /> Approve
                                 </button>
                             )}
                         </>
