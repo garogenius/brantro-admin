@@ -37,7 +37,7 @@ export function isImageUrl(url: string): boolean {
   return /\.(jpeg|jpg|gif|png|webp|bmp|svg)$/i.test(url);
 }
 
-export function formatCurrency(value: number | undefined): string {
+export function formatCurrency(value: number | string | undefined): string {
   return new Intl.NumberFormat("en-NG", {
     style: "currency",
     currency: "NGN",
