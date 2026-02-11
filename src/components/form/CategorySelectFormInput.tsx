@@ -10,7 +10,7 @@ interface CategorySelectFormInputProps<
 > {
   name: TName;
   label?: string;
-  type: "template" | "location";
+  type: string;
   control: any;
   containerClassName?: string;
   labelClassName?: string;

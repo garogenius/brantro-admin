@@ -28,7 +28,11 @@ const CategoryCard: React.FC<CategoryCardProps> = ({
       ? "primary"
       : category.type === "LOCATION"
         ? "success"
-        : "info";
+        : category.type === "SERVICE"
+          ? "warning"
+          : category.type === "CREATIVE"
+            ? "dark"
+            : "info";
 
   const statusVariant =
     category.status === "ACTIVE"
@@ -85,7 +89,7 @@ const CategoryCard: React.FC<CategoryCardProps> = ({
 
         <div className="d-flex justify-content-between align-items-center mt-auto pt-2 border-top">
           <small className="text-muted">
-            ID: <span className="fw-medium">#{category.id*100}</span>
+            ID: <span className="fw-medium">#{category.id * 100}</span>
           </small>
           {category.createdAt && (
             <small className="text-muted">
