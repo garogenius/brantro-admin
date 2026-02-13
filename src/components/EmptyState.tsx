@@ -8,6 +8,7 @@ interface EmptyStateProps {
   message?: string;
   icon?: string;
   height?: number;
+  action?: any;
 }
 
 export default function EmptyState({
@@ -15,6 +16,7 @@ export default function EmptyState({
   message = "There is nothing to display here yet.",
   icon = "bx:error",
   height = 250,
+  action,
 }: EmptyStateProps) {
   return (
     <Card
@@ -35,6 +37,12 @@ export default function EmptyState({
         </div>
         <h5 className="mt-3 fw-semibold text-dark">{title}</h5>
         <p className="text-muted small mt-1">{message}</p>
+
+        {action && action.label && action.onClick && (
+          <button className="btn btn-primary" onClick={action?.onClick}>
+            {action?.label}
+          </button>
+        )}
       </div>
     </Card>
   );

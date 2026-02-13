@@ -42,7 +42,7 @@ const SubmitDeliveryModal: React.FC<SubmitDeliveryModalProps> = ({
       });
       
       if (setValue) {
-        setValue("submittedFileUrl", response.downloadUrl);
+        setValue("submittedFileUrl", response.url);
       }
       toast.success("File uploaded successfully!");
     } catch (error: any) {

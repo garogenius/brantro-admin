@@ -45,13 +45,13 @@ const SubmitRequirementsModal: React.FC<SubmitRequirementsModalProps> = ({
         prefix: "service-order-requirements",
       });
       
-      const currentRequirements = control.getValues("requirements");
-      const updatedRequirements = [...currentRequirements];
-      updatedRequirements[index] = {
-        ...updatedRequirements[index],
-        fileUrl: response.downloadUrl,
-      };
-      control.setValue("requirements", updatedRequirements);
+      // const currentRequirements = control.getValues("requirements");
+      // const updatedRequirements = [...currentRequirements];
+      // updatedRequirements[index] = {
+      //   ...updatedRequirements[index],
+      //   fileUrl: response.url,
+      // };
+      // control.setValue("requirements", updatedRequirements);
       
       toast.success("File uploaded successfully!");
     } catch (error: any) {
@@ -124,7 +124,7 @@ const SubmitRequirementsModal: React.FC<SubmitRequirementsModalProps> = ({
                               }
                             }}
                             defaultUrl={fileField.value}
-                            error={fileError?.message}
+                            // error={fileError?.message}
                           />
                         )}
                       />

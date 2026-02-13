@@ -130,7 +130,7 @@ const AnnouncementList: React.FC = () => {
           {isEmpty && (
             <EmptyState
               title="No announcements yet"
-              description="Create your first announcement to reach the right audience."
+              message="Create your first announcement to reach the right audience."
               action={{ label: "Add Announcement", onClick: handleAdd }}
             />
           )}

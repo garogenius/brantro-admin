@@ -1,6 +1,15 @@
 "use client";
 
-import { Card, CardBody, CardFooter, CardHeader, CardTitle, Col, Row, Button } from "react-bootstrap";
+import {
+  Card,
+  CardBody,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+  Col,
+  Row,
+  Button,
+} from "react-bootstrap";
 import { useEffect } from "react";
 import AlertModal from "@/components/AlertModal";
 import TextFormInput from "@/components/form/TextFormInput";
@@ -35,7 +44,9 @@ const ComplaintAddUpdate = ({ id }: { id?: number }) => {
       department: complaint.department ?? "ENGINEERING",
       estateId: (complaint as any)?.estateId ?? undefined,
       photos: (complaint.photos as any) ?? [],
-      photosInput: Array.isArray(complaint.photos) ? complaint.photos.join("\n") : "",
+      photosInput: Array.isArray(complaint.photos)
+        ? complaint.photos.join("\n")
+        : "",
     });
   }, [complaint, reset]);
 
@@ -45,7 +56,11 @@ const ComplaintAddUpdate = ({ id }: { id?: number }) => {
         show={success}
         onClose={() => setSuccess(false)}
         title={id ? "Complaint Updated!" : "Complaint Created!"}
-        message={id ? "Your complaint has been successfully updated." : "Your complaint has been successfully created."}
+        message={
+          id
+            ? "Your complaint has been successfully updated."
+            : "Your complaint has been successfully created."
+        }
         type="success"
       />
 
@@ -53,29 +68,48 @@ const ComplaintAddUpdate = ({ id }: { id?: number }) => {
         <Col xl={8}>
           <Card>
             <CardHeader>
-              <CardTitle as="h4">{id ? "Update Complaint" : "Complaint Information"}</CardTitle>
+              <CardTitle as="h4">
+                {id ? "Update Complaint" : "Complaint Information"}
+              </CardTitle>
             </CardHeader>
             <CardBody>
               <Row className="g-3">
                 <Col lg={6}>
-                  <TextFormInput name="title" label="Title" placeholder="This title goes here" control={control} />
+                  <TextFormInput
+                    name="title"
+                    label="Title"
+                    placeholder="This title goes here"
+                    control={control}
+                  />
                 </Col>
                 <Col lg={6}>
                   <SelectFormInput
                     name="department"
                     label="Department"
                     control={control}
-                    options={[
-                      { value: "MANAGEMENT", label: "Management" },
-                      { value: "ENGINEERING", label: "Engineering" },
-                      { value: "TECHNICAL SUPPORT", label: "Technical Support" },
-                      { value: "MARKETING", label: "Marketing" },
-                    ] as any}
+                    options={
+                      [
+                        { value: "MANAGEMENT", label: "Management" },
+                        { value: "ENGINEERING", label: "Engineering" },
+                        {
+                          value: "TECHNICAL SUPPORT",
+                          label: "Technical Support",
+                        },
+                        { value: "MARKETING", label: "Marketing" },
+                      ] as any
+                    }
                   />
                 </Col>
 
                 <Col lg={6}>
-                  <TextFormInput name="estateId" type="number" label="Estate ID (optional)" placeholder="1" control={control} required={false} />
+                  <TextFormInput
+                    name="estateId"
+                    type="number"
+                    label="Estate ID (optional)"
+                    placeholder="1"
+                    control={control}
+                    required={false}
+                  />
                 </Col>
 
                 <Col lg={12}>
@@ -93,21 +127,30 @@ const ComplaintAddUpdate = ({ id }: { id?: number }) => {
                   <TextFormInput
                     name="photosInput"
                     label="Photos (one URL per line, optional)"
-                    placeholder={"https://image.url/1.jpg\nhttps://image.url/2.png"}
+                    placeholder={
+                      "https://image.url/1.jpg\nhttps://image.url/2.png"
+                    }
                     control={control}
                     as="textarea"
-                    rows={4}
                     required={false}
                   />
                 </Col>
               </Row>
             </CardBody>
             <CardFooter className="bg-light-subtle d-flex justify-content-end gap-2">
-              <Button variant="outline-secondary" disabled={loading} onClick={() => reset()}>
+              <Button
+                variant="outline-secondary"
+                disabled={loading}
+                onClick={() => reset()}
+              >
                 Reset
               </Button>
               <Button variant="primary" disabled={loading} type="submit">
-                {loading ? "Please wait..." : id ? "Update Complaint" : "Create Complaint"}
+                {loading
+                  ? "Please wait..."
+                  : id
+                    ? "Update Complaint"
+                    : "Create Complaint"}
               </Button>
             </CardFooter>
           </Card>
@@ -116,10 +159,15 @@ const ComplaintAddUpdate = ({ id }: { id?: number }) => {
         <Col xl={4}>
           <Card>
             <CardHeader>
-              <CardTitle as="h5" className="mb-0">Status</CardTitle>
+              <CardTitle as="h5" className="mb-0">
+                Status
+              </CardTitle>
             </CardHeader>
             <CardBody>
-              <p className="text-muted mb-0">New complaints will start as PENDING. You can change status from the details page.</p>
+              <p className="text-muted mb-0">
+                New complaints will start as PENDING. You can change status from
+                the details page.
+              </p>
             </CardBody>
           </Card>
         </Col>

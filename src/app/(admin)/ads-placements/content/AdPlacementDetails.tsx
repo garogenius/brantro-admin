@@ -528,14 +528,14 @@ const AdPlacementDetails = () => {
                   <div className="avatar-sm bg-light d-flex align-items-center justify-content-center rounded">
                     <IconifyIcon icon="solar:monitor-bold-duotone" className="fs-20 text-secondary" />
                   </div>
-                  <p className="mb-0 fs-14">Platform: {placement.adSlot.platform}</p>
+                  <p className="mb-0 fs-14">Platform: {placement.adSlot?.platforms}</p>
                 </div>
 
                 <div className="d-flex align-items-center gap-2 mb-2">
                   <div className="avatar-sm bg-light d-flex align-items-center justify-content-center rounded">
                     <IconifyIcon icon="solar:document-bold-duotone" className="fs-20 text-secondary" />
                   </div>
-                  <p className="mb-0 fs-14">Content: {placement.adSlot.contentType}</p>
+                  <p className="mb-0 fs-14">Content: {placement.adSlot?.contentTypes}</p>
                 </div>
 
                 <div className="d-flex align-items-center gap-2 mb-2">

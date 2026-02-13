@@ -72,8 +72,8 @@ const AdPlacementCard = ({
         {/* Ad Slot Info */}
         {adSlot && (
           <div className="mt-2">
-            <small className="text-muted d-block">Platform: <span className="text-dark">{adSlot.platform}</span></small>
-            <small className="text-muted d-block">Content: <span className="text-dark">{adSlot.contentType}</span></small>
+            <small className="text-muted d-block">Platform: <span className="text-dark">{adSlot.platforms}</span></small>
+            <small className="text-muted d-block">Content: <span className="text-dark">{adSlot.contentTypes}</span></small>
           </div>
         )}
 

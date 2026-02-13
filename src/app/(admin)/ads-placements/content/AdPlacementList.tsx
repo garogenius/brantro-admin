@@ -267,7 +267,7 @@ const AdPlacementList = () => {
                                   </div>
                                 ) : '-'}
                               </td>
-                              <td>{item.adSlot?.platform || '-'}</td>
+                              <td>{item.adSlot?.platforms || '-'}</td>
                               <td>{formatCurrency(Number(item.amount))}</td>
                               <td>{new Date(item.scheduledDate).toLocaleDateString()}</td>
                               <td>
