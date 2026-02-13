@@ -62,9 +62,9 @@
   },
   "devDependencies": {
     "@iconify/react": "^6.0.2",
-    "@types/node": "^25.2.1",
-    "@types/react": "^18.2.0",
-    "@types/react-dom": "^18.2.0",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
     "@types/react-flatpickr": "^3.8.11",
     "eslint": "^9",
     "eslint-config-next": "16.0.1",
