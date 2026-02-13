@@ -47,10 +47,10 @@ const SelectFormInput = <
             {...other}
             {...field}
             options={options}
-            onChange={(e) => {
+            onChange={(e: any) => {
               if (other.isMulti) {
                 // Multi-select: return array of values
-                const selectedValues = Array.isArray(e) ? e.map(item => item.value) : [];
+                const selectedValues = Array.isArray(e) ? e.map((item: any) => item.value) : [];
                 field.onChange(selectedValues);
               } else {
                 // Single select: return single value
@@ -60,17 +60,17 @@ const SelectFormInput = <
             value={
               other.isMulti
                 ? // Multi-select: return array of option objects
-                  (Array.isArray(field.value)
-                    ? options?.filter((op) => "value" in op && field.value.includes(op.value))
-                    : [])
+                (Array.isArray(field.value)
+                  ? options?.filter((op: any) => "value" in op && field.value.includes(op.value))
+                  : [])
                 : // Single select: return single option object
-                  (Array.isArray(options) &&
-                    options?.find((op) => "value" in op && op.value == field.value))
+                (Array.isArray(options) &&
+                  options?.find((op: any) => "value" in op && op.value == field.value))
             }
             classNamePrefix="react-select"
             id={id ?? name}
             styles={{
-              control: (base, state) => ({
+              control: (base: any, state: any) => ({
                 ...base,
                 backgroundColor: 'var(--bs-body-bg)',
                 borderColor: state.isFocused ? 'var(--bs-input-focus-border-color)' : 'var(--bs-border-color)',
@@ -80,32 +80,32 @@ const SelectFormInput = <
                   borderColor: 'var(--bs-border-color)',
                 },
               }),
-              menu: (base) => ({
+              menu: (base: any) => ({
                 ...base,
                 backgroundColor: 'var(--bs-body-bg)',
                 color: 'var(--bs-body-color)',
               }),
-              option: (base, state) => ({
+              option: (base: any, state: any) => ({
                 ...base,
                 backgroundColor: state.isSelected
                   ? 'var(--bs-primary)'
                   : state.isFocused
-                  ? 'var(--bs-primary-bg-subtle)'
-                  : 'transparent',
+                    ? 'var(--bs-primary-bg-subtle)'
+                    : 'transparent',
                 color: state.isSelected ? 'var(--bs-white)' : 'var(--bs-body-color)',
                 '&:hover': {
                   backgroundColor: state.isSelected ? 'var(--bs-primary)' : 'var(--bs-primary-bg-subtle)',
                 },
               }),
-              singleValue: (base) => ({
+              singleValue: (base: any) => ({
                 ...base,
                 color: 'var(--bs-body-color)',
               }),
-              input: (base) => ({
+              input: (base: any) => ({
                 ...base,
                 color: 'var(--bs-body-color)',
               }),
-              placeholder: (base) => ({
+              placeholder: (base: any) => ({
                 ...base,
                 color: 'var(--bs-secondary-color)',
               }),

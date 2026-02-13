@@ -23,7 +23,7 @@ export const UserAPI = {
         }
       });
     }
-    
+
     const res = await api.get(`/user/list`, { params: queryParams });
     return res.data;
   },
@@ -34,7 +34,7 @@ export const UserAPI = {
     const queryParams: Record<string, any> = {
       ...restParams,
     };
-    
+
     // Add filter properties as direct query params (exclude empty values)
     if (filter) {
       Object.keys(filter).forEach((key) => {
@@ -44,7 +44,7 @@ export const UserAPI = {
         }
       });
     }
-    
+
     const res = await api.get(`/user/search`, { params: queryParams });
     return res.data;
   },
@@ -70,8 +70,8 @@ export const UserAPI = {
     return res.data;
   },
 
-  detail: async (id: number): Promise<ApiResponse> => {
-    const res = await api.get(`/user/details`, { params: { id } });
+  detail: async (id?: number): Promise<ApiResponse> => {
+    const res = await api.get(`/user/details`, { params: id ? { id } : {} });
     return res.data;
   },
 };

@@ -138,10 +138,10 @@ const ServiceDetails = ({ id }: { id: number }) => {
               <CardFooter className="border-top">
                 <Row className="g-2">
                   <Col lg={5}>
-                    <Link 
-                      href={`/services/update/${id}`} 
+                    <Link
+                      href={`/services/update/${id}`}
                       className="btn d-flex align-items-center justify-content-center gap-2 w-100"
-                      style={{ 
+                      style={{
                         backgroundColor: '#003380',
                         borderColor: '#003380',
                         color: '#ffffff',
@@ -294,7 +294,7 @@ const ServiceDetails = ({ id }: { id: number }) => {
                   <div className="mt-4">
                     <h5 className="fw-medium mb-2">Features</h5>
                     <ul className="list-unstyled">
-                      {(Array.isArray(service.features) ? service.features : service.features.split(',').map(f => f.trim())).map((feature, idx) => (
+                      {(Array.isArray(service.features) ? service.features : (service.features as string).split(',').map((f: string) => f.trim())).map((feature: string, idx: number) => (
                         <li key={idx} className="d-flex align-items-start gap-2 mb-2">
                           <IconifyIcon icon="bx:check-circle" className="text-success mt-1" />
                           <span className="text-muted">{String(feature).trim()}</span>

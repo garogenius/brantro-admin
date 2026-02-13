@@ -72,14 +72,14 @@ const AdPlacementDetails = () => {
   const executeAction = async () => {
     if (!confirmAction || !placement) return;
     const { action, id } = confirmAction;
-    
+
     try {
       if (action === 'ACCEPT') {
         await acceptPlacement(id);
       } else if (action === 'COMPLETE') {
         await completePlacement(id);
       }
-      
+
       // Refresh placement data
       await getAdPlacementById(id);
     } catch (error) {
@@ -238,12 +238,12 @@ const AdPlacementDetails = () => {
                     <div className="flex-grow-1">
                       <div className="text-muted small mb-1">Status</div>
                       <div>
-                        <Badge 
+                        <Badge
                           bg={
                             placement.status === 'ACCEPTED' ? 'success' :
-                            placement.status === 'PENDING' || placement.status === 'REQUESTED' ? 'warning' :
-                            placement.status === 'REJECTED' ? 'danger' :
-                            placement.status === 'COMPLETED' ? 'primary' : 'secondary'
+                              placement.status === 'PENDING' || placement.status === 'REQUESTED' ? 'warning' :
+                                placement.status === 'REJECTED' ? 'danger' :
+                                  placement.status === 'COMPLETED' ? 'primary' : 'secondary'
                           }
                           className={placement.status === 'PENDING' || placement.status === 'REQUESTED' ? 'text-dark' : ''}
                         >
@@ -357,8 +357,8 @@ const AdPlacementDetails = () => {
           <Card className="mt-3">
             <CardHeader className="d-flex flex-wrap justify-content-between align-items-center gap-2">
               <CardTitle as="h4" className="mb-0">Campaign Proofs</CardTitle>
-              <Button 
-                size="sm" 
+              <Button
+                size="sm"
                 onClick={() => setShowUploadProof(true)}
                 style={{ backgroundColor: '#003380', borderColor: '#003380', color: '#fff' }}
                 onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#002966'; e.currentTarget.style.borderColor = '#002966'; }}
@@ -447,11 +447,11 @@ const AdPlacementDetails = () => {
                 <div className="d-flex align-items-center gap-3 mb-3">
                   <div className="position-relative">
                     {placement.advertiser.avatarUrl ? (
-                      <Image 
-                        src={placement.advertiser.avatarUrl} 
-                        alt={placement.advertiser.name} 
-                        width={48} 
-                        height={48} 
+                      <Image
+                        src={placement.advertiser.avatarUrl}
+                        alt={placement.advertiser.name}
+                        width={48}
+                        height={48}
                         className="rounded-circle"
                       />
                     ) : (
@@ -479,7 +479,7 @@ const AdPlacementDetails = () => {
                   </div>
                   <p className="mb-0 fs-14">{placement.advertiser.emailAddress}</p>
                 </div>
-                
+
                 {placement.advertiser.phoneNumber && (
                   <div className="d-flex align-items-center gap-2 mb-2">
                     <div className="avatar-sm bg-light d-flex align-items-center justify-content-center rounded">
@@ -528,14 +528,14 @@ const AdPlacementDetails = () => {
                   <div className="avatar-sm bg-light d-flex align-items-center justify-content-center rounded">
                     <IconifyIcon icon="solar:monitor-bold-duotone" className="fs-20 text-secondary" />
                   </div>
-                  <p className="mb-0 fs-14">Platform: {placement.adSlot.platform}</p>
+                  <p className="mb-0 fs-14">Platforms: {placement.adSlot.platforms?.join(', ')}</p>
                 </div>
 
                 <div className="d-flex align-items-center gap-2 mb-2">
                   <div className="avatar-sm bg-light d-flex align-items-center justify-content-center rounded">
                     <IconifyIcon icon="solar:document-bold-duotone" className="fs-20 text-secondary" />
                   </div>
-                  <p className="mb-0 fs-14">Content: {placement.adSlot.contentType}</p>
+                  <p className="mb-0 fs-14">Content Types: {placement.adSlot.contentTypes?.join(', ')}</p>
                 </div>
 
                 <div className="d-flex align-items-center gap-2 mb-2">
@@ -590,7 +590,7 @@ const AdPlacementDetails = () => {
                 </div>
                 <p className="mb-0 fs-14">Created: {placement.createdAt ? new Date(placement.createdAt).toLocaleDateString() : "-"}</p>
               </div>
-              
+
               <div className="d-flex align-items-center gap-2 mb-2">
                 <div className="avatar-sm bg-light d-flex align-items-center justify-content-center rounded">
                   <IconifyIcon icon="solar:refresh-bold-duotone" className="fs-20 text-secondary" />

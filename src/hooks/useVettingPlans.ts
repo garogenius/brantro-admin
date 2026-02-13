@@ -23,7 +23,7 @@ export default function useVettingPlans() {
   const [filter, setFilter] = useState<Filter | undefined>(undefined);
 
   const form = useForm<VettingPlanSchemaType>({
-    resolver: zodResolver(vettingPlanSchema),
+    resolver: zodResolver(vettingPlanSchema) as any,
     defaultValues: {
       title: "",
       description: "",

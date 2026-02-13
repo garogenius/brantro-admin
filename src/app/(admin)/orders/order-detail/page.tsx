@@ -10,7 +10,7 @@ import { Metadata } from 'next'
 
 export const metadata: Metadata = { title: 'Order Detail' }
 
-const OrderDetailPage = () => {
+const OrderDetailPage = async () => {
   return (
     <>
       <PageTItle title="ORDER DETAILS" />
@@ -19,6 +19,7 @@ const OrderDetailPage = () => {
           <Row>
             <Col lg={12}>
               <ProgressCard />
+              {/* @ts-expect-error Async Server Component */}
               <ProductDataList />
               <OrderTimeline />
               <OrderTags />

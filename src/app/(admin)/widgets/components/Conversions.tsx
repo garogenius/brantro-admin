@@ -155,9 +155,7 @@ const Conversions = () => {
       offsetX: 0,
       offsetY: 5,
       markers: {
-        width: 9,
-        height: 9,
-        radius: 6,
+        size: 4,
       },
       itemMargin: {
         horizontal: 10,

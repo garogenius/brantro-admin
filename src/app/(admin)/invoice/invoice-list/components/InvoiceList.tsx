@@ -4,8 +4,8 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Card, CardBody, CardFooter, CardTitle, Col, Dropdown, DropdownItem, DropdownMenu, DropdownToggle, Row } from 'react-bootstrap'
 
-const InvoiceList = async () => {
-  const PurchaseListPage = await getAllOrders()
+async function InvoiceList() {
+  const invoiceData = await getAllOrders()
   return (
     <Row>
       <Col xl={12}>
@@ -57,7 +57,7 @@ const InvoiceList = async () => {
                   </tr>
                 </thead>
                 <tbody>
-                  {PurchaseListPage.map((item, idx) => (
+                  {invoiceData.map((item, idx) => (
                     <tr key={idx}>
                       <td>
                         <div className="form-check">

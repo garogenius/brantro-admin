@@ -15,7 +15,7 @@ import { Metadata } from 'next'
 
 export const metadata: Metadata = { title: 'Widgets' }
 
-const WidgetsPage = () => {
+const WidgetsPage = async () => {
   return (
     <>
       <PageTItle title="WIDGETS" />
@@ -25,6 +25,7 @@ const WidgetsPage = () => {
       <Stats />
       <Row>
         <Col xl={6}>
+          {/* @ts-expect-error Async Server Component */}
           <ProjectSummary />
         </Col>
         <Col xl={6}>
@@ -42,12 +43,15 @@ const WidgetsPage = () => {
       <Statistic3 />
       <Row>
         <Col xl={4}>
+          {/* @ts-expect-error Async Server Component */}
           <Tasks />
         </Col>
         <Col xl={4}>
+          {/* @ts-expect-error Async Server Component */}
           <FriendsRequest />
         </Col>
         <Col xl={4}>
+          {/* @ts-expect-error Async Server Component */}
           <RecentTransactions />
         </Col>
       </Row>

@@ -21,11 +21,11 @@ const MonochromeChart = () => {
   }, [renderCount])
 
   return (
-    renderCount && (
+    renderCount > 0 ? (
       <ComponentContainerCard key={renderCount} id="monochrome" title="Monochrome Polar Area">
         <ReactApexChart height={380} options={monochromePolarAreaOpts} series={monochromePolarAreaOpts.series} type="polarArea" />
       </ComponentContainerCard>
-    )
+    ) : null
   )
 }
 

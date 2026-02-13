@@ -4,7 +4,7 @@ import Link from 'next/link'
 import React, { Fragment } from 'react'
 import { Card, CardFooter, CardTitle, Col, Dropdown, DropdownItem, DropdownMenu, DropdownToggle, Row } from 'react-bootstrap'
 
-const PermissionsList = async () => {
+async function PermissionsList() {
   const permissionsData = await getPermissionsListData()
   return (
     <Row>

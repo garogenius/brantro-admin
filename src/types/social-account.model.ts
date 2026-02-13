@@ -13,6 +13,7 @@ export interface SocialAccount {
     name: string;
     avatarUrl?: string | null;
     emailAddress?: string;
+    phoneNumber?: string;
   };
 }
 

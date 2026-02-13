@@ -3,7 +3,7 @@ import { getAllWareHouseProducts } from '@/helpers/data'
 import Link from 'next/link'
 import { Card, CardFooter, CardTitle, Col, Dropdown, DropdownItem, DropdownMenu, DropdownToggle, Row } from 'react-bootstrap'
 
-const WarehouseList = async () => {
+async function WarehouseList() {
   const warehouseData = await getAllWareHouseProducts()
 
   return (

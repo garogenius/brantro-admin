@@ -5,7 +5,7 @@ import Link from 'next/link'
 import React from 'react'
 import { Card, CardBody, CardFooter, CardTitle, Col, Dropdown, DropdownItem, DropdownMenu, DropdownToggle, Row } from 'react-bootstrap'
 
-const PurchaseList = async () => {
+async function PurchaseList() {
   const purchaseData = await getAllOrders()
   return (
     <Row>

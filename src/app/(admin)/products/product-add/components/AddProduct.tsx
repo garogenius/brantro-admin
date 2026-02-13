@@ -1,3 +1,4 @@
+"use client";
 import FileUpload from '@/components/FileUpload'
 import ChoicesFormInput from '@/components/form/ChoicesFormInput'
 import DropzoneFormInput from '@/components/form/DropzoneFormInput'

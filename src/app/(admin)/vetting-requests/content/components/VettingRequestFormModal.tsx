@@ -96,10 +96,10 @@ const VettingRequestFormModal = ({
       documents:
         initialData.documents?.length
           ? initialData.documents.map((doc) => ({
-              title: doc.title,
-              fileUrl: doc.fileUrl,
-              note: doc.note || "",
-            }))
+            title: doc.title,
+            fileUrl: doc.fileUrl,
+            note: doc.note || "",
+          }))
           : [{ title: "", fileUrl: "", note: "" }],
     });
   }, [initialData, reset]);
@@ -145,7 +145,7 @@ const VettingRequestFormModal = ({
                   <Form.Select {...register("vettingId", { required: true })}>
                     <option value="">Select plan</option>
                     {plans.map((plan) => (
-                      <option key={plan?.id} value={plan.id}>
+                      <option key={plan?.id} value={plan?.id}>
                         {plan?.title}
                       </option>
                     ))}

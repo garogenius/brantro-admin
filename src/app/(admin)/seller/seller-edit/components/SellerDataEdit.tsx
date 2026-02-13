@@ -1,4 +1,4 @@
-'use client'
+"use client";
 import FileUpload from '@/components/FileUpload'
 import ChoicesFormInput from '@/components/form/ChoicesFormInput'
 import IconifyIcon from '@/components/wrappers/IconifyIcon'
@@ -20,7 +20,7 @@ const SellerDataEdit = () => {
   }
   return (
     <Col xl={9} lg={8}>
-      <FileUpload title="Add Brand Logo" />
+      <FileUpload title="Add Brand Logo" type="images" onChange={() => { }} />
       <Card>
         <CardHeader>
           <CardTitle as={'h4'}>Seller Information</CardTitle>

@@ -5,12 +5,13 @@ import { Metadata } from 'next'
 
 export const metadata: Metadata = { title: 'Product List' }
 
-const ProductListPage = () => {
+async function ProductListPage() {
   return (
     <>
       <PageTItle title="PRODUCT LIST" />
       <Row>
         <Col xl={12}>
+          {/* @ts-expect-error Async Server Component */}
           <ProductList />
         </Col>
       </Row>

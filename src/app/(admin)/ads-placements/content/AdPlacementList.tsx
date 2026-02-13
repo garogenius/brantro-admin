@@ -252,10 +252,10 @@ const AdPlacementList = () => {
                       </thead>
                       <tbody>
                         {adPlacements.map((item) => {
-                          const statusVariant = item.status === 'ACCEPTED' ? 'success' : 
-                                                item.status === 'PENDING' || item.status === 'REQUESTED' ? 'warning' :
-                                                item.status === 'REJECTED' ? 'danger' :
-                                                item.status === 'COMPLETED' ? 'primary' : 'secondary';
+                          const statusVariant = item.status === 'ACCEPTED' ? 'success' :
+                            item.status === 'PENDING' || item.status === 'REQUESTED' ? 'warning' :
+                              item.status === 'REJECTED' ? 'danger' :
+                                item.status === 'COMPLETED' ? 'primary' : 'secondary';
                           return (
                             <tr key={item.id}>
                               <td className="fw-medium">#{item.id}</td>
@@ -267,7 +267,7 @@ const AdPlacementList = () => {
                                   </div>
                                 ) : '-'}
                               </td>
-                              <td>{item.adSlot?.platform || '-'}</td>
+                              <td>{item.adSlot?.platforms?.join(', ') || '-'}</td>
                               <td>{formatCurrency(Number(item.amount))}</td>
                               <td>{new Date(item.scheduledDate).toLocaleDateString()}</td>
                               <td>

@@ -29,11 +29,7 @@ export default function useServiceOrders() {
   const limit = 20;
 
   // Form for submitting requirements
-  const {
-    control: requirementsControl,
-    handleSubmit: handleRequirementsSubmit,
-    reset: resetRequirements,
-  } = useForm<SubmitRequirementsSchemaType>({
+  const requirementsForm = useForm<SubmitRequirementsSchemaType>({
     resolver: zodResolver(submitRequirementsSchema),
     defaultValues: {
       requirements: [{ title: "", value: "" }],
@@ -42,12 +38,7 @@ export default function useServiceOrders() {
   });
 
   // Form for submitting delivery
-  const {
-    control: deliveryControl,
-    handleSubmit: handleDeliverySubmit,
-    reset: resetDelivery,
-    setValue: setDeliveryValue,
-  } = useForm<SubmitDeliverySchemaType>({
+  const deliveryForm = useForm<SubmitDeliverySchemaType>({
     resolver: zodResolver(submitDeliverySchema),
     defaultValues: {
       status: "SUBMITTED",
@@ -57,11 +48,7 @@ export default function useServiceOrders() {
   });
 
   // Form for completing order
-  const {
-    control: completeControl,
-    handleSubmit: handleCompleteSubmit,
-    reset: resetComplete,
-  } = useForm<CompleteOrderSchemaType>({
+  const completeForm = useForm<CompleteOrderSchemaType>({
     resolver: zodResolver(completeOrderSchema),
     defaultValues: {
       status: "COMPLETED",
@@ -230,20 +217,25 @@ export default function useServiceOrders() {
     submitDelivery,
     completeOrder,
     requirementsForm: {
-      control: requirementsControl,
-      handleSubmit: handleRequirementsSubmit,
-      reset: resetRequirements,
+      control: requirementsForm.control,
+      handleSubmit: requirementsForm.handleSubmit,
+      reset: requirementsForm.reset,
+      getValues: requirementsForm.getValues,
+      setValue: requirementsForm.setValue,
     },
     deliveryForm: {
-      control: deliveryControl,
-      handleSubmit: handleDeliverySubmit,
-      reset: resetDelivery,
-      setValue: setDeliveryValue,
+      control: deliveryForm.control,
+      handleSubmit: deliveryForm.handleSubmit,
+      reset: deliveryForm.reset,
+      setValue: deliveryForm.setValue,
+      getValues: deliveryForm.getValues,
     },
     completeForm: {
-      control: completeControl,
-      handleSubmit: handleCompleteSubmit,
-      reset: resetComplete,
+      control: completeForm.control,
+      handleSubmit: completeForm.handleSubmit,
+      reset: completeForm.reset,
+      getValues: completeForm.getValues,
+      setValue: completeForm.setValue,
     },
   };
 }

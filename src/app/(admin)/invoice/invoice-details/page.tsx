@@ -11,7 +11,7 @@ import Link from 'next/link'
 
 export const metadata: Metadata = { title: 'Invoice Details' }
 
-const ProductData = async () => {
+async function ProductData() {
   const productData = await getProductData()
 
   return (
@@ -61,7 +61,7 @@ const ProductData = async () => {
   )
 }
 
-const page = () => {
+const InvoiceDetailsPage = async () => {
   return (
     <>
       <PageTItle title="INVOICE DETAILS" />
@@ -160,6 +160,7 @@ const page = () => {
                   </div>
                 </div>
               </div>
+              {/* @ts-expect-error Async Server Component */}
               <ProductData />
               <Row className="justify-content-end">
                 <Col lg={5} xs={6}>
@@ -230,4 +231,4 @@ const page = () => {
   )
 }
 
-export default page
+export default InvoiceDetailsPage

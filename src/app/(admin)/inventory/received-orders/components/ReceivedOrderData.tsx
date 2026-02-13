@@ -3,7 +3,7 @@ import { getAllOrders } from '@/helpers/data'
 import Link from 'next/link'
 import { Card, CardFooter, CardHeader, CardTitle, Col, Dropdown, DropdownItem, DropdownMenu, DropdownToggle, Row } from 'react-bootstrap'
 
-const ReceivedOrderData = async () => {
+async function ReceivedOrderData() {
   const receivedOrderData = await getAllOrders()
   return (
     <Row>

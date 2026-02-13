@@ -51,7 +51,7 @@ interface RoleBasedUsersListProps {
 const RoleBasedUsersList = ({ roleKey }: RoleBasedUsersListProps) => {
   const roleFilter = ROLE_MAP[roleKey] || '';
   const roleDisplayName = ROLE_DISPLAY_NAMES[roleKey] || 'Users';
-  
+
   const { users, analytics, fetching, loading, getUsers, updateUser, updateUserStatus, deleteUser, currentPage, totalPages, setCurrentPage, search, setSearch, filter, setFilter } = useUsers()
   const router = useRouter()
 
@@ -111,13 +111,13 @@ const RoleBasedUsersList = ({ roleKey }: RoleBasedUsersListProps) => {
                       <Button
                         size="sm"
                         variant="light"
-                        className={viewMode === 'list' ? 'btn-view-mode-list' : ''}
+                        className={(viewMode as string) === 'list' ? 'btn-view-mode-list' : ''}
                         onClick={() => setViewMode('list')}
                       >
                         List
                       </Button>
                       <Button
-                        style={viewMode === 'grid' ? { backgroundColor: '#003380', borderColor: '#003380', color: '#fff' } : {}}
+                        style={(viewMode as string) === 'grid' ? { backgroundColor: '#003380', borderColor: '#003380', color: '#fff' } : {}}
                         size="sm"
                         onClick={() => setViewMode('grid')}
                       >
@@ -148,10 +148,10 @@ const RoleBasedUsersList = ({ roleKey }: RoleBasedUsersListProps) => {
                 <div className="mt-3">
                   {users.length === 0 ? (
                     <Card>
-                    <CardBody className="text-center py-5">
-                      <IconifyIcon icon="solar:users-group-two-rounded-bold-duotone" className="fs-48 text-muted mb-3" />
-                      <p className="text-muted">No {roleDisplayName.toLowerCase()} found</p>
-                    </CardBody>
+                      <CardBody className="text-center py-5">
+                        <IconifyIcon icon="solar:users-group-two-rounded-bold-duotone" className="fs-48 text-muted mb-3" />
+                        <p className="text-muted">No {roleDisplayName.toLowerCase()} found</p>
+                      </CardBody>
                     </Card>
                   ) : (
                     <Row className="g-3">
@@ -214,17 +214,17 @@ const RoleBasedUsersList = ({ roleKey }: RoleBasedUsersListProps) => {
                     }}
                   />
                   <ButtonGroup aria-label="View mode">
-                    <Button 
+                    <Button
                       variant="light"
-                      className={viewMode === 'list' ? 'btn-view-mode-list' : ''}
-                      size="sm" 
+                      className={(viewMode as string) === 'list' ? 'btn-view-mode-list' : ''}
+                      size="sm"
                       onClick={() => setViewMode('list')}
                     >
                       List
                     </Button>
-                    <Button 
-                      style={viewMode === 'grid' ? { backgroundColor: '#003380', borderColor: '#003380', color: '#fff' } : {}} 
-                      size="sm" 
+                    <Button
+                      style={(viewMode as string) === 'grid' ? { backgroundColor: '#003380', borderColor: '#003380', color: '#fff' } : {}}
+                      size="sm"
                       onClick={() => setViewMode('grid')}
                     >
                       Grid

@@ -1,7 +1,6 @@
 import logoDark from '@/assets/images/logo-sm.png'
 import AppProvidersWrapper from '@/components/wrappers/AppProvidersWrapper'
 import type { Metadata } from 'next'
-import { Play } from 'next/font/google'
 import Image from 'next/image'
 import NextTopLoader from 'nextjs-toploader'
 import '@/assets/scss/app.scss'
@@ -9,11 +8,9 @@ import { DEFAULT_PAGE_TITLE } from '@/context/constants'
 import { Toaster } from "react-hot-toast";
 import { ConfirmProvider } from '@/components/providers/ConfirmProvider'
 
-const play = Play({
-  subsets: ['latin'],
-  weight: ['400', '700'],
-  display: 'swap',
-})
+// Import Play font from @fontsource
+import '@fontsource/play/400.css'
+import '@fontsource/play/700.css'
 
 export const metadata: Metadata = {
   title: {
@@ -65,16 +62,16 @@ export default function RootLayout({
         <link rel="icon" href="/favicon.png" sizes="any" />
         <style suppressHydrationWarning>{splashScreenStyles}</style>
       </head>
-      <body className={play.className}>
+      <body>
         <div id="splash-screen">
           <Image alt="Logo" width={112} height={24} src={logoDark} style={{ height: '7%', width: 'auto' }} priority />
         </div>
         <NextTopLoader color="#ff6c2f" showSpinner={false} />
         <div id="__next_splash">
-           <Toaster position="top-right" />
-           <ConfirmProvider>
-             <AppProvidersWrapper>{children}</AppProvidersWrapper>
-           </ConfirmProvider>
+          <Toaster position="top-right" />
+          <ConfirmProvider>
+            <AppProvidersWrapper>{children}</AppProvidersWrapper>
+          </ConfirmProvider>
         </div>
       </body>
     </html>

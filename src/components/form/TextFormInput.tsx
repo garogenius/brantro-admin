@@ -32,8 +32,9 @@ const TextIconFormInput = <
   ...other
 }: FormInputProps<TFieldValues> &
   FormControlProps &
-  InputHTMLAttributes<HTMLInputElement> & {
+  InputHTMLAttributes<HTMLInputElement | HTMLTextAreaElement> & {
     icon?: React.ReactNode;
+    rows?: number;
   }) => {
   return (
     <Controller<TFieldValues, TName>
