@@ -1,7 +1,7 @@
 "use client";
 
 import IconifyIcon from "@/components/wrappers/IconifyIcon";
-import { formatCurrency, formatUrl } from "@/types/utils";
+import { formatCurrency, formatUrl, stripHtml } from "@/types/utils";
 import { Card, CardBody, Badge } from "react-bootstrap";
 import { ServiceOrderModel } from "@/types/service-order.model";
 import { useRouter } from "next/navigation";
@@ -24,16 +24,19 @@ const ServiceOrderCard = ({
   onComplete,
 }: ServiceOrderCardProps) => {
   const router = useRouter();
-  const { id, amount, status, buyer, creator, services, createdAt, paymentRef, currency, method, remark, deliveryDays } = order;
+  const { id, amount, status, buyer, creator, services, createdAt, paymentRef, currency, method, remark } = order;
+  const items = (order as any).items;
   // API returns 'user' for buyer, fallback to 'buyer'
   const buyerData = (order as any).user || buyer;
-  
-  // Get first service for display
-  const primaryService = services && services.length > 0 ? services[0] : null;
+
+  // Get first service for display - check both services and items array
+  const primaryService = (services && services.length > 0)
+    ? services[0]
+    : (items && items.length > 0 ? items[0].service : null);
   const serviceThumbnail = primaryService?.thumbnail;
   const serviceTitle = primaryService?.title;
   const serviceType = primaryService?.type;
-  const serviceDeliveryDays = primaryService?.deliveryDays || deliveryDays;
+  const serviceDeliveryDays = primaryService?.deliveryDays || (order as any).deliveryDays;
 
   // Format service type for display
   const formatServiceType = (type: string | undefined): string => {
@@ -98,6 +101,20 @@ const ServiceOrderCard = ({
               <Badge bg="light" text="dark" className="small px-2 py-1">
                 {formatServiceType(serviceType)}
               </Badge>
+            )}
+            {primaryService?.description && (
+              <div
+                className="text-muted small mt-1 text-truncate-2"
+                style={{
+                  fontSize: '12px',
+                  display: '-webkit-box',
+                  WebkitLineClamp: 2,
+                  WebkitBoxOrient: 'vertical',
+                  overflow: 'hidden'
+                }}
+              >
+                {stripHtml(primaryService.description)}
+              </div>
             )}
           </div>
           <div className="text-end flex-shrink-0">
@@ -164,7 +181,7 @@ const ServiceOrderCard = ({
                 </div>
               )}
               <div className="flex-grow-1">
-                <Link 
+                <Link
                   href={`/users/${creator.id}`}
                   className="text-dark fw-medium small text-decoration-none d-inline-block"
                   onClick={(e) => e.stopPropagation()}
@@ -194,10 +211,10 @@ const ServiceOrderCard = ({
                     </span>
                   </div>
                   <div className="d-flex align-items-center gap-1">
-                    <IconifyIcon 
-                      icon="solar:heart-bold" 
-                      className="text-danger" 
-                      style={{ fontSize: '11px' }} 
+                    <IconifyIcon
+                      icon="solar:heart-bold"
+                      className="text-danger"
+                      style={{ fontSize: '11px' }}
                     />
                     <span className="text-muted" style={{ fontSize: '10px' }}>
                       {(creator as any)?.totalLikes ?? 0}
@@ -230,7 +247,7 @@ const ServiceOrderCard = ({
                 onSubmitRequirements(id);
               }}
               className="btn d-flex align-items-center justify-content-center gap-1 flex-grow-1"
-              style={{ 
+              style={{
                 backgroundColor: '#003380',
                 borderColor: '#003380',
                 color: '#ffffff',

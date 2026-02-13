@@ -135,6 +135,8 @@ const CategoryList: React.FC = () => {
                     { label: "All", value: "" },
                     { label: "Template", value: "TEMPLATE" },
                     { label: "Location", value: "LOCATION" },
+                    { label: "Service", value: "SERVICE" },
+                    { label: "Creative", value: "CREATIVE" },
                     { label: "Other", value: "OTHER" },
                   ]}
                   onSelect={(v) => {
@@ -145,8 +147,8 @@ const CategoryList: React.FC = () => {
                 />
 
                 {/* Add Category */}
-                <Button 
-                  size="sm" 
+                <Button
+                  size="sm"
                   onClick={handleAddClick}
                   style={{ backgroundColor: '#003380', borderColor: '#003380', color: '#fff' }}
                   onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#002966'; e.currentTarget.style.borderColor = '#002966'; }}

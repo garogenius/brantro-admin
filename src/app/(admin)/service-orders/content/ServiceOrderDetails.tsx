@@ -7,6 +7,7 @@ import Link from "next/link";
 import IconifyIcon from "@/components/wrappers/IconifyIcon";
 import useServiceOrders from "@/hooks/useServiceOrders";
 import type { ServiceOrderModel } from "@/types/service-order.model";
+import { Service } from "@/types/service.model";
 import ServiceOrderDetailsShimmer from "./components/ServiceOrderDetailsShimmer";
 import SubmitRequirementsModal from "./components/SubmitRequirementsModal";
 import SubmitDeliveryModal from "./components/SubmitDeliveryModal";
@@ -97,6 +98,10 @@ const ServiceOrderDetails = () => {
       </Card>
     );
   }
+
+  const services: Service[] = (order.services && order.services.length > 0)
+    ? order.services
+    : ((order as any).items ? (order as any).items.map((it: any) => it.service).filter(Boolean) : []);
 
   return (
     <>
@@ -217,20 +222,52 @@ const ServiceOrderDetails = () => {
           </Card>
 
           {/* Services */}
-          {order.services && order.services.length > 0 && (
+          {services.length > 0 && (
             <Card className="border-0 shadow-sm mb-3">
               <CardHeader className="bg-light-subtle">
                 <CardTitle as="h4" className="mb-0">Services</CardTitle>
               </CardHeader>
               <CardBody>
                 <Row className="g-3">
-                  {order.services.map((service) => (
-                    <Col key={service.id} md={6}>
-                      <Card className="border">
+                  {services.map((service) => (
+                    <Col key={service.id} md={12}>
+                      <Card className="border shadow-none mb-2">
                         <CardBody>
-                          <div className="fw-medium">{service.title}</div>
-                          <div className="text-muted small">{service.type}</div>
-                          <div className="mt-2 fw-semibold text-dark">{formatCurrency(service.price)}</div>
+                          <Row className="align-items-center g-3">
+                            <Col md={3}>
+                              <div className="bg-light rounded overflow-hidden" style={{ height: 100, position: 'relative' }}>
+                                {service.thumbnail ? (
+                                  <Image
+                                    src={formatUrl(service.thumbnail)}
+                                    alt={service.title}
+                                    fill
+                                    style={{ objectFit: 'cover' }}
+                                  />
+                                ) : (
+                                  <div className="d-flex h-100 align-items-center justify-content-center text-secondary">
+                                    <IconifyIcon icon="solar:case-round-bold-duotone" className="fs-1" />
+                                  </div>
+                                )}
+                              </div>
+                            </Col>
+                            <Col md={9}>
+                              <div className="d-flex justify-content-between align-items-start">
+                                <div>
+                                  <h5 className="fw-bold text-dark mb-1">{service.title}</h5>
+                                  <Badge bg="light" text="dark" className="small">{service.type?.replace(/_/g, ' ')}</Badge>
+                                </div>
+                                <div className="text-end">
+                                  <div className="fw-bold text-primary fs-5">{formatCurrency(service.price)}</div>
+                                </div>
+                              </div>
+                              {service.description && (
+                                <div
+                                  className="text-muted small mt-2"
+                                  dangerouslySetInnerHTML={{ __html: service.description }}
+                                />
+                              )}
+                            </Col>
+                          </Row>
                         </CardBody>
                       </Card>
                     </Col>

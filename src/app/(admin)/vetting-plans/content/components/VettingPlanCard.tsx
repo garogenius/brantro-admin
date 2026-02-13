@@ -3,6 +3,7 @@
 import { Card, CardBody, Badge, Button, Dropdown, DropdownMenu, DropdownToggle } from "react-bootstrap";
 import IconifyIcon from "@/components/wrappers/IconifyIcon";
 import { currency } from "@/context/constants";
+import { formatCurrency } from "@/types/utils";
 import { VettingPlanModel } from "@/types/vetting-plan.model";
 
 interface VettingPlanCardProps {
@@ -29,8 +30,7 @@ const VettingPlanCard = ({ plan, onView, onEdit, onViewRequests, onDelete }: Vet
 
         <div className="d-flex align-items-center justify-content-between gap-2 mb-3">
           <span className="fw-bold fs-20" style={{ color: "#ff6c2f" }}>
-            {currency}
-            {plan.price.toLocaleString()}
+            {formatCurrency(plan.price)}
           </span>
           <span className="text-muted small">
             {plan.durationHours} hrs

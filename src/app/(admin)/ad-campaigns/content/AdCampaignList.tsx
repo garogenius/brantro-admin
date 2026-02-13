@@ -11,6 +11,7 @@ import { useRouter } from "next/navigation";
 import useAdCampaigns from "@/hooks/useAdCampaigns";
 import AdCampaignCard from "./components/AdCampaignCard";
 import AdCampaignCardShimmer from "./components/AdCampaignCardShimmer";
+import AdCampaignAdminCancelModal from "./components/AdCampaignAdminCancelModal";
 import FilterSummary from "@/components/FilterSummary";
 import { formatCurrency } from "@/types/utils";
 
@@ -36,10 +37,13 @@ const AdCampaignList = ({ mode = "admin" }: AdCampaignListProps) => {
         resumeCampaign,
         cancelCampaign,
         adminCancelCampaign,
+        approveCampaign,
     } = useAdCampaigns();
 
     const router = useRouter();
     const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
+    const [showCancelModal, setShowCancelModal] = useState(false);
+    const [cancelTargetId, setCancelTargetId] = useState<number | null>(null);
 
     useEffect(() => {
         if (mode === "admin") {
@@ -157,13 +161,10 @@ const AdCampaignList = ({ mode = "admin" }: AdCampaignListProps) => {
                                                 onResume={(id) => resumeCampaign(id, refreshList)}
                                                 onCancel={(id) => cancelCampaign(id, undefined, refreshList)}
                                                 onAdminCancel={(id) => {
-                                                    // TODO: Show modal to get reason and refund option
-                                                    const reason = prompt("Enter cancellation reason:");
-                                                    if (reason) {
-                                                        const refund = confirm("Issue refund?");
-                                                        adminCancelCampaign(id, reason, refund, refreshList);
-                                                    }
+                                                    setCancelTargetId(id);
+                                                    setShowCancelModal(true);
                                                 }}
+                                                onApprove={(id) => approveCampaign(id, refreshList)}
                                             />
                                         </div>
                                     ))}
@@ -189,7 +190,7 @@ const AdCampaignList = ({ mode = "admin" }: AdCampaignListProps) => {
                                                         <td>#{campaign.id}</td>
                                                         <td>{campaign.reference}</td>
                                                         <td>{campaign.user?.name || "N/A"}</td>
-                                                        <td className="fw-semibold text-dark">{formatCurrency(campaign.amount)}</td>
+                                                        <td className="fw-semibold text-dark">{formatCurrency(Number(campaign.amount))}</td>
                                                         <td>{getStatusBadge(campaign.status)}</td>
                                                         <td>{new Date(campaign.createdAt).toLocaleDateString()}</td>
                                                         <td>
@@ -221,14 +222,34 @@ const AdCampaignList = ({ mode = "admin" }: AdCampaignListProps) => {
                                                                         <IconifyIcon icon="bx:play" />
                                                                     </button>
                                                                 )}
-                                                                {campaign.status !== "CANCELLED" && (
+                                                                {campaign.status !== "CANCELLED" && (mode === "admin" || campaign.status === "PENDING") && (
                                                                     <button
-                                                                        onClick={() => cancelCampaign(campaign.id, undefined, refreshList)}
+                                                                        onClick={() => {
+                                                                            if (mode === "admin") {
+                                                                                setCancelTargetId(campaign.id);
+                                                                                setShowCancelModal(true);
+                                                                            } else {
+                                                                                cancelCampaign(campaign.id, undefined, refreshList);
+                                                                            }
+                                                                        }}
                                                                         className="btn btn-sm btn-outline-danger"
                                                                         title="Cancel Campaign"
                                                                         disabled={loading}
                                                                     >
                                                                         <IconifyIcon icon="bx:x-circle" />
+                                                                    </button>
+                                                                )}
+                                                                {campaign.status === "PENDING" && mode === "admin" && (
+                                                                    <button
+                                                                        onClick={() => approveCampaign(campaign.id, refreshList)}
+                                                                        className="btn btn-sm"
+                                                                        style={{ backgroundColor: '#003380', borderColor: '#003380', color: '#fff' }}
+                                                                        title="Approve Campaign"
+                                                                        disabled={loading}
+                                                                        onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#002966'; e.currentTarget.style.borderColor = '#002966'; }}
+                                                                        onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#003380'; e.currentTarget.style.borderColor = '#003380'; }}
+                                                                    >
+                                                                        <IconifyIcon icon="bx:check-circle" />
                                                                     </button>
                                                                 )}
                                                             </div>
@@ -254,6 +275,23 @@ const AdCampaignList = ({ mode = "admin" }: AdCampaignListProps) => {
                     )}
                 </div>
             </Col>
+            <AdCampaignAdminCancelModal
+                show={showCancelModal}
+                onHide={() => {
+                    setShowCancelModal(false);
+                    setCancelTargetId(null);
+                }}
+                loading={loading}
+                onSubmit={async (values) => {
+                    if (cancelTargetId) {
+                        await adminCancelCampaign(cancelTargetId, values.reason, values.refund, () => {
+                            refreshList();
+                            setShowCancelModal(false);
+                            setCancelTargetId(null);
+                        });
+                    }
+                }}
+            />
         </Row>
     );
 };

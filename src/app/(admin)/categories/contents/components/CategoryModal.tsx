@@ -57,6 +57,8 @@ const CategoryModal: React.FC<CategoryModalProps> = ({
                 options={[
                   { value: "TEMPLATE", label: "Template" },
                   { value: "LOCATION", label: "Location" },
+                  { value: "SERVICE", label: "Service" },
+                  { value: "CREATIVE", label: "Creative" },
                   { value: "OTHER", label: "Other" },
                 ]}
                 placeholder="Select category type"

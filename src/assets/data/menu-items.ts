@@ -152,6 +152,12 @@ export const MENU_ITEMS: MenuItemType[] = [
         url: "/ad-campaigns",
         parentKey: "ads-group",
       },
+      {
+        key: "ads-proof",
+        label: "Ads Proof",
+        url: "/ads-proofs",
+        parentKey: "ads-group",
+      },
     ],
   },
   {

@@ -99,8 +99,8 @@ const TemplateCard = ({ template, onDelete }: TemplateCardProps) => {
           </Dropdown>
 
           <Link
-            href={`/templates/update/${id}`}
-            className="btn w-100 d-flex align-items-center gap-1"
+            href={`/template-orders?templateId=${id}`}
+            className="btn w-100 d-flex align-items-center justify-content-center gap-1"
             style={{
               backgroundColor: '#003380',
               borderColor: '#003380',
@@ -115,7 +115,7 @@ const TemplateCard = ({ template, onDelete }: TemplateCardProps) => {
               e.currentTarget.style.borderColor = '#003380';
             }}
           >
-            <IconifyIcon icon="bx:edit" /> Update
+            <IconifyIcon icon="bx:shopping-bag" /> View Orders
           </Link>
         </div>
       </CardBody>
