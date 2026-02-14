@@ -8,12 +8,12 @@ import { formatUrl } from "@/types/utils";
 
 interface FileUploadProps {
   title: string;
-  type: "images" | "videos" | "files" | "design";
+  type?:"images" | "videos" | "files" | "design";
   required?: boolean;
   error?: string;
   defaultUrl?: string; // previous file download URL
   defaultName?: string; // previous file name
-  onChange: (file: File | null) => void;
+  onChange?: (file: File | null) => void;
 }
 
 const FileUpload = ({
@@ -29,7 +29,7 @@ const FileUpload = ({
 
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(
-    defaultUrl ?? null
+    defaultUrl ?? null,
   );
 
   useEffect(() => {
@@ -39,7 +39,7 @@ const FileUpload = ({
   useEffect(() => {
     if (defaultName) {
       setSelectedFile(
-        new File([""], defaultName, { type: "text/plain" }) // placeholder file
+        new File([""], defaultName, { type: "text/plain" }), // placeholder file
       );
     }
   }, [defaultName]);
@@ -58,15 +58,16 @@ const FileUpload = ({
     design: "PSD, AI, XD, FIG formats",
   };
 
-  const accept = acceptMap[type]?.join(",") ?? "*";
-  const helperText = helperMap[type] ?? "Upload your file";
+  const fileType=type?type:'images';
+  const accept = acceptMap[fileType]?.join(",") ?? "*";
+  const helperText = helperMap[fileType] ?? "Upload your file";
 
   const openPicker = () => fileInputRef.current?.click();
 
   const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0] ?? null;
     setSelectedFile(file);
-    onChange(file);
+    if (onChange) onChange(file);
 
     if (file && type === "images") {
       setPreviewUrl(URL.createObjectURL(file));

@@ -1,6 +1,7 @@
 import logoDark from '@/assets/images/logo-sm.png'
 import AppProvidersWrapper from '@/components/wrappers/AppProvidersWrapper'
 import type { Metadata } from 'next'
+
 import Image from 'next/image'
 import NextTopLoader from 'nextjs-toploader'
 import '@/assets/scss/app.scss'
@@ -62,6 +63,7 @@ export default function RootLayout({
         <link rel="icon" href="/favicon.png" sizes="any" />
         <style suppressHydrationWarning>{splashScreenStyles}</style>
       </head>
+
       <body>
         <div id="splash-screen">
           <Image alt="Logo" width={112} height={24} src={logoDark} style={{ height: '7%', width: 'auto' }} priority />

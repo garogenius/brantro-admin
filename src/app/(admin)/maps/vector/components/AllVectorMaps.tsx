@@ -1,31 +1,31 @@
 'use client'
+
 import ComponentContainerCard from '@/components/ComponentContainerCard'
 import { WorldVectorMap } from '@/components/VectorMap'
+const worldMapOptions = {
+  map: 'world_mill',
+  backgroundColor: 'transparent',
+  zoomOnScroll: true,
+  markersSelectable: true,
+  markers: [
+    { name: 'Canada', latLng: [56.1304, -106.3468] },
+    { name: 'Brazil', latLng: [-14.235, -51.9253] },
+    { name: 'Russia', latLng: [61, 105] },
+    { name: 'China', latLng: [35.8617, 104.1954] },
+    { name: 'United States', latLng: [37.0902, -95.7129] },
+  ],
+  markerStyle: {
+    initial: { fill: '#7f56da' },
+    selected: { fill: '#22c55e' },
+  },
+  regionStyle: {
+    initial: {
+      fill: 'rgba(169,183,197,0.3)',
+    },
+  },
+}
 
 const WorldVectorMaps = () => {
-  const worldMapOptions = {
-    map: 'world',
-    zoomOnScroll: true,
-    zoomButtons: true,
-    markersSelectable: true,
-    markers: [
-      { name: 'Canada', coords: [56.1304, -106.3468] },
-      { name: 'Brazil', coords: [-14.235, -51.9253] },
-      { name: 'Russia', coords: [61, 105] },
-      { name: 'China', coords: [35.8617, 104.1954] },
-      { name: 'United States', coords: [37.0902, -95.7129] },
-    ],
-    markerStyle: {
-      initial: { fill: '#7f56da' },
-      selected: { fill: '#22c55e' },
-    },
-    regionStyle: {
-      initial: {
-        fill: 'rgba(169,183,197, 0.3)',
-        fillOpacity: 1,
-      },
-    },
-  }
   return (
     <ComponentContainerCard
       id="world_vector_map"
@@ -165,4 +165,5 @@ const AllVectorMaps = () => {
     </>
   )
 }
+
 export default AllVectorMaps
