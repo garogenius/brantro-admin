@@ -160,7 +160,7 @@ const InvoiceDetailsPage = async () => {
                   </div>
                 </div>
               </div>
-              {/* @ts-expect-error Async Server Component */}
+             
               <ProductData />
               <Row className="justify-content-end">
                 <Col lg={5} xs={6}>

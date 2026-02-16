@@ -15,7 +15,7 @@ const AdminLayout = async ({ children }: ChildrenType) => {
     <AuthGuard>
       <div className="wrapper">
         <Suspense>
-          {/* @ts-expect-error Async Server Component */}
+         
           <TopNavigationBar />
         </Suspense>
 
