@@ -6,7 +6,7 @@ import Link from 'next/link'
 import React from 'react'
 import { Card, CardBody, CardHeader, CardTitle, Dropdown, DropdownItem, DropdownMenu, DropdownToggle } from 'react-bootstrap'
 
-const FriendsRequest = async () => {
+async function FriendsRequest() {
   const friendsRequestData = await getAllUsers()
   return (
     <Card>

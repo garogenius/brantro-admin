@@ -29,7 +29,7 @@ const NotificationItem = ({ from, content, icon }: NotificationType) => {
   )
 }
 
-const Notifications = async () => {
+async function Notifications() {
   const notificationList = await getNotifications()
   return (
     <Dropdown className="topbar-item ">

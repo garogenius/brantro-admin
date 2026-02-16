@@ -242,7 +242,7 @@ const PlacementToast = () => {
           </label>
           <ReactSelect
             className="mt-2"
-            onChange={(e) => setPosition(e?.value as ToastContainerProps['position'])}
+            onChange={(e: any) => setPosition(e?.value as ToastContainerProps['position'])}
             options={[
               { value: 'top-start', label: 'Top Start' },
               { value: 'top-center', label: 'Top Center' },

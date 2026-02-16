@@ -8,12 +8,13 @@ export interface UserAnalytics {
 export interface UserModel {
   id: number;
   name: string;
-  phoneNumber?: string;
   emailAddress: string;
+  phoneNumber?: string;
   role: string;
   authProvider?: string;
   authToken?: string | null;
   avatarUrl?: string | null;
+  coverUrl?: string | null;
   country?: string;
   state?: string;
   city?: string;
@@ -32,6 +33,19 @@ export interface UserModel {
   notificationDeviceType?: string | null;
   createdAt?: string;
   updatedAt?: string;
+
+  // Role Specific Info
+  advertiserInfo?: any;
+  hostInfo?: any;
+  influencerInfo?: any;
+  creativeInfo?: any;
+  radioStationInfo?: any;
+  tvStationInfo?: any;
+  mediaHouseInfo?: any;
+  artistInfo?: any;
+  ugcCreatorInfo?: any;
+  producerInfo?: any;
+  talentManagerInfo?: any;
 }
 
 export interface UsersListResponsePayload {

@@ -1,16 +1,17 @@
 import PageTItle from '@/components/PageTItle'
-import PurchaseListPage from '../purchase-list/page'
+import ReturnDataList from './Components/ReturnDataList'
 import ReturnDataCard from './Components/ReturnDataCard'
 import { Metadata } from 'next'
 
 export const metadata: Metadata = { title: 'Purchase Returns' }
 
-const PurchaseReturnsPage = () => {
+const PurchaseReturnsPage = async () => {
   return (
     <>
       <PageTItle title="PURCHASE ORDER" />
       <ReturnDataCard />
-      <PurchaseListPage />
+      {/* @ts-expect-error Async Server Component */}
+      <ReturnDataList />
     </>
   )
 }

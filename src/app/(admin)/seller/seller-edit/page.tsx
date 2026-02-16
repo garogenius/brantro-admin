@@ -7,7 +7,7 @@ import { Metadata } from 'next'
 
 export const metadata: Metadata = { title: 'Seller Edit' }
 
-const SellerEditPage = () => {
+function SellerEditPage() {
   return (
     <>
       <PageTItle title="SELLER EDIT" />

@@ -19,6 +19,8 @@ interface SubmitRequirementsModalProps {
   loading: boolean;
   control: Control<SubmitRequirementsSchemaType>;
   handleSubmit: (onSubmit: (values: SubmitRequirementsSchemaType) => void) => (e?: React.BaseSyntheticEvent) => Promise<void>;
+  getValues: (name: keyof SubmitRequirementsSchemaType) => any;
+  setValue: (name: keyof SubmitRequirementsSchemaType, value: any) => void;
 }
 
 const SubmitRequirementsModal: React.FC<SubmitRequirementsModalProps> = ({
@@ -28,6 +30,8 @@ const SubmitRequirementsModal: React.FC<SubmitRequirementsModalProps> = ({
   loading,
   control,
   handleSubmit,
+  getValues,
+  setValue,
 }) => {
   const { fields, append, remove } = useFieldArray({
     control,
@@ -44,22 +48,22 @@ const SubmitRequirementsModal: React.FC<SubmitRequirementsModalProps> = ({
       const response = await FileAPI.uploadSingle(file, {
         prefix: "service-order-requirements",
       });
-      
-      // const currentRequirements = control.getValues("requirements");
-      // const updatedRequirements = [...currentRequirements];
-      // updatedRequirements[index] = {
-      //   ...updatedRequirements[index],
-      //   fileUrl: response.url,
-      // };
-      // control.setValue("requirements", updatedRequirements);
-      
+
+      const currentRequirements = getValues("requirements");
+      const updatedRequirements = [...currentRequirements];
+      updatedRequirements[index] = {
+        ...updatedRequirements[index],
+        fileUrl: response.url,
+      };
+      setValue("requirements", updatedRequirements);
+
       toast.success("File uploaded successfully!");
     } catch (error: any) {
       toast.error(error.message || "Failed to upload file");
     } finally {
       setUploadingFiles((prev) => ({ ...prev, [index]: false }));
     }
-  }, [control]);
+  }, [getValues, setValue]);
 
   return (
     <Modal show={show} onHide={loading ? undefined : onHide} centered dialogClassName="modal-600">
@@ -124,7 +128,7 @@ const SubmitRequirementsModal: React.FC<SubmitRequirementsModalProps> = ({
                               }
                             }}
                             defaultUrl={fileField.value}
-                            // error={fileError?.message}
+                            error={fileError.error?.message}
                           />
                         )}
                       />
@@ -169,10 +173,10 @@ const SubmitRequirementsModal: React.FC<SubmitRequirementsModalProps> = ({
           <Button variant="light" onClick={onHide} disabled={loading}>
             Cancel
           </Button>
-          <Button 
-            type="submit" 
+          <Button
+            type="submit"
             disabled={loading}
-            style={{ 
+            style={{
               backgroundColor: '#003380',
               borderColor: '#003380',
               color: '#ffffff',

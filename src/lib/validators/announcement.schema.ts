@@ -5,7 +5,7 @@ export const announcementSchema = z.object({
   description: z.string().min(1, "Description is required"),
   actionURL: z.string().url("Must be a valid URL").optional().or(z.literal("")),
   actionText: z.string().optional(),
-  audience: z.enum(["USER", "HOST", "DESIGNER"], { required_error: "Audience is required" }),
+  audience: z.enum(["USER", "HOST", "DESIGNER"], { message: "Audience is required" }),
   category: z.string().optional(),
 });
 

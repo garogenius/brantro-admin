@@ -43,8 +43,8 @@ const MultiSelectFormInput = <
             {...field}
             isMulti
             options={options}
-            onChange={(vals) => field.onChange((vals ?? []).map((v: any) => v.value))}
-            value={Array.isArray(field.value) ? (field.value as any[]).map((v) => (options ?? []).find((op: any) => op.value == v)).filter(Boolean) : []}
+            onChange={(vals: any) => field.onChange((vals ?? []).map((v: any) => v.value))}
+            value={Array.isArray(field.value) ? (field.value as any[]).map((v) => (options ?? []).find((op: any) => op.value == v)).filter(Boolean) : ([] as any)}
             classNamePrefix="react-select"
             id={id ?? name}
           />

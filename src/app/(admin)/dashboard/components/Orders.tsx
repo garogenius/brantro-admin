@@ -4,7 +4,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Button, Card, CardBody, CardFooter, CardTitle, Col, Row } from 'react-bootstrap'
 
-const Orders = async () => {
+async function Orders() {
   const orderData = await getAllOrders()
 
   return (
@@ -62,7 +62,7 @@ const Orders = async () => {
           </table>
         </div>
         <CardFooter className="border-top">
-          {}
+          { }
           <Row className="g-3">
             <div className="col-sm">
               <div className="text-muted">

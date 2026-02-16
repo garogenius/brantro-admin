@@ -5,8 +5,8 @@ import Link from 'next/link'
 import React from 'react'
 import { Card, CardBody, CardFooter, CardTitle, Col, Dropdown, DropdownItem, DropdownMenu, DropdownToggle, Row } from 'react-bootstrap'
 
-const PurchaseListPage = async () => {
-  const PurchaseListPage = await getAllOrders()
+async function ReturnDataList() {
+  const returnData = await getAllOrders()
   return (
     <Row>
       <Col xl={12}>
@@ -54,7 +54,7 @@ const PurchaseListPage = async () => {
                   </tr>
                 </thead>
                 <tbody>
-                  {PurchaseListPage.map((item, idx) => (
+                  {returnData.map((item, idx) => (
                     <tr key={idx}>
                       <td>
                         <div className="form-check">
@@ -144,4 +144,4 @@ const PurchaseListPage = async () => {
   )
 }
 
-export default PurchaseListPage
+export default ReturnDataList

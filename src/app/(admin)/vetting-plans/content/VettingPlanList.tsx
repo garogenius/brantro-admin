@@ -75,19 +75,20 @@ const VettingPlanList = () => {
     setDeleteId(null);
   };
 
-  const handlePriceFilter = (value: string) => {
+  const handlePriceFilter = (value: string | number) => {
+    const val = String(value);
     setFilter((prev) => {
       const base = { ...(prev || {}) };
-      if (!value) {
+      if (!val) {
         delete base.minPrice;
         delete base.maxPrice;
         if (Object.keys(base).length === 0) return undefined;
         return base;
       }
-      if (value === "LOW") {
+      if (val === "LOW") {
         base.minPrice = 0;
         base.maxPrice = 100000;
-      } else if (value === "MEDIUM") {
+      } else if (val === "MEDIUM") {
         base.minPrice = 100001;
         base.maxPrice = 250000;
       } else {
@@ -100,8 +101,9 @@ const VettingPlanList = () => {
     getVettingPlans();
   };
 
-  const handleTypeFilter = (value: string) => {
-    setFilter(value ? { ...filter, type: value } : undefined);
+  const handleTypeFilter = (value: string | number) => {
+    const val = String(value);
+    setFilter(val ? { ...filter, type: val } : undefined);
     setCurrentPage(0);
     getVettingPlans();
   };

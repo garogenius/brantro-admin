@@ -4,7 +4,7 @@ import { getAllTransactions } from '@/helpers/data'
 import Link from 'next/link'
 import { Card, CardBody, CardHeader, CardTitle } from 'react-bootstrap'
 
-const RecentTransactions = async () => {
+async function RecentTransactions() {
   const transactionsData = await getAllTransactions()
   return (
     <Card>

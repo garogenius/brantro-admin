@@ -4,7 +4,7 @@ import { getAllTasks } from '@/helpers/data'
 import Link from 'next/link'
 import { Card, CardBody, CardHeader, CardTitle } from 'react-bootstrap'
 
-const Tasks = async () => {
+async function Tasks() {
   const tasksData = await getAllTasks()
 
   return (

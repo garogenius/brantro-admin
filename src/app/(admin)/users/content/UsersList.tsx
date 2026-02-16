@@ -88,13 +88,13 @@ const UsersList = () => {
                       <Button
                         size="sm"
                         variant="light"
-                        className={viewMode === 'list' ? 'btn-view-mode-list' : ''}
+                        className={(viewMode as string) === 'list' ? 'btn-view-mode-list' : ''}
                         onClick={() => setViewMode('list')}
                       >
                         List
                       </Button>
                       <Button
-                        style={viewMode === 'grid' ? { backgroundColor: '#003380', borderColor: '#003380', color: '#fff' } : {}}
+                        style={(viewMode as string) === 'grid' ? { backgroundColor: '#003380', borderColor: '#003380', color: '#fff' } : {}}
                         size="sm"
                         onClick={() => setViewMode('grid')}
                       >
@@ -164,17 +164,17 @@ const UsersList = () => {
                     }}
                   />
                   <ButtonGroup aria-label="View mode">
-                    <Button 
+                    <Button
                       variant="light"
-                      className={viewMode === 'list' ? 'btn-view-mode-list' : ''}
-                      size="sm" 
+                      className={(viewMode as string) === 'list' ? 'btn-view-mode-list' : ''}
+                      size="sm"
                       onClick={() => setViewMode('list')}
                     >
                       List
                     </Button>
-                    <Button 
-                      style={viewMode === 'grid' ? { backgroundColor: '#003380', borderColor: '#003380', color: '#fff' } : {}} 
-                      size="sm" 
+                    <Button
+                      style={(viewMode as string) === 'grid' ? { backgroundColor: '#003380', borderColor: '#003380', color: '#fff' } : {}}
+                      size="sm"
                       onClick={() => setViewMode('grid')}
                     >
                       Grid
@@ -325,4 +325,4 @@ const UsersList = () => {
 }
 
 export default UsersList
- 
+

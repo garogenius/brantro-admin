@@ -40,7 +40,7 @@ const SubmitDeliveryModal: React.FC<SubmitDeliveryModalProps> = ({
       const response = await FileAPI.uploadSingle(file, {
         prefix: "service-order-delivery",
       });
-      
+
       if (setValue) {
         setValue("submittedFileUrl", response.url);
       }

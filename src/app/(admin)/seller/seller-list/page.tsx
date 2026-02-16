@@ -110,7 +110,7 @@ const SellersCard = ({ address, amount, category, clients, email, image, itemSto
   )
 }
 
-const SellerListPage = async () => {
+async function SellerListPage() {
   const sellersData = await getSellersData()
   return (
     <>

@@ -6,18 +6,25 @@ import { Card } from "react-bootstrap";
 interface EmptyStateProps {
   title?: string;
   message?: string;
+  description?: string; // some files use description instead of message
   icon?: string;
   height?: number;
-  action?: any;
+  action?: {
+    label: string;
+    onClick: () => void;
+  };
 }
 
 export default function EmptyState({
   title = "No Data Found",
   message = "There is nothing to display here yet.",
+  description,
   icon = "bx:error",
   height = 250,
   action,
 }: EmptyStateProps) {
+  const displayMessage = description || message;
+
   return (
     <Card
       className="border-0 bg-light-subtle shadow-sm text-center d-flex align-items-center justify-content-center"
@@ -36,11 +43,14 @@ export default function EmptyState({
           />
         </div>
         <h5 className="mt-3 fw-semibold text-dark">{title}</h5>
-        <p className="text-muted small mt-1">{message}</p>
+        <p className="text-muted small mt-1">{displayMessage}</p>
 
-        {action && action.label && action.onClick && (
-          <button className="btn btn-primary" onClick={action?.onClick}>
-            {action?.label}
+        {action && (
+          <button
+            className="btn btn-primary btn-sm mt-3"
+            onClick={action.onClick}
+          >
+            {action.label}
           </button>
         )}
       </div>

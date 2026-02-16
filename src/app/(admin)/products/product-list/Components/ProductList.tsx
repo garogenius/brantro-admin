@@ -70,7 +70,7 @@ const ProductCard = ({ title, price, category, image, rating, size, stockLeft, s
   )
 }
 
-const ProductList = async () => {
+async function ProductList() {
   const productData = await getProductData()
 
   return (

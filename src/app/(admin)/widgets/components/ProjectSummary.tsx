@@ -5,7 +5,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Card, CardBody, CardTitle, ProgressBar } from 'react-bootstrap'
 
-const ProjectSummary = async () => {
+async function ProjectSummary() {
   const projectData = await getAllProjects()
   return (
     <>

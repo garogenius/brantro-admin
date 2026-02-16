@@ -47,7 +47,7 @@ const InfluencerAdd = () => {
   const [success, setSuccess] = useState(false);
 
   const { control, handleSubmit } = useForm<AddInfluencerValues>({
-    resolver: zodResolver(schema),
+    resolver: zodResolver(schema) as any,
     defaultValues: {
       avatarFile: undefined,
       name: "",

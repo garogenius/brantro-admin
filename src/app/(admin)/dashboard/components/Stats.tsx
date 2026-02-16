@@ -131,6 +131,9 @@ const Stats = () => {
       horizontalAlign: 'center',
       offsetX: 0,
       offsetY: 5,
+      markers: {
+        size: 4,
+      },
       itemMargin: {
         horizontal: 10,
         vertical: 0,

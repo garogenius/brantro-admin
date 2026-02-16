@@ -115,6 +115,8 @@ const ServiceOrderDetails = () => {
         loading={loading}
         control={requirementsForm.control}
         handleSubmit={requirementsForm.handleSubmit}
+        getValues={requirementsForm.getValues}
+        setValue={requirementsForm.setValue}
       />
 
       <SubmitDeliveryModal

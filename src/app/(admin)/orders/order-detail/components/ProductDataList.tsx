@@ -5,7 +5,7 @@ import Link from 'next/link'
 import React from 'react'
 import { Card, CardBody, CardHeader, CardTitle } from 'react-bootstrap'
 
-const ProductDataList = async () => {
+async function ProductDataList() {
   const productData = await getAllOrders()
   return (
     <Card>

@@ -8,7 +8,7 @@ import ThemeCustomizerToggle from './components/ThemeCustomizerToggle'
 import ThemeModeToggle from './components/ThemeModeToggle'
 import TopBarTitle from './components/TopBarTitle'
 
-const page = () => {
+const TopNavigationBar = async () => {
   return (
     <header className="topbar">
       <div className="container-fluid">
@@ -21,6 +21,7 @@ const page = () => {
             <ThemeModeToggle />
 
             <Suspense>
+              {/* @ts-expect-error Async Server Component */}
               <Notifications />
             </Suspense>
 
@@ -42,4 +43,4 @@ const page = () => {
   )
 }
 
-export default page
+export default TopNavigationBar

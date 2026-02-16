@@ -31,56 +31,53 @@ const Pagination: React.FC<PaginationProps> = ({
     pages.push(p);
   }
 
-  return (
-    totalPages > 1 && (
-      <div className="py-3 border-top">
-        <nav aria-label="Page navigation">
-          <ul className="pagination justify-content-end mb-0">
-            {/* Previous */}
-            <li className={`page-item ${currentPage === 1 ? "disabled" : ""}`}>
-              <button
-                className="page-link"
-                onClick={() => onPageChange(currentPage - 1)}
-                disabled={currentPage === 1}
-              >
-                Previous
-              </button>
-            </li>
+  return totalPages > 1 ? (
+    <div className="py-3 border-top">
+      <nav aria-label="Page navigation">
+        <ul className="pagination justify-content-end mb-0">
+          {/* Previous */}
+          <li className={`page-item ${currentPage === 1 ? "disabled" : ""}`}>
+            <button
+              className="page-link"
+              onClick={() => onPageChange(currentPage - 1)}
+              disabled={currentPage === 1}
+            >
+              Previous
+            </button>
+          </li>
 
-            {/* Page Numbers */}
-            {pages.map((page) => (
-              <li
-                key={page}
-                className={`page-item ${page === currentPage ? "active" : ""}`}
-              >
-                <button
-                  className="page-link"
-                  onClick={() => onPageChange(page)}
-                >
-                  {page}
-                </button>
-              </li>
-            ))}
-
-            {/* Next */}
+          {/* Page Numbers */}
+          {pages.map((page) => (
             <li
-              className={`page-item ${
-                currentPage === totalPages ? "disabled" : ""
-              }`}
+              key={page}
+              className={`page-item ${page === currentPage ? "active" : ""}`}
             >
               <button
                 className="page-link"
-                onClick={() => onPageChange(currentPage + 1)}
-                disabled={currentPage === totalPages}
+                onClick={() => onPageChange(page)}
               >
-                Next
+                {page}
               </button>
             </li>
-          </ul>
-        </nav>
-      </div>
-    )
-  );
+          ))}
+
+          {/* Next */}
+          <li
+            className={`page-item ${currentPage === totalPages ? "disabled" : ""
+              }`}
+          >
+            <button
+              className="page-link"
+              onClick={() => onPageChange(currentPage + 1)}
+              disabled={currentPage === totalPages}
+            >
+              Next
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  ) : null;
 };
 
 export default Pagination;

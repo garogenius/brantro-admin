@@ -108,7 +108,7 @@ export default function useServices() {
 
       // Convert tags from comma-separated string to array
       if (typeof values.tags === 'string' && values.tags.trim()) {
-        values.tags = values.tags.split(',').map(t => t.trim()).filter(Boolean);
+        values.tags = values.tags.split(',').map((t: string) => t.trim()).filter(Boolean);
       } else if (!values.tags) {
         values.tags = [];
       }
@@ -153,7 +153,7 @@ export default function useServices() {
 
       // Convert tags from comma-separated string to array
       if (typeof values.tags === 'string' && values.tags.trim()) {
-        values.tags = values.tags.split(',').map(t => t.trim()).filter(Boolean);
+        values.tags = values.tags.split(',').map((t: string) => t.trim()).filter(Boolean);
       } else if (!values.tags) {
         values.tags = [];
       }

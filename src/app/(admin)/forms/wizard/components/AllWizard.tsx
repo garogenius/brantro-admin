@@ -82,7 +82,7 @@ const HorizontalWizard = () => {
                     eventKey={step.index}
                     title={
                       <>
-                        <IconifyIcon icon={step.icon as any} className="fs-26" />
+                        <IconifyIcon icon={step.icon || ''} className="fs-26" />
                         {step.name}
                       </>
                     }>
@@ -150,7 +150,7 @@ const VerticalWizard = () => {
                     {wizardSteps.map((step) => (
                       <NavItem key={step.index}>
                         <NavLink eventKey={step.index} className="rounded-0 py-2" aria-selected="true" role="tab">
-                          <IconifyIcon icon={step.icon as any } className="fs-26" />
+                          <IconifyIcon icon={step.icon || ''} className="fs-26" />
                           {step.name}{' '}
                         </NavLink>
                       </NavItem>

@@ -5,7 +5,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Card, CardBody, CardFooter, CardTitle, Col, Dropdown, DropdownItem, DropdownMenu, DropdownToggle, ProgressBar, Row } from 'react-bootstrap'
 
-const LatestProduct = async () => {
+async function LatestProduct() {
   const productData = await getProductData()
   return (
     <Row>

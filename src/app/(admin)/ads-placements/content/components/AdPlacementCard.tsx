@@ -72,8 +72,8 @@ const AdPlacementCard = ({
         {/* Ad Slot Info */}
         {adSlot && (
           <div className="mt-2">
-            <small className="text-muted d-block">Platform: <span className="text-dark">{adSlot.platforms}</span></small>
-            <small className="text-muted d-block">Content: <span className="text-dark">{adSlot.contentTypes}</span></small>
+            <small className="text-muted d-block">Platforms: <span className="text-dark">{adSlot.platforms?.join(', ')}</span></small>
+            <small className="text-muted d-block">Content Types: <span className="text-dark">{adSlot.contentTypes?.join(', ')}</span></small>
           </div>
         )}
 
@@ -123,7 +123,7 @@ const AdPlacementCard = ({
               )}
             </DropdownMenu>
           </Dropdown>
-          
+
           {/* Show Accept/Reject buttons when PENDING or REQUESTED */}
           {(status === 'PENDING' || status === 'REQUESTED') ? (
             <>

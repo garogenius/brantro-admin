@@ -9,8 +9,8 @@ import { Card, CardBody, CardFooter, CardTitle, Col, Dropdown, DropdownItem, Dro
 
 export const metadata: Metadata = { title: 'Purchase List' }
 
-const PurchaseListPage = async () => {
-  const PurchaseListPage = await getAllOrders()
+async function PurchaseListPage() {
+  const purchaseData = await getAllOrders()
   return (
     <>
       <PageTItle title="PURCHASE LIST" />
@@ -66,7 +66,7 @@ const PurchaseListPage = async () => {
                     </tr>
                   </thead>
                   <tbody>
-                    {PurchaseListPage.map((item, idx) => (
+                    {purchaseData.map((item, idx) => (
                       <tr key={idx}>
                         <td>
                           <div className="form-check">

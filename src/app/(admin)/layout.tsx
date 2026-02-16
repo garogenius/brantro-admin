@@ -4,31 +4,30 @@ import Footer from "@/components/layout/Footer";
 import { ChildrenType } from "@/types/component-props";
 import dynamic from "next/dynamic";
 import React, { Suspense } from "react";
+import TopNavigationBar from "@/components/layout/TopNavigationBar/page";
 
 const VerticalNavigationBar = dynamic(
   () => import("@/components/layout/VerticalNavigationBar/page")
 );
-const TopNavigationBar = dynamic(
-  () => import("@/components/layout/TopNavigationBar/page")
-);
 
-const AdminLayout = ({ children }: ChildrenType) => {
+const AdminLayout = async ({ children }: ChildrenType) => {
   return (
     <AuthGuard>
-        <div className="wrapper">
-          <Suspense>
-            <TopNavigationBar />
-          </Suspense>
+      <div className="wrapper">
+        <Suspense>
+          {/* @ts-expect-error Async Server Component */}
+          <TopNavigationBar />
+        </Suspense>
 
-          <Suspense fallback={<FallbackLoading />}>
-            <VerticalNavigationBar />
-          </Suspense>
+        <Suspense fallback={<FallbackLoading />}>
+          <VerticalNavigationBar />
+        </Suspense>
 
-          <div className="page-content">
-            <div className="container-fluid">{children}</div>
-            <Footer />
-          </div>
+        <div className="page-content">
+          <div className="container-fluid">{children}</div>
+          <Footer />
         </div>
+      </div>
     </AuthGuard>
   );
 };

@@ -6,11 +6,12 @@ import { Metadata } from 'next'
 
 export const metadata: Metadata = { title: 'Purchase Order' }
 
-const PurchaseOrderPage = () => {
+const PurchaseOrderPage = async () => {
   return (
     <>
       <PageTItle title="PURCHASE ORDER" />
       <PurchaseOrder />
+      {/* @ts-expect-error Async Server Component */}
       <PurchaseList />
     </>
   )

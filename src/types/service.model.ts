@@ -7,9 +7,10 @@ export interface Service {
   discount?: number;
   pricingUnit?: string;
   deliveryDays: number;
+  durationDays?: number;
   revisionCount?: number;
   deliveryFormats?: string[];
-  features?: string[];
+  features?: string[] | string;
   requirements?: string[];
   sampleUrl?: string;
   thumbnail?: string;
