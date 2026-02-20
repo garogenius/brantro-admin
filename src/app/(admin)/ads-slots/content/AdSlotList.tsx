@@ -7,6 +7,7 @@ import Pagination from '@/components/Pagination'
 import FilterButton from '@/components/FilterButton'
 import SearchInput from '@/components/SearchInput'
 import ConfirmModal from '@/components/ConfirmModal'
+import { useSearchParams } from 'next/navigation'
 import { useEffect, useState, useCallback } from 'react'
 import useAdSlots from '@/hooks/useAdSlots'
 import AdSlotCard from './components/AdSlotCard'
@@ -21,6 +22,11 @@ import { formatCurrency } from '@/types/utils'
 import { currency } from '@/context/constants'
 
 const AdSlotList = () => {
+  const searchParams = useSearchParams()
+  const typeParam = searchParams.get('type')
+  const userIdParam = searchParams.get('userId')
+  const locationIdParam = searchParams.get('locationId')
+
   const {
     adSlots,
     fetching,
@@ -36,7 +42,11 @@ const AdSlotList = () => {
     setFilter,
     success,
     setSuccess,
-  } = useAdSlots()
+  } = useAdSlots({
+    ...(typeParam ? { type: typeParam } : {}),
+    ...(userIdParam ? { userId: Number(userIdParam) } : {}),
+    ...(locationIdParam ? { locationId: Number(locationIdParam) } : {})
+  } as any)
 
   const [showCreateModal, setShowCreateModal] = useState(false)
   const [showUpdateModal, setShowUpdateModal] = useState(false)
@@ -47,8 +57,44 @@ const AdSlotList = () => {
   const [deleteId, setDeleteId] = useState<number | null>(null)
 
   useEffect(() => {
+    if (typeParam) {
+      setFilter((prev) => ({ ...prev, type: typeParam }))
+    } else {
+      setFilter((prev) => {
+        const newFilter = { ...prev }
+        delete newFilter.type
+        return newFilter
+      })
+    }
+  }, [typeParam, setFilter])
+
+  useEffect(() => {
+    if (userIdParam) {
+      setFilter((prev) => ({ ...prev, userId: Number(userIdParam) }))
+    } else {
+      setFilter((prev) => {
+        const newFilter = { ...prev }
+        delete newFilter.userId
+        return newFilter
+      })
+    }
+  }, [userIdParam, setFilter])
+
+  useEffect(() => {
+    if (locationIdParam) {
+      setFilter((prev) => ({ ...prev, locationId: Number(locationIdParam) }))
+    } else {
+      setFilter((prev) => {
+        const newFilter = { ...prev }
+        delete newFilter.locationId
+        return newFilter
+      })
+    }
+  }, [locationIdParam, setFilter])
+
+  useEffect(() => {
     getAdSlots()
-  }, [getAdSlots])
+  }, [getAdSlots, filter])
 
   useEffect(() => {
     if (success) {
@@ -58,6 +104,13 @@ const AdSlotList = () => {
       setShowUpdateModal(false)
     }
   }, [success, getAdSlots, setSuccess])
+
+  const getPageTitle = () => {
+    if (typeParam === 'BILLBOARD') return 'Billboard Ad Slots'
+    if (typeParam === 'SCREEN') return 'Digital Screen Ad Slots'
+    if (typeParam === 'WALL') return 'Wall Ad Slots'
+    return 'All Ads Slots'
+  }
 
   const handleViewSlot = (slot: AdSlotModel) => {
     setSelectedSlot(slot)
@@ -134,6 +187,7 @@ const AdSlotList = () => {
         show={showCreateModal}
         onHide={() => setShowCreateModal(false)}
         onSuccess={() => getAdSlots()}
+        type={typeParam}
       />
 
       <UpdateAdSlotModal
@@ -170,7 +224,7 @@ const AdSlotList = () => {
       <Col lg={12}>
         <Card className="border-0 shadow-sm mb-0">
           <CardHeader className="d-flex flex-wrap justify-content-between align-items-center gap-2">
-            <CardTitle as="h4" className="mb-0">All Ads Slots</CardTitle>
+            <CardTitle as="h4" className="mb-0">{getPageTitle()}</CardTitle>
 
             <div className="d-flex flex-wrap gap-2">
               <SearchInput
@@ -193,7 +247,7 @@ const AdSlotList = () => {
                   { label: 'TikTok', value: 'TikTok' },
                 ]}
                 onSelect={(v) => {
-                  setFilter({ platform: v.toString() })
+                  setFilter((prev) => ({ ...prev, platform: v.toString() }))
                   setCurrentPage(0)
                   getAdSlots()
                 }}
@@ -207,7 +261,7 @@ const AdSlotList = () => {
                   { label: 'Advertiser', value: 'ADVERTISER' },
                 ]}
                 onSelect={(v) => {
-                  setFilter({ ...filter, partnerType: v.toString() })
+                  setFilter((prev) => ({ ...prev, partnerType: v.toString() }))
                   setCurrentPage(0)
                   getAdSlots()
                 }}

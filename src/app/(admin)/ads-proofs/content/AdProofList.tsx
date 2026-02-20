@@ -4,18 +4,28 @@ import IconifyIcon from '@/components/wrappers/IconifyIcon'
 import { Card, CardHeader, CardTitle, Col, Row, Button, Table, Badge } from 'react-bootstrap'
 import EmptyState from '@/components/EmptyState'
 import ConfirmModal from '@/components/ConfirmModal'
-import { useState, useEffect } from 'react'
+import { useSearchParams } from 'next/navigation'
+import { useState, useEffect, useCallback } from 'react'
 import useCampaignProofs from '@/hooks/useCampaignProofs'
 import ProofPreviewModal from './components/ProofPreviewModal'
+import Pagination from '@/components/Pagination'
 import { CampaignProofModel } from '@/types/campaign-proof.model'
 
 const AdProofList = () => {
+  const searchParams = useSearchParams()
+  const typeParam = searchParams.get('type')
+
   const {
     proofs,
     fetching,
     loading,
     getAllProofs,
     updateProofStatus,
+    filter,
+    setFilter,
+    currentPage,
+    setCurrentPage,
+    totalPages,
   } = useCampaignProofs()
 
   const [showPreviewModal, setShowPreviewModal] = useState(false)
@@ -23,10 +33,33 @@ const AdProofList = () => {
   const [showConfirm, setShowConfirm] = useState(false)
   const [confirmAction, setConfirmAction] = useState<{ status: string; id: number } | null>(null)
 
-  // Fetch all proofs on component mount
-  useEffect(() => {
+  const fetchProofs = useCallback(() => {
     getAllProofs()
   }, [getAllProofs])
+
+  useEffect(() => {
+    if (typeParam) {
+      setFilter((prev: any) => ({ ...prev, type: typeParam }))
+    } else {
+      setFilter((prev: any) => {
+        const newFilter = { ...prev };
+        delete newFilter.type;
+        return newFilter;
+      });
+    }
+  }, [typeParam, setFilter]);
+
+  // Fetch proofs on mount or when type changes
+  useEffect(() => {
+    fetchProofs()
+  }, [fetchProofs, typeParam])
+
+  const getPageTitle = () => {
+    if (typeParam === 'BILLBOARD') return 'Billboard Ads Proof'
+    if (typeParam === 'SCREEN') return 'Digital Screen Ads Proof'
+    if (typeParam === 'WALL') return 'Wall Ads Proof'
+    return 'Campaign Proofs'
+  }
 
   const handleAction = (status: string, id: number) => {
     setConfirmAction({ status, id })
@@ -83,7 +116,7 @@ const AdProofList = () => {
       <Col lg={12}>
         <Card className="border-0 shadow-sm mb-0">
           <CardHeader className="d-flex flex-wrap justify-content-between align-items-center gap-2">
-            <CardTitle as="h4" className="mb-0">Campaign Proofs</CardTitle>
+            <CardTitle as="h4" className="mb-0">{getPageTitle()}</CardTitle>
           </CardHeader>
         </Card>
 
@@ -159,6 +192,15 @@ const AdProofList = () => {
                 </Table>
               </Card.Body>
             </Card>
+          )}
+          {!fetching && proofs.length > 0 && totalPages > 1 && (
+            <div className="mt-3">
+              <Pagination
+                currentPage={currentPage + 1}
+                totalPages={totalPages}
+                onPageChange={(p) => setCurrentPage(p - 1)}
+              />
+            </div>
           )}
         </div>
       </Col>

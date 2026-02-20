@@ -46,19 +46,19 @@ export const AdCampaignAPI = {
     },
 
     // Advertiser - Get my campaigns
-    getMine: async (params: { page?: number; size?: number; status?: string }): Promise<ApiResponse> => {
+    getMine: async (params: any): Promise<ApiResponse> => {
         const res = await api.get(`/ad-campaign/mine`, { params });
         return res.data;
     },
 
     // Admin - Get all campaigns
-    getAll: async (params: { page?: number; size?: number }): Promise<ApiResponse> => {
+    getAll: async (params: any): Promise<ApiResponse> => {
         const res = await api.get(`/ad-campaign/list`, { params });
         return res.data;
     },
 
     // Search campaigns
-    search: async (params: { q: string; page?: number; size?: number }): Promise<ApiResponse> => {
+    search: async (params: any): Promise<ApiResponse> => {
         const res = await api.get(`/ad-campaign/search`, { params });
         return res.data;
     },

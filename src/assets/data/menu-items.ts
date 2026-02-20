@@ -94,7 +94,6 @@ export const MENU_ITEMS: MenuItemType[] = [
       },
     ],
   },
-
   {
     key: "creatives-group",
     label: "Creatives",
@@ -114,86 +113,6 @@ export const MENU_ITEMS: MenuItemType[] = [
       },
     ],
   },
-
-  // {
-  //   key: "campaigns",
-  //   label: "Campaigns",
-  //   icon: "solar:bag-smile-bold-duotone",
-  //   url: "/campaigns",
-  // },
-
-  {
-    key: "social-accounts",
-    label: "Social Accounts",
-    icon: "solar:share-circle-bold-duotone",
-    url: "/social-accounts",
-  },
-
-  {
-    key: "ads-group",
-    label: "Ads",
-    icon: "solar:videocamera-record-bold-duotone",
-    children: [
-      {
-        key: "ads-placement",
-        label: "Placements",
-        url: "/ads-placements",
-        parentKey: "ads-group",
-      },
-      {
-        key: "ads-slot",
-        label: "Slots",
-        url: "/ads-slots",
-        parentKey: "ads-group",
-      },
-      {
-        key: "ad-campaigns",
-        label: "Campaigns",
-        url: "/ad-campaigns",
-        parentKey: "ads-group",
-      },
-      {
-        key: "ads-proof",
-        label: "Ads Proof",
-        url: "/ads-proofs",
-        parentKey: "ads-group",
-      },
-    ],
-  },
-  {
-    key: "vetting-plans",
-    label: "Vetting Plans",
-    icon: "solar:clipboard-list-bold-duotone",
-    url: "/vetting-plans",
-  },
-  {
-    key: "vetting-requests",
-    label: "Vetting Requests",
-    icon: "solar:document-bold-duotone",
-    url: "/vetting-requests",
-  },
-  {
-    key: "kyc",
-    label: "KYC",
-    icon: "solar:shield-user-bold-duotone",
-    url: "/kyc",
-  },
-  {
-    key: "kyc-admin",
-    label: "KYC Admin",
-    icon: "solar:shield-user-bold-duotone",
-    url: "/kyc/admin",
-  },
-
-  {
-    key: "wallet",
-    label: "Wallet",
-    icon: "solar:wallet-money-bold-duotone",
-    url: "/wallet",
-  },
-
-
-
   {
     key: "services-group",
     label: "Services",
@@ -215,10 +134,143 @@ export const MENU_ITEMS: MenuItemType[] = [
   },
 
   {
-    key: "locations",
-    label: "Locations",
+    key: "billboard-group",
+    label: "Manage Billboard",
     icon: "solar:streets-map-point-bold-duotone",
-    url: "/locations",
+    children: [
+      {
+        key: "billboard-list",
+        label: "Billboard",
+        url: "/locations?type=BILLBOARD",
+        parentKey: "billboard-group",
+      },
+      {
+        key: "billboard-slots",
+        label: "Ad Slots",
+        url: "/ads-slots?type=BILLBOARD",
+        parentKey: "billboard-group",
+      },
+      {
+        key: "billboard-campaigns",
+        label: "Campaign Order",
+        url: "/ad-campaigns?type=BILLBOARD",
+        parentKey: "billboard-group",
+      },
+      {
+        key: "billboard-placements",
+        label: "Placement",
+        url: "/ads-placements?type=BILLBOARD",
+        parentKey: "billboard-group",
+      },
+      {
+        key: "billboard-proof",
+        label: "Ads Proof",
+        url: "/ads-proofs?type=BILLBOARD",
+        parentKey: "billboard-group",
+      },
+    ],
+  },
+  {
+    key: "digital-screen-group",
+    label: "Manage Screen",
+    icon: "solar:videocamera-record-bold-duotone",
+    children: [
+      {
+        key: "digital-screen-list",
+        label: "Digital Screen",
+        url: "/locations?type=SCREEN",
+        parentKey: "digital-screen-group",
+      },
+      {
+        key: "digital-screen-slots",
+        label: "Ad Slots",
+        url: "/ads-slots?type=SCREEN",
+        parentKey: "digital-screen-group",
+      },
+      {
+        key: "digital-screen-campaigns",
+        label: "Campaign Order",
+        url: "/ad-campaigns?type=SCREEN",
+        parentKey: "digital-screen-group",
+      },
+      {
+        key: "digital-screen-placements",
+        label: "Placement",
+        url: "/ads-placements?type=SCREEN",
+        parentKey: "digital-screen-group",
+      },
+      {
+        key: "digital-screen-proof",
+        label: "Ads Proof",
+        url: "/ads-proofs?type=SCREEN",
+        parentKey: "digital-screen-group",
+      },
+    ],
+  },
+  {
+    key: "wall-group",
+    label: "Manage Walls",
+    icon: "solar:streets-map-point-bold-duotone",
+    children: [
+      {
+        key: "wall-list",
+        label: "Wall",
+        url: "/locations?type=WALL",
+        parentKey: "wall-group",
+      },
+      {
+        key: "wall-slots",
+        label: "Ad Slots",
+        url: "/ads-slots?type=WALL",
+        parentKey: "wall-group",
+      },
+      {
+        key: "wall-campaigns",
+        label: "Campaign Order",
+        url: "/ad-campaigns?type=WALL",
+        parentKey: "wall-group",
+      },
+      {
+        key: "wall-placements",
+        label: "Placement",
+        url: "/ads-placements?type=WALL",
+        parentKey: "wall-group",
+      },
+      {
+        key: "wall-proof",
+        label: "Ads Proof",
+        url: "/ads-proofs?type=WALL",
+        parentKey: "wall-group",
+      },
+    ],
+  },
+
+
+  // {
+  //   key: "social-accounts",
+  //   label: "Social Accounts",
+  //   icon: "solar:share-circle-bold-duotone",
+  //   url: "/social-accounts",
+  // },
+  {
+    key: "vetting-plans",
+    label: "Vetting Plans",
+    icon: "solar:clipboard-list-bold-duotone",
+    url: "/vetting-plans",
+  },
+  {
+    key: "vetting-requests",
+    label: "Vetting Requests",
+    icon: "solar:document-bold-duotone",
+    url: "/vetting-requests",
+  },
+
+
+  {
+    key: "wallet",
+    label: "Transactions",
+    icon: "solar:wallet-money-bold-duotone",
+    url: "/wallet",
   },
   {
     key: "complaints",
@@ -243,6 +295,18 @@ export const MENU_ITEMS: MenuItemType[] = [
     label: "Announcements",
     icon: "solar:bell-bing-bold-duotone",
     url: "/announcements",
+  },
+  {
+    key: "kyc",
+    label: "KYC",
+    icon: "solar:shield-user-bold-duotone",
+    url: "/kyc",
+  },
+  {
+    key: "kyc-admin",
+    label: "KYC Admin",
+    icon: "solar:shield-user-bold-duotone",
+    url: "/kyc/admin",
   },
   // {
   //   key: "inventory",

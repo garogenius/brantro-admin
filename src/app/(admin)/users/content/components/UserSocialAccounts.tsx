@@ -5,32 +5,68 @@ import { Card, CardBody, CardHeader, CardTitle, Badge } from "react-bootstrap";
 import IconifyIcon from "@/components/wrappers/IconifyIcon";
 import { SocialAccountAPI } from "@/lib/api/social-account.api";
 import { SocialAccount } from "@/types/social-account.model";
+import AddSocialAccountModal from "./AddSocialAccountModal";
+import { toast } from "react-toastify";
 
 interface UserSocialAccountsProps {
-  userId: number;
+  userId?: number;
+  isMine?: boolean;
+  hideTotalFollowers?: boolean;
 }
 
-const UserSocialAccounts = ({ userId }: UserSocialAccountsProps) => {
+const UserSocialAccounts = ({ userId, isMine, hideTotalFollowers = false }: UserSocialAccountsProps) => {
   const [accounts, setAccounts] = useState<SocialAccount[]>([]);
   const [loading, setLoading] = useState(true);
+  const [showAddModal, setShowAddModal] = useState(false);
+  const [addingAccount, setAddingAccount] = useState(false);
+
+  const fetchAccounts = async () => {
+    try {
+      setLoading(true);
+      const response = isMine
+        ? await SocialAccountAPI.getMine({ page: 0, size: 10 })
+        : userId
+          ? await SocialAccountAPI.list({ page: 0, size: 10, userId })
+          : null;
+
+      if (response?.success) {
+        const payload = response.payload;
+        if (Array.isArray(payload)) {
+          setAccounts(payload);
+        } else if (payload && typeof payload === 'object' && Array.isArray((payload as any).page)) {
+          setAccounts((payload as any).page);
+        } else {
+          setAccounts([]);
+        }
+      }
+    } catch (err) {
+      console.error("Failed to fetch social accounts", err);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   useEffect(() => {
-    const fetchAccounts = async () => {
-      try {
-        setLoading(true);
-        const response = await SocialAccountAPI.getByUserId(userId);
-        if (response?.success) {
-          setAccounts(response.payload as any || []);
-        }
-      } catch (err) {
-        console.error("Failed to fetch social accounts", err);
-      } finally {
-        setLoading(false);
-      }
-    };
-
     fetchAccounts();
-  }, [userId]);
+  }, [userId, isMine]);
+
+  const handleAddSocialAccount = async (values: any) => {
+    try {
+      setAddingAccount(true);
+      const res = await SocialAccountAPI.create(values);
+      if (res.success) {
+        toast.success("Social account added successfully!");
+        setShowAddModal(false);
+        fetchAccounts();
+      } else {
+        toast.error(res.message || "Failed to add social account");
+      }
+    } catch (err: any) {
+      toast.error(err.message || "Something went wrong");
+    } finally {
+      setAddingAccount(false);
+    }
+  };
 
   const getPlatformIcon = (platform: string) => {
     const platformLower = platform.toLowerCase();
@@ -85,29 +121,64 @@ const UserSocialAccounts = ({ userId }: UserSocialAccountsProps) => {
 
   if (accounts.length === 0) {
     return (
-      <Card>
-        <CardHeader>
-          <CardTitle as="h4">Social Media Accounts</CardTitle>
-        </CardHeader>
-        <CardBody>
-          <div className="text-center text-muted py-3">
-            <IconifyIcon icon="solar:share-circle-bold-duotone" className="fs-1 mb-2" />
-            <p className="mb-0">No social accounts linked</p>
-          </div>
-        </CardBody>
-      </Card>
+      <>
+        <Card>
+          <CardHeader className="d-flex justify-content-between align-items-center">
+            <CardTitle as="h4" className="mb-0">Social Media Accounts</CardTitle>
+            <button
+              className="btn btn-sm btn-primary d-flex align-items-center gap-1"
+              style={{ backgroundColor: '#003380', borderColor: '#003380' }}
+              onClick={() => setShowAddModal(true)}
+            >
+              <IconifyIcon icon="bx:plus" /> Add Account
+            </button>
+          </CardHeader>
+          <CardBody>
+            <div className="text-center text-muted py-5">
+              <IconifyIcon icon="solar:share-circle-bold-duotone" className="fs-1 mb-2 placeholder-glow" />
+              <p className="mb-3">No social accounts linked</p>
+              <button
+                className="btn btn-outline-primary btn-sm"
+                onClick={() => setShowAddModal(true)}
+              >
+                Link your first account
+              </button>
+            </div>
+          </CardBody>
+        </Card>
+
+        <AddSocialAccountModal
+          show={showAddModal}
+          onHide={() => setShowAddModal(false)}
+          userId={userId}
+          loading={addingAccount}
+          onSubmit={handleAddSocialAccount}
+        />
+      </>
     );
   }
 
   return (
     <Card>
-      <CardHeader className="d-flex justify-content-between align-items-center">
+      <CardHeader className="d-flex justify-content-between align-items-center flex-wrap gap-2">
         <CardTitle as="h4" className="mb-0">Social Media Accounts</CardTitle>
-        <Badge className="d-flex align-items-center gap-1 px-3 py-2" style={{ backgroundColor: 'rgba(0, 51, 128, 0.1)', color: '#003380' }}>
-          <IconifyIcon icon="solar:map-arrow-up-bold-duotone" className="fs-18" />
-          <span className="fw-semibold">{formatFollowers(totalFollowers)}</span>
-          <span className="text-muted small">Total Followers</span>
-        </Badge>
+        <div className="d-flex align-items-center gap-2">
+          {!hideTotalFollowers && (
+            <Badge className="d-flex align-items-center gap-1 px-3 py-2" style={{ backgroundColor: 'rgba(0, 51, 128, 0.1)', color: '#003380' }}>
+              <IconifyIcon icon="solar:map-arrow-up-bold-duotone" className="fs-18" />
+              <span className="fw-semibold">{formatFollowers(totalFollowers)}</span>
+              <span className="text-muted small">Total Followers</span>
+            </Badge>
+          )}
+          <button
+            className="btn btn-sm btn-primary d-flex align-items-center gap-1"
+
+            style={{ backgroundColor: '#003380', borderColor: '#003380' }}
+            onClick={() => setShowAddModal(true)}
+          >
+            <IconifyIcon icon="bx:plus" /> Add Account
+          </button>
+        </div>
       </CardHeader>
       <CardBody>
         {/* Social Icons Row */}
@@ -212,7 +283,15 @@ const UserSocialAccounts = ({ userId }: UserSocialAccountsProps) => {
           ))}
         </div>
       </CardBody>
-    </Card>
+
+      <AddSocialAccountModal
+        show={showAddModal}
+        onHide={() => setShowAddModal(false)}
+        userId={userId}
+        loading={addingAccount}
+        onSubmit={handleAddSocialAccount}
+      />
+    </Card >
   );
 };
 

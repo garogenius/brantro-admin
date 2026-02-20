@@ -8,7 +8,7 @@ import FilterButton from '@/components/FilterButton'
 import SearchInput from '@/components/SearchInput'
 import ConfirmModal from '@/components/ConfirmModal'
 import { useEffect, useState } from 'react'
-import { useRouter } from 'next/navigation'
+import { useSearchParams, useRouter } from 'next/navigation'
 import useAdPlacements from '@/hooks/useAdPlacements'
 import AdPlacementCard from './components/AdPlacementCard'
 import AdPlacementCardShimmer from './components/AdPlacementCardShimmer'
@@ -21,6 +21,10 @@ import { formatCurrency } from '@/types/utils'
 import { currency } from '@/context/constants'
 
 const AdPlacementList = () => {
+  const searchParams = useSearchParams()
+  const typeParam = searchParams.get('type')
+  const campaignIdParam = searchParams.get('campaignId')
+
   const {
     adPlacements,
     fetching,
@@ -38,7 +42,10 @@ const AdPlacementList = () => {
     setFilter,
     success,
     setSuccess,
-  } = useAdPlacements()
+  } = useAdPlacements({
+    ...(typeParam ? { type: typeParam } : {}),
+    ...(campaignIdParam ? { campaignId: Number(campaignIdParam) } : {})
+  } as any)
 
   const router = useRouter()
   const [showCreateModal, setShowCreateModal] = useState(false)
@@ -51,8 +58,32 @@ const AdPlacementList = () => {
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid')
 
   useEffect(() => {
+    if (typeParam) {
+      setFilter((prev) => ({ ...prev, type: typeParam }))
+    } else {
+      setFilter((prev) => {
+        const newFilter = { ...prev }
+        delete newFilter.type
+        return newFilter
+      })
+    }
+  }, [typeParam, setFilter])
+
+  useEffect(() => {
+    if (campaignIdParam) {
+      setFilter((prev) => ({ ...prev, campaignId: Number(campaignIdParam) }))
+    } else {
+      setFilter((prev) => {
+        const newFilter = { ...prev }
+        delete newFilter.campaignId
+        return newFilter
+      })
+    }
+  }, [campaignIdParam, setFilter])
+
+  useEffect(() => {
     getAdPlacements()
-  }, [getAdPlacements])
+  }, [getAdPlacements, filter])
 
   useEffect(() => {
     if (success) {
@@ -61,6 +92,13 @@ const AdPlacementList = () => {
       setShowCreateModal(false)
     }
   }, [success, getAdPlacements, setSuccess])
+
+  const getPageTitle = () => {
+    if (typeParam === 'BILLBOARD') return 'Billboard Ad Placements'
+    if (typeParam === 'SCREEN') return 'Digital Screen Ad Placements'
+    if (typeParam === 'WALL') return 'Wall Ad Placements'
+    return 'All Ads Placements'
+  }
 
   const handleAction = (type: string, id: number) => {
     if (type === 'reject') {
@@ -141,7 +179,7 @@ const AdPlacementList = () => {
       <Col lg={12}>
         <Card className="border-0 shadow-sm mb-0">
           <CardHeader className="d-flex flex-wrap justify-content-between align-items-center gap-2">
-            <CardTitle as="h4" className="mb-0">All Ads Placements</CardTitle>
+            <CardTitle as="h4" className="mb-0">{getPageTitle()}</CardTitle>
 
             <div className="d-flex flex-wrap gap-2">
               <SearchInput
@@ -165,7 +203,7 @@ const AdPlacementList = () => {
                   { label: 'Completed', value: 'COMPLETED' },
                 ]}
                 onSelect={(v) => {
-                  setFilter({ status: v.toString() })
+                  setFilter((prev) => ({ ...prev, status: v.toString() }))
                   setCurrentPage(0)
                   getAdPlacements()
                 }}
@@ -182,8 +220,7 @@ const AdPlacementList = () => {
                   { label: 'YouTube', value: 'YouTube' },
                 ]}
                 onSelect={(v) => {
-                  const newFilter = { ...filter, platform: v.toString() };
-                  setFilter(newFilter);
+                  setFilter((prev) => ({ ...prev, platform: v.toString() }));
                   setCurrentPage(0);
                   getAdPlacements();
                 }}

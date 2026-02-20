@@ -8,6 +8,7 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { getStatusBadge } from "@/utils/other";
 import Link from "next/link";
+import toast from "react-hot-toast";
 
 interface AdCampaignCardProps {
     campaign: AdCampaignModel;
@@ -79,23 +80,36 @@ const AdCampaignCard = ({
 
             <CardBody className="bg-light-subtle rounded-bottom d-flex flex-column flex-grow-1 p-3">
                 {/* Campaign Reference and Budget */}
-                <div className="d-flex justify-content-between align-items-start gap-2 mb-2">
-                    <div className="flex-grow-1">
-                        <h6 className="text-dark fw-semibold mb-1" style={{ fontSize: '15px', lineHeight: '1.3' }}>
+                <div className="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+                    <div style={{ flex: '1', minWidth: '140px' }}>
+                        <h6 className="text-dark fw-semibold mb-1 d-flex align-items-center flex-wrap gap-1" style={{ fontSize: '14px', lineHeight: '1.4', wordBreak: 'break-all' }}>
                             Ref: {reference}
+                            <span
+                                role="button"
+                                className="text-muted cursor-pointer hover-text-primary p-1"
+                                onClick={(e) => {
+                                    e.stopPropagation();
+                                    navigator.clipboard.writeText(reference);
+                                    toast.success("Reference copied!");
+                                }}
+                                title="Copy Reference"
+                            >
+                                <IconifyIcon icon="solar:copy-bold-duotone" className="fs-14" />
+                            </span>
                         </h6>
                         <div className="text-muted small">
                             {items?.length || 0} Ad Slots
                         </div>
                     </div>
-                    <div className="text-end flex-shrink-0">
-                        <div className="text-muted small mb-1">Budget</div>
-                        <div className="d-flex align-items-baseline gap-1 justify-content-end">
-                            <span className="text-muted small">{currency || 'NGN'}</span>
-                            <h4 className="mb-0 fw-bold text-dark" style={{ fontSize: '20px' }}>{formatCurrency(Number(amount))}</h4>
+                    <div className="text-sm-end" style={{ minWidth: '100px' }}>
+                        <div className="text-muted small mb-0" style={{ fontSize: '11px' }}>Budget</div>
+                        <div className="d-flex align-items-baseline gap-1 justify-content-sm-end">
+                            <span className="text-muted" style={{ fontSize: '10px' }}>{currency || 'NGN'}</span>
+                            <h5 className="mb-0 fw-bold text-dark" style={{ fontSize: '17px' }}>{formatCurrency(Number(amount))}</h5>
                         </div>
                     </div>
                 </div>
+
 
                 {/* Payment Method */}
                 <div className="mb-2 d-flex justify-content-between align-items-center">
@@ -117,7 +131,8 @@ const AdCampaignCard = ({
                             <IconifyIcon icon="solar:notes-bold-duotone" className="fs-14 mt-1" style={{ color: '#003380' }} />
                             <div className="flex-grow-1">
                                 <div className="text-muted small mb-1" style={{ fontSize: '11px' }}>Remark</div>
-                                <div className="text-dark small text-truncate" style={{ maxWidth: '150px' }}>{remark}</div>
+                                <div className="text-dark small text-truncate">{remark}</div>
+
                             </div>
                         </div>
                     </div>
@@ -173,7 +188,8 @@ const AdCampaignCard = ({
                 </div>
 
                 {/* Action Buttons */}
-                <div className="mt-3 d-flex gap-2 align-items-center">
+                <div className="mt-3 d-flex flex-wrap gap-2 align-items-center">
+
                     {/* Dropdown (Left) */}
                     <Dropdown onClick={(e) => e.stopPropagation()}>
                         <Dropdown.Toggle
@@ -193,6 +209,15 @@ const AdCampaignCard = ({
                             >
                                 <IconifyIcon icon="bx:show" className="me-2" />
                                 View Campaign
+                            </Dropdown.Item>
+                            <Dropdown.Item
+                                onClick={(e) => {
+                                    e.stopPropagation();
+                                    router.push(`/ads-placements?campaignId=${id}`);
+                                }}
+                            >
+                                <IconifyIcon icon="solar:clapperboard-edit-bold-duotone" className="me-2" />
+                                View Placements
                             </Dropdown.Item>
                         </Dropdown.Menu>
                     </Dropdown>

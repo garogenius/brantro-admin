@@ -3,18 +3,28 @@
 import React, { useEffect } from 'react'
 import ProfileMain from './components/ProfileMain'
 import ProfileAbout from './components/ProfileAbout'
-import PopularProfile from './components/PopularProfile'
+import KYCStatusCard from './components/KYCStatusCard'
+import UserSocialAccounts from '@/app/(admin)/users/content/components/UserSocialAccounts'
 import PageTItle from '@/components/PageTItle'
 import { Metadata } from 'next'
 import useProfile from '@/hooks/useProfile'
-import { Spinner } from 'react-bootstrap'
+import useReviews from '@/hooks/useReviews'
+import { Spinner, Row, Col } from 'react-bootstrap'
 
 const ProfilePage = () => {
   const { user, fetching, getProfile } = useProfile();
+  const { analytics, getAnalytics } = useReviews();
 
   useEffect(() => {
     getProfile();
   }, [getProfile]);
+
+  useEffect(() => {
+    if (user) {
+      const roleTargetType = user.role === 'HOST' ? 'HOST' : (user.role === 'DESIGNER' || user.role === 'CREATIVE' ? 'DESIGNER' : 'USER');
+      getAnalytics({ targetType: roleTargetType as any, targetId: user.id });
+    }
+  }, [user, getAnalytics]);
 
   if (fetching && !user) {
     return (
@@ -36,10 +46,18 @@ const ProfilePage = () => {
   return (
     <>
       <PageTItle title="PROFILE" />
-      <ProfileMain user={user!} />
-      <ProfileAbout user={user!} />
-      <PopularProfile />
+      <ProfileMain user={user!} analytics={analytics} />
+
+      <Row className="mb-4">
+        <Col xs={12}>
+          <KYCStatusCard />
+        </Col>
+      </Row>
+
+      <ProfileAbout user={user!} analytics={analytics} isMine />
     </>
+
+
   )
 }
 

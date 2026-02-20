@@ -5,6 +5,7 @@ import SelectFormInput from "@/components/form/SelectFormInput";
 import CategorySelectFormInput from "@/components/form/CategorySelectFormInput";
 import RichTextFormInput from "@/components/form/RichTextFormInput";
 import ThumbnailUpload from "@/components/ThumbnailUpload";
+import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { Controller, useWatch } from "react-hook-form";
 import AlertModal from "@/components/AlertModal";
@@ -15,6 +16,9 @@ import { LocationAPI } from "@/lib/api/location.api";
 import { NIGERIA_STATES } from "@/types/location.model";
 
 const LocationAddUpdate = ({ id }: { id?: number }) => {
+  const searchParams = useSearchParams();
+  const typeParam = searchParams.get("type");
+
   const {
     addLocation,
     updateLocation,
@@ -91,9 +95,14 @@ const LocationAddUpdate = ({ id }: { id?: number }) => {
   }, [country, state, setValue]);
 
   useEffect(() => {
-    if (!id) return;
+    if (!id) {
+      if (typeParam) {
+        setValue("type", typeParam);
+      }
+      return;
+    };
     getLocationById(id);
-  }, [id, getLocationById]);
+  }, [id, getLocationById, typeParam, setValue]);
 
   useEffect(() => {
     if (!location) return;
@@ -120,6 +129,14 @@ const LocationAddUpdate = ({ id }: { id?: number }) => {
     return <LocationFormShimmer />;
   }
 
+  const getPageTitle = () => {
+    if (id) return "Update Location";
+    if (typeParam === "BILLBOARD") return "Create or Upload Billboard";
+    if (typeParam === "SCREEN") return "Create or Upload Digital Screen";
+    if (typeParam === "WALL") return "Create or Upload Wall";
+    return "Create Location";
+  };
+
   return (
     <form onSubmit={id ? updateLocation : addLocation}>
       <Row>
@@ -134,7 +151,7 @@ const LocationAddUpdate = ({ id }: { id?: number }) => {
           <Card className="border-0 shadow-sm mb-0">
             <CardHeader>
               <CardTitle as="h4" className="mb-0">
-                {id ? "Update Location" : "Create Location"}
+                {getPageTitle()}
               </CardTitle>
             </CardHeader>
             <CardBody>
@@ -153,6 +170,7 @@ const LocationAddUpdate = ({ id }: { id?: number }) => {
                       { label: "Screen", value: "SCREEN" },
                       { label: "Wall", value: "WALL" },
                     ]}
+                    isDisabled={!!typeParam}
                   />
                 </Col>
 

@@ -11,7 +11,7 @@ import { FileAPI } from "@/lib/api/file.api";
 import { UploadedFileResponse } from "@/types/file.model";
 import { CreativeModel } from "@/types/creative.model";
 
-export default function useCreatives() {
+export default function useCreatives(initialFilter?: Filter) {
   const [creatives, setCreatives] = useState<CreativeModel[]>([]);
   const [creative, setCreative] = useState<CreativeModel | undefined>(undefined);
   const [loading, setLoading] = useState(false);
@@ -20,7 +20,7 @@ export default function useCreatives() {
   const [currentPage, setCurrentPage] = useState(0);
   const [totalPages, setTotalPages] = useState(1);
   const [search, setSearch] = useState("");
-  const [filter, setFilter] = useState<Filter | undefined>(undefined);
+  const [filter, setFilter] = useState<Filter | undefined>(initialFilter);
   const limit = 20;
 
   const { control, handleSubmit, reset, setValue, getValues } = useForm<CreativeSchemaType | any>({

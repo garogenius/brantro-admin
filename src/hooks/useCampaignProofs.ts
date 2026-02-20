@@ -11,6 +11,11 @@ export default function useCampaignProofs() {
   const [loading, setLoading] = useState(false);
   const [fetching, setFetching] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [filter, setFilter] = useState<any>({});
+  const [search, setSearch] = useState("");
+  const [currentPage, setCurrentPage] = useState(0);
+  const [totalPages, setTotalPages] = useState(1);
+  const limit = 20;
 
   const { control, handleSubmit, reset, setValue, getValues } = useForm<any>({
     defaultValues: {
@@ -23,16 +28,19 @@ export default function useCampaignProofs() {
   const getAllProofs = useCallback(async () => {
     try {
       setFetching(true);
-      const response = await CampaignProofAPI.listAll();
+      const response = await CampaignProofAPI.listAll({ page: currentPage, size: limit, ...filter });
       if (response?.success) {
-        setProofs(response.payload as any);
+        setProofs((response as any).payload?.page || response.payload || []);
+        if ((response as any).payload?.totalPages) {
+          setTotalPages((response as any).payload?.totalPages);
+        }
       }
     } catch (err: any) {
       console.error("Fetch error", err.message);
     } finally {
       setFetching(false);
     }
-  }, []);
+  }, [currentPage, filter]);
 
   const getProofsByBooking = useCallback(async (bookingId: number) => {
     try {
@@ -94,15 +102,23 @@ export default function useCampaignProofs() {
     setValue,
     getValues,
     uploadProof,
+    updateProofStatus,
     getAllProofs,
     getProofsByBooking,
-    updateProofStatus,
     proofs,
     setProofs,
     loading,
     fetching,
     success,
     setSuccess,
+    filter,
+    setFilter,
+    search,
+    setSearch,
+    currentPage,
+    setCurrentPage,
+    totalPages,
+    setTotalPages,
   };
 }
 

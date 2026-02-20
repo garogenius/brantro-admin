@@ -1,9 +1,13 @@
 'use client'
-import avatar1 from "@/assets/images/users/avatar-1.jpg";
+import React from 'react'
+
+import { getRandomAvatar } from "@/utils/avatar";
 import IconifyIcon from "@/components/wrappers/IconifyIcon";
 import { logoutUser } from "@/utils/logout";
 import Image from "next/image";
 import Link from "next/link";
+import { useAuthStore } from "@/store/auth.store";
+import { formatUrl } from "@/types/utils";
 import {
   Dropdown,
   DropdownHeader,
@@ -13,7 +17,25 @@ import {
 } from "react-bootstrap";
 
 const ProfileDropdown = () => {
+  const [mounted, setMounted] = React.useState(false);
+  const user = useAuthStore((s) => s.user);
+
+  React.useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const avatar = React.useMemo(() => {
+    if (!mounted || !user) return getRandomAvatar('Gaston');
+    return user.avatarUrl ? formatUrl(user.avatarUrl) : getRandomAvatar(user.name || 'Gaston');
+  }, [user, mounted]);
+
+  const displayName = React.useMemo(() => {
+    if (!mounted || !user) return 'User';
+    return user.name?.split(' ')[0] || 'User';
+  }, [user, mounted]);
+
   return (
+
     <Dropdown className="topbar-item">
       <DropdownToggle
         as={"a"}
@@ -28,15 +50,19 @@ const ProfileDropdown = () => {
           <Image
             className="rounded-circle"
             width={32}
-            src={avatar1}
+            height={32}
+            src={avatar}
             alt="avatar-3"
+            style={{ objectFit: 'cover' }}
           />
+
         </span>
       </DropdownToggle>
       <DropdownMenu className="dropdown-menu-end">
-        <DropdownHeader as={"h6"} className="dropdown-header">
-          Welcome Gaston!
+        <DropdownHeader as={"h6"} className="dropdown-header text-capitalize">
+          Welcome {displayName}!
         </DropdownHeader>
+
         <DropdownItem as={Link} href="/profile">
           <IconifyIcon
             icon="bx:user-circle"

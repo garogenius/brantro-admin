@@ -11,11 +11,15 @@ import Pagination from "@/components/Pagination";
 import TemplateCardShimmer from "./components/TemplateCardShimmer";
 import FilterButton from "@/components/FilterButton";
 import SearchInput from "@/components/SearchInput";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import useCategories from "@/hooks/useCategories";
 import FilterSummary from "@/components/FilterSummary";
 
 const TemplateList = () => {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const userIdParam = searchParams.get("userId");
+
   const {
     fetching,
     loading,
@@ -29,11 +33,10 @@ const TemplateList = () => {
     setFilter,
     getTemplates,
     deleteTemplate,
-  } = useTemplates();
+  } = useTemplates(userIdParam ? { userId: Number(userIdParam) } as any : undefined);
 
   const { getCategories, categories } = useCategories();
 
-  const router = useRouter();
   const [deleteId, setDeleteId] = useState<number | null>(null);
   const [showConfirm, setShowConfirm] = useState<boolean>(false);
   const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {

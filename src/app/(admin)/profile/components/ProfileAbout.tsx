@@ -5,8 +5,14 @@ import Link from 'next/link'
 import { Card, CardBody, CardHeader, CardTitle, Col, Row } from 'react-bootstrap'
 import { UserModel } from '@/types/user.model'
 
+import UserSocialAccounts from '@/app/(admin)/users/content/components/UserSocialAccounts'
+import Review from '@/app/(admin)/templates/content/components/Review'
+
 interface ProfileAboutProps {
   user: UserModel
+  isMine?: boolean
+  userId?: number
+  analytics?: any
 }
 
 const RoleInfo = ({ user }: { user: UserModel }) => {
@@ -37,18 +43,34 @@ const RoleInfo = ({ user }: { user: UserModel }) => {
       </div>
     );
   }
+  const additional = (user as any).additionalInfo || (user as any).artistInfo || (user as any).influencerInfo || (user as any).creativeInfo || {};
+  if (user.role === 'ARTIST' || additional.stageName) {
+    return (
+      <div className="mt-4">
+        <CardTitle as={'h4'} className="mb-2">Artist Information</CardTitle>
+        <p className="text-muted mb-0"><strong>Stage Name:</strong> {additional.stageName || 'N/A'}</p>
+        <p className="text-muted mb-0"><strong>Profession:</strong> {additional.primaryProfession || 'Artist'}</p>
+        <p className="text-muted mb-0"><strong>Specialization:</strong> {additional.specialization || 'N/A'}</p>
+        <p className="text-muted small">Management: {additional.managementType || 'Self'}</p>
+      </div>
+    );
+  }
   return null;
 };
 
-const ProfileAbout = ({ user }: ProfileAboutProps) => {
+const ProfileAbout = ({ user, isMine, userId, analytics }: ProfileAboutProps) => {
   const getSkills = () => {
+    const additional = (user as any).additionalInfo || (user as any).artistInfo || (user as any).influencerInfo || (user as any).creativeInfo || {};
+    if (additional.genres) return additional.genres;
     if (user.influencerInfo?.contentFormats) return user.influencerInfo.contentFormats;
     if (user.creativeInfo?.skills) return user.creativeInfo.skills;
     if (user.artistInfo?.genres) return user.artistInfo.genres;
-    return ['General', 'Marketing', 'Consulting'];
+    return [];
   };
 
+  const additional = (user as any).additionalInfo || (user as any).artistInfo || (user as any).influencerInfo || (user as any).creativeInfo || {};
   const skills = getSkills();
+
 
   return (
     <Row>
@@ -69,15 +91,16 @@ const ProfileAbout = ({ user }: ProfileAboutProps) => {
                 <div className="border p-3 rounded">
                   <CardTitle as={'h4'}>Expertise</CardTitle>
                   <div className="d-flex gap-2 flex-wrap mt-3">
-                    {skills.slice(0, 4).map((skill: string, idx: number) => (
+                    {skills.slice(0, 4).length > 0 ? skills.slice(0, 4).map((skill: string, idx: number) => (
                       <span key={idx} className="badge bg-body text-muted px-2 py-1 fs-12">#{skill}</span>
-                    ))}
+                    )) : (
+                      <span className="text-muted small">No expertise listed yet</span>
+                    )}
                   </div>
-                  <p className="mb-0 text-dark mt-3">
-                    Verified :<span className={`badge bg-${user.isVerified ? 'success' : 'secondary'}-subtle text-${user.isVerified ? 'success' : 'secondary'} ms-1`}>{user.isVerified ? 'Yes' : 'No'}</span>
-                  </p>
+
                 </div>
               </Col>
+
               <Col lg={6}>
                 <div className="border p-3 rounded">
                   <CardTitle as={'h4'}>Interests</CardTitle>
@@ -85,9 +108,11 @@ const ProfileAbout = ({ user }: ProfileAboutProps) => {
                     {skills.slice(4, 8).length > 0 ? skills.slice(4, 8).map((skill: string, idx: number) => (
                       <span key={idx} className="badge bg-body text-muted px-2 py-1 fs-12">#{skill}</span>
                     )) : (
-                      <span className="badge bg-body text-muted px-2 py-1 fs-12">#Networking</span>
+                      <span className="text-muted small">No interests listed yet</span>
                     )}
                   </div>
+
+
                   <p className="mb-0 text-dark mt-3">
                     Active Status :<span className="badge bg-success-subtle text-success ms-1">Yes</span>
                   </p>
@@ -95,51 +120,109 @@ const ProfileAbout = ({ user }: ProfileAboutProps) => {
               </Col>
             </Row>
             <CardTitle as={'h4'}>Core Skills :</CardTitle>
-            <Row className="mt-2 text-capitalize">
-              {skills.slice(0, 3).map((skill: string, idx: number) => (
-                <Col lg={4} key={idx}>
-                  <div className="d-flex align-items-center justify-content-satrt gap-2">
-                    <ul className="d-flex text-warning m-0 fs-20 list-unstyled ">
-                      {Array.from({ length: 5 - idx }).map((_, i) => (
-                        <li key={i} className="icons-center">
-                          <IconifyIcon icon="bxs:star" />
-                        </li>
-                      ))}
-                    </ul>
-                    <p className="fw-medium mb-0 text-dark fs-15">{skill}</p>
-                  </div>
+            <div className="d-flex flex-wrap gap-2 mt-2">
+              {skills.map((skill: string, idx: number) => (
+                <span key={idx} className="badge bg-primary-subtle text-primary px-3 py-2 fs-14 text-capitalize">
+                  {skill}
+                </span>
+              ))}
+            </div>
+
+          </CardBody>
+        </Card>
+
+        {/* User Detailed Information */}
+        <Card className="mt-4">
+          <CardHeader>
+            <CardTitle as={'h4'}>Detailed Information</CardTitle>
+          </CardHeader>
+          <CardBody>
+            <Row className="gy-3">
+              {[
+                { label: 'Primary Profession', value: additional.primaryProfession || (user.role === 'ARTIST' ? 'Actor' : null) },
+                { label: 'Specialization', value: additional.specialization },
+                { label: 'Experience', value: additional.yearsOfExperience ? `${additional.yearsOfExperience} Years` : additional.experienceLevel },
+                { label: 'Productions', value: additional.numberOfProductions },
+                { label: 'Management', value: additional.managementType },
+                { label: 'Availability', value: additional.availabilityType },
+              ].filter(item => item.value).map((item, idx) => (
+                <Col md={6} key={idx}>
+                  <p className="text-muted small mb-1">{item.label}</p>
+                  <p className="text-dark fw-medium mb-0">{item.value}</p>
                 </Col>
               ))}
+              {additional.portfolioLink && (
+                <Col md={12}>
+                  <p className="text-muted small mb-1">Portfolio</p>
+                  <Link href={additional.portfolioLink} target="_blank" className="text-primary text-truncate d-block">
+                    {additional.portfolioLink}
+                  </Link>
+                </Col>
+              )}
             </Row>
           </CardBody>
         </Card>
+
+
+        {/* Reviews Section */}
+        <div className="mt-4">
+          <Review fullWidth targetType={(user.role === 'HOST' ? 'HOST' : (user.role === 'DESIGNER' || user.role === 'CREATIVE' ? 'DESIGNER' : 'USER'))} targetId={user.id} />
+        </div>
       </Col>
       <Col xl={4} lg={5}>
-        <Row>
-          <Col lg={6}>
-            <Card>
-              <CardBody className="text-center">
-                <div className="avatar bg-info d-flex align-items-center justify-content-center rounded mx-auto mb-2">
-                  <IconifyIcon icon="solar:cup-star-bold" className="fs-34 text-white" />
-                </div>
-                <h3 className="mb-1">{(user as any).achievementsCount || 0}</h3>
-                <p className="mb-0 fw-semibold fs-16">Achievements</p>
-              </CardBody>
-            </Card>
-          </Col>
-          <Col lg={6}>
-            <Card>
-              <CardBody className="text-center">
-                <div className="avatar bg-info d-flex align-items-center justify-content-center rounded mx-auto mb-2">
-                  <IconifyIcon icon="solar:medal-star-circle-bold-duotone" className="fs-34 text-white" />
-                </div>
-                <h3 className="mb-1">{(user as any).projectsCount || 0}</h3>
-                <p className="mb-0 fw-semibold fs-16">Projects</p>
-              </CardBody>
-            </Card>
-          </Col>
-        </Row>
-        <Card className="overflow-hidden z-1">
+        <UserSocialAccounts isMine={isMine} userId={userId} hideTotalFollowers={true} />
+
+        {/* Reviews Summary Card */}
+        {analytics && (
+          <Card className="mt-3">
+            <CardBody>
+              <h4 className="mb-0 text-dark fw-medium text-center">Reviews Summary</h4>
+              <div className="p-2 d-flex gap-3 bg-light align-items-center justify-content-center mt-3 rounded">
+                <ul className="d-flex text-warning m-0 fs-24 list-unstyled">
+                  {Array.from({ length: 5 }).map((_, index) => {
+                    const avg = Number(analytics?.averageRating || 0);
+                    const full = index + 1 <= Math.floor(avg);
+                    const half = !full && index < avg;
+                    return (
+                      <li key={index}>
+                        <IconifyIcon icon={full ? 'bxs:star' : half ? 'bxs:star-half' : 'bx:star'} />
+                      </li>
+                    );
+                  })}
+                </ul>
+                <p className="mb-0 text-dark fw-medium fs-16">{Number(analytics?.averageRating || 0).toFixed(1)} Out of 5</p>
+              </div>
+              <p className="text-primary mt-2 fw-medium text-center">Based on {Number(analytics?.totalReviews || 0).toLocaleString()} Reviews</p>
+              <div className="my-3">
+                {[
+                  { star: 5, count: Number(analytics?.fiveStar || 0) },
+                  { star: 4, count: Number(analytics?.fourStar || 0) },
+                  { star: 3, count: Number(analytics?.threeStar || 0) },
+                  { star: 2, count: Number(analytics?.twoStar || 0) },
+                  { star: 1, count: Number(analytics?.oneStar || 0) },
+                ].map((item) => {
+                  const total = Number(analytics?.totalReviews || 0);
+                  const pct = total > 0 ? Math.min(100, Math.round((item.count / total) * 100)) : 0;
+                  return (
+                    <div className="d-flex align-items-center gap-3 my-2" key={item.star}>
+                      <h6 className="mb-0 flex-shrink-0">{item.star}&nbsp;star :</h6>
+                      <div className="w-100">
+                        <div className="progress rounded" style={{ height: '8px' }}>
+                          <div className="progress-bar bg-warning" style={{ width: `${pct}%` }} />
+                        </div>
+                      </div>
+                      <span className="text-muted small flex-shrink-0" style={{ minWidth: 40, textAlign: 'right' }}>{item.count}</span>
+                    </div>
+                  );
+                })}
+              </div>
+            </CardBody>
+          </Card>
+        )}
+
+
+        <Card className="overflow-hidden z-1 mt-3">
+
           <CardBody className="text-center">
             <CardTitle as={'h4'} className="mb-2">
               Share your profile
@@ -186,7 +269,8 @@ const ProfileAbout = ({ user }: ProfileAboutProps) => {
           </CardBody>
         </Card>
       </Col>
-    </Row>
+
+    </Row >
   )
 }
 

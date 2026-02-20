@@ -12,8 +12,8 @@ export const CampaignProofAPI = {
     return res.data;
   },
 
-  listAll: async (): Promise<ApiResponse> => {
-    const res = await api.get(`/campaignproofs`);
+  listAll: async (params?: any): Promise<ApiResponse> => {
+    const res = await api.get(`/campaignproofs`, { params });
     return res.data;
   },
 

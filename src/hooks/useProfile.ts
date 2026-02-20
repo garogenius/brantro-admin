@@ -5,18 +5,22 @@ import { UserAPI } from "@/lib/api/user.api";
 import { FileAPI } from "@/lib/api/file.api";
 import { UserModel } from "@/types/user.model";
 import { toast } from "react-toastify";
+import { useAuthStore } from "@/store/auth.store";
 
 export default function useProfile() {
     const [user, setUser] = useState<UserModel | null>(null);
     const [loading, setLoading] = useState(false);
     const [fetching, setFetching] = useState(false);
+    const setGlobalUser = useAuthStore(s => s.setUser);
 
     const getProfile = useCallback(async () => {
         try {
             setFetching(true);
             const response = await UserAPI.detail();
             if (response.success) {
-                setUser(response.payload as UserModel);
+                const u = response.payload as UserModel;
+                setUser(u);
+                setGlobalUser(u);
             } else {
                 toast.error(response.message || "Failed to load profile");
             }

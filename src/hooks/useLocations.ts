@@ -13,7 +13,7 @@ import { FileAPI } from "@/lib/api/file.api";
 import { UploadedFileResponse } from "@/types/file.model";
 import { getDiff } from "@/types/utils";
 
-export default function useLocations() {
+export default function useLocations(initialFilter?: Filter) {
   const authenticatedUser = useAuthStore.getState().user;
   const isAdmin = authenticatedUser?.role === "ADMIN" || authenticatedUser?.role === "SUPER_ADMIN";
 
@@ -25,7 +25,7 @@ export default function useLocations() {
   const [totalPages, setTotalPages] = useState(1);
   const [success, setSuccess] = useState(false);
   const [search, setSearch] = useState("");
-  const [filter, setFilter] = useState<Filter | undefined>(undefined);
+  const [filter, setFilter] = useState<Filter | undefined>(initialFilter);
   const limit = 20;
 
   const { control, handleSubmit, setValue, getValues, reset } = useForm<LocationSchemaType | any>({
@@ -54,7 +54,7 @@ export default function useLocations() {
     try {
       setFetching(true);
       const response = search
-        ? await LocationAPI.search({ page: currentPage, limit, search, ...filter })
+        ? await LocationAPI.search({ page: currentPage, limit, q: search, ...filter })
         : await LocationAPI.list({ page: currentPage, limit, ...filter });
 
       if (response?.success) {

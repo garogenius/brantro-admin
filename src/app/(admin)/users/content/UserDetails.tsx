@@ -9,23 +9,39 @@ import IconifyIcon from "@/components/wrappers/IconifyIcon";
 import useUsers from "@/hooks/useUsers";
 import type { UserModel } from "@/types/user.model";
 import EditUserModal, { type EditUserValues } from "@/app/(admin)/users/content/components/EditUserModal";
+import EditUserProfileModal from "@/app/(admin)/users/content/components/EditUserProfileModal";
 import ConfirmModal from "@/components/modals/ConfirmModal";
 import UserDetailsShimmer from "@/app/(admin)/users/content/components/UserDetailsShimmer";
 import { currency } from "@/context/constants";
 import useReviews from "@/hooks/useReviews";
 import Review from "@/app/(admin)/templates/content/components/Review";
+import { formatUrl } from "@/types/utils";
+import { getRandomAvatar, getRandomCover } from "@/utils/avatar";
 import UserSocialAccounts from "@/app/(admin)/users/content/components/UserSocialAccounts";
+import KycAdminUserCard from "@/app/(admin)/users/content/components/KycAdminUserCard";
+import UserResourceActions from "@/app/(admin)/users/content/components/UserResourceActions";
 
 const UserDetails = () => {
   const params = useParams<{ id: string }>();
   const router = useRouter();
-  const { getUserDetail, updateUserStatus, deleteUser, loading, fetching } = useUsers();
+  const { getUserDetail, updateUser, updateUserStatus, deleteUser, loading, fetching } = useUsers();
   const { analytics, getAnalytics } = useReviews();
 
   const [user, setUser] = useState<UserModel | null>(null);
   const [rawPayload, setRawPayload] = useState<any>(null);
   const [showEdit, setShowEdit] = useState(false);
+  const [showEditProfile, setShowEditProfile] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
+
+  const fallbackAvatar = useMemo(() => {
+    if (!user) return null;
+    return getRandomAvatar(user.id || user.name);
+  }, [user]);
+
+  const fallbackCover = useMemo(() => {
+    if (!user) return null;
+    return getRandomCover(user.id || user.name);
+  }, [user]);
 
   useEffect(() => {
     const run = async () => {
@@ -43,6 +59,7 @@ const UserDetails = () => {
           authProvider: res.payload.authProvider,
           authToken: res.payload.authToken,
           avatarUrl: res.payload.avatarUrl,
+          coverUrl: res.payload.coverUrl,
           country: res.payload.country,
           state: res.payload.state,
           city: res.payload.city,
@@ -154,14 +171,34 @@ const UserDetails = () => {
         <Col xl={9} lg={8}>
           <Card className="overflow-hidden">
             <CardBody>
-              <div className="bg-primary profile-bg rounded-top position-relative mx-n3 mt-n3">
+              <div
+                className="bg-primary profile-bg rounded-top position-relative mx-n3 mt-n3"
+                style={{
+                  backgroundImage: `url(${(user.coverUrl ? formatUrl(user.coverUrl) : fallbackCover?.src) || ''})`,
+                  backgroundSize: 'cover',
+                  backgroundPosition: 'center',
+                  minHeight: '150px',
+                  height: 'clamp(150px, 20vw, 250px)'
+                }}
+
+              >
                 <div className="position-absolute top-100 start-0 translate-middle ms-5 border border-light border-3 rounded-circle overflow-hidden" style={{ width: 88, height: 88 }}>
                   {user.avatarUrl ? (
-                    <Image src={user.avatarUrl} alt={user.name} width={88} height={88} />
+                    <Image
+                      src={formatUrl(user.avatarUrl)}
+                      alt={user.name}
+                      width={88}
+                      height={88}
+                      className="w-100 h-100 object-fit-cover"
+                    />
                   ) : (
-                    <div className="w-100 h-100 d-flex align-items-center justify-content-center bg-light-subtle">
-                      <IconifyIcon icon="solar:user-bold-duotone" className="text-muted fs-28" />
-                    </div>
+                    <Image
+                      src={fallbackAvatar!}
+                      alt={user.name}
+                      width={88}
+                      height={88}
+                      className="w-100 h-100 object-fit-cover"
+                    />
                   )}
                 </div>
               </div>
@@ -189,7 +226,12 @@ const UserDetails = () => {
                     </div>
                   </div>
                 )}
-              
+
+              </div>
+
+              <div className="mt-4">
+                <KycAdminUserCard userId={user.id} />
+                <UserResourceActions userId={user.id} />
               </div>
 
               <Row className="mt-3 gy-2">
@@ -228,7 +270,7 @@ const UserDetails = () => {
                 {/* Display role-specific information based on role */}
                 {(() => {
                   const role = user?.role || rawPayload?.role;
-                  
+
                   // Influencer
                   if (role === 'INFLUENCER') {
                     return (
@@ -1458,11 +1500,12 @@ const UserDetails = () => {
                 <p className="mb-0 fs-14">Verified: {user.isVerified ? 'Yes' : 'No'}</p>
               </div>
               <div className="d-flex align-items-center gap-2">
-               
+
               </div>
             </CardBody>
             <CardFooter className="d-grid gap-2">
-              <Button variant="primary" onClick={() => setShowEdit(true)}>Change Status</Button>
+              <Button variant="primary" onClick={() => setShowEditProfile(true)}>Edit Profile</Button>
+              <Button variant="outline-primary" onClick={() => setShowEdit(true)}>Change Status</Button>
               <Button variant="soft-danger" onClick={() => setConfirmDelete(true)}>Delete User</Button>
             </CardFooter>
           </Card>
@@ -1531,7 +1574,7 @@ const UserDetails = () => {
         </Col>
       </Row>
 
-      
+
 
       <EditUserModal
         show={showEdit}
@@ -1546,6 +1589,20 @@ const UserDetails = () => {
             statusRemark: vals.statusRemark,
           });
           setShowEdit(false);
+        }}
+      />
+
+      <EditUserProfileModal
+        show={showEditProfile}
+        onHide={() => setShowEditProfile(false)}
+        loading={loading}
+        user={user}
+        onSubmit={async (vals) => {
+          if (!user) return;
+          await updateUser(user.id, vals);
+          // Refresh user data locally
+          const res = await getUserDetail(user.id);
+          if (res?.success) setUser(res.payload);
         }}
       />
 

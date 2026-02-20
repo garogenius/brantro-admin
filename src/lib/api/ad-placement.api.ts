@@ -8,7 +8,7 @@ export const AdPlacementAPI = {
     return res.data;
   },
 
-  list: async (params: { page?: number; size?: number; filter?: Filter }): Promise<ApiResponse> => {
+  list: async (params: any): Promise<ApiResponse> => {
     const res = await api.get(`/ad-placements/list`, { params });
     return res.data;
   },
@@ -33,7 +33,7 @@ export const AdPlacementAPI = {
     return res.data;
   },
 
-  search: async (params: { q?: string; page?: number; size?: number; filter?: Filter }): Promise<ApiResponse> => {
+  search: async (params: any): Promise<ApiResponse> => {
     const res = await api.get(`/ad-placements/search`, { params });
     return res.data;
   },

@@ -7,7 +7,7 @@ import Pagination from "@/components/Pagination";
 import FilterButton from "@/components/FilterButton";
 import SearchInput from "@/components/SearchInput";
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useSearchParams, useRouter } from "next/navigation";
 import useAdCampaigns from "@/hooks/useAdCampaigns";
 import AdCampaignCard from "./components/AdCampaignCard";
 import AdCampaignCardShimmer from "./components/AdCampaignCardShimmer";
@@ -20,6 +20,11 @@ interface AdCampaignListProps {
 }
 
 const AdCampaignList = ({ mode = "admin" }: AdCampaignListProps) => {
+    const searchParams = useSearchParams();
+    const typeParam = searchParams.get("type");
+    const adSlotIdParam = searchParams.get("adSlotId");
+    const locationIdParam = searchParams.get("locationId");
+
     const {
         adCampaigns,
         fetching,
@@ -38,7 +43,11 @@ const AdCampaignList = ({ mode = "admin" }: AdCampaignListProps) => {
         cancelCampaign,
         adminCancelCampaign,
         approveCampaign,
-    } = useAdCampaigns();
+    } = useAdCampaigns({
+        ...(typeParam ? { type: typeParam } : {}),
+        ...(adSlotIdParam ? { adSlotId: Number(adSlotIdParam) } : {}),
+        ...(locationIdParam ? { locationId: Number(locationIdParam) } : {})
+    } as any);
 
     const router = useRouter();
     const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
@@ -46,12 +55,48 @@ const AdCampaignList = ({ mode = "admin" }: AdCampaignListProps) => {
     const [cancelTargetId, setCancelTargetId] = useState<number | null>(null);
 
     useEffect(() => {
+        if (typeParam) {
+            setFilter((prev) => ({ ...prev, type: typeParam }));
+        } else {
+            setFilter((prev) => {
+                const newFilter = { ...prev };
+                delete newFilter.type;
+                return newFilter;
+            });
+        }
+    }, [typeParam, setFilter]);
+
+    useEffect(() => {
+        if (adSlotIdParam) {
+            setFilter((prev) => ({ ...prev, adSlotId: Number(adSlotIdParam) }));
+        } else {
+            setFilter((prev) => {
+                const newFilter = { ...prev };
+                delete newFilter.adSlotId;
+                return newFilter;
+            });
+        }
+    }, [adSlotIdParam, setFilter]);
+
+    useEffect(() => {
+        if (locationIdParam) {
+            setFilter((prev) => ({ ...prev, locationId: Number(locationIdParam) }));
+        } else {
+            setFilter((prev) => {
+                const newFilter = { ...prev };
+                delete newFilter.locationId;
+                return newFilter;
+            });
+        }
+    }, [locationIdParam, setFilter]);
+
+    useEffect(() => {
         if (mode === "admin") {
             getAllCampaigns();
         } else {
             getMyCampaigns();
         }
-    }, [mode, getAllCampaigns, getMyCampaigns]);
+    }, [mode, getAllCampaigns, getMyCampaigns, filter]);
 
     const handlePageChange = (page: number) => {
         setCurrentPage(page - 1);
@@ -63,6 +108,14 @@ const AdCampaignList = ({ mode = "admin" }: AdCampaignListProps) => {
         } else {
             getMyCampaigns();
         }
+    };
+
+    const getPageTitle = () => {
+        let baseTitle = mode === "admin" ? "All Ad Campaigns" : "My Ad Campaigns";
+        if (typeParam === "BILLBOARD") return `Billboard ${baseTitle}`;
+        if (typeParam === "SCREEN") return `Digital Screen ${baseTitle}`;
+        if (typeParam === "WALL") return `Wall ${baseTitle}`;
+        return baseTitle;
     };
 
     const getStatusBadge = (status: string) => {
@@ -86,7 +139,7 @@ const AdCampaignList = ({ mode = "admin" }: AdCampaignListProps) => {
                 <Card className="border-0 shadow-sm mb-0">
                     <CardHeader className="d-flex flex-wrap justify-content-between align-items-center gap-2">
                         <CardTitle as="h4" className="mb-0">
-                            {mode === "admin" ? "All Ad Campaigns" : "My Ad Campaigns"}
+                            {getPageTitle()}
                         </CardTitle>
 
                         <div className="d-flex flex-wrap gap-2">
@@ -113,7 +166,7 @@ const AdCampaignList = ({ mode = "admin" }: AdCampaignListProps) => {
                                     { label: "Cancelled", value: "CANCELLED" },
                                 ]}
                                 onSelect={(v) => {
-                                    setFilter({ status: v.toString() });
+                                    setFilter((prev) => ({ ...prev, status: v.toString() }));
                                     setCurrentPage(0);
                                 }}
                             />
@@ -201,6 +254,13 @@ const AdCampaignList = ({ mode = "admin" }: AdCampaignListProps) => {
                                                                     title="View Details"
                                                                 >
                                                                     <IconifyIcon icon="bx:show" />
+                                                                </button>
+                                                                <button
+                                                                    onClick={() => router.push(`/ads-placements?campaignId=${campaign.id}`)}
+                                                                    className="btn btn-sm btn-soft-primary"
+                                                                    title="View Placements"
+                                                                >
+                                                                    <IconifyIcon icon="solar:clapperboard-edit-bold-duotone" />
                                                                 </button>
                                                                 {campaign.status === "ACTIVE" && (
                                                                     <button

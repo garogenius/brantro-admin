@@ -16,7 +16,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { getDiff } from "@/types/utils";
 import { useAuthStore } from "@/store/auth.store";
 
-export default function useTemplates() {
+export default function useTemplates(initialFilter?: Filter) {
   const authenticatedUser = useAuthStore((state) => state.user);
 
   const isAdmin =
@@ -31,7 +31,7 @@ export default function useTemplates() {
   const [totalPages, setTotalPages] = useState(1);
   const [success, setSuccess] = useState(false);
   const [search, setSearch] = useState("");
-  const [filter, setFilter] = useState<Filter | undefined>(undefined);
+  const [filter, setFilter] = useState<Filter | undefined>(initialFilter);
   const limit = 20;
 
   const { control, handleSubmit, setValue, getValues, reset } = useForm<

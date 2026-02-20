@@ -7,7 +7,7 @@ import { toast } from "react-toastify";
 import { Filter } from "@/types/filter.model";
 import { AdPlacementModel } from "@/types/ad-placement.model";
 
-export default function useAdPlacements() {
+export default function useAdPlacements(initialFilter?: Filter) {
   const [adPlacements, setAdPlacements] = useState<AdPlacementModel[]>([]);
   const [adPlacement, setAdPlacement] = useState<AdPlacementModel | undefined>(undefined);
   const [loading, setLoading] = useState(false);
@@ -16,7 +16,7 @@ export default function useAdPlacements() {
   const [currentPage, setCurrentPage] = useState(0);
   const [totalPages, setTotalPages] = useState(1);
   const [search, setSearch] = useState("");
-  const [filter, setFilter] = useState<Filter | undefined>(undefined);
+  const [filter, setFilter] = useState<Filter | undefined>(initialFilter);
   const limit = 20;
 
   const { control, handleSubmit, reset, setValue, getValues } = useForm<any>({
@@ -35,8 +35,8 @@ export default function useAdPlacements() {
     try {
       setFetching(true);
       const response = search
-        ? await AdPlacementAPI.search({ q: search, page: currentPage, size: limit, filter })
-        : await AdPlacementAPI.list({ page: currentPage, size: limit, filter });
+        ? await AdPlacementAPI.search({ q: search, page: currentPage, size: limit, ...filter })
+        : await AdPlacementAPI.list({ page: currentPage, size: limit, ...filter });
 
       if (response?.success) {
         setAdPlacements((response.payload as any)?.page || []);

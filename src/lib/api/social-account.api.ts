@@ -30,6 +30,7 @@ export const SocialAccountAPI = {
   list: async (params: {
     page?: number;
     size?: number;
+    userId?: number;
     filter?: Filter;
   }): Promise<ApiResponse> => {
     const res = await api.get(`/social-account/list`, { params });
@@ -48,6 +49,11 @@ export const SocialAccountAPI = {
 
   getByUserId: async (userId: number): Promise<ApiResponse> => {
     const res = await api.get(`/social-account/user/${userId}`);
+    return res.data;
+  },
+
+  getMine: async (params?: { page?: number; size?: number }): Promise<ApiResponse> => {
+    const res = await api.get(`/social-account/mine`, { params });
     return res.data;
   },
 };

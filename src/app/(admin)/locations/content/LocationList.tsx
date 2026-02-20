@@ -8,7 +8,7 @@ import { useEffect, useState } from "react";
 import Pagination from "@/components/Pagination";
 import FilterButton from "@/components/FilterButton";
 import SearchInput from "@/components/SearchInput";
-import { useRouter } from "next/navigation";
+import { useSearchParams, useRouter } from "next/navigation";
 import useCategories from "@/hooks/useCategories";
 import FilterSummary from "@/components/FilterSummary";
 import LocationCard from "./components/LocationCard";
@@ -17,6 +17,10 @@ import useLocations from "@/hooks/useLocations";
 
 const LocationList = () => {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const typeParam = searchParams.get("type");
+  const userIdParam = searchParams.get("userId");
+
   const { getCategories, categories } = useCategories();
   const {
     fetching,
@@ -31,12 +35,28 @@ const LocationList = () => {
     setFilter,
     getLocations,
     deleteLocation,
-  } = useLocations();
+  } = useLocations({
+    ...(typeParam ? { type: typeParam } : {}),
+    ...(userIdParam ? { userId: Number(userIdParam) } : {})
+  });
 
   const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSearch(e.target.value);
     setCurrentPage(0);
   };
+
+  useEffect(() => {
+    setFilter((prev) => {
+      if (typeParam === prev?.type) return prev;
+      if (typeParam) {
+        return { ...prev, type: typeParam };
+      } else {
+        const newFilter = { ...prev };
+        delete newFilter.type;
+        return newFilter;
+      }
+    });
+  }, [typeParam, setFilter]);
 
   useEffect(() => {
     getLocations();
@@ -48,6 +68,20 @@ const LocationList = () => {
 
   const [deleteId, setDeleteId] = useState<number | null>(null);
   const [showConfirm, setShowConfirm] = useState<boolean>(false);
+
+  const getPageTitle = () => {
+    if (typeParam === "BILLBOARD") return "Manage Billboard";
+    if (typeParam === "SCREEN") return "Digital Screen";
+    if (typeParam === "WALL") return "Wall";
+    return "All Locations";
+  };
+
+  const getAddButtonText = () => {
+    if (typeParam === "BILLBOARD") return "Create or Upload Billboard";
+    if (typeParam === "SCREEN") return "Create or Upload Digital Screen";
+    if (typeParam === "WALL") return "Create or Upload Wall";
+    return "Add Location";
+  };
 
   return (
     <Row>
@@ -67,7 +101,7 @@ const LocationList = () => {
         <Card className="border-0 shadow-sm mb-0">
           <CardHeader className="d-flex flex-wrap justify-content-between align-items-center gap-2">
             <CardTitle as="h4" className="mb-0">
-              All Locations
+              {getPageTitle()}
             </CardTitle>
 
             <div className="d-flex flex-wrap gap-2">
@@ -78,7 +112,7 @@ const LocationList = () => {
                   setSearch(val);
                   setCurrentPage(0);
                 }}
-                onSearch={() => getLocations()}
+                onSearch={() => { }}
               />
 
               <FilterButton
@@ -90,22 +124,21 @@ const LocationList = () => {
                   { label: "InActive", value: "INACTIVE" },
                 ]}
                 onSelect={(v) => {
-                  setFilter({ status: v.toString() });
+                  setFilter((prev) => ({ ...prev, status: v.toString() }));
                   setCurrentPage(0);
-                  getLocations();
                 }}
               />
 
               <Button
                 size="sm"
                 onClick={() => {
-                  router.push(`/locations/upload`);
+                  router.push(`/locations/upload${typeParam ? `?type=${typeParam}` : ""}`);
                 }}
                 style={{ backgroundColor: '#003380', borderColor: '#003380', color: '#fff' }}
                 onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#002966'; e.currentTarget.style.borderColor = '#002966'; }}
                 onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#003380'; e.currentTarget.style.borderColor = '#003380'; }}
               >
-                <IconifyIcon icon="bx-plus" /> Add Location
+                <IconifyIcon icon="bx-plus" /> {getAddButtonText()}
               </Button>
             </div>
           </CardHeader>
@@ -164,34 +197,34 @@ const LocationList = () => {
           categories={categories}
           onCategoryChange={(id?: number, name?: string) => {
             if (id && name) {
-              setFilter({
-                ...filter,
+              setFilter((prev) => ({
+                ...prev,
                 categoryId: id,
                 categoryName: name,
-              });
+              }));
             } else {
-              delete filter?.categoryId;
-              delete filter?.categoryName;
-              setFilter({ ...filter });
+              setFilter((prev) => {
+                const newFilter = { ...prev };
+                delete newFilter.categoryId;
+                delete newFilter.categoryName;
+                return newFilter;
+              });
             }
             setCurrentPage(0);
-            getLocations();
           }}
           onCostChange={(cost) => {
-            setFilter({
-              ...filter,
+            setFilter((prev) => ({
+              ...prev,
               cost: cost,
-            });
+            }));
             setCurrentPage(0);
-            getLocations();
           }}
           onRatingChange={(rating) => {
-            setFilter({
-              ...filter,
+            setFilter((prev) => ({
+              ...prev,
               rating: rating,
-            });
+            }));
             setCurrentPage(0);
-            getLocations();
           }}
         />
       </Col>

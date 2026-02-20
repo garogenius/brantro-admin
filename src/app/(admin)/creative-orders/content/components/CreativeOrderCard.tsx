@@ -7,6 +7,7 @@ import { CreativeOrderModel } from "@/types/creative-order.model";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
+import toast from "react-hot-toast";
 
 interface CreativeOrderCardProps {
     order: CreativeOrderModel;
@@ -79,8 +80,8 @@ const CreativeOrderCard = ({
 
             <CardBody className="bg-light-subtle rounded-bottom d-flex flex-column flex-grow-1 p-3">
                 {/* Creative Title and Total Amount - Side by Side */}
-                <div className="d-flex justify-content-between align-items-start gap-2 mb-2">
-                    <div className="flex-grow-1">
+                <div className="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+                    <div className="flex-grow-1" style={{ minWidth: '140px' }}>
                         <h6 className="text-dark fw-semibold mb-1" style={{ fontSize: '15px', lineHeight: '1.3' }}>
                             {creativeTitle || `Order #${id}`}
                         </h6>
@@ -90,14 +91,15 @@ const CreativeOrderCard = ({
                             </Badge>
                         )}
                     </div>
-                    <div className="text-end flex-shrink-0">
+                    <div className="text-sm-end" style={{ minWidth: '100px' }}>
                         <div className="text-muted small mb-1">Total Amount</div>
-                        <div className="d-flex align-items-baseline gap-1 justify-content-end">
+                        <div className="d-flex align-items-baseline gap-1 justify-content-sm-end">
                             <span className="text-muted small">{currency || 'NGN'}</span>
-                            <h4 className="mb-0 fw-bold text-dark" style={{ fontSize: '20px' }}>{formatCurrency(amount)}</h4>
+                            <h4 className="mb-0 fw-bold text-dark" style={{ fontSize: '18px' }}>{formatCurrency(amount)}</h4>
                         </div>
                     </div>
                 </div>
+
 
                 {/* Payment Method and Items Count */}
                 <div className="mb-2 d-flex justify-content-between align-items-center">
@@ -240,13 +242,27 @@ const CreativeOrderCard = ({
                             {new Date(createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
                         </div>
                         {paymentRef && (
-                            <div className="text-muted small">Ref: {paymentRef}</div>
+                            <div className="text-muted small d-flex align-items-center gap-1" style={{ wordBreak: 'break-all', maxWidth: '150px' }}>
+                                <span>Ref: {paymentRef}</span>
+                                <span
+                                    className="cursor-pointer hover-text-primary"
+                                    onClick={(e) => {
+                                        e.stopPropagation();
+                                        navigator.clipboard.writeText(paymentRef);
+                                        toast.success("Reference copied!");
+                                    }}
+                                >
+                                    <IconifyIcon icon="solar:copy-bold-duotone" className="fs-12" />
+                                </span>
+                            </div>
                         )}
+
                     </div>
                 </div>
 
                 {/* Action buttons */}
-                <div className="mt-3 d-flex gap-2 mt-auto">
+                <div className="mt-3 d-flex flex-wrap gap-2 mt-auto">
+
                     {status === "PENDING" && onConfirm && (
                         <button
                             onClick={(e) => {
