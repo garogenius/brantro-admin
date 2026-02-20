@@ -17,6 +17,8 @@ import EditUserModal from './components/EditUserModal'
 import StatCard from '@/components/StatCard'
 import UserCard from '@/app/(admin)/users/content/components/UserCard'
 import ConfirmModal from '@/components/modals/ConfirmModal'
+import { getRandomAvatar } from '@/utils/avatar'
+import { formatUrl } from '@/types/utils'
 
 const UsersList = () => {
   const { users, analytics, fetching, loading, getUsers, updateUser, updateUserStatus, deleteUser, currentPage, totalPages, setCurrentPage, search, setSearch, filter, setFilter } = useUsers()
@@ -217,18 +219,22 @@ const UsersList = () => {
                               </div>
                             </td>
                             <td>
-                              {u.avatarUrl ? (
-                                <>
-                                  <Image src={u.avatarUrl} alt={u.name} width={32} height={32} className="avatar-sm rounded-circle me-2" /> {u.name}
-                                </>
-                              ) : (
-                                <>
-                                  <span className="avatar-sm rounded-circle me-2 d-inline-flex align-items-center justify-content-center bg-light-subtle">
-                                    <IconifyIcon icon="solar:user-bold-duotone" className="text-muted" />
-                                  </span>
-                                  {u.name}
-                                </>
-                              )}
+                              {(() => {
+                                const fallbackImg = getRandomAvatar(u.id || u.name)
+                                return (
+                                  <>
+                                    <Image
+                                      src={u.avatarUrl ? formatUrl(u.avatarUrl) : fallbackImg}
+                                      alt={u.name}
+                                      width={32}
+                                      height={32}
+                                      className="avatar-sm rounded-circle me-2"
+                                      style={{ objectFit: 'cover' }}
+                                    />
+                                    {u.name}
+                                  </>
+                                )
+                              })()}
                             </td>
                             <td>{u.emailAddress}</td>
                             <td>{u.role}</td>

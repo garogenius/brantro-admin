@@ -6,7 +6,7 @@ import { toast } from "react-toastify";
 import { AdCampaignModel } from "@/types/ad-campaign.model";
 import { Filter } from "@/types/filter.model";
 
-export default function useAdCampaigns() {
+export default function useAdCampaigns(initialFilter?: Filter) {
     const [adCampaigns, setAdCampaigns] = useState<AdCampaignModel[]>([]);
     const [adCampaign, setAdCampaign] = useState<AdCampaignModel | undefined>(undefined);
     const [loading, setLoading] = useState(false);
@@ -14,15 +14,15 @@ export default function useAdCampaigns() {
     const [currentPage, setCurrentPage] = useState(0);
     const [totalPages, setTotalPages] = useState(1);
     const [search, setSearch] = useState("");
-    const [filter, setFilter] = useState<Filter | undefined>(undefined);
+    const [filter, setFilter] = useState<Filter | undefined>(initialFilter);
     const limit = 10;
 
     const getAllCampaigns = useCallback(async () => {
         try {
             setFetching(true);
             const response = search
-                ? await AdCampaignAPI.search({ q: search, page: currentPage, size: limit })
-                : await AdCampaignAPI.getAll({ page: currentPage, size: limit });
+                ? await AdCampaignAPI.search({ q: search, page: currentPage, size: limit, ...filter })
+                : await AdCampaignAPI.getAll({ page: currentPage, size: limit, ...filter });
 
             if (response?.success) {
                 setAdCampaigns((response.payload as any)?.page || []);
@@ -33,15 +33,14 @@ export default function useAdCampaigns() {
         } finally {
             setFetching(false);
         }
-    }, [currentPage, search]);
+    }, [currentPage, search, filter]);
 
     const getMyCampaigns = useCallback(async () => {
         try {
             setFetching(true);
-            const status = filter?.status as string;
             const response = search
-                ? await AdCampaignAPI.search({ q: search, page: currentPage, size: limit })
-                : await AdCampaignAPI.getMine({ page: currentPage, size: limit, status });
+                ? await AdCampaignAPI.search({ q: search, page: currentPage, size: limit, ...filter })
+                : await AdCampaignAPI.getMine({ page: currentPage, size: limit, ...filter });
 
             if (response?.success) {
                 setAdCampaigns((response.payload as any)?.page || []);

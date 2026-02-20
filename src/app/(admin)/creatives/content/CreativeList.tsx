@@ -8,7 +8,7 @@ import FilterButton from '@/components/FilterButton'
 import SearchInput from '@/components/SearchInput'
 import ConfirmModal from '@/components/ConfirmModal'
 import { useEffect, useState } from 'react'
-import { useRouter } from 'next/navigation'
+import { useRouter, useSearchParams } from 'next/navigation'
 import useCreatives from '@/hooks/useCreatives'
 import CreativeCard from './components/CreativeCard'
 import CreativeCardShimmer from './components/CreativeCardShimmer'
@@ -17,6 +17,10 @@ import useCategories from '@/hooks/useCategories'
 import FilterSummary from '@/components/FilterSummary'
 
 const CreativeList = () => {
+  const router = useRouter()
+  const searchParams = useSearchParams()
+  const userIdParam = searchParams.get('userId')
+
   const {
     creatives,
     fetching,
@@ -30,13 +34,11 @@ const CreativeList = () => {
     setSearch,
     filter,
     setFilter,
-  } = useCreatives()
-
-  const router = useRouter()
+  } = useCreatives(userIdParam ? { userId: Number(userIdParam) } as any : undefined)
   const { getCategories, categories } = useCategories()
   const [showConfirm, setShowConfirm] = useState(false)
   const [deleteId, setDeleteId] = useState<number | null>(null)
-  
+
   const handleSearch = (e: any) => {
     const val = e?.target?.value ?? ''
     setSearch(val)
@@ -96,8 +98,8 @@ const CreativeList = () => {
                 }}
               />
 
-              <Button 
-                size="sm" 
+              <Button
+                size="sm"
                 onClick={() => router.push(`/creatives/upload`)}
                 style={{ backgroundColor: '#003380', borderColor: '#003380', color: '#fff' }}
                 onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#002966'; e.currentTarget.style.borderColor = '#002966'; }}

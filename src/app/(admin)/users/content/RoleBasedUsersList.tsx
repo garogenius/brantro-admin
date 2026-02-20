@@ -15,6 +15,8 @@ import { useRouter } from 'next/navigation'
 import EditUserModal from './components/EditUserModal'
 import UserCard from '@/app/(admin)/users/content/components/UserCard'
 import ConfirmModal from '@/components/modals/ConfirmModal'
+import { getRandomAvatar } from '@/utils/avatar'
+import { formatUrl } from '@/types/utils'
 
 // Role mapping from URL to API role value
 const ROLE_MAP: Record<string, string> = {
@@ -272,61 +274,61 @@ const RoleBasedUsersList = ({ roleKey }: RoleBasedUsersListProps) => {
                             </tr>
                           </thead>
                           <tbody>
-                            {users.map((u) => (
-                              <tr key={u.id}>
-                                <td>
-                                  {u.avatarUrl ? (
-                                    <>
-                                      <Image src={u.avatarUrl} alt={u.name} width={32} height={32} className="avatar-sm rounded-circle me-2" /> {u.name}
-                                    </>
-                                  ) : (
-                                    <>
-                                      <span className="avatar-sm rounded-circle me-2 d-inline-flex align-items-center justify-content-center bg-light-subtle">
-                                        <IconifyIcon icon="solar:user-bold-duotone" className="text-muted" />
-                                      </span>
-                                      {u.name}
-                                    </>
-                                  )}
-                                </td>
-                                <td>{u.emailAddress}</td>
-                                <td>{u.role}</td>
-                                <td>
-                                  <span className={`badge py-1 px-2`} style={u.status === 'ACTIVE' ? { backgroundColor: '#d1e7dd', color: '#0f5132' } : u.status === 'PENDING' ? { backgroundColor: '#003380', color: '#fff' } : { backgroundColor: '#6c757d', color: '#fff' }}>
-                                    {u.status}
-                                  </span>
-                                </td>
-                                <td>{u.createdAt ? new Date(u.createdAt).toLocaleString() : '-'}</td>
-                                <td>
-                                  <div className="d-flex gap-2">
-                                    <button
-                                      className="btn btn-light btn-sm"
-                                      onClick={() => router.push(`/users/${u.id}`)}
-                                    >
-                                      View
-                                    </button>
-                                    <button
-                                      className="btn btn-soft-primary btn-sm"
-                                      onClick={() => {
-                                        setEditUser(u)
-                                        setShowEdit(true)
-                                      }}
-                                      title={u.status === 'INACTIVE' ? 'Activate User' : 'Suspend User'}
-                                    >
-                                      {u.status === 'INACTIVE' ? 'Activate' : 'Suspend'}
-                                    </button>
-                                    <button
-                                      className="btn btn-soft-danger btn-sm"
-                                      onClick={() => {
-                                        setConfirmDeleteId(u.id)
-                                        setShowConfirm(true)
-                                      }}
-                                    >
-                                      {operatingId === u.id && <Spinner size="sm" className="me-1" />}<IconifyIcon icon="solar:trash-bin-minimalistic-2-broken" className="align-middle fs-18" />
-                                    </button>
-                                  </div>
-                                </td>
-                              </tr>
-                            ))}
+                            {users.map((u) => {
+                              const fallbackImg = getRandomAvatar(u.id || u.name)
+                              return (
+                                <tr key={u.id}>
+                                  <td>
+                                    <Image
+                                      src={u.avatarUrl ? formatUrl(u.avatarUrl) : fallbackImg}
+                                      alt={u.name}
+                                      width={32}
+                                      height={32}
+                                      className="avatar-sm rounded-circle me-2"
+                                      style={{ objectFit: 'cover' }}
+                                    />
+                                    {u.name}
+                                  </td>
+                                  <td>{u.emailAddress}</td>
+                                  <td>{u.role}</td>
+                                  <td>
+                                    <span className={`badge py-1 px-2`} style={u.status === 'ACTIVE' ? { backgroundColor: '#d1e7dd', color: '#0f5132' } : u.status === 'PENDING' ? { backgroundColor: '#003380', color: '#fff' } : { backgroundColor: '#6c757d', color: '#fff' }}>
+                                      {u.status}
+                                    </span>
+                                  </td>
+                                  <td>{u.createdAt ? new Date(u.createdAt).toLocaleString() : '-'}</td>
+                                  <td>
+                                    <div className="d-flex gap-2">
+                                      <button
+                                        className="btn btn-light btn-sm"
+                                        onClick={() => router.push(`/users/${u.id}`)}
+                                      >
+                                        View
+                                      </button>
+                                      <button
+                                        className="btn btn-soft-primary btn-sm"
+                                        onClick={() => {
+                                          setEditUser(u)
+                                          setShowEdit(true)
+                                        }}
+                                        title={u.status === 'INACTIVE' ? 'Activate User' : 'Suspend User'}
+                                      >
+                                        {u.status === 'INACTIVE' ? 'Activate' : 'Suspend'}
+                                      </button>
+                                      <button
+                                        className="btn btn-soft-danger btn-sm"
+                                        onClick={() => {
+                                          setConfirmDeleteId(u.id)
+                                          setShowConfirm(true)
+                                        }}
+                                      >
+                                        {operatingId === u.id && <Spinner size="sm" className="me-1" />}<IconifyIcon icon="solar:trash-bin-minimalistic-2-broken" className="align-middle fs-18" />
+                                      </button>
+                                    </div>
+                                  </td>
+                                </tr>
+                              )
+                            })}
                           </tbody>
                         </Table>
                       </div>

@@ -103,12 +103,12 @@ const LocationCard = ({ location, onDelete, onView }: LocationCardProps) => {
               </button>
             </DropdownMenu>
           </Dropdown>
-          <button
-            onClick={() => onView && onView(id)}
+          <Link
+            href={`/ads-slots?locationId=${id}`}
             className="btn btn-outline-dark border border-secondary-subtle d-flex align-items-center justify-content-center gap-1 w-100"
           >
-            <IconifyIcon icon="bx:show" className="align-middle" /> View
-          </button>
+            <IconifyIcon icon="solar:layers-bold-duotone" className="align-middle fs-18" /> View Slots
+          </Link>
         </div>
       </CardBody>
       <span className="position-absolute top-0 end-0 p-3">

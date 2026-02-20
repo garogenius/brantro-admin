@@ -9,4 +9,8 @@ export interface Filter {
   maxPrice?: number;
   platform?: string;
   partnerType?: string;
+  adSlotId?: number;
+  locationId?: number;
+  userId?: number;
+  campaignId?: number;
 }

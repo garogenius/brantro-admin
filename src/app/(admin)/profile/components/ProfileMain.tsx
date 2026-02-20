@@ -5,11 +5,23 @@ import { Card, CardBody, CardHeader, CardTitle, Col, Dropdown, DropdownMenu, Dro
 import { UserModel } from '@/types/user.model'
 import { formatUrl } from '@/types/utils'
 
+import { getRandomAvatar, getRandomCover } from '@/utils/avatar'
+
 interface ProfileMainProps {
   user: UserModel
+  analytics?: any
 }
 
-const ProfileMain = ({ user }: ProfileMainProps) => {
+const ProfileMain = ({ user, analytics }: ProfileMainProps) => {
+  const fallbackAvatar = getRandomAvatar(user.id || user.name)
+  const fallbackCover = getRandomCover(user.id || user.name)
+
+  const additional = (user as any).additionalInfo || (user as any).artistInfo || (user as any).influencerInfo || (user as any).creativeInfo || {};
+  const genres = additional.genres || additional.contentFormats || additional.skills || [];
+
+  const avatarSrc = user.avatarUrl ? formatUrl(user.avatarUrl) : fallbackAvatar;
+  const coverSrc = user.coverUrl ? formatUrl(user.coverUrl) : (fallbackCover as any)?.src;
+
   return (
     <Row>
       <Col xl={9} lg={8}>
@@ -18,14 +30,16 @@ const ProfileMain = ({ user }: ProfileMainProps) => {
             <div
               className="bg-primary profile-bg rounded-top position-relative mx-n3 mt-n3"
               style={{
-                backgroundImage: user.coverUrl ? `url(${formatUrl(user.coverUrl)})` : 'none',
+                backgroundImage: `url("${coverSrc}")`,
                 backgroundSize: 'cover',
                 backgroundPosition: 'center',
-                minHeight: '150px'
+                minHeight: '150px',
+                height: 'clamp(150px, 20vw, 250px)'
               }}
+
             >
               <Image
-                src={user.avatarUrl ? formatUrl(user.avatarUrl) : '/favicon.png'}
+                src={avatarSrc}
                 alt="avatar"
                 width={128}
                 height={128}
@@ -33,6 +47,7 @@ const ProfileMain = ({ user }: ProfileMainProps) => {
                 style={{ objectFit: 'cover' }}
               />
             </div>
+
             <div className="mt-5 d-flex flex-wrap align-items-center justify-content-between">
               <div>
                 <h4 className="mb-1">
@@ -60,40 +75,43 @@ const ProfileMain = ({ user }: ProfileMainProps) => {
               </div>
             </div>
             <Row className="mt-3 gy-2">
-              <Col lg={2} xs={6}>
+              <Col lg={3} xs={6}>
                 <div className="d-flex align-items-center gap-2 border-end">
                   <div>
                     <IconifyIcon icon="solar:clock-circle-bold-duotone" className="fs-28 text-primary" />
                   </div>
                   <div>
-                    <h5 className="mb-1">3+ Years Job</h5>
+                    <h5 className="mb-1">{additional.yearsOfExperience || additional.experienceLevel || 0}+ Years</h5>
                     <p className="mb-0">Experience</p>
                   </div>
                 </div>
               </Col>
-              <Col lg={2} xs={6}>
+              <Col lg={3} xs={6}>
                 <div className="d-flex align-items-center gap-2 border-end">
                   <div>
                     <IconifyIcon icon="solar:cup-star-bold-duotone" className="fs-28 text-primary" />
                   </div>
                   <div>
-                    <h5 className="mb-1">5 Certificate</h5>
-                    <p className="mb-0">Achieved</p>
+                    <h5 className="mb-1">{additional.numberOfProductions || (user as any).projectsCount || 0} Items</h5>
+                    <p className="mb-0">Productions</p>
                   </div>
                 </div>
               </Col>
-              <Col lg={2} xs={6}>
-                <div className="d-flex align-items-center gap-2">
-                  <div>
-                    <IconifyIcon icon="solar:notebook-bold-duotone" className="fs-28 text-primary" />
+              {genres.length > 0 && (
+                <Col lg={6} xs={12}>
+                  <div className="d-flex align-items-center gap-2">
+                    <div>
+                      <IconifyIcon icon="solar:music-note-bold-duotone" className="fs-28 text-primary" />
+                    </div>
+                    <div>
+                      <h5 className="mb-1 text-truncate" style={{ maxWidth: '250px' }}>{genres.join(', ')}</h5>
+                      <p className="mb-0">Genres / Niche</p>
+                    </div>
                   </div>
-                  <div>
-                    <h5 className="mb-1">2 Internship</h5>
-                    <p className="mb-0">Completed</p>
-                  </div>
-                </div>
-              </Col>
+                </Col>
+              )}
             </Row>
+
           </CardBody>
         </Card>
       </Col>
@@ -155,6 +173,16 @@ const ProfileMain = ({ user }: ProfileMainProps) => {
                   Status <span className={`badge bg-${user.status === 'ACTIVE' ? 'success' : 'warning'}-subtle text-${user.status === 'ACTIVE' ? 'success' : 'warning'} ms-1`}>{user.status.toLowerCase()}</span>
                 </p>
               </div>
+              <div className="d-flex align-items-center gap-2 mb-2">
+                <div className="avatar-sm bg-light d-flex align-items-center justify-content-center rounded">
+                  <IconifyIcon icon="solar:star-bold-duotone" className="fs-20 text-warning" />
+                </div>
+                <p className="mb-0 fs-14">
+                  Rating <span className="text-dark fw-semibold">{analytics?.averageRating?.toFixed(1) || user.averageRating?.toFixed(1) || '0.0'}</span>
+                  <span className="text-muted ms-1">({analytics?.totalReviews || 0} reviews)</span>
+                </p>
+              </div>
+
               <div className="mt-2">
                 <Link href="/profile/settings" className="text-primary">
                   Settings

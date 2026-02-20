@@ -3,10 +3,9 @@ import IconifyIcon from '@/components/wrappers/IconifyIcon'
 import Image from 'next/image'
 import { Card, CardBody, CardHeader, CardTitle, Col } from 'react-bootstrap'
 import Link from 'next/link'
-import avatar4 from '@/assets/images/users/avatar-4.jpg'
-import avatar6 from '@/assets/images/users/avatar-6.jpg'
+import { getRandomAvatar } from '@/utils/avatar'
 import useReviews from '@/hooks/useReviews'
-import type { ReviewTargetType } from '@/types/review.model'
+import type { ReviewModel, ReviewTargetType } from '@/types/review.model'
 import { useEffect } from 'react'
 import EmptyState from '@/components/EmptyState'
 
@@ -18,8 +17,6 @@ const Review = ({ targetType = 'TEMPLATE', targetId, fullWidth = false, colMd, c
     getByTarget({ targetType, targetId, page: 0, size: 5 })
   }, [targetType, targetId, getByTarget])
 
-  const fallbackAvatars = [avatar6, avatar4]
-
   const lgSize = fullWidth ? 12 : (typeof colLg === 'number' ? colLg : 6)
   const mdSize = fullWidth ? 12 : (typeof colMd === 'number' ? colMd : undefined)
 
@@ -27,13 +24,14 @@ const Review = ({ targetType = 'TEMPLATE', targetId, fullWidth = false, colMd, c
     <Col lg={lgSize} {...(mdSize ? { md: mdSize } : {})}>
       <Card>
         <CardHeader>
-          <CardTitle as={'h4'}>Top Review From World</CardTitle>
+          <CardTitle as={'h4'}>User Reviews & Feedback</CardTitle>
         </CardHeader>
+
         <CardBody>
           {(!reviews || reviews.length === 0) && (
             <EmptyState title="Reviews" message="No reviews found yet" />
           )}
-          {(reviews || []).slice(0, 5).map((r, idx) => {
+          {(reviews || []).slice(0, 5).map((r: ReviewModel, idx: number) => {
             const img = r.user?.avatarUrl || null
             const name = r.user?.name || r.user?.emailAddress || String(r.userId || '')
             const email = r.user?.emailAddress
@@ -41,17 +39,19 @@ const Review = ({ targetType = 'TEMPLATE', targetId, fullWidth = false, colMd, c
             const reviewText = (r as any)?.reviewText ?? r.comment ?? ''
             const reviewedIn = (r as any)?.targetType || targetType
             const createdAt = r.createdAt ? new Date(r.createdAt) : null
+            const fallbackImg = getRandomAvatar(r.user?.id || name)
 
             return (
               <>
                 <div className="d-flex align-items-center gap-2">
-                  {img ? (
-                    <Image src={img} alt="avatar" width={48} height={48} className="avatar-md rounded-circle" />
-                  ) : (
-                    <span className="avatar-md rounded-circle d-inline-flex align-items-center justify-content-center bg-light-subtle">
-                      <IconifyIcon icon="solar:user-bold-duotone" className="text-muted fs-24" />
-                    </span>
-                  )}
+                  <Image
+                    src={img || fallbackImg}
+                    alt="avatar"
+                    width={48}
+                    height={48}
+                    className="avatar-md rounded-circle"
+                    style={{ objectFit: 'cover' }}
+                  />
                   <div>
                     <h5 className="mb-0">{name}</h5>
                     {email && <div className="small text-muted">{email}</div>}
@@ -65,7 +65,8 @@ const Review = ({ targetType = 'TEMPLATE', targetId, fullWidth = false, colMd, c
                       </li>
                     ))}
                   </ul>
-                  <p className="fw-medium mb-0 text-dark fs-15">{(r as any)?.title || 'Excellent Quality'}</p>
+                  <p className="fw-medium mb-0 text-dark fs-15">{(r as any)?.title || 'Review'}</p>
+
                 </div>
                 <p className="mb-0 text-dark fw-medium fs-15">
                   Reviewed in {reviewedIn}{createdAt ? ` on ${createdAt.toLocaleDateString('en-us', { day: 'numeric', month: '2-digit', year: 'numeric' })}` : ''}

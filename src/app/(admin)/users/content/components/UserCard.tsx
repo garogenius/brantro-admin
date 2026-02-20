@@ -7,6 +7,9 @@ import IconifyIcon from '@/components/wrappers/IconifyIcon'
 import type { UserModel } from '@/types/user.model'
 import { currency } from '@/context/constants'
 
+import { formatUrl } from '@/types/utils'
+import { getRandomAvatar, getRandomCover } from '@/utils/avatar'
+
 interface UserCardProps {
   user: UserModel
   onEdit: () => void
@@ -24,17 +27,28 @@ const UserCard: React.FC<UserCardProps> = ({ user, onEdit, onDelete, onView }) =
   const priceNumber: number | null = additional?.price != null && !isNaN(Number(additional?.price)) ? Number(additional?.price) : null
   const displayName = user.role === 'MEDIA_HOUSE' ? (additional?.businessName || user.name) : user.name
 
+  const fallbackAvatar = getRandomAvatar(user.id || user.name)
+  const fallbackCover = getRandomCover(user.id || user.name)
+
   return (
-    <Card className="h-100 shadow-sm border-0">
-      <CardBody>
-        <div className="position-relative bg-light p-2 rounded text-center">
-          {user.avatarUrl ? (
-            <Image src={user.avatarUrl} alt={user.name} width={96} height={96} className="rounded-circle avatar-xxl" />
-          ) : (
-            <span className="d-inline-flex align-items-center justify-content-center rounded-circle bg-light-subtle" style={{ width: 96, height: 96 }}>
-              <IconifyIcon icon="solar:user-bold-duotone" className="text-muted fs-32" />
-            </span>
-          )}
+    <Card className="h-100 shadow-sm border-0 overflow-hidden">
+      <CardBody className="p-0">
+        <div
+          className="position-relative bg-light text-center"
+          style={{
+            backgroundImage: `url(${(user.coverUrl ? formatUrl(user.coverUrl) : (fallbackCover as any)?.src) || ''})`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            height: '100px'
+          }}
+        >
+          <div className="position-absolute top-100 start-50 translate-middle border border-light border-3 rounded-circle overflow-hidden shadow-sm" style={{ width: 88, height: 88 }}>
+            {user.avatarUrl ? (
+              <Image src={formatUrl(user.avatarUrl)} alt={user.name} width={88} height={88} className="w-100 h-100 object-fit-cover" />
+            ) : (
+              <Image src={fallbackAvatar} alt={user.name} width={88} height={88} className="w-100 h-100 object-fit-cover" />
+            )}
+          </div>
           <div className="position-absolute top-0 end-0 m-1">
             <Dropdown align="end">
               <DropdownToggle as={'a'} className="dropdown-toggle arrow-none card-drop" data-bs-toggle="dropdown" aria-expanded="false">
@@ -48,84 +62,86 @@ const UserCard: React.FC<UserCardProps> = ({ user, onEdit, onDelete, onView }) =
             </Dropdown>
           </div>
         </div>
-
-        <div className="d-flex flex-wrap justify-content-between my-3">
-          <div>
-            <h5 className="mb-1">
-              {displayName}
-              {user.role !== 'MEDIA_HOUSE' && (
-                <span className="text-muted fs-13 ms-1">({user.role})</span>
-              )}
-            </h5>
-            <div className="text-break small">
-              {user.emailAddress}
-            </div>
-            <div className="d-flex align-items-center gap-2 mt-1">
-              {Array.from({ length: 5 }).map((_, i) => {
-                const rating = Number((user as any)?.averageRating ?? 0)
-                const filled = i < Math.round(rating)
-                return (
-                  <IconifyIcon
-                    key={i}
-                    icon={filled ? 'solar:star-bold' : 'solar:star-linear'}
-                    className={filled ? 'text-warning' : 'text-muted'}
-                  />
-                )
-              })}
-              <span className="small text-muted">{Number((user as any)?.averageRating ?? 0).toFixed(1)}</span>
-              <span className="ms-2 d-inline-flex align-items-center gap-1 small">
-                <IconifyIcon icon="solar:heart-bold" className="text-danger" />
-                {(user as any)?.totalLikes ?? 0}
-              </span>
-            </div>
-            {user.role === 'DESIGNER' && (pricingModel || priceNumber !== null) && (
-              <div className="mt-1 d-flex align-items-center gap-2 flex-wrap">
-                {pricingModel && (
-                  <span className="badge bg-secondary-subtle text-secondary">{pricingModel}</span>
+        <div className="p-3 mt-4">
+          <div className="d-flex flex-wrap justify-content-between mb-3">
+            <div>
+              <h5 className="mb-1">
+                {displayName}
+                {user.role !== 'MEDIA_HOUSE' && (
+                  <span className="text-muted fs-13 ms-1">({user.role})</span>
                 )}
-                {priceNumber !== null && (
-                  <span className="fw-semibold">
-                    {currency}
-                    {priceNumber.toLocaleString()}
-                  </span>
-                )}
+              </h5>
+              <div className="text-break small">
+                {user.emailAddress}
               </div>
-            )}
-          </div>
-          <div>
-            <p className="mb-0">
-              <span className={`badge bg-${statusVariant} text-${statusVariant} bg-${statusVariant}-subtle fs-12 me-1`}>
-                {user.status}
-              </span>
-              {user.isVerified && (
-                <span className="badge bg-success-subtle text-success fs-12">Verified</span>
+              <div className="d-flex align-items-center gap-2 mt-1">
+                {Array.from({ length: 5 }).map((_, i) => {
+                  const rating = Number((user as any)?.averageRating ?? 0)
+                  const filled = i < Math.round(rating)
+                  return (
+                    <IconifyIcon
+                      key={i}
+                      icon={filled ? 'solar:star-bold' : 'solar:star-linear'}
+                      className={filled ? 'text-warning' : 'text-muted'}
+                    />
+                  )
+                })}
+                <span className="small text-muted">{Number((user as any)?.averageRating ?? 0).toFixed(1)}</span>
+                <span className="ms-2 d-inline-flex align-items-center gap-1 small">
+                  <IconifyIcon icon="solar:heart-bold" className="text-danger" />
+                  {(user as any)?.totalLikes ?? 0}
+                </span>
+              </div>
+              {user.role === 'DESIGNER' && (pricingModel || priceNumber !== null) && (
+                <div className="mt-1 d-flex align-items-center gap-2 flex-wrap">
+                  {pricingModel && (
+                    <span className="badge bg-secondary-subtle text-secondary">{pricingModel}</span>
+                  )}
+                  {priceNumber !== null && (
+                    <span className="fw-semibold">
+                      {currency}
+                      {priceNumber.toLocaleString()}
+                    </span>
+                  )}
+                </div>
               )}
+            </div>
+            <div>
+              <p className="mb-0 text-end">
+                <span className={`badge bg-${statusVariant} text-${statusVariant} bg-${statusVariant}-subtle fs-12 me-1`}>
+                  {user.status}
+                </span>
+                <br />
+                {user.isVerified && (
+                  <span className="badge bg-success-subtle text-success fs-12 mt-1">Verified</span>
+                )}
+              </p>
+            </div>
+          </div>
+
+          <div className="pt-2 border-top">
+            {user.address && (
+              <p className="d-flex align-items-center gap-2 mb-1 small text-muted">
+                <IconifyIcon icon="solar:point-on-map-bold-duotone" className="fs-18" style={{ color: '#003380' }} />
+                {user.address}
+              </p>
+            )}
+            {user.phoneNumber && (
+              <p className="d-flex align-items-center gap-2 mb-1 small text-muted">
+                <IconifyIcon icon="solar:outgoing-call-rounded-bold-duotone" className="fs-18" style={{ color: '#003380' }} />
+                {user.phoneNumber}
+              </p>
+            )}
+            <p className="d-flex align-items-center gap-2 mb-0 small text-muted">
+              <IconifyIcon icon="solar:calendar-bold-duotone" className="fs-18" style={{ color: '#003380' }} />
+              Joined {user.createdAt ? new Date(user.createdAt).toLocaleDateString() : '-'}
             </p>
           </div>
-        </div>
-
-        <div>
-          {user.address && (
-            <p className="d-flex align-items-center gap-2 mb-1 small text-muted">
-              <IconifyIcon icon="solar:point-on-map-bold-duotone" className="fs-18" style={{ color: '#003380' }} />
-              {user.address}
-            </p>
-          )}
-          {user.phoneNumber && (
-            <p className="d-flex align-items-center gap-2 mb-1 small text-muted">
-              <IconifyIcon icon="solar:outgoing-call-rounded-bold-duotone" className="fs-18" style={{ color: '#003380' }} />
-              {user.phoneNumber}
-            </p>
-          )}
-          <p className="d-flex align-items-center gap-2 mb-0 small text-muted">
-            <IconifyIcon icon="solar:calendar-bold-duotone" className="fs-18" style={{ color: '#003380' }} />
-            Joined {user.createdAt ? new Date(user.createdAt).toLocaleDateString() : '-'}
-          </p>
         </div>
       </CardBody>
       <CardFooter className="border-top gap-1 hstack">
-        <Button 
-          className="w-100" 
+        <Button
+          className="w-100"
           onClick={onView}
           style={{ backgroundColor: '#003380', borderColor: '#003380', color: '#fff' }}
           onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#002966'; e.currentTarget.style.borderColor = '#002966'; }}

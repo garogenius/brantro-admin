@@ -30,27 +30,18 @@ export const LocationAPI = {
     return res.data;
   },
 
-  
+
   getOne: async (id: number): Promise<ApiResponse> => {
     const res = await api.get(`/location/details/${id}`);
     return res.data;
   },
 
-  list: async (params: {
-    page?: number;
-    limit?: number;
-    filter?: Filter;
-  }): Promise<ApiResponse> => {
+  list: async (params: any): Promise<ApiResponse> => {
     const res = await api.get("/location/list", { params });
     return res.data;
   },
 
-  search: async (params: {
-    page?: number;
-    limit?: number;
-    search?: string;
-    filter?: Filter;
-  }): Promise<ApiResponse> => {
+  search: async (params: any): Promise<ApiResponse> => {
     const res = await api.get("/location/search", { params });
     return res.data;
   },

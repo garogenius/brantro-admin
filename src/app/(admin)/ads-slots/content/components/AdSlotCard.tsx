@@ -2,6 +2,7 @@
 
 import IconifyIcon from "@/components/wrappers/IconifyIcon";
 import { formatCurrency } from "@/types/utils";
+import Link from "next/link";
 import { Card, CardBody, Button, Badge, Dropdown, DropdownMenu, DropdownToggle } from "react-bootstrap";
 import { AdSlotModel } from "@/types/ad-slot.model";
 import { getStatusBadge } from "@/utils/other";
@@ -156,15 +157,12 @@ const AdSlotCard = ({ slot, onView, onEdit, onDelete }: AdSlotCardProps) => {
               )}
             </DropdownMenu>
           </Dropdown>
-          {onView && (
-            <Button
-              variant="outline-dark"
-              className="border border-secondary-subtle d-flex align-items-center justify-content-center gap-1 flex-grow-1"
-              onClick={() => onView(slot)}
-            >
-              <IconifyIcon icon="bx:show" className="align-middle" /> View Details
-            </Button>
-          )}
+          <Link
+            href={`/ad-campaigns?adSlotId=${id}`}
+            className="btn btn-outline-dark border border-secondary-subtle d-flex align-items-center justify-content-center gap-1 flex-grow-1"
+          >
+            <IconifyIcon icon="solar:cart-large-bold-duotone" className="align-middle fs-18" /> View Orders
+          </Link>
           {onEdit && (
             <Button
               variant="primary"

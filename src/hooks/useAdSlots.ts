@@ -9,7 +9,7 @@ import { Filter } from "@/types/filter.model";
 import { AdSlotModel } from "@/types/ad-slot.model";
 import { adSlotSchema, AdSlotSchemaType } from "@/lib/validators/ad-slot.schema";
 
-export default function useAdSlots() {
+export default function useAdSlots(initialFilter?: Filter) {
   const [adSlots, setAdSlots] = useState<AdSlotModel[]>([]);
   const [adSlot, setAdSlot] = useState<AdSlotModel | undefined>(undefined);
   const [loading, setLoading] = useState(false);
@@ -18,7 +18,7 @@ export default function useAdSlots() {
   const [currentPage, setCurrentPage] = useState(0);
   const [totalPages, setTotalPages] = useState(1);
   const [search, setSearch] = useState("");
-  const [filter, setFilter] = useState<Filter | undefined>(undefined);
+  const [filter, setFilter] = useState<Filter | undefined>(initialFilter);
   const limit = 20;
 
   const { control, handleSubmit, reset, setValue, getValues, watch } = useForm<AdSlotSchemaType>({
@@ -44,8 +44,8 @@ export default function useAdSlots() {
     try {
       setFetching(true);
       const response = search
-        ? await AdSlotAPI.search({ q: search, page: currentPage, size: limit, filter })
-        : await AdSlotAPI.list({ page: currentPage, size: limit, filter });
+        ? await AdSlotAPI.search({ q: search, page: currentPage, size: limit, ...filter })
+        : await AdSlotAPI.list({ page: currentPage, size: limit, ...filter });
 
       if (response?.success) {
         setAdSlots((response.payload as any)?.page || []);

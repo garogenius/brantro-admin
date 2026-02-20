@@ -13,12 +13,14 @@ interface CreateAdSlotModalProps {
   show: boolean;
   onHide: () => void;
   onSuccess?: () => void;
+  type?: string | null;
 }
 
 const CreateAdSlotModal: React.FC<CreateAdSlotModalProps> = ({
   show,
   onHide,
   onSuccess,
+  type,
 }) => {
   const { control, addAdSlot, loading, success, reset, watch, setValue } = useAdSlots();
   const [selectedStates, setSelectedStates] = useState<string[]>([]);
@@ -38,6 +40,12 @@ const CreateAdSlotModal: React.FC<CreateAdSlotModalProps> = ({
       onHide();
     }
   }, [success, show, onHide, reset, onSuccess]);
+
+  useEffect(() => {
+    if (show && type && !watch("partnerType")) {
+      setValue("partnerType", type);
+    }
+  }, [show, type, setValue, watch]);
 
   useEffect(() => {
     if (coverageArea === "State") {
