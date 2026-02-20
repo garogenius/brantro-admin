@@ -57,10 +57,24 @@ export default function useWallet() {
     }
   }, []);
 
+  const adjustWallet = useCallback(async (data: { type: string; emailAddress: string; amount: number; reason: string }) => {
+    try {
+      setLoading(true);
+      const response = await WalletAPI.adjustWallet(data);
+      return response;
+    } catch (err: any) {
+      console.error("Adjustment error", err.message);
+      throw err;
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
   return {
     getWallet,
     getTransactions,
     getTransactionById,
+    adjustWallet,
     wallet,
     transactions,
     transaction,

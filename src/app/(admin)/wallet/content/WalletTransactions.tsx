@@ -9,6 +9,8 @@ import { useEffect, useState, useMemo } from 'react'
 import useWallet from '@/hooks/useWallet'
 import { formatCurrency } from '@/types/utils'
 import TransactionDetailsModal from './components/TransactionDetailsModal'
+import WalletStatsShimmer from './components/WalletStatsShimmer'
+import WalletTransactionTableShimmer from './components/WalletTransactionTableShimmer'
 import { WalletTransactionModel } from '@/types/wallet.model'
 import ReactApexChart from 'react-apexcharts'
 import { ApexOptions } from 'apexcharts'
@@ -67,11 +69,11 @@ const WalletTransactions = () => {
   const stats = useMemo(() => {
     const totalCredits = transactions
       .filter(txn => txn.type === 'CREDIT')
-      .reduce((sum, txn) => sum + txn.amount, 0);
+      .reduce((sum, txn) => sum + Number(txn.amount), 0);
 
     const totalDebits = transactions
       .filter(txn => txn.type === 'DEBIT')
-      .reduce((sum, txn) => sum + txn.amount, 0);
+      .reduce((sum, txn) => sum + Number(txn.amount), 0);
 
     const totalTransactions = transactions.length;
 
@@ -92,9 +94,9 @@ const WalletTransactions = () => {
       }
 
       if (txn.type === 'CREDIT') {
-        monthlyData[monthKey].credit += txn.amount;
+        monthlyData[monthKey].credit += Number(txn.amount);
       } else if (txn.type === 'DEBIT') {
-        monthlyData[monthKey].debit += txn.amount;
+        monthlyData[monthKey].debit += Number(txn.amount);
       }
     });
 
@@ -195,87 +197,91 @@ const WalletTransactions = () => {
 
       <Col lg={12}>
         {/* Stats Cards Row */}
-        <Row className="mb-4 g-3">
-          {/* Wallet Balance Card */}
-          <Col md={6} lg={3}>
-            <Card className="border-0 shadow-sm overflow-hidden">
-              <CardBody className="bg-primary text-white position-relative">
-                <div className="d-flex align-items-center justify-content-between">
-                  <div className="flex-grow-1">
-                    <p className="text-white-50 mb-1 small">Wallet Balance</p>
-                    <h3 className="mb-0 fw-bold">
-                      {wallet ? formatCurrency(wallet.balance) : '₦0.00'}
-                    </h3>
-                    <small className="text-white-50">{wallet?.currency || 'NGN'}</small>
+        {fetching ? (
+          <WalletStatsShimmer />
+        ) : (
+          <Row className="mb-4 g-3">
+            {/* Wallet Balance Card */}
+            <Col md={6} lg={3}>
+              <Card className="border-0 shadow-sm overflow-hidden">
+                <CardBody className="bg-primary text-white position-relative">
+                  <div className="d-flex align-items-center justify-content-between">
+                    <div className="flex-grow-1">
+                      <p className="text-white-50 mb-1 small">Wallet Balance</p>
+                      <h3 className="mb-0 fw-bold">
+                        {wallet ? formatCurrency(wallet.balance) : '₦0.00'}
+                      </h3>
+                      <small className="text-white-50">{wallet?.currency || 'NGN'}</small>
+                    </div>
+                    <div className="avatar-md bg-white bg-opacity-20 rounded flex-centered">
+                      <IconifyIcon icon="solar:wallet-bold-duotone" className="fs-24 text-white" />
+                    </div>
                   </div>
-                  <div className="avatar-md bg-white bg-opacity-20 rounded flex-centered">
-                    <IconifyIcon icon="solar:wallet-bold-duotone" className="fs-24 text-white" />
-                  </div>
-                </div>
-              </CardBody>
-            </Card>
-          </Col>
+                </CardBody>
+              </Card>
+            </Col>
 
-          {/* Total Credits Card */}
-          <Col md={6} lg={3}>
-            <Card className="border-0 shadow-sm overflow-hidden">
-              <CardBody className="bg-success-subtle position-relative">
-                <div className="d-flex align-items-center justify-content-between">
-                  <div className="flex-grow-1">
-                    <p className="text-muted mb-1 small">Total Credits</p>
-                    <h3 className="mb-0 fw-bold text-success">
-                      {formatCurrency(stats.totalCredits)}
-                    </h3>
-                    <small className="text-muted">All time</small>
+            {/* Total Credits Card */}
+            <Col md={6} lg={3}>
+              <Card className="border-0 shadow-sm overflow-hidden">
+                <CardBody className="bg-success-subtle position-relative">
+                  <div className="d-flex align-items-center justify-content-between">
+                    <div className="flex-grow-1">
+                      <p className="text-muted mb-1 small">Total Credits</p>
+                      <h3 className="mb-0 fw-bold text-success">
+                        {formatCurrency(stats.totalCredits)}
+                      </h3>
+                      <small className="text-muted">All time</small>
+                    </div>
+                    <div className="avatar-md bg-success bg-opacity-10 rounded flex-centered">
+                      <IconifyIcon icon="solar:arrow-down-bold-duotone" className="fs-24 text-success" />
+                    </div>
                   </div>
-                  <div className="avatar-md bg-success bg-opacity-10 rounded flex-centered">
-                    <IconifyIcon icon="solar:arrow-down-bold-duotone" className="fs-24 text-success" />
-                  </div>
-                </div>
-              </CardBody>
-            </Card>
-          </Col>
+                </CardBody>
+              </Card>
+            </Col>
 
-          {/* Total Debits Card */}
-          <Col md={6} lg={3}>
-            <Card className="border-0 shadow-sm overflow-hidden">
-              <CardBody className="bg-danger-subtle position-relative">
-                <div className="d-flex align-items-center justify-content-between">
-                  <div className="flex-grow-1">
-                    <p className="text-muted mb-1 small">Total Debits</p>
-                    <h3 className="mb-0 fw-bold text-danger">
-                      {formatCurrency(stats.totalDebits)}
-                    </h3>
-                    <small className="text-muted">All time</small>
+            {/* Total Debits Card */}
+            <Col md={6} lg={3}>
+              <Card className="border-0 shadow-sm overflow-hidden">
+                <CardBody className="bg-danger-subtle position-relative">
+                  <div className="d-flex align-items-center justify-content-between">
+                    <div className="flex-grow-1">
+                      <p className="text-muted mb-1 small">Total Debits</p>
+                      <h3 className="mb-0 fw-bold text-danger">
+                        {formatCurrency(stats.totalDebits)}
+                      </h3>
+                      <small className="text-muted">All time</small>
+                    </div>
+                    <div className="avatar-md bg-danger bg-opacity-10 rounded flex-centered">
+                      <IconifyIcon icon="solar:arrow-up-bold-duotone" className="fs-24 text-danger" />
+                    </div>
                   </div>
-                  <div className="avatar-md bg-danger bg-opacity-10 rounded flex-centered">
-                    <IconifyIcon icon="solar:arrow-up-bold-duotone" className="fs-24 text-danger" />
-                  </div>
-                </div>
-              </CardBody>
-            </Card>
-          </Col>
+                </CardBody>
+              </Card>
+            </Col>
 
-          {/* Total Transactions Card */}
-          <Col md={6} lg={3}>
-            <Card className="border-0 shadow-sm overflow-hidden">
-              <CardBody className="bg-info-subtle position-relative">
-                <div className="d-flex align-items-center justify-content-between">
-                  <div className="flex-grow-1">
-                    <p className="text-muted mb-1 small">Total Transactions</p>
-                    <h3 className="mb-0 fw-bold text-info">
-                      {stats.totalTransactions}
-                    </h3>
-                    <small className="text-muted">All time</small>
+            {/* Total Transactions Card */}
+            <Col md={6} lg={3}>
+              <Card className="border-0 shadow-sm overflow-hidden">
+                <CardBody className="bg-info-subtle position-relative">
+                  <div className="d-flex align-items-center justify-content-between">
+                    <div className="flex-grow-1">
+                      <p className="text-muted mb-1 small">Total Transactions</p>
+                      <h3 className="mb-0 fw-bold text-info">
+                        {stats.totalTransactions}
+                      </h3>
+                      <small className="text-muted">All time</small>
+                    </div>
+                    <div className="avatar-md bg-info bg-opacity-10 rounded flex-centered">
+                      <IconifyIcon icon="solar:document-bold-duotone" className="fs-24 text-info" />
+                    </div>
                   </div>
-                  <div className="avatar-md bg-info bg-opacity-10 rounded flex-centered">
-                    <IconifyIcon icon="solar:document-bold-duotone" className="fs-24 text-info" />
-                  </div>
-                </div>
-              </CardBody>
-            </Card>
-          </Col>
-        </Row>
+                </CardBody>
+              </Card>
+            </Col>
+          </Row>
+        )}
 
         {/* Chart Card */}
         <Row className="mb-4">
@@ -328,13 +334,7 @@ const WalletTransactions = () => {
           <CardBody>
             <div className="mt-3">
               {fetching && (
-                <Card className="border-0 shadow-sm">
-                  <CardBody className="placeholder-glow">
-                    <div className="placeholder col-12 mb-2" />
-                    <div className="placeholder col-10 mb-2" />
-                    <div className="placeholder col-8" />
-                  </CardBody>
-                </Card>
+                <WalletTransactionTableShimmer />
               )}
 
               {!fetching && transactions.length === 0 && (

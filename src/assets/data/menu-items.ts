@@ -273,6 +273,12 @@ export const MENU_ITEMS: MenuItemType[] = [
     url: "/wallet",
   },
   {
+    key: "wallet-list",
+    label: "Wallets",
+    icon: "solar:wallet-money-bold-duotone",
+    url: "/wallet-list",
+  },
+  {
     key: "complaints",
     label: "Complaints",
     icon: "bx:message-dots",

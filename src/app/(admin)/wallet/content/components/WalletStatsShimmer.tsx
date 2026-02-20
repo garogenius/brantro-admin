@@ -1,0 +1,27 @@
+"use client";
+
+import { Card, CardBody, Col, Row } from 'react-bootstrap'
+
+const WalletStatsShimmer = () => {
+    return (
+        <Row className="mb-4 g-3">
+            {Array.from({ length: 4 }).map((_, idx) => (
+                <Col key={idx} md={6} lg={3}>
+                    <Card className="border-0 shadow-sm overflow-hidden">
+                        <CardBody className="position-relative placeholder-glow">
+                            <div className="d-flex align-items-center justify-content-between">
+                                <div className="flex-grow-1">
+                                    <div className="placeholder col-6 mb-2" style={{ height: 12 }}></div>
+                                    <div className="placeholder col-8" style={{ height: 24 }}></div>
+                                </div>
+                                <div className="avatar-md bg-light rounded placeholder" style={{ width: 48, height: 48 }}></div>
+                            </div>
+                        </CardBody>
+                    </Card>
+                </Col>
+            ))}
+        </Row>
+    );
+};
+
+export default WalletStatsShimmer;
