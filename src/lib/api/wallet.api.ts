@@ -21,4 +21,9 @@ export const WalletAPI = {
     const res = await api.get(`/wallet/transactions/${id}`);
     return res.data;
   },
+
+  adjustWallet: async (data: { type: string; emailAddress: string; amount: number; reason: string }): Promise<ApiResponse> => {
+    const res = await api.patch(`/wallet/adjustment`, data);
+    return res.data;
+  },
 };
