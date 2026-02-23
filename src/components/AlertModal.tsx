@@ -12,7 +12,6 @@ interface AlertModalProps {
   message?: string;
   type?: "success" | "error" | "info";
 }
-
 const modalStyles: Record<string, any> = {
   success: {
     icon: "bxs:check-circle",

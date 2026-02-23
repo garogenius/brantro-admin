@@ -11,7 +11,7 @@ async function ProductListPage() {
       <PageTItle title="PRODUCT LIST" />
       <Row>
         <Col xl={12}>
-          {/* @ts-expect-error Async Server Component */}
+         
           <ProductList />
         </Col>
       </Row>

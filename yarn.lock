@@ -732,9 +732,16 @@
   integrity sha512-dRLjCWHYg4oaA77cxO64oO+7JwCwnIzkZPdrrC71jQmQtlhM556pwKo5bUzqvZndkVbeFLIIi+9TC40JNF5hNQ==
 
 "@types/node@^25.2.1":
-  version "25.2.1"
-  resolved "https://registry.npmjs.org/@types/node/-/node-25.2.1.tgz"
-  integrity sha512-CPrnr8voK8vC6eEtyRzvMpgp3VyVRhgclonE7qYi6P9sXwYb59ucfrnmFBTaP0yUi8Gk4yZg/LlTJULGxvTNsg==
+
+# <<<<<<< refactor
+#   version "25.2.1"
+#   resolved "https://registry.npmjs.org/@types/node/-/node-25.2.1.tgz"
+#   integrity sha512-CPrnr8voK8vC6eEtyRzvMpgp3VyVRhgclonE7qYi6P9sXwYb59ucfrnmFBTaP0yUi8Gk4yZg/LlTJULGxvTNsg==
+
+  version "25.2.3"
+  resolved "https://registry.npmjs.org/@types/node/-/node-25.2.3.tgz"
+  integrity sha512-m0jEgYlYz+mDJZ2+F4v8D1AyQb+QzsNqRuI7xg1VQX/KlKS0qT9r1Mo16yo5F/MtifXFgaofIFsdFMox2SxIbQ==
+
   dependencies:
     undici-types "~7.16.0"
 
@@ -756,11 +763,13 @@
     parchment "^1.1.2"
 
 "@types/react-dom@^18.2.0":
+
   version "18.2.0"
   resolved "https://registry.npmjs.org/@types/react-dom/-/react-dom-18.2.0.tgz"
   integrity sha512-8yQrvS6sMpSwIovhPOwfyNf2Wz6v/B62LFSVYQ85+Rq3tLsBIG7rP5geMxaijTUxSkrO6RzN/IRuIAADYQsleA==
   dependencies:
     "@types/react" "*"
+
 
 "@types/react-flatpickr@^3.8.11":
   version "3.8.11"
@@ -778,6 +787,7 @@
     "@types/react" "*"
 
 "@types/react@*", "@types/react@^18.2.0", "@types/react@>=16.9.11":
+
   version "18.2.0"
   resolved "https://registry.npmjs.org/@types/react/-/react-18.2.0.tgz"
   integrity sha512-0FLj93y5USLHdnhIhABk83rm8XEGA7kH3cr+YUlvxoUGp1xNt/DINUMvqPxLyOQMzLmZe8i4RTHbvb8MC7NmrA==
@@ -790,6 +800,14 @@
   version "0.26.0"
   resolved "https://registry.npmjs.org/@types/scheduler/-/scheduler-0.26.0.tgz"
   integrity sha512-WFHp9YUJQ6CKshqoC37iOlHnQSmxNc795UhB26CyBBttrN9svdIrUjl/NjnNmfcwtncN0h/0PPAFWv9ovP8mLA==
+# =======
+#   version "18.3.28"
+#   resolved "https://registry.npmjs.org/@types/react/-/react-18.3.28.tgz"
+#   integrity sha512-z9VXpC7MWrhfWipitjNdgCauoMLRdIILQsAEV+ZesIzBq/oUlxk0m3ApZuMFCXdnS4U7KrI+l3WRUEGQ8K1QKw==
+#   dependencies:
+#     "@types/prop-types" "*"
+#     csstype "^3.2.2"
+# >>>>>>> master
 
 "@types/warning@^3.0.3":
   version "3.0.3"
@@ -1286,7 +1304,11 @@ cross-spawn@^7.0.6:
     shebang-command "^2.0.0"
     which "^2.0.1"
 
-csstype@^3.0.2, csstype@^3.1.3:
+# <<<<<<< refactor
+# csstype@^3.0.2, csstype@^3.1.3:
+# =======
+csstype@^3.0.2, csstype@^3.1.3, csstype@^3.2.2:
+
   version "3.2.3"
   resolved "https://registry.npmjs.org/csstype/-/csstype-3.2.3.tgz"
   integrity sha512-z1HGKcYy2xA8AGQfwrn0PAy+PB7X/GSj3UVJW9qKyn43xWa+gl5nXmU4qqLMRzWVLFC8KusUX8T/0kCiOYpAIQ==
