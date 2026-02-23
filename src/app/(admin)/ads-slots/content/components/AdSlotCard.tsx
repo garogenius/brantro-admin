@@ -1,8 +1,9 @@
 "use client";
 
 import IconifyIcon from "@/components/wrappers/IconifyIcon";
-import { formatCurrency } from "@/types/utils";
+import { formatCurrency, formatUrl } from "@/types/utils";
 import Link from "next/link";
+import Image from "next/image";
 import { Card, CardBody, Button, Badge, Dropdown, DropdownMenu, DropdownToggle } from "react-bootstrap";
 import { AdSlotModel } from "@/types/ad-slot.model";
 import { getStatusBadge } from "@/utils/other";
@@ -15,7 +16,7 @@ interface AdSlotCardProps {
 }
 
 const AdSlotCard = ({ slot, onView, onEdit, onDelete }: AdSlotCardProps) => {
-  const { id, platforms, contentTypes, price, duration, audienceSize, partnerType, status, maxRevisions, title, features } = slot;
+  const { id, platforms, contentTypes, price, duration, audienceSize, partnerType, status, maxRevisions, title, features, thumbnailUrl } = slot;
 
   // Handle platforms as array
   const platformArray = Array.isArray(platforms)
@@ -71,6 +72,14 @@ const AdSlotCard = ({ slot, onView, onEdit, onDelete }: AdSlotCardProps) => {
 
   return (
     <Card className="position-relative h-100 w-100 d-flex flex-column">
+      <Image
+        src={thumbnailUrl ? formatUrl(thumbnailUrl) : `https://picsum.photos/seed/adslot-${id}/500/300`}
+        alt={title}
+        className="img-fluid rounded-top"
+        width={500}
+        height={300}
+        style={{ objectFit: 'cover', maxHeight: '150px' }}
+      />
       <CardBody className="bg-light-subtle d-flex flex-column flex-grow-1">
         {/* Platform with Icons and Status */}
         <div className="d-flex align-items-center justify-content-between gap-2 mb-3">
@@ -158,7 +167,7 @@ const AdSlotCard = ({ slot, onView, onEdit, onDelete }: AdSlotCardProps) => {
             </DropdownMenu>
           </Dropdown>
           <Link
-            href={`/ad-campaigns?adSlotId=${id}`}
+            href={`/ad-campaigns?adSlotId=${id}&slotName=${encodeURIComponent(title)}`}
             className="btn btn-outline-dark border border-secondary-subtle d-flex align-items-center justify-content-center gap-1 flex-grow-1"
           >
             <IconifyIcon icon="solar:cart-large-bold-duotone" className="align-middle fs-18" /> View Orders

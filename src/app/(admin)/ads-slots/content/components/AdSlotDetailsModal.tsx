@@ -8,6 +8,7 @@ import IconifyIcon from "@/components/wrappers/IconifyIcon";
 import { getStatusBadge } from "@/utils/other";
 import { AdSlotModel } from "@/types/ad-slot.model";
 import { currency } from "@/context/constants";
+import { formatUrl } from "@/types/utils";
 
 interface AdSlotDetailsModalProps {
   show: boolean;
@@ -43,6 +44,18 @@ const AdSlotDetailsModal: React.FC<AdSlotDetailsModalProps> = ({
       </Modal.Header>
 
       <Modal.Body>
+        {slot.thumbnailUrl && (
+          <div className="mb-4 text-center">
+            <Image
+              src={formatUrl(slot.thumbnailUrl)}
+              alt={slot.title}
+              className="img-fluid rounded"
+              width={800}
+              height={400}
+              style={{ objectFit: 'cover', maxHeight: '300px' }}
+            />
+          </div>
+        )}
         <div className="mb-4">
           <h4 className="fw-bold text-dark">{slot.title}</h4>
           {slot.features && slot.features.length > 0 && (

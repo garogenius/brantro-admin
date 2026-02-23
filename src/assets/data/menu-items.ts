@@ -135,12 +135,12 @@ export const MENU_ITEMS: MenuItemType[] = [
 
   {
     key: "billboard-group",
-    label: "Manage Billboard",
+    label: "Billboards",
     icon: "solar:streets-map-point-bold-duotone",
     children: [
       {
         key: "billboard-list",
-        label: "Billboard",
+        label: "Billboardssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
         url: "/locations?type=BILLBOARD",
         parentKey: "billboard-group",
       },
@@ -172,12 +172,12 @@ export const MENU_ITEMS: MenuItemType[] = [
   },
   {
     key: "digital-screen-group",
-    label: "Manage Screen",
+    label: "Digital Screens",
     icon: "solar:videocamera-record-bold-duotone",
     children: [
       {
         key: "digital-screen-list",
-        label: "Digital Screen",
+        label: "Digital Screens",
         url: "/locations?type=SCREEN",
         parentKey: "digital-screen-group",
       },
@@ -209,12 +209,12 @@ export const MENU_ITEMS: MenuItemType[] = [
   },
   {
     key: "wall-group",
-    label: "Manage Walls",
+    label: "Advertisement Wall",
     icon: "solar:streets-map-point-bold-duotone",
     children: [
       {
         key: "wall-list",
-        label: "Wall",
+        label: "Walls",
         url: "/locations?type=WALL",
         parentKey: "wall-group",
       },

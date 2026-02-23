@@ -25,7 +25,9 @@ const AdSlotList = () => {
   const searchParams = useSearchParams()
   const typeParam = searchParams.get('type')
   const userIdParam = searchParams.get('userId')
+  const userNameParam = searchParams.get('userName')
   const locationIdParam = searchParams.get('locationId')
+  const locationNameParam = searchParams.get('locationName')
 
   const {
     adSlots,
@@ -106,6 +108,8 @@ const AdSlotList = () => {
   }, [success, getAdSlots, setSuccess])
 
   const getPageTitle = () => {
+    if (userNameParam) return `All Slots for ${userNameParam}`
+    if (locationNameParam) return `All Ad Slots for ${locationNameParam}`
     if (typeParam === 'BILLBOARD') return 'Billboard Ad Slots'
     if (typeParam === 'SCREEN') return 'Digital Screen Ad Slots'
     if (typeParam === 'WALL') return 'Wall Ad Slots'
@@ -188,6 +192,7 @@ const AdSlotList = () => {
         onHide={() => setShowCreateModal(false)}
         onSuccess={() => getAdSlots()}
         type={typeParam}
+        locationId={locationIdParam ? Number(locationIdParam) : undefined}
       />
 
       <UpdateAdSlotModal

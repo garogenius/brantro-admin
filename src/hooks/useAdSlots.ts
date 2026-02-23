@@ -8,6 +8,8 @@ import { toast } from "react-toastify";
 import { Filter } from "@/types/filter.model";
 import { AdSlotModel } from "@/types/ad-slot.model";
 import { adSlotSchema, AdSlotSchemaType } from "@/lib/validators/ad-slot.schema";
+import { FileAPI } from "@/lib/api/file.api";
+import { UploadedFileResponse } from "@/types/file.model";
 
 export default function useAdSlots(initialFilter?: Filter) {
   const [adSlots, setAdSlots] = useState<AdSlotModel[]>([]);
@@ -37,6 +39,8 @@ export default function useAdSlots(initialFilter?: Filter) {
       timeWindow: "",
       selectedStates: [],
       selectedCities: [],
+      thumbnailUrl: "",
+      thumbnailFile: undefined,
     },
   });
 
@@ -73,6 +77,14 @@ export default function useAdSlots(initialFilter?: Filter) {
   const addAdSlot = handleSubmit(async (values: AdSlotSchemaType) => {
     try {
       setLoading(true);
+      if (values.thumbnailFile) {
+        const thumbnailRes: UploadedFileResponse = await FileAPI.uploadSingle(values.thumbnailFile, {
+          prefix: "adslot-thumbnail",
+        });
+        values.thumbnailUrl = thumbnailRes.s3Key;
+      }
+      delete values.thumbnailFile;
+
       const res = await AdSlotAPI.create(values);
       if (res.success) {
         toast.success("Ad Slot created!");
@@ -91,6 +103,14 @@ export default function useAdSlots(initialFilter?: Filter) {
   const updateAdSlot = useCallback(async (id: number, values: AdSlotSchemaType) => {
     try {
       setLoading(true);
+      if (values.thumbnailFile) {
+        const thumbnailRes: UploadedFileResponse = await FileAPI.uploadSingle(values.thumbnailFile, {
+          prefix: "adslot-thumbnail",
+        });
+        values.thumbnailUrl = thumbnailRes.s3Key;
+      }
+      delete values.thumbnailFile;
+
       const res = await AdSlotAPI.update(id, values);
       if (res.success) {
         toast.success("Ad Slot updated!");

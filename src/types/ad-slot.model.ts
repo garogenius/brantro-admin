@@ -23,5 +23,6 @@ export interface AdSlotModel {
   updatedAt?: string;
   selectedStates?: string[];
   selectedCities?: string[];
+  thumbnailUrl?: string | null;
   user?: UserModel;
 }

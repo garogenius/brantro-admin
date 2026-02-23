@@ -23,6 +23,7 @@ const AdCampaignList = ({ mode = "admin" }: AdCampaignListProps) => {
     const searchParams = useSearchParams();
     const typeParam = searchParams.get("type");
     const adSlotIdParam = searchParams.get("adSlotId");
+    const slotNameParam = searchParams.get("slotName");
     const locationIdParam = searchParams.get("locationId");
 
     const {
@@ -112,6 +113,7 @@ const AdCampaignList = ({ mode = "admin" }: AdCampaignListProps) => {
 
     const getPageTitle = () => {
         let baseTitle = mode === "admin" ? "All Ad Campaigns" : "My Ad Campaigns";
+        if (slotNameParam) return `All Ad Campaigns for ${slotNameParam}`;
         if (typeParam === "BILLBOARD") return `Billboard ${baseTitle}`;
         if (typeParam === "SCREEN") return `Digital Screen ${baseTitle}`;
         if (typeParam === "WALL") return `Wall ${baseTitle}`;

@@ -9,6 +9,9 @@ import useAdSlots from "@/hooks/useAdSlots";
 import { AdSlotModel } from "@/types/ad-slot.model";
 import { NIGERIA_STATES } from "@/types/location.model";
 import { NGStateAPI } from "@/lib/api/ngstate.api";
+import CreatableSelectFormInput from "@/components/form/CreatableSelectFormInput";
+import ThumbnailUpload from "@/components/ThumbnailUpload";
+import { Controller } from "react-hook-form";
 
 interface UpdateAdSlotModalProps {
   show: boolean;
@@ -28,6 +31,54 @@ const UpdateAdSlotModal: React.FC<UpdateAdSlotModalProps> = ({
 
   const coverageArea = watch("coverageArea");
   const selectedStateValues = watch("selectedStates");
+  const type = watch("partnerType");
+
+  const [featureOptions, setFeatureOptions] = useState<{ value: string; label: string }[]>([
+    { value: "Link in Bio", label: "Link in Bio" },
+    { value: "Swipe Up", label: "Swipe Up" },
+    { value: "Shoutout", label: "Shoutout" },
+    { value: "Tagged Post", label: "Tagged Post" },
+    { value: "Product Integration", label: "Product Integration" },
+  ]);
+
+  // Load custom features from local storage
+  useEffect(() => {
+    try {
+      const stored = localStorage.getItem("customFeatures");
+      if (stored) {
+        const parsed = JSON.parse(stored);
+        if (Array.isArray(parsed)) {
+          setFeatureOptions((prev) => {
+            const newOpts = [...prev];
+            parsed.forEach((p) => {
+              if (!newOpts.find((o) => o.value === p.value)) {
+                newOpts.push(p);
+              }
+            });
+            return newOpts;
+          });
+        }
+      }
+    } catch (e) { }
+  }, []);
+
+  const handleCreateFeature = (inputValue: string) => {
+    const newOption = { value: inputValue, label: inputValue };
+    setFeatureOptions((prev) => {
+      const updated = [...prev, newOption];
+      // Save to local storage
+      const customOnly = updated.filter(
+        (o) =>
+          !["Link in Bio", "Swipe Up", "Shoutout", "Tagged Post", "Product Integration"].includes(
+            o.value
+          )
+      );
+      localStorage.setItem("customFeatures", JSON.stringify(customOnly));
+      return updated;
+    });
+    const currentValues = watch("features") || [];
+    setValue("features", [...currentValues, inputValue]);
+  };
 
   useEffect(() => {
     if (slot && show) {
@@ -51,6 +102,7 @@ const UpdateAdSlotModal: React.FC<UpdateAdSlotModalProps> = ({
       setValue("coverageArea", slot.coverageArea || "");
       setValue("audienceSize", slot.audienceSize || "");
       setValue("timeWindow", slot.timeWindow || "");
+      setValue("thumbnailUrl", slot.thumbnailUrl || "");
 
       // Handle selectedStates and selectedCities if they exist in the slot data
       if (slot.selectedStates) {
@@ -146,6 +198,24 @@ const UpdateAdSlotModal: React.FC<UpdateAdSlotModalProps> = ({
               />
             </Col>
 
+            <Col md={12}>
+              <Form.Label>Thumbnail (Optional)</Form.Label>
+              <Controller
+                name="thumbnailFile"
+                control={control as any}
+                render={({ field, fieldState }) => (
+                  <ThumbnailUpload
+                    title="Upload Thumbnail"
+                    required={false}
+                    value={field.value}
+                    defaultUrl={getValues("thumbnailUrl") as string | undefined}
+                    onChange={field.onChange}
+                    error={fieldState.error?.message}
+                  />
+                )}
+              />
+            </Col>
+
             <Col md={6}>
               <SelectFormInput
                 control={control as any}
@@ -165,62 +235,61 @@ const UpdateAdSlotModal: React.FC<UpdateAdSlotModalProps> = ({
               />
             </Col>
 
-            <Col md={6}>
-              <SelectFormInput
-                control={control as any}
-                name="platforms"
-                label="Platforms"
-                isMulti={true}
-                options={[
-                  { value: "Instagram", label: "Instagram" },
-                  { value: "TikTok", label: "TikTok" },
-                  { value: "YouTube", label: "YouTube" },
-                  { value: "X (Twitter)", label: "X (Twitter)" },
-                  { value: "Facebook", label: "Facebook" },
-                  { value: "Snapchat", label: "Snapchat" },
-                ]}
-                placeholder="Select platform(s)"
-                required={true}
-              />
-            </Col>
+            {type !== "BILLBOARD" && type !== "SCREEN" && type !== "WALL" && (
+              <>
+                <Col md={6}>
+                  <SelectFormInput
+                    control={control as any}
+                    name="platforms"
+                    label="Platforms"
+                    isMulti={true}
+                    options={[
+                      { value: "Instagram", label: "Instagram" },
+                      { value: "TikTok", label: "TikTok" },
+                      { value: "YouTube", label: "YouTube" },
+                      { value: "X (Twitter)", label: "X (Twitter)" },
+                      { value: "Facebook", label: "Facebook" },
+                      { value: "Snapchat", label: "Snapchat" },
+                    ]}
+                    placeholder="Select platform(s)"
+                    required={true}
+                  />
+                </Col>
+
+                <Col md={6}>
+                  <SelectFormInput
+                    control={control as any}
+                    name="contentTypes"
+                    label="Content Types"
+                    isMulti={true}
+                    options={[
+                      { value: "Post", label: "Post" },
+                      { value: "Story", label: "Story" },
+                      { value: "Reel", label: "Reel" },
+                      { value: "Short Video", label: "Short Video" },
+                      { value: "Long Video", label: "Long Video" },
+                      { value: "Livestream", label: "Livestream" },
+                      { value: "Product Review", label: "Product Review" },
+                      { value: "Brand Mention", label: "Brand Mention" },
+                      { value: "Giveaway", label: "Giveaway" },
+                    ]}
+                    placeholder="Select content type(s)"
+                    required={true}
+                  />
+                </Col>
+              </>
+            )}
 
             <Col md={6}>
-              <SelectFormInput
-                control={control as any}
-                name="contentTypes"
-                label="Content Types"
-                isMulti={true}
-                options={[
-                  { value: "Post", label: "Post" },
-                  { value: "Story", label: "Story" },
-                  { value: "Reel", label: "Reel" },
-                  { value: "Short Video", label: "Short Video" },
-                  { value: "Long Video", label: "Long Video" },
-                  { value: "Livestream", label: "Livestream" },
-                  { value: "Product Review", label: "Product Review" },
-                  { value: "Brand Mention", label: "Brand Mention" },
-                  { value: "Giveaway", label: "Giveaway" },
-                ]}
-                placeholder="Select content type(s)"
-                required={true}
-              />
-            </Col>
-
-            <Col md={6}>
-              <SelectFormInput
+              <CreatableSelectFormInput
                 control={control as any}
                 name="features"
                 label="Features"
                 isMulti={true}
-                options={[
-                  { value: "Link in Bio", label: "Link in Bio" },
-                  { value: "Swipe Up", label: "Swipe Up" },
-                  { value: "Shoutout", label: "Shoutout" },
-                  { value: "Tagged Post", label: "Tagged Post" },
-                  { value: "Product Integration", label: "Product Integration" },
-                ]}
-                placeholder="Select feature(s)"
+                options={featureOptions}
+                placeholder="Select or enter feature(s)"
                 required={true}
+                onCreateOption={handleCreateFeature}
               />
             </Col>
 
@@ -240,14 +309,42 @@ const UpdateAdSlotModal: React.FC<UpdateAdSlotModalProps> = ({
                 control={control as any}
                 name="duration"
                 label="Duration"
-                options={[
-                  { value: "24hrs", label: "24 Hours" },
-                  { value: "48hrs", label: "48 Hours" },
-                  { value: "3days", label: "3 Days" },
-                  { value: "7days", label: "7 Days" },
-                  { value: "14days", label: "14 Days" },
-                  { value: "30days", label: "30 Days" },
-                ]}
+                options={
+                  type === "BILLBOARD" || type === "WALL" ? [
+                    { value: "Monthly", label: "Monthly" },
+                    { value: "Quarterly", label: "Quarterly" },
+                    { value: "Halfly", label: "Halfly" },
+                    { value: "Yearly", label: "Yearly" },
+                  ] : type === "SCREEN" ? [
+                    { value: "15 Secs", label: "15 Secs" },
+                    { value: "30 Secs", label: "30 Secs" },
+                    { value: "45 Secs", label: "45 Secs" },
+                    { value: "1 Minute", label: "1 Minute" },
+                    { value: "2 Minute", label: "2 Minute" },
+                    { value: "3 Minute", label: "3 Minute" },
+                    { value: "4 Minute", label: "4 Minute" },
+                    { value: "5 Minute", label: "5 Minute" },
+                    { value: "10 Minute", label: "10 Minute" },
+                    { value: "15 Minute", label: "15 Minute" },
+                    { value: "30 Minute", label: "30 Minute" },
+                    { value: "Hourly", label: "Hourly" },
+                    { value: "Daily", label: "Daily" },
+                    { value: "Weekly", label: "Weekly" },
+                    { value: "Monthly", label: "Monthly" },
+                    { value: "Quarterly", label: "Quarterly" },
+                    { value: "Halfly", label: "Halfly" },
+                    { value: "Yearly", label: "Yearly" },
+                  ] : [
+                    { value: "24hrs", label: "24 Hours" },
+                    { value: "48hrs", label: "48 Hours" },
+                    { value: "3days", label: "3 Days" },
+                    { value: "7days", label: "7 Days" },
+                    { value: "14days", label: "14 Days" },
+                    { value: "30days", label: "30 Days" },
+                    { value: "Permanent", label: "Permanent" },
+                    { value: "Other", label: "Other" },
+                  ]
+                }
                 placeholder="Select duration"
                 required={true}
               />

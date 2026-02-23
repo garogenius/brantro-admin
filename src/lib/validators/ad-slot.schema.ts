@@ -14,6 +14,9 @@ export const adSlotSchema = z.object({
   timeWindow: z.string().min(1, "Time window is required"),
   selectedStates: z.array(z.string()).optional(),
   selectedCities: z.array(z.string()).optional(),
+  locationId: z.number().optional(),
+  thumbnailUrl: z.any().optional(),
+  thumbnailFile: z.any().optional(),
 });
 
 export type AdSlotSchemaType = z.infer<typeof adSlotSchema>;
