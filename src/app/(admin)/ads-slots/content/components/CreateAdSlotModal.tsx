@@ -6,14 +6,18 @@ import Spinner from "@/components/Spinner";
 import TextFormInput from "@/components/form/TextFormInput";
 import SelectFormInput from "@/components/form/SelectFormInput";
 import useAdSlots from "@/hooks/useAdSlots";
+import ThumbnailUpload from "@/components/ThumbnailUpload";
 import { NIGERIA_STATES } from "@/types/location.model";
 import { NGStateAPI } from "@/lib/api/ngstate.api";
+import CreatableSelectFormInput from "@/components/form/CreatableSelectFormInput";
+import { Controller } from "react-hook-form";
 
 interface CreateAdSlotModalProps {
   show: boolean;
   onHide: () => void;
   onSuccess?: () => void;
   type?: string | null;
+  locationId?: number;
 }
 
 const CreateAdSlotModal: React.FC<CreateAdSlotModalProps> = ({
@@ -21,14 +25,62 @@ const CreateAdSlotModal: React.FC<CreateAdSlotModalProps> = ({
   onHide,
   onSuccess,
   type,
+  locationId,
 }) => {
-  const { control, addAdSlot, loading, success, reset, watch, setValue } = useAdSlots();
+  const { control, addAdSlot, loading, success, reset, watch, setValue, getValues } = useAdSlots();
   const [selectedStates, setSelectedStates] = useState<string[]>([]);
   const [selectedCities, setSelectedCities] = useState<string[]>([]);
   const [cityOptions, setCityOptions] = useState<{ value: string; label: string }[]>([]);
 
   const coverageArea = watch("coverageArea");
   const selectedStateValues = watch("selectedStates");
+
+  const [featureOptions, setFeatureOptions] = useState<{ value: string; label: string }[]>([
+    { value: "Link in Bio", label: "Link in Bio" },
+    { value: "Swipe Up", label: "Swipe Up" },
+    { value: "Shoutout", label: "Shoutout" },
+    { value: "Tagged Post", label: "Tagged Post" },
+    { value: "Product Integration", label: "Product Integration" },
+  ]);
+
+  // Load custom features from local storage
+  useEffect(() => {
+    try {
+      const stored = localStorage.getItem("customFeatures");
+      if (stored) {
+        const parsed = JSON.parse(stored);
+        if (Array.isArray(parsed)) {
+          setFeatureOptions((prev) => {
+            const newOpts = [...prev];
+            parsed.forEach((p) => {
+              if (!newOpts.find((o) => o.value === p.value)) {
+                newOpts.push(p);
+              }
+            });
+            return newOpts;
+          });
+        }
+      }
+    } catch (e) { }
+  }, []);
+
+  const handleCreateFeature = (inputValue: string) => {
+    const newOption = { value: inputValue, label: inputValue };
+    setFeatureOptions((prev) => {
+      const updated = [...prev, newOption];
+      // Save to local storage
+      const customOnly = updated.filter(
+        (o) =>
+          !["Link in Bio", "Swipe Up", "Shoutout", "Tagged Post", "Product Integration"].includes(
+            o.value
+          )
+      );
+      localStorage.setItem("customFeatures", JSON.stringify(customOnly));
+      return updated;
+    });
+    const currentValues = watch("features") || [];
+    setValue("features", [...currentValues, inputValue]);
+  };
 
   useEffect(() => {
     if (success && show) {
@@ -91,9 +143,17 @@ const CreateAdSlotModal: React.FC<CreateAdSlotModalProps> = ({
     }
   };
 
+  const handleFormSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (locationId) {
+      setValue("locationId" as any, locationId);
+    }
+    addAdSlot(e);
+  };
+
   return (
     <Modal show={show} onHide={handleHide} centered size="lg">
-      <Form onSubmit={addAdSlot}>
+      <Form onSubmit={handleFormSubmit}>
         <Modal.Header closeButton={!loading}>
           <Modal.Title className="fs-5">Create Ad Slot</Modal.Title>
         </Modal.Header>
@@ -107,6 +167,24 @@ const CreateAdSlotModal: React.FC<CreateAdSlotModalProps> = ({
                 label="Ad Slot Title"
                 placeholder="e.g. Premium Instagram Story Placement"
                 required={true}
+              />
+            </Col>
+
+            <Col md={12}>
+              <Form.Label>Thumbnail (Optional)</Form.Label>
+              <Controller
+                name="thumbnailFile"
+                control={control as any}
+                render={({ field, fieldState }) => (
+                  <ThumbnailUpload
+                    title="Upload Thumbnail"
+                    required={false}
+                    value={field.value}
+                    defaultUrl={getValues("thumbnailUrl") as string | undefined}
+                    onChange={field.onChange}
+                    error={fieldState.error?.message}
+                  />
+                )}
               />
             </Col>
 
@@ -171,20 +249,15 @@ const CreateAdSlotModal: React.FC<CreateAdSlotModalProps> = ({
             </Col>
 
             <Col md={6}>
-              <SelectFormInput
+              <CreatableSelectFormInput
                 control={control as any}
                 name="features"
                 label="Features"
                 isMulti={true}
-                options={[
-                  { value: "Link in Bio", label: "Link in Bio" },
-                  { value: "Swipe Up", label: "Swipe Up" },
-                  { value: "Shoutout", label: "Shoutout" },
-                  { value: "Tagged Post", label: "Tagged Post" },
-                  { value: "Product Integration", label: "Product Integration" },
-                ]}
-                placeholder="Select feature(s)"
+                options={featureOptions}
+                placeholder="Select or enter feature(s)"
                 required={true}
+                onCreateOption={handleCreateFeature}
               />
             </Col>
 

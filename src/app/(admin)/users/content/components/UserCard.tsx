@@ -3,6 +3,7 @@
 import React from 'react'
 import { Badge, Card, CardBody, CardFooter, Dropdown, DropdownItem, DropdownMenu, DropdownToggle, Row, Col, Button } from 'react-bootstrap'
 import Image from 'next/image'
+import Link from 'next/link'
 import IconifyIcon from '@/components/wrappers/IconifyIcon'
 import type { UserModel } from '@/types/user.model'
 import { currency } from '@/context/constants'
@@ -56,7 +57,7 @@ const UserCard: React.FC<UserCardProps> = ({ user, onEdit, onDelete, onView }) =
               </DropdownToggle>
               <DropdownMenu className="dropdown-menu-end">
                 {onView && <DropdownItem onClick={onView}>View Profile</DropdownItem>}
-                <DropdownItem onClick={onEdit}>{isBlocked ? 'Unblock User' : 'Block User'}</DropdownItem>
+                <DropdownItem onClick={onEdit}>{isBlocked ? 'Activate User' : 'Suspend User'}</DropdownItem>
                 <DropdownItem onClick={onDelete} className="text-danger">Delete</DropdownItem>
               </DropdownMenu>
             </Dropdown>
@@ -149,9 +150,12 @@ const UserCard: React.FC<UserCardProps> = ({ user, onEdit, onDelete, onView }) =
         >
           View Profile
         </Button>
-        <Button variant={isBlocked ? 'success' : 'light'} className="w-100" onClick={onEdit}>
-          {isBlocked ? 'Activate' : 'Suspend'}
-        </Button>
+        <Link
+          href={`/ads-slots?userId=${user.id}&userName=${encodeURIComponent(displayName)}`}
+          className="btn btn-light w-100"
+        >
+          View Slots
+        </Link>
         <Button variant="soft-danger" size="sm" className="d-inline-flex align-items-center p-1" onClick={onDelete} aria-label="Delete User">
           <IconifyIcon icon="solar:trash-bin-minimalistic-2-broken" className="align-middle fs-18" />
         </Button>

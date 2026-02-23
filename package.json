@@ -53,7 +53,7 @@
     "react-hot-toast": "^2.6.0",
     "react-jvectormap": "^0.0.15",
     "react-quill": "^2.0.0",
-    "react-select": "^5.10.2",
+    "react-select": "^5.8.0",
     "react-sweetalert2": "^0.6.0",
     "react-text-mask-legacy": "^5.5.3",
     "react-toastify": "^11.0.5",
