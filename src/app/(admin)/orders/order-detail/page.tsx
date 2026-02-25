@@ -19,7 +19,7 @@ const OrderDetailPage = async () => {
           <Row>
             <Col lg={12}>
               <ProgressCard />
-              {/* @ts-expect-error Async Server Component */}
+             
               <ProductDataList />
               <OrderTimeline />
               <OrderTags />

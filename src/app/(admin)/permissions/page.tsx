@@ -11,7 +11,7 @@ const PermissionsPage = async () => {
     <>
       <PageTItle title="PERMISSIONS" />
       <PermissionsCard />
-      {/* @ts-expect-error Async Server Component */}
+     
       <PermissionsList />
     </>
   )

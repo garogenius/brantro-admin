@@ -10,7 +10,7 @@ async function OrdersListPage() {
     <>
       <PageTItle title="ORDERS LIST" />
       <OrdersDataCardPage />
-      {/* @ts-expect-error Async Server Component */}
+     
       <OrdersList />
     </>
   )

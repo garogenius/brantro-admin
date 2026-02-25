@@ -11,7 +11,7 @@ const ReceivedOrdersPage = async () => {
     <>
       <PageTItle title="RECEIVED ORDERS" />
       <ReceivedOrdersDetails />
-      {/* @ts-expect-error Async Server Component */}
+     
       <ReceivedOrderData />
     </>
   )
