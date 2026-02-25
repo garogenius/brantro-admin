@@ -47,7 +47,9 @@ export default function useCreatives(initialFilter?: Filter) {
       setFetching(true);
       const response = search
         ? await CreativeAPI.search({ q: search, page: currentPage, size: limit, filter })
-        : await CreativeAPI.list({ page: currentPage, size: limit, filter });
+        : filter?.userId
+          ? await CreativeAPI.getByUser(filter.userId, { page: currentPage, size: limit, filter })
+          : await CreativeAPI.list({ page: currentPage, size: limit, filter });
 
       if (response?.success) {
         setCreatives((response.payload as any)?.page || []);

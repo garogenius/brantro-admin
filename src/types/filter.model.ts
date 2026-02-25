@@ -13,4 +13,8 @@ export interface Filter {
   locationId?: number;
   userId?: number;
   campaignId?: number;
+  serviceId?: number;
+  templateId?: number;
+  creativeId?: number;
+  campaignOrderId?: number;
 }

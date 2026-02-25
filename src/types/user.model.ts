@@ -23,6 +23,7 @@ export interface UserModel {
   status: string;
   averageRating?: number;
   totalLikes?: number;
+  totalAdSlots?: number;
   lastLoginAt?: string | null;
   bio?: string | null;
   alias?: string | null;

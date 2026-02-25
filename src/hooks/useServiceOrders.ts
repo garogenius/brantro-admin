@@ -62,7 +62,9 @@ export default function useServiceOrders() {
       setFetching(true);
       const response = search
         ? await ServiceOrderAPI.search({ q: search, page: currentPage, size: limit, filter })
-        : await ServiceOrderAPI.getAll({ page: currentPage, size: limit, filter });
+        : filter?.serviceId
+          ? await ServiceOrderAPI.getByService(filter.serviceId, { page: currentPage, size: limit, filter })
+          : await ServiceOrderAPI.getAll({ page: currentPage, size: limit, filter });
 
       if (response?.success) {
         setServiceOrders((response.payload as any)?.page || []);

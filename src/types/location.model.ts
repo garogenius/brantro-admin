@@ -14,16 +14,17 @@ export interface LocationModel {
   thumbnail?: string | null;
   rateAmount?: number;
   rateUnit?:
-    | "SECOND"
-    | "MINUTE"
-    | "HOUR"
-    | "DAY"
-    | "WEEK"
-    | "MONTH"
-    | "QUARTER"
-    | "HALF_YEAR"
-    | "YEAR";
+  | "SECOND"
+  | "MINUTE"
+  | "HOUR"
+  | "DAY"
+  | "WEEK"
+  | "MONTH"
+  | "QUARTER"
+  | "HALF_YEAR"
+  | "YEAR";
   totalSlots?: number;
+  totalAdSlots?: number;
   bookedSlots?: number;
   availableSlots?: Record<string, any>;
   status?: string;

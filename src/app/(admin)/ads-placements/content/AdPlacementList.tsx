@@ -44,7 +44,7 @@ const AdPlacementList = () => {
     setSuccess,
   } = useAdPlacements({
     ...(typeParam ? { type: typeParam } : {}),
-    ...(campaignIdParam ? { campaignId: Number(campaignIdParam) } : {})
+    ...(campaignIdParam ? { campaignOrderId: Number(campaignIdParam) } : {})
   } as any)
 
   const router = useRouter()
@@ -71,11 +71,11 @@ const AdPlacementList = () => {
 
   useEffect(() => {
     if (campaignIdParam) {
-      setFilter((prev) => ({ ...prev, campaignId: Number(campaignIdParam) }))
+      setFilter((prev) => ({ ...prev, campaignOrderId: Number(campaignIdParam) }))
     } else {
       setFilter((prev) => {
         const newFilter = { ...prev }
-        delete newFilter.campaignId
+        delete newFilter.campaignOrderId
         return newFilter
       })
     }

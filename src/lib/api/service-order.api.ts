@@ -50,6 +50,12 @@ export const ServiceOrderAPI = {
     return res.data;
   },
 
+  // Get orders by service
+  getByService: async (serviceId: number, params?: { page?: number; size?: number; filter?: Filter }): Promise<ApiResponse> => {
+    const res = await api.get(`/service-order/service/${serviceId}`, { params });
+    return res.data;
+  },
+
   // Submit Requirements (Buyer)
   submitRequirements: async (
     id: number,

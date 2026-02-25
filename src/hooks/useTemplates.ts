@@ -92,28 +92,21 @@ export default function useTemplates(initialFilter?: Filter) {
 
       if (isAdmin) {
         response = search
-          ? await TemplateAPI.search({
-            page: currentPage,
-            limit,
-            search,
-            ...filter,
-          })
-          : await TemplateAPI.list({
-            page: currentPage,
-            limit,
-            ...filter,
-          });
+          ? filter?.userId
+            ? await TemplateAPI.searchByUserId({ userId: filter.userId, page: currentPage, limit, search, ...filter })
+            : await TemplateAPI.search({ page: currentPage, limit, search, ...filter })
+          : filter?.userId
+            ? await TemplateAPI.getByUser(filter.userId, { page: currentPage, limit, ...filter })
+            : await TemplateAPI.list({ page: currentPage, limit, ...filter });
       } else {
         response = search
-          ? await TemplateAPI.searchByUserId({
-            userId: authenticatedUser.id,
+          ? await TemplateAPI.getByUser(authenticatedUser.id, {
             page: currentPage,
             limit,
             search,
             ...filter,
           })
-          : await TemplateAPI.listByUserId({
-            userId: authenticatedUser.id,
+          : await TemplateAPI.getByUser(authenticatedUser.id, {
             page: currentPage,
             limit,
             filter,

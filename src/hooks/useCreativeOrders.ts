@@ -22,7 +22,9 @@ export default function useCreativeOrders() {
             setFetching(true);
             const response = search
                 ? await CreativeOrderAPI.search({ q: search, page: currentPage, size: limit })
-                : await CreativeOrderAPI.getAll({ page: currentPage, size: limit });
+                : filter?.creativeId
+                    ? await CreativeOrderAPI.getByCreative(filter.creativeId, { page: currentPage, size: limit })
+                    : await CreativeOrderAPI.getAll({ page: currentPage, size: limit });
 
             if (response?.success) {
                 setCreativeOrders((response.payload as any)?.page || []);

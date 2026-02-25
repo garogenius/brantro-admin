@@ -1,5 +1,6 @@
 import api from "./axios";
 import { ApiResponse } from "@/types/api-response";
+import { Filter } from "@/types/filter.model";
 
 export const CreativeOrderAPI = {
     // Create order
@@ -11,6 +12,12 @@ export const CreativeOrderAPI = {
     // Get order details
     getOne: async (id: number): Promise<ApiResponse> => {
         const res = await api.get(`/creative-order/details/${id}`);
+        return res.data;
+    },
+
+    // Get orders by creative
+    getByCreative: async (creativeId: number, params?: { page?: number; size?: number; filter?: Filter }): Promise<ApiResponse> => {
+        const res = await api.get(`/creative-order/creative/${creativeId}`, { params });
         return res.data;
     },
 

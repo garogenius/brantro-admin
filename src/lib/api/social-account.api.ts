@@ -52,6 +52,11 @@ export const SocialAccountAPI = {
     return res.data;
   },
 
+  getByUser: async (userId: number, params?: any): Promise<ApiResponse> => {
+    const res = await api.get(`/user/${userId}/social-accounts`, { params });
+    return res.data;
+  },
+
   getMine: async (params?: { page?: number; size?: number }): Promise<ApiResponse> => {
     const res = await api.get(`/social-account/mine`, { params });
     return res.data;

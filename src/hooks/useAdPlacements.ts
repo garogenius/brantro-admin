@@ -36,7 +36,9 @@ export default function useAdPlacements(initialFilter?: Filter) {
       setFetching(true);
       const response = search
         ? await AdPlacementAPI.search({ q: search, page: currentPage, size: limit, ...filter })
-        : await AdPlacementAPI.list({ page: currentPage, size: limit, ...filter });
+        : filter?.campaignOrderId
+          ? await AdPlacementAPI.getByCampaignOrder(filter.campaignOrderId, { page: currentPage, size: limit, ...filter })
+          : await AdPlacementAPI.list({ page: currentPage, size: limit, ...filter });
 
       if (response?.success) {
         setAdPlacements((response.payload as any)?.page || []);

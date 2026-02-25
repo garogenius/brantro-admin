@@ -18,6 +18,11 @@ export const AdPlacementAPI = {
     return res.data;
   },
 
+  getByCampaignOrder: async (campaignOrderId: number, params?: any): Promise<ApiResponse> => {
+    const res = await api.get(`/ad-placements/campaign-order/${campaignOrderId}`, { params });
+    return res.data;
+  },
+
   accept: async (id: number): Promise<ApiResponse> => {
     const res = await api.put(`/ad-placements/${id}/accept`);
     return res.data;

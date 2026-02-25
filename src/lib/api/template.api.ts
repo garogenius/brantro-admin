@@ -27,6 +27,11 @@ export const TemplateAPI = {
     return res.data;
   },
 
+  getByUser: async (userId: number, params?: any): Promise<ApiResponse> => {
+    const res = await api.get(`/user/${userId}/templates`, { params });
+    return res.data;
+  },
+
   listByUserId: async (params: {
     userId: number;
     page?: number;
