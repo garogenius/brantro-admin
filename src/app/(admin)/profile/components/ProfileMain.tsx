@@ -25,7 +25,7 @@ const ProfileMain = ({ user, analytics }: ProfileMainProps) => {
 
   return (
     <Row>
-      <Col xl={9} lg={8}>
+      <Col xl={8} lg={7}>
         <Card className="overflow-hidden">
           <CardBody>
             <div
@@ -116,10 +116,7 @@ const ProfileMain = ({ user, analytics }: ProfileMainProps) => {
           </CardBody>
         </Card>
       </Col>
-      <Col xl={3} lg={4}>
-        <div className="mb-3">
-          <KYCStatusCard />
-        </div>
+      <Col xl={4} lg={5}>
         <Card>
           <CardHeader>
             <CardTitle as={'h4'}>Personal Information</CardTitle>
@@ -195,6 +192,10 @@ const ProfileMain = ({ user, analytics }: ProfileMainProps) => {
             </div>
           </CardBody>
         </Card>
+
+        <div className="mt-3">
+          <KYCStatusCard />
+        </div>
       </Col>
     </Row>
   )

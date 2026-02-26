@@ -67,9 +67,9 @@ const LocationCard = ({ location, onDelete, onView }: LocationCardProps) => {
         </div>
 
         {/* Price using Template formatter */}
-        {typeof rateAmount !== "undefined" && rateUnit && (
+        {rateAmount && rateUnit && (
           <h4 className="fw-semibold text-dark mt-2 d-flex align-items-center gap-2">
-            {formatCurrency(rateAmount)} <span className="text-muted">/ {rateUnit.toString().toLowerCase()}</span>
+            {rateAmount} <span className="text-muted">/ {rateUnit.toString().toLowerCase()}</span>
           </h4>
         )}
 

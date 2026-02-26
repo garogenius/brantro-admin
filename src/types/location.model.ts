@@ -12,7 +12,7 @@ export interface LocationModel {
   latitude?: number | null;
   longitude?: number | null;
   thumbnail?: string | null;
-  rateAmount?: number;
+  rateAmount?: string;
   rateUnit?:
   | "SECOND"
   | "MINUTE"

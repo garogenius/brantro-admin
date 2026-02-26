@@ -168,7 +168,7 @@ const UserDetails = () => {
   return (
     <>
       <Row>
-        <Col xl={9} lg={8}>
+        <Col xl={8} lg={7}>
           <Card className="overflow-hidden">
             <CardBody>
               <div
@@ -1432,10 +1432,7 @@ const UserDetails = () => {
           </Row>
         </Col>
 
-        <Col xl={3} lg={4}>
-          <div className="mb-3">
-            <KycAdminUserCard userId={user.id} />
-          </div>
+        <Col xl={4} lg={5}>
           <Card>
             <CardHeader>
               <CardTitle as={"h4"}>Personal Information</CardTitle>
@@ -1511,6 +1508,10 @@ const UserDetails = () => {
               <Button variant="soft-danger" onClick={() => setConfirmDelete(true)}>Delete User</Button>
             </CardFooter>
           </Card>
+
+          <div className="mt-3">
+            <KycAdminUserCard userId={user.id} />
+          </div>
 
           {/* Reviews Summary */}
           <Card className="mt-3">

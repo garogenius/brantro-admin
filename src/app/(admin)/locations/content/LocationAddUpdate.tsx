@@ -116,7 +116,7 @@ const LocationAddUpdate = ({ id }: { id?: number }) => {
       city: location.city ?? "",
       state: location.state ?? "",
       country: location.country ?? "",
-      rateAmount: location.rateAmount ?? 0,
+      rateAmount: location.rateAmount ?? "",
       rateUnit: (location.rateUnit as any) ?? "DAY",
       totalSlots: location.totalSlots ?? 0,
       thumbnail: location.thumbnail ?? "",
@@ -228,7 +228,7 @@ const LocationAddUpdate = ({ id }: { id?: number }) => {
                 </Col>
 
                 <Col md={6}>
-                  <TextFormInput control={control} name="rateAmount" label="Rate Amount" type="number" placeholder="2500" />
+                  <TextFormInput control={control} name="rateAmount" label="Range Amount" placeholder="20k - 100k" />
                 </Col>
                 <Col md={6}>
                   <SelectFormInput

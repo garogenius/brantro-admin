@@ -98,25 +98,33 @@ const TemplateCard = ({ template, onDelete }: TemplateCardProps) => {
             </DropdownMenu>
           </Dropdown>
 
-          <Link
-            href={`/template-orders?templateId=${id}`}
-            className="btn w-100 d-flex align-items-center justify-content-center gap-1"
-            style={{
-              backgroundColor: '#003380',
-              borderColor: '#003380',
-              color: '#ffffff',
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.backgroundColor = '#002966';
-              e.currentTarget.style.borderColor = '#002966';
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.backgroundColor = '#003380';
-              e.currentTarget.style.borderColor = '#003380';
-            }}
-          >
-            <IconifyIcon icon="bx:shopping-bag" /> View Orders
-          </Link>
+          <div className="position-relative flex-grow-1 w-100">
+            <Link
+              href={`/template-orders?templateId=${id}`}
+              className="btn w-100 d-flex align-items-center justify-content-center gap-1"
+              style={{
+                backgroundColor: '#003380',
+                borderColor: '#003380',
+                color: '#ffffff',
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.backgroundColor = '#002966';
+                e.currentTarget.style.borderColor = '#002966';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.backgroundColor = '#003380';
+                e.currentTarget.style.borderColor = '#003380';
+              }}
+            >
+              <IconifyIcon icon="bx:shopping-bag" /> View Orders
+            </Link>
+            <span
+              className="position-absolute top-0 start-100 translate-middle badge rounded-pill"
+              style={{ fontSize: '10px', padding: '4px 6px', backgroundColor: '#ff6c2f', color: '#fff' }}
+            >
+              {((template as any)?.totalOrders ?? (template as any)?.ordersCount ?? 0) > 99 ? '99+' : ((template as any)?.totalOrders ?? (template as any)?.ordersCount ?? 0)}
+            </span>
+          </div>
         </div>
       </CardBody>
 

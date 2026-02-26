@@ -65,26 +65,31 @@ const AdSlotCard = ({ slot, onView, onEdit, onDelete }: AdSlotCardProps) => {
   // Get first 2 platforms for icon display
   const displayPlatforms = platformArray.slice(0, 2);
 
+  const isOfflineType = ['BILLBOARD', 'WALL', 'DIGITAL_SCREEN', 'NEWSPAPER', 'MAGAZINE', 'TV_STATION', 'RADIO_STATION', 'PODCAST', 'TRANSIT'].some(t => partnerType?.toUpperCase().includes(t));
+
   // Display platform text - show first platform or all if multiple
-  const displayPlatformText = platformArray.length > 0
-    ? platformArray.length > 1 ? `${platformArray[0]} +${platformArray.length - 1}` : platformArray[0]
-    : 'N/A';
+  const displayPlatformText = isOfflineType
+    ? (slot as any).location?.name || formatPartnerType(partnerType)
+    : platformArray.length > 0
+      ? platformArray.length > 1 ? `${platformArray[0]} +${platformArray.length - 1}` : platformArray[0]
+      : 'N/A';
+
 
   return (
     <Card className="position-relative h-100 w-100 d-flex flex-column">
       <Image
-        src={thumbnailUrl ? formatUrl(thumbnailUrl) : `https://picsum.photos/seed/adslot-${id}/500/300`}
+        src={thumbnailUrl ? formatUrl(thumbnailUrl) : (slot as any)?.mediaUrls?.[0] ? formatUrl((slot as any).mediaUrls[0]) : `https://picsum.photos/seed/adslot-${id}/500/300`}
         alt={title}
-        className="img-fluid rounded-top"
+        className="img-fluid rounded-top w-100"
         width={500}
         height={300}
-        style={{ objectFit: 'cover', maxHeight: '150px' }}
+        style={{ objectFit: 'cover', height: '180px' }}
       />
       <CardBody className="bg-light-subtle d-flex flex-column flex-grow-1">
         {/* Platform with Icons and Status */}
         <div className="d-flex align-items-center justify-content-between gap-2 mb-3">
           <div className="d-flex align-items-center gap-2">
-            {displayPlatforms.length > 0 ? (
+            {displayPlatforms.length > 0 && !isOfflineType ? (
               displayPlatforms.map((platform, index) => (
                 <IconifyIcon
                   key={index}
@@ -95,9 +100,9 @@ const AdSlotCard = ({ slot, onView, onEdit, onDelete }: AdSlotCardProps) => {
               ))
             ) : (
               <IconifyIcon
-                icon="bx:link"
+                icon={isOfflineType ? "bx:map" : "bx:link"}
                 className="fs-24"
-                style={{ color: '#6c757d' }}
+                style={{ color: isOfflineType ? '#003380' : '#6c757d' }}
               />
             )}
             <span className="text-dark fw-semibold fs-18">{displayPlatformText}</span>
@@ -112,7 +117,7 @@ const AdSlotCard = ({ slot, onView, onEdit, onDelete }: AdSlotCardProps) => {
 
         {/* Content Type and Type - Same Line */}
         <div className="d-flex align-items-center justify-content-between gap-2 mb-3">
-          <span className="text-muted">{contentTypeValue || 'N/A'}</span>
+          <span className="text-muted">{isOfflineType ? (slot as any).coverageArea || formatPartnerType(partnerType) : (contentTypeValue || 'N/A')}</span>
           <div className="d-flex align-items-center gap-2">
             <span className="text-muted small">Type:</span>
             <span className="text-dark fw-medium small">{formatPartnerType(partnerType)}</span>
@@ -172,12 +177,20 @@ const AdSlotCard = ({ slot, onView, onEdit, onDelete }: AdSlotCardProps) => {
               )}
             </DropdownMenu>
           </Dropdown>
-          <Link
-            href={`/ad-campaigns?adSlotId=${id}&slotName=${encodeURIComponent(title)}`}
-            className="btn btn-outline-dark border border-secondary-subtle d-flex align-items-center justify-content-center gap-1 flex-grow-1"
-          >
-            <IconifyIcon icon="solar:cart-large-bold-duotone" className="align-middle fs-18" /> View Orders
-          </Link>
+          <div className="position-relative flex-grow-1">
+            <Link
+              href={`/ad-campaigns?adSlotId=${id}&slotName=${encodeURIComponent(title)}`}
+              className="btn w-100 btn-outline-dark border border-secondary-subtle d-flex align-items-center justify-content-center gap-1"
+            >
+              <IconifyIcon icon="solar:cart-large-bold-duotone" className="align-middle fs-18" /> View Orders
+            </Link>
+            <span
+              className="position-absolute top-0 start-100 translate-middle badge rounded-pill"
+              style={{ fontSize: '10px', padding: '4px 6px', backgroundColor: '#ff6c2f', color: '#fff' }}
+            >
+              {((slot as any)?.totalOrders ?? (slot as any)?.ordersCount ?? 0) > 99 ? '99+' : ((slot as any)?.totalOrders ?? (slot as any)?.ordersCount ?? 0)}
+            </span>
+          </div>
           {onEdit && (
             <Button
               variant="primary"

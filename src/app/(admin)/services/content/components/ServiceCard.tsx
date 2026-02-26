@@ -160,25 +160,33 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ service, onEdit, onDelete, on
               </button>
             </DropdownMenu>
           </Dropdown>
-          <Link
-            href={`/service-orders?serviceId=${id}&serviceName=${encodeURIComponent(title)}`}
-            className="btn d-flex align-items-center justify-content-center gap-1 w-100"
-            style={{
-              backgroundColor: '#003380',
-              borderColor: '#003380',
-              color: '#ffffff',
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.backgroundColor = '#002966';
-              e.currentTarget.style.borderColor = '#002966';
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.backgroundColor = '#003380';
-              e.currentTarget.style.borderColor = '#003380';
-            }}
-          >
-            <IconifyIcon icon="bx:shopping-bag" className="align-middle" /> View Orders
-          </Link>
+          <div className="position-relative flex-grow-1 w-100">
+            <Link
+              href={`/service-orders?serviceId=${id}&serviceName=${encodeURIComponent(title)}`}
+              className="btn d-flex align-items-center justify-content-center gap-1 w-100"
+              style={{
+                backgroundColor: '#003380',
+                borderColor: '#003380',
+                color: '#ffffff',
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.backgroundColor = '#002966';
+                e.currentTarget.style.borderColor = '#002966';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.backgroundColor = '#003380';
+                e.currentTarget.style.borderColor = '#003380';
+              }}
+            >
+              <IconifyIcon icon="bx:shopping-bag" className="align-middle" /> View Orders
+            </Link>
+            <span
+              className="position-absolute top-0 start-100 translate-middle badge rounded-pill"
+              style={{ fontSize: '10px', padding: '4px 6px', backgroundColor: '#ff6c2f', color: '#fff' }}
+            >
+              {((service as any)?.totalOrders ?? (service as any)?.ordersCount ?? 0) > 99 ? '99+' : ((service as any)?.totalOrders ?? (service as any)?.ordersCount ?? 0)}
+            </span>
+          </div>
         </div>
 
         {/* Top-right type badge */}
