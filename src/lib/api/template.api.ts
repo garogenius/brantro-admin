@@ -28,7 +28,7 @@ export const TemplateAPI = {
   },
 
   getByUser: async (userId: number, params?: any): Promise<ApiResponse> => {
-    const res = await api.get(`/user/${userId}/templates`, { params });
+    const res = await api.get(`/template/list`, { params: { ...params, userId } });
     return res.data;
   },
 
@@ -38,7 +38,7 @@ export const TemplateAPI = {
     limit?: number;
     filter?: Filter;
   }): Promise<ApiResponse> => {
-    const res = await api.get(`/template/list/${params.userId}`, { params });
+    const res = await api.get(`/template/list`, { params });
     return res.data;
   },
 
@@ -49,7 +49,7 @@ export const TemplateAPI = {
     search?: string;
     filter?: Filter;
   }): Promise<ApiResponse> => {
-    const res = await api.get(`/template/search/${params.userId}`, { params });
+    const res = await api.get(`/template/search`, { params });
     return res.data;
   },
 

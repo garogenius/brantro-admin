@@ -71,7 +71,8 @@ export const UserAPI = {
   },
 
   detail: async (id?: number): Promise<ApiResponse> => {
-    const res = await api.get(`/user/details`, { params: id ? { id } : {} });
+    const url = id !== undefined ? `/user/details/${id}` : `/user/details`;
+    const res = await api.get(url);
     return res.data;
   },
 };

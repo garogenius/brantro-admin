@@ -14,7 +14,7 @@ export const AdSlotAPI = {
   },
 
   getByUser: async (userId: number, params?: any): Promise<ApiResponse> => {
-    const res = await api.get(`/user/${userId}/ad-slots`, { params });
+    const res = await api.get(`/adslots/list`, { params: { ...params, userId } });
     return res.data;
   },
 

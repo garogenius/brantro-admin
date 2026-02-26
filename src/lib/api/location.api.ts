@@ -32,7 +32,7 @@ export const LocationAPI = {
 
   // Get Ad Slots by Location
   getAdSlots: async (locationId: number, params?: any): Promise<ApiResponse> => {
-    const res = await api.get(`/locations/${locationId}/ad-slots`, { params });
+    const res = await api.get(`/adslots/list`, { params: { ...params, locationId } });
     return res.data;
   },
 

@@ -229,6 +229,7 @@ const UpdateAdSlotModal: React.FC<UpdateAdSlotModalProps> = ({
                   { value: "MEDIA_HOUSE", label: "Media House" },
                   { value: "SCREEN", label: "Screen" },
                   { value: "BILLBOARD", label: "Billboard" },
+                  { value: "WALL", label: "Wall" },
                 ]}
                 placeholder="Select partner type"
                 required={true}

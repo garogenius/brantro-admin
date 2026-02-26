@@ -3,7 +3,6 @@
 import React, { useEffect } from 'react'
 import ProfileMain from './components/ProfileMain'
 import ProfileAbout from './components/ProfileAbout'
-import KYCStatusCard from './components/KYCStatusCard'
 import UserSocialAccounts from '@/app/(admin)/users/content/components/UserSocialAccounts'
 import PageTItle from '@/components/PageTItle'
 import { Metadata } from 'next'
@@ -47,12 +46,6 @@ const ProfilePage = () => {
     <>
       <PageTItle title="PROFILE" />
       <ProfileMain user={user!} analytics={analytics} />
-
-      <Row className="mb-4">
-        <Col xs={12}>
-          <KYCStatusCard />
-        </Col>
-      </Row>
 
       <ProfileAbout user={user!} analytics={analytics} isMine />
     </>

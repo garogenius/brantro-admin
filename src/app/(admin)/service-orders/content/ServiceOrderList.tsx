@@ -26,6 +26,7 @@ interface ServiceOrderListProps {
 const ServiceOrderList = ({ mode = "admin" }: ServiceOrderListProps) => {
   const searchParams = useSearchParams();
   const serviceId = searchParams.get("serviceId");
+  const serviceName = searchParams.get("serviceName");
   const {
     serviceOrders,
     fetching,
@@ -48,7 +49,7 @@ const ServiceOrderList = ({ mode = "admin" }: ServiceOrderListProps) => {
     submitRequirements,
     submitDelivery,
     completeOrder,
-  } = useServiceOrders();
+  } = useServiceOrders(serviceId && !isNaN(Number(serviceId)) ? { serviceId: Number(serviceId) } : undefined);
 
   const router = useRouter();
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
@@ -57,15 +58,7 @@ const ServiceOrderList = ({ mode = "admin" }: ServiceOrderListProps) => {
   const [showCompleteModal, setShowCompleteModal] = useState(false);
   const [selectedOrderId, setSelectedOrderId] = useState<number | null>(null);
 
-  useEffect(() => {
-    // Set serviceId filter if provided in query params
-    if (serviceId) {
-      const serviceIdNum = Number(serviceId);
-      if (!isNaN(serviceIdNum)) {
-        setFilter((prev) => ({ ...prev, serviceId: serviceIdNum }));
-      }
-    }
-  }, [serviceId]);
+
 
   useEffect(() => {
     if (mode === "admin") {
@@ -190,7 +183,7 @@ const ServiceOrderList = ({ mode = "admin" }: ServiceOrderListProps) => {
         <Card className="border-0 shadow-sm mb-0">
           <CardHeader className="d-flex flex-wrap justify-content-between align-items-center gap-2">
             <CardTitle as="h4" className="mb-0">
-              {serviceId ? `Service Orders (Service #${serviceId})` : getTitle()}
+              {serviceName ? `Orders for ${serviceName}` : serviceId ? `Service Orders (Service #${serviceId})` : getTitle()}
             </CardTitle>
 
             <div className="d-flex flex-wrap gap-2">
@@ -218,7 +211,7 @@ const ServiceOrderList = ({ mode = "admin" }: ServiceOrderListProps) => {
                   { label: "Cancelled", value: "CANCELLED" },
                 ]}
                 onSelect={(v) => {
-                  setFilter({ status: v.toString() });
+                  setFilter(prev => ({ ...prev, status: v.toString() }));
                   setCurrentPage(0);
                   if (mode === "admin") getAllOrders();
                   else if (mode === "buyer") getMyOrders();

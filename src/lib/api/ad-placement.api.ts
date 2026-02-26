@@ -19,7 +19,7 @@ export const AdPlacementAPI = {
   },
 
   getByCampaignOrder: async (campaignOrderId: number, params?: any): Promise<ApiResponse> => {
-    const res = await api.get(`/ad-placements/campaign-order/${campaignOrderId}`, { params });
+    const res = await api.get(`/ad-placements/list`, { params: { ...params, campaignOrderId } });
     return res.data;
   },
 

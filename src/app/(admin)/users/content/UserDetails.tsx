@@ -78,7 +78,7 @@ const UserDetails = () => {
 
   const roleTargetType = useMemo(() => {
     const role = (rawPayload?.role || (user?.role as any)) as string | undefined;
-    if (role === 'DESIGNER') return 'DESIGNER';
+    if (role === 'DESIGNER' || role === 'CREATIVE') return 'DESIGNER';
     if (role === 'HOST') return 'HOST';
     return 'USER';
   }, [rawPayload?.role, user?.role]);
@@ -230,7 +230,6 @@ const UserDetails = () => {
               </div>
 
               <div className="mt-4">
-                <KycAdminUserCard userId={user.id} />
                 <UserResourceActions userId={user.id} />
               </div>
 
@@ -1434,6 +1433,9 @@ const UserDetails = () => {
         </Col>
 
         <Col xl={3} lg={4}>
+          <div className="mb-3">
+            <KycAdminUserCard userId={user.id} />
+          </div>
           <Card>
             <CardHeader>
               <CardTitle as={"h4"}>Personal Information</CardTitle>

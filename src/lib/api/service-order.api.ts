@@ -7,7 +7,8 @@ export const ServiceOrderAPI = {
   getAll: async (params: {
     page?: number;
     size?: number;
-    filter?: Filter;
+    status?: string;
+    serviceId?: number;
   }): Promise<ApiResponse> => {
     const res = await api.get(`/service-order/list`, { params });
     return res.data;
@@ -28,7 +29,8 @@ export const ServiceOrderAPI = {
   getMine: async (params: {
     page?: number;
     size?: number;
-    filter?: Filter;
+    status?: string;
+    serviceId?: number;
   }): Promise<ApiResponse> => {
     const res = await api.get(`/service-order/mine`, { params });
     return res.data;
@@ -38,7 +40,8 @@ export const ServiceOrderAPI = {
   getCreatorOrders: async (params: {
     page?: number;
     size?: number;
-    filter?: Filter;
+    status?: string;
+    serviceId?: number;
   }): Promise<ApiResponse> => {
     const res = await api.get(`/service-order/creator`, { params });
     return res.data;
@@ -51,8 +54,8 @@ export const ServiceOrderAPI = {
   },
 
   // Get orders by service
-  getByService: async (serviceId: number, params?: { page?: number; size?: number; filter?: Filter }): Promise<ApiResponse> => {
-    const res = await api.get(`/service-order/service/${serviceId}`, { params });
+  getByService: async (serviceId: number, params?: { page?: number; size?: number; status?: string }): Promise<ApiResponse> => {
+    const res = await api.get(`/service-order/list`, { params: { ...params, serviceId } });
     return res.data;
   },
 

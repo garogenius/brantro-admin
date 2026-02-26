@@ -25,7 +25,7 @@ export const CreativeAPI = {
   },
 
   getByUser: async (userId: number, params?: any): Promise<ApiResponse> => {
-    const res = await api.get(`/user/${userId}/creatives`, { params });
+    const res = await api.get(`/creative/list`, { params: { ...params, userId } });
     return res.data;
   },
 

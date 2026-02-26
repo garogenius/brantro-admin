@@ -83,7 +83,7 @@ const CreativeCard = ({
             </DropdownMenu>
           </Dropdown>
           <Link
-            href={`/creative-orders?creativeId=${id}`}
+            href={`/creative-orders?creativeId=${id}&creativeName=${encodeURIComponent(title)}`}
             className="btn d-flex align-items-center justify-content-center gap-1 w-100"
             style={{
               backgroundColor: '#003380',

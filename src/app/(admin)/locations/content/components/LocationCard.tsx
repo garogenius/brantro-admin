@@ -104,7 +104,7 @@ const LocationCard = ({ location, onDelete, onView }: LocationCardProps) => {
             </DropdownMenu>
           </Dropdown>
           <Link
-            href={`/ads-slots?locationId=${id}&locationName=${encodeURIComponent(title)}`}
+            href={`/ads-slots?locationId=${id}&locationName=${encodeURIComponent(title)}&type=${encodeURIComponent(location.type || "BILLBOARD")}`}
             className="btn btn-outline-dark border border-secondary-subtle d-flex align-items-center justify-content-center gap-1 w-100"
           >
             <IconifyIcon icon="solar:layers-bold-duotone" className="align-middle fs-18" /> View Slots

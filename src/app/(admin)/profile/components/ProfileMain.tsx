@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { Card, CardBody, CardHeader, CardTitle, Col, Dropdown, DropdownMenu, DropdownToggle, Row } from 'react-bootstrap'
 import { UserModel } from '@/types/user.model'
 import { formatUrl } from '@/types/utils'
+import KYCStatusCard from './KYCStatusCard'
 
 import { getRandomAvatar, getRandomCover } from '@/utils/avatar'
 
@@ -116,6 +117,9 @@ const ProfileMain = ({ user, analytics }: ProfileMainProps) => {
         </Card>
       </Col>
       <Col xl={3} lg={4}>
+        <div className="mb-3">
+          <KYCStatusCard />
+        </div>
         <Card>
           <CardHeader>
             <CardTitle as={'h4'}>Personal Information</CardTitle>

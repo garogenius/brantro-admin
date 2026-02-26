@@ -17,7 +17,7 @@ export const TemplateOrderAPI = {
 
     // Get orders by template
     getByTemplate: async (templateId: number, params?: { page?: number; size?: number; filter?: Filter }): Promise<ApiResponse> => {
-        const res = await api.get(`/template-order/template/${templateId}`, { params });
+        const res = await api.get(`/template-order/list`, { params: { ...params, templateId } });
         return res.data;
     },
 

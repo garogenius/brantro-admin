@@ -140,7 +140,7 @@ const AdSlotCard = ({ slot, onView, onEdit, onDelete }: AdSlotCardProps) => {
         </div>
 
         {/* Max Revisions and Audience - Single Line */}
-        <div className="mb-3 d-flex align-items-center justify-content-between gap-3">
+        <div className="mb-2 d-flex align-items-center justify-content-between gap-3">
           <div className="d-flex align-items-center gap-2">
             <span className="text-muted small">Max Revisions:</span>
             <span className="text-dark fw-bold fs-16">{maxRevisions}</span>
@@ -149,6 +149,12 @@ const AdSlotCard = ({ slot, onView, onEdit, onDelete }: AdSlotCardProps) => {
             <span className="text-muted small">Audience:</span>
             <span className="text-dark fw-bold fs-16">{audienceSize}</span>
           </div>
+        </div>
+
+        {/* Total Orders */}
+        <div className="mb-3 d-flex align-items-center gap-2">
+          <span className="text-muted small">Total Orders:</span>
+          <span className="text-dark fw-bold fs-16">{(slot as any)?.totalOrders ?? (slot as any)?.ordersCount ?? 0}</span>
         </div>
 
         {/* Action buttons */}

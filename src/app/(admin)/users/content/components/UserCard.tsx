@@ -117,6 +117,17 @@ const UserCard: React.FC<UserCardProps> = ({ user, onEdit, onDelete, onView }) =
                   <span className="badge bg-success-subtle text-success fs-12 mt-1">Verified</span>
                 )}
               </p>
+
+              {user.role === 'INFLUENCER' && additional?.audienceSizeRange && (
+                <div className="mt-2 text-end small text-muted">
+                  Audience: <strong>{additional.audienceSizeRange}</strong>
+                </div>
+              )}
+              {['HOST', 'MEDIA_HOUSE'].includes(user.role as string) && (
+                <div className="mt-2 text-end small text-muted">
+                  Total Ad Slots: <strong>{(user as any)?.totalAdSlots ?? (user as any)?.adSlotsCount ?? 0}</strong>
+                </div>
+              )}
             </div>
           </div>
 
@@ -151,7 +162,7 @@ const UserCard: React.FC<UserCardProps> = ({ user, onEdit, onDelete, onView }) =
           View Profile
         </Button>
         <Link
-          href={`/ads-slots?userId=${user.id}&userName=${encodeURIComponent(displayName)}`}
+          href={`/ads-slots?userId=${user.id}&userName=${encodeURIComponent(displayName)}&type=${encodeURIComponent(user.role || 'INFLUENCER')}`}
           className="btn btn-light w-100"
         >
           View Slots

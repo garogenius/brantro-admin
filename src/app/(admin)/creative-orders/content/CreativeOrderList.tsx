@@ -21,6 +21,7 @@ interface CreativeOrderListProps {
 const CreativeOrderList = ({ mode = "admin" }: CreativeOrderListProps) => {
     const searchParams = useSearchParams();
     const creativeId = searchParams.get("creativeId");
+    const creativeName = searchParams.get("creativeName");
     const {
         creativeOrders,
         fetching,
@@ -35,19 +36,12 @@ const CreativeOrderList = ({ mode = "admin" }: CreativeOrderListProps) => {
         filter,
         setFilter,
         confirmPayment,
-    } = useCreativeOrders();
+    } = useCreativeOrders(creativeId && !isNaN(Number(creativeId)) ? { creativeId: Number(creativeId) } : undefined);
 
     const router = useRouter();
     const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
 
-    useEffect(() => {
-        if (creativeId) {
-            const idNum = Number(creativeId);
-            if (!isNaN(idNum)) {
-                setFilter((prev) => ({ ...prev, creativeId: idNum }));
-            }
-        }
-    }, [creativeId]);
+
 
     useEffect(() => {
         if (mode === "admin") {
@@ -83,7 +77,7 @@ const CreativeOrderList = ({ mode = "admin" }: CreativeOrderListProps) => {
                 <Card className="border-0 shadow-sm mb-0">
                     <CardHeader className="d-flex flex-wrap justify-content-between align-items-center gap-2">
                         <CardTitle as="h4" className="mb-0">
-                            {creativeId ? `Creative Orders (Creative #${creativeId})` : mode === "admin" ? "All Creative Orders" : "My Creative Orders"}
+                            {creativeName ? `Orders for ${creativeName}` : creativeId ? `Creative Orders (Creative #${creativeId})` : mode === "admin" ? "All Creative Orders" : "My Creative Orders"}
                         </CardTitle>
 
                         <div className="d-flex flex-wrap gap-2">
@@ -109,7 +103,7 @@ const CreativeOrderList = ({ mode = "admin" }: CreativeOrderListProps) => {
                                     { label: "Failed", value: "FAILED" },
                                 ]}
                                 onSelect={(v) => {
-                                    setFilter({ status: v.toString() });
+                                    setFilter(prev => ({ ...prev, status: v.toString() }));
                                     setCurrentPage(0);
                                 }}
                             />

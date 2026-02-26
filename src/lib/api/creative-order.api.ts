@@ -16,19 +16,19 @@ export const CreativeOrderAPI = {
     },
 
     // Get orders by creative
-    getByCreative: async (creativeId: number, params?: { page?: number; size?: number; filter?: Filter }): Promise<ApiResponse> => {
-        const res = await api.get(`/creative-order/creative/${creativeId}`, { params });
+    getByCreative: async (creativeId: number, params?: { page?: number; size?: number; status?: string }): Promise<ApiResponse> => {
+        const res = await api.get(`/creative-order/list`, { params: { ...params, creativeId } });
         return res.data;
     },
 
     // Buyer - Get my orders
-    getMine: async (params: { page?: number; size?: number; status?: string }): Promise<ApiResponse> => {
+    getMine: async (params: { page?: number; size?: number; status?: string; creativeId?: number }): Promise<ApiResponse> => {
         const res = await api.get(`/creative-order/mine`, { params });
         return res.data;
     },
 
     // Admin - Get all orders
-    getAll: async (params: { page?: number; size?: number }): Promise<ApiResponse> => {
+    getAll: async (params: { page?: number; size?: number; status?: string; creativeId?: number }): Promise<ApiResponse> => {
         const res = await api.get(`/creative-order/list`, { params });
         return res.data;
     },
