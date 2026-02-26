@@ -34,6 +34,7 @@ const CreateAdSlotModal: React.FC<CreateAdSlotModalProps> = ({
 
   const coverageArea = watch("coverageArea");
   const selectedStateValues = watch("selectedStates");
+  const partnerTypeValue = watch("partnerType");
 
   const [featureOptions, setFeatureOptions] = useState<{ value: string; label: string }[]>([
     { value: "Link in Bio", label: "Link in Bio" },
@@ -94,10 +95,12 @@ const CreateAdSlotModal: React.FC<CreateAdSlotModalProps> = ({
   }, [success, show, onHide, reset, onSuccess]);
 
   useEffect(() => {
-    if (show && type && !watch("partnerType")) {
-      setValue("partnerType", type);
+    if (show && type) {
+      if (!getValues("partnerType")) {
+        setValue("partnerType", type as any);
+      }
     }
-  }, [show, type, setValue, watch]);
+  }, [show, type, setValue, getValues]);
 
   useEffect(() => {
     if (coverageArea === "State") {
@@ -201,52 +204,57 @@ const CreateAdSlotModal: React.FC<CreateAdSlotModalProps> = ({
                   { value: "MEDIA_HOUSE", label: "Media House" },
                   { value: "SCREEN", label: "Screen" },
                   { value: "BILLBOARD", label: "Billboard" },
+                  { value: "WALL", label: "Wall" },
                 ]}
                 placeholder="Select partner type"
                 required={true}
               />
             </Col>
 
-            <Col md={6}>
-              <SelectFormInput
-                control={control as any}
-                name="platforms"
-                label="Platforms"
-                isMulti={true}
-                options={[
-                  { value: "Instagram", label: "Instagram" },
-                  { value: "TikTok", label: "TikTok" },
-                  { value: "YouTube", label: "YouTube" },
-                  { value: "X (Twitter)", label: "X (Twitter)" },
-                  { value: "Facebook", label: "Facebook" },
-                  { value: "Snapchat", label: "Snapchat" },
-                ]}
-                placeholder="Select platform(s)"
-                required={true}
-              />
-            </Col>
+            {partnerTypeValue !== "BILLBOARD" && partnerTypeValue !== "SCREEN" && partnerTypeValue !== "WALL" && (
+              <>
+                <Col md={6}>
+                  <SelectFormInput
+                    control={control as any}
+                    name="platforms"
+                    label="Platforms"
+                    isMulti={true}
+                    options={[
+                      { value: "Instagram", label: "Instagram" },
+                      { value: "TikTok", label: "TikTok" },
+                      { value: "YouTube", label: "YouTube" },
+                      { value: "X (Twitter)", label: "X (Twitter)" },
+                      { value: "Facebook", label: "Facebook" },
+                      { value: "Snapchat", label: "Snapchat" },
+                    ]}
+                    placeholder="Select platform(s)"
+                    required={true}
+                  />
+                </Col>
 
-            <Col md={6}>
-              <SelectFormInput
-                control={control as any}
-                name="contentTypes"
-                label="Content Types"
-                isMulti={true}
-                options={[
-                  { value: "Post", label: "Post" },
-                  { value: "Story", label: "Story" },
-                  { value: "Reel", label: "Reel" },
-                  { value: "Short Video", label: "Short Video" },
-                  { value: "Long Video", label: "Long Video" },
-                  { value: "Livestream", label: "Livestream" },
-                  { value: "Product Review", label: "Product Review" },
-                  { value: "Brand Mention", label: "Brand Mention" },
-                  { value: "Giveaway", label: "Giveaway" },
-                ]}
-                placeholder="Select content type(s)"
-                required={true}
-              />
-            </Col>
+                <Col md={6}>
+                  <SelectFormInput
+                    control={control as any}
+                    name="contentTypes"
+                    label="Content Types"
+                    isMulti={true}
+                    options={[
+                      { value: "Post", label: "Post" },
+                      { value: "Story", label: "Story" },
+                      { value: "Reel", label: "Reel" },
+                      { value: "Short Video", label: "Short Video" },
+                      { value: "Long Video", label: "Long Video" },
+                      { value: "Livestream", label: "Livestream" },
+                      { value: "Product Review", label: "Product Review" },
+                      { value: "Brand Mention", label: "Brand Mention" },
+                      { value: "Giveaway", label: "Giveaway" },
+                    ]}
+                    placeholder="Select content type(s)"
+                    required={true}
+                  />
+                </Col>
+              </>
+            )}
 
             <Col md={6}>
               <CreatableSelectFormInput
@@ -277,14 +285,42 @@ const CreateAdSlotModal: React.FC<CreateAdSlotModalProps> = ({
                 control={control as any}
                 name="duration"
                 label="Duration"
-                options={[
-                  { value: "24hrs", label: "24 Hours" },
-                  { value: "48hrs", label: "48 Hours" },
-                  { value: "3days", label: "3 Days" },
-                  { value: "7days", label: "7 Days" },
-                  { value: "14days", label: "14 Days" },
-                  { value: "30days", label: "30 Days" },
-                ]}
+                options={
+                  partnerTypeValue === "BILLBOARD" || partnerTypeValue === "WALL" ? [
+                    { value: "Monthly", label: "Monthly" },
+                    { value: "Quarterly", label: "Quarterly" },
+                    { value: "Halfly", label: "Halfly" },
+                    { value: "Yearly", label: "Yearly" },
+                  ] : partnerTypeValue === "SCREEN" ? [
+                    { value: "15 Secs", label: "15 Secs" },
+                    { value: "30 Secs", label: "30 Secs" },
+                    { value: "45 Secs", label: "45 Secs" },
+                    { value: "1 Minute", label: "1 Minute" },
+                    { value: "2 Minute", label: "2 Minute" },
+                    { value: "3 Minute", label: "3 Minute" },
+                    { value: "4 Minute", label: "4 Minute" },
+                    { value: "5 Minute", label: "5 Minute" },
+                    { value: "10 Minute", label: "10 Minute" },
+                    { value: "15 Minute", label: "15 Minute" },
+                    { value: "30 Minute", label: "30 Minute" },
+                    { value: "Hourly", label: "Hourly" },
+                    { value: "Daily", label: "Daily" },
+                    { value: "Weekly", label: "Weekly" },
+                    { value: "Monthly", label: "Monthly" },
+                    { value: "Quarterly", label: "Quarterly" },
+                    { value: "Halfly", label: "Halfly" },
+                    { value: "Yearly", label: "Yearly" },
+                  ] : [
+                    { value: "24hrs", label: "24 Hours" },
+                    { value: "48hrs", label: "48 Hours" },
+                    { value: "3days", label: "3 Days" },
+                    { value: "7days", label: "7 Days" },
+                    { value: "14days", label: "14 Days" },
+                    { value: "30days", label: "30 Days" },
+                    { value: "Permanent", label: "Permanent" },
+                    { value: "Other", label: "Other" },
+                  ]
+                }
                 placeholder="Select duration"
                 required={true}
               />

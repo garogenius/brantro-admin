@@ -7,7 +7,7 @@ import Pagination from "@/components/Pagination";
 import FilterButton from "@/components/FilterButton";
 import SearchInput from "@/components/SearchInput";
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import useTemplateOrders from "@/hooks/useTemplateOrders";
 import TemplateOrderCard from "./components/TemplateOrderCard";
 import TemplateOrderCardShimmer from "./components/TemplateOrderCardShimmer";
@@ -21,6 +21,8 @@ interface TemplateOrderListProps {
 }
 
 const TemplateOrderList = ({ mode = "admin" }: TemplateOrderListProps) => {
+    const searchParams = useSearchParams();
+    const templateId = searchParams.get("templateId");
     const {
         templateOrders,
         fetching,
@@ -39,6 +41,15 @@ const TemplateOrderList = ({ mode = "admin" }: TemplateOrderListProps) => {
 
     const router = useRouter();
     const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
+
+    useEffect(() => {
+        if (templateId) {
+            const idNum = Number(templateId);
+            if (!isNaN(idNum)) {
+                setFilter((prev) => ({ ...prev, templateId: idNum }));
+            }
+        }
+    }, [templateId]);
 
     useEffect(() => {
         if (mode === "admin") {
@@ -74,7 +85,7 @@ const TemplateOrderList = ({ mode = "admin" }: TemplateOrderListProps) => {
                 <Card className="border-0 shadow-sm mb-0">
                     <CardHeader className="d-flex flex-wrap justify-content-between align-items-center gap-2">
                         <CardTitle as="h4" className="mb-0">
-                            {mode === "admin" ? "All Template Orders" : "My Template Orders"}
+                            {templateId ? `Template Orders (Template #${templateId})` : mode === "admin" ? "All Template Orders" : "My Template Orders"}
                         </CardTitle>
 
                         <div className="d-flex flex-wrap gap-2">

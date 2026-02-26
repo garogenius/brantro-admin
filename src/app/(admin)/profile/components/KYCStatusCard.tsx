@@ -113,22 +113,6 @@ const KYCStatusCard = () => {
             <CardBody className="position-relative">
                 {getStatusContent()}
 
-                {/* Visual Accent */}
-                <div
-                    className="position-absolute opacity-10"
-                    style={{
-                        top: '-20px',
-                        right: '-20px',
-                        fontSize: '100px',
-                        transform: 'rotate(-15deg)',
-                        pointerEvents: 'none'
-                    }}
-                >
-                    <IconifyIcon
-                        icon={currentStatus === "VERIFIED" ? "solar:shield-check-bold" : "solar:shield-keyhole-bold"}
-                        className={currentStatus === "VERIFIED" ? "text-success" : "text-primary"}
-                    />
-                </div>
             </CardBody>
         </Card>
     );

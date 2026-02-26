@@ -38,7 +38,9 @@ export default function useSocialAccounts() {
       setFetching(true);
       const response = search
         ? await SocialAccountAPI.search({ q: search, page: currentPage, size: limit, filter })
-        : await SocialAccountAPI.list({ page: currentPage, size: limit, filter });
+        : filter?.userId
+          ? await SocialAccountAPI.getByUser(filter.userId, { page: currentPage, size: limit, filter })
+          : await SocialAccountAPI.list({ page: currentPage, size: limit, filter });
 
       if (response?.success) {
         setSocialAccounts((response.payload as any)?.page || []);
@@ -66,7 +68,7 @@ export default function useSocialAccounts() {
   const addSocialAccount = handleSubmit(async (values: any) => {
     try {
       setLoading(true);
-      
+
       // If setting as primary, unset other primary accounts
       if (values.isPrimary) {
         const primaryAccounts = socialAccounts.filter(acc => acc.isPrimary);
@@ -78,7 +80,7 @@ export default function useSocialAccounts() {
           }
         }
       }
-      
+
       const res = await SocialAccountAPI.create(values);
       if (res.success) {
         toast.success("Social account created!");
@@ -99,7 +101,7 @@ export default function useSocialAccounts() {
   const updateSocialAccount = (id: number) => handleSubmit(async (values: any) => {
     try {
       setLoading(true);
-      
+
       // If setting as primary, unset other primary accounts
       if (values.isPrimary) {
         const primaryAccounts = socialAccounts.filter(acc => acc.isPrimary && acc.id !== id);
@@ -111,7 +113,7 @@ export default function useSocialAccounts() {
           }
         }
       }
-      
+
       const res = await SocialAccountAPI.update(id, values);
       if (res.success) {
         toast.success("Social account updated!");

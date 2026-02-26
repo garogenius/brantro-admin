@@ -15,6 +15,12 @@ export const TemplateOrderAPI = {
         return res.data;
     },
 
+    // Get orders by template
+    getByTemplate: async (templateId: number, params?: { page?: number; size?: number; filter?: Filter }): Promise<ApiResponse> => {
+        const res = await api.get(`/template-order/list`, { params: { ...params, templateId } });
+        return res.data;
+    },
+
     // Buyer - Get my orders
     getMine: async (params: { page?: number; size?: number }): Promise<ApiResponse> => {
         const res = await api.get(`/template-order/mine`, { params });

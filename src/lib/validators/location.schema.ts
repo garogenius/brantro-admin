@@ -17,10 +17,7 @@ export const locationSchema = z.object({
   country: z.string().min(1, "Country is required"),
 
   // Rate amount & unit
-  rateAmount: z.preprocess(
-    (val) => (val === null || val === undefined ? undefined : Number(val)),
-    z.number().min(0, "Rate amount is required")
-  ),
+  rateAmount: z.string().min(1, "Range amount is required"),
   rateUnit: z.nativeEnum(RateUnit),
 
   totalSlots: z.preprocess(

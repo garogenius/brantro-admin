@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { Card, CardBody, CardHeader, CardTitle, Col, Dropdown, DropdownMenu, DropdownToggle, Row } from 'react-bootstrap'
 import { UserModel } from '@/types/user.model'
 import { formatUrl } from '@/types/utils'
+import KYCStatusCard from './KYCStatusCard'
 
 import { getRandomAvatar, getRandomCover } from '@/utils/avatar'
 
@@ -24,7 +25,7 @@ const ProfileMain = ({ user, analytics }: ProfileMainProps) => {
 
   return (
     <Row>
-      <Col xl={9} lg={8}>
+      <Col xl={8} lg={7}>
         <Card className="overflow-hidden">
           <CardBody>
             <div
@@ -115,7 +116,7 @@ const ProfileMain = ({ user, analytics }: ProfileMainProps) => {
           </CardBody>
         </Card>
       </Col>
-      <Col xl={3} lg={4}>
+      <Col xl={4} lg={5}>
         <Card>
           <CardHeader>
             <CardTitle as={'h4'}>Personal Information</CardTitle>
@@ -191,6 +192,10 @@ const ProfileMain = ({ user, analytics }: ProfileMainProps) => {
             </div>
           </CardBody>
         </Card>
+
+        <div className="mt-3">
+          <KYCStatusCard />
+        </div>
       </Col>
     </Row>
   )

@@ -22,7 +22,9 @@ export default function useTemplateOrders() {
             setFetching(true);
             const response = search
                 ? await TemplateOrderAPI.search({ q: search, page: currentPage, size: limit })
-                : await TemplateOrderAPI.getAll({ page: currentPage, size: limit });
+                : filter?.templateId
+                    ? await TemplateOrderAPI.getByTemplate(filter.templateId, { page: currentPage, size: limit })
+                    : await TemplateOrderAPI.getAll({ page: currentPage, size: limit });
 
             if (response?.success) {
                 setTemplateOrders((response.payload as any)?.page || []);

@@ -6,7 +6,7 @@ import { toast } from "react-toastify";
 import { CreativeOrderModel } from "@/types/creative-order.model";
 import { Filter } from "@/types/filter.model";
 
-export default function useCreativeOrders() {
+export default function useCreativeOrders(initialFilter?: Filter) {
     const [creativeOrders, setCreativeOrders] = useState<CreativeOrderModel[]>([]);
     const [creativeOrder, setCreativeOrder] = useState<CreativeOrderModel | undefined>(undefined);
     const [loading, setLoading] = useState(false);
@@ -14,15 +14,20 @@ export default function useCreativeOrders() {
     const [currentPage, setCurrentPage] = useState(0);
     const [totalPages, setTotalPages] = useState(1);
     const [search, setSearch] = useState("");
-    const [filter, setFilter] = useState<Filter | undefined>(undefined);
+    const [filter, setFilter] = useState<Filter | undefined>(initialFilter);
     const limit = 10;
 
     const getAllOrders = useCallback(async () => {
         try {
             setFetching(true);
+            const status = filter?.status as string | undefined;
+            const creativeId = filter?.creativeId as number | undefined;
+
             const response = search
                 ? await CreativeOrderAPI.search({ q: search, page: currentPage, size: limit })
-                : await CreativeOrderAPI.getAll({ page: currentPage, size: limit });
+                : creativeId
+                    ? await CreativeOrderAPI.getByCreative(creativeId, { page: currentPage, size: limit, status })
+                    : await CreativeOrderAPI.getAll({ page: currentPage, size: limit, status });
 
             if (response?.success) {
                 setCreativeOrders((response.payload as any)?.page || []);
@@ -33,15 +38,17 @@ export default function useCreativeOrders() {
         } finally {
             setFetching(false);
         }
-    }, [currentPage, search]);
+    }, [currentPage, search, filter]);
 
     const getMyOrders = useCallback(async () => {
         try {
             setFetching(true);
-            const status = filter?.status as string;
+            const status = filter?.status as string | undefined;
+            const creativeId = filter?.creativeId as number | undefined;
+
             const response = search
                 ? await CreativeOrderAPI.search({ q: search, page: currentPage, size: limit })
-                : await CreativeOrderAPI.getMine({ page: currentPage, size: limit, status });
+                : await CreativeOrderAPI.getMine({ page: currentPage, size: limit, status, creativeId });
 
             if (response?.success) {
                 setCreativeOrders((response.payload as any)?.page || []);

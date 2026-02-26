@@ -138,7 +138,7 @@ const LocationDetails = ({ id }: { id: number }) => {
 
               {/* Pricing */}
               <div className="d-flex align-items-end gap-2 mt-3">
-                <span className="text-dark fw-semibold fs-3">{typeof location?.rateAmount !== 'undefined' ? `${formatCurrency(location?.rateAmount)}` : '—'}</span>
+                <span className="text-dark fw-semibold fs-3">{location?.rateAmount || '—'}</span>
                 <span className="text-muted fs-14">/ {location?.rateUnit?.toString().toLowerCase() || '—'}</span>
               </div>
 

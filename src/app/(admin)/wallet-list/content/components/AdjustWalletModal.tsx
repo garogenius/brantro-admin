@@ -70,7 +70,8 @@ const AdjustWalletModal = ({ show, onHide, onSuccess, initialEmail }: AdjustWall
                             required
                         >
                             <option value="UPDATE">Update</option>
-                            {/* Add other types if needed */}
+                            <option value="WITHDRAW">Withdraw</option>
+                            <option value="DEPOSIT">Deposited</option>
                         </Form.Select>
                     </Form.Group>
 

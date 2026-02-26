@@ -29,12 +29,12 @@ const UserResourceActions = ({ userId }: UserResourceActionsProps) => {
             try {
                 setLoading(true);
                 const [templatesRes, billboardsRes, wallsRes, screensRes, creativesRes, adSlotsRes] = await Promise.all([
-                    TemplateAPI.listByUserId({ userId, limit: 1 }),
+                    TemplateAPI.getByUser(userId, { limit: 1 }),
                     LocationAPI.list({ userId, type: 'BILLBOARD', limit: 1 }),
                     LocationAPI.list({ userId, type: 'WALL', limit: 1 }),
                     LocationAPI.list({ userId, type: 'SCREEN', limit: 1 }),
-                    CreativeAPI.list({ filter: { userId }, limit: 1 } as any),
-                    AdSlotAPI.list({ userId, limit: 1 })
+                    CreativeAPI.getByUser(userId, { limit: 1 }),
+                    AdSlotAPI.getByUser(userId, { limit: 1 })
                 ]);
 
                 setCounts({

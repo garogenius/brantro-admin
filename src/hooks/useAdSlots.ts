@@ -4,6 +4,7 @@ import { useCallback, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { AdSlotAPI } from "@/lib/api/ad-slot.api";
+import { LocationAPI } from "@/lib/api/location.api";
 import { toast } from "react-toastify";
 import { Filter } from "@/types/filter.model";
 import { AdSlotModel } from "@/types/ad-slot.model";
@@ -49,7 +50,11 @@ export default function useAdSlots(initialFilter?: Filter) {
       setFetching(true);
       const response = search
         ? await AdSlotAPI.search({ q: search, page: currentPage, size: limit, ...filter })
-        : await AdSlotAPI.list({ page: currentPage, size: limit, ...filter });
+        : filter?.userId
+          ? await AdSlotAPI.getByUser(filter.userId, { page: currentPage, size: limit, ...filter })
+          : filter?.locationId
+            ? await LocationAPI.getAdSlots(filter.locationId, { page: currentPage, size: limit, ...filter })
+            : await AdSlotAPI.list({ page: currentPage, size: limit, ...filter });
 
       if (response?.success) {
         setAdSlots((response.payload as any)?.page || []);

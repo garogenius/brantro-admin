@@ -13,6 +13,11 @@ export const AdSlotAPI = {
     return res.data;
   },
 
+  getByUser: async (userId: number, params?: any): Promise<ApiResponse> => {
+    const res = await api.get(`/adslots/list`, { params: { ...params, userId } });
+    return res.data;
+  },
+
   getOne: async (id: number): Promise<ApiResponse> => {
     const res = await api.get(`/adslots/details/${id}`);
     return res.data;

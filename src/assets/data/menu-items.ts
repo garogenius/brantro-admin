@@ -140,7 +140,7 @@ export const MENU_ITEMS: MenuItemType[] = [
     children: [
       {
         key: "billboard-list",
-        label: "Billboardssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss",
+        label: "Billboards",
         url: "/locations?type=BILLBOARD",
         parentKey: "billboard-group",
       },

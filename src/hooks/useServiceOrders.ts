@@ -16,7 +16,7 @@ import {
   CompleteOrderSchemaType,
 } from "@/lib/validators/service-order.schema";
 
-export default function useServiceOrders() {
+export default function useServiceOrders(initialFilter?: Filter) {
   const [serviceOrders, setServiceOrders] = useState<ServiceOrderModel[]>([]);
   const [serviceOrder, setServiceOrder] = useState<ServiceOrderModel | undefined>(undefined);
   const [loading, setLoading] = useState(false);
@@ -25,7 +25,7 @@ export default function useServiceOrders() {
   const [currentPage, setCurrentPage] = useState(0);
   const [totalPages, setTotalPages] = useState(1);
   const [search, setSearch] = useState("");
-  const [filter, setFilter] = useState<Filter | undefined>(undefined);
+  const [filter, setFilter] = useState<Filter | undefined>(initialFilter);
   const limit = 20;
 
   // Form for submitting requirements
@@ -60,9 +60,14 @@ export default function useServiceOrders() {
   const getAllOrders = useCallback(async () => {
     try {
       setFetching(true);
+      const status = filter?.status as string | undefined;
+      const serviceId = filter?.serviceId as number | undefined;
+
       const response = search
         ? await ServiceOrderAPI.search({ q: search, page: currentPage, size: limit, filter })
-        : await ServiceOrderAPI.getAll({ page: currentPage, size: limit, filter });
+        : serviceId
+          ? await ServiceOrderAPI.getByService(serviceId, { page: currentPage, size: limit, status })
+          : await ServiceOrderAPI.getAll({ page: currentPage, size: limit, status });
 
       if (response?.success) {
         setServiceOrders((response.payload as any)?.page || []);
@@ -79,9 +84,12 @@ export default function useServiceOrders() {
   const getMyOrders = useCallback(async () => {
     try {
       setFetching(true);
+      const status = filter?.status as string | undefined;
+      const serviceId = filter?.serviceId as number | undefined;
+
       const response = search
         ? await ServiceOrderAPI.search({ q: search, page: currentPage, size: limit, filter })
-        : await ServiceOrderAPI.getMine({ page: currentPage, size: limit, filter });
+        : await ServiceOrderAPI.getMine({ page: currentPage, size: limit, status, serviceId });
 
       if (response?.success) {
         setServiceOrders((response.payload as any)?.page || []);
@@ -98,9 +106,12 @@ export default function useServiceOrders() {
   const getCreatorOrders = useCallback(async () => {
     try {
       setFetching(true);
+      const status = filter?.status as string | undefined;
+      const serviceId = filter?.serviceId as number | undefined;
+
       const response = search
         ? await ServiceOrderAPI.search({ q: search, page: currentPage, size: limit, filter })
-        : await ServiceOrderAPI.getCreatorOrders({ page: currentPage, size: limit, filter });
+        : await ServiceOrderAPI.getCreatorOrders({ page: currentPage, size: limit, status, serviceId });
 
       if (response?.success) {
         setServiceOrders((response.payload as any)?.page || []);

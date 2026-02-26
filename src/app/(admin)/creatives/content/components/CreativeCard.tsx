@@ -82,25 +82,33 @@ const CreativeCard = ({
               </button>
             </DropdownMenu>
           </Dropdown>
-          <Link
-            href={`/creative-orders?creativeId=${id}`}
-            className="btn d-flex align-items-center justify-content-center gap-1 w-100"
-            style={{
-              backgroundColor: '#003380',
-              borderColor: '#003380',
-              color: '#ffffff',
-            }}
-            onMouseEnter={(e) => {
-              e.currentTarget.style.backgroundColor = '#002966';
-              e.currentTarget.style.borderColor = '#002966';
-            }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.backgroundColor = '#003380';
-              e.currentTarget.style.borderColor = '#003380';
-            }}
-          >
-            <IconifyIcon icon="bx:shopping-bag" className="align-middle" /> View Orders
-          </Link>
+          <div className="position-relative flex-grow-1 w-100">
+            <Link
+              href={`/creative-orders?creativeId=${id}&creativeName=${encodeURIComponent(title)}`}
+              className="btn d-flex align-items-center justify-content-center gap-1 w-100"
+              style={{
+                backgroundColor: '#003380',
+                borderColor: '#003380',
+                color: '#ffffff',
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.backgroundColor = '#002966';
+                e.currentTarget.style.borderColor = '#002966';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.backgroundColor = '#003380';
+                e.currentTarget.style.borderColor = '#003380';
+              }}
+            >
+              <IconifyIcon icon="bx:shopping-bag" className="align-middle" /> View Orders
+            </Link>
+            <span
+              className="position-absolute top-0 start-100 translate-middle badge rounded-pill"
+              style={{ fontSize: '10px', padding: '4px 6px', backgroundColor: '#ff6c2f', color: '#fff' }}
+            >
+              {((creative as any)?.totalOrders ?? (creative as any)?.ordersCount ?? 0) > 99 ? '99+' : ((creative as any)?.totalOrders ?? (creative as any)?.ordersCount ?? 0)}
+            </span>
+          </div>
         </div>
 
         <span className="position-absolute top-0 end-0 p-3">
