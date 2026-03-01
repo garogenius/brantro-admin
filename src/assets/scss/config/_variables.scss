@@ -8,8 +8,8 @@ $prefix:                        'bs-';
 
 
 // Font Family
-$font-family-primary:                             "Play", sans-serif;
-$font-family-secondary:                           "Hanken Grotesk", sans-serif;
+$font-family-primary:                             var(--body-font);
+$font-family-secondary:                           var(--heading-font);
 
 
 //

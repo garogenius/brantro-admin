@@ -103,12 +103,33 @@ const LocationCard = ({ location, onDelete, onView }: LocationCardProps) => {
               </button>
             </DropdownMenu>
           </Dropdown>
-          <Link
-            href={`/ads-slots?locationId=${id}&locationName=${encodeURIComponent(title)}&type=${encodeURIComponent(location.type || "BILLBOARD")}`}
-            className="btn btn-outline-dark border border-secondary-subtle d-flex align-items-center justify-content-center gap-1 w-100"
-          >
-            <IconifyIcon icon="solar:layers-bold-duotone" className="align-middle fs-18" /> View Slots
-          </Link>
+          <div className="position-relative flex-grow-1 w-100">
+            <Link
+              href={`/ads-slots?locationId=${id}&locationName=${encodeURIComponent(title)}&type=${encodeURIComponent(location.type || "BILLBOARD")}`}
+              className="btn w-100 d-flex align-items-center justify-content-center gap-1"
+              style={{
+                backgroundColor: '#003380',
+                borderColor: '#003380',
+                color: '#ffffff',
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.backgroundColor = '#002966';
+                e.currentTarget.style.borderColor = '#002966';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.backgroundColor = '#003380';
+                e.currentTarget.style.borderColor = '#003380';
+              }}
+            >
+              <IconifyIcon icon="solar:layers-bold-duotone" className="align-middle fs-18" /> View Slots
+            </Link>
+            <span
+              className="position-absolute top-0 start-100 translate-middle badge rounded-pill"
+              style={{ fontSize: '10px', padding: '4px 6px', backgroundColor: '#ff6c2f', color: '#fff' }}
+            >
+              {((location as any)?.totalSlots ?? 0) > 99 ? '99+' : ((location as any)?.totalSlots ?? 0)}
+            </span>
+          </div>
         </div>
       </CardBody>
       <span className="position-absolute top-0 end-0 p-3">

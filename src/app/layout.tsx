@@ -9,9 +9,7 @@ import { DEFAULT_PAGE_TITLE } from '@/context/constants'
 import { Toaster } from "react-hot-toast";
 import { ConfirmProvider } from '@/components/providers/ConfirmProvider'
 
-// Import Play font from @fontsource
-import '@fontsource/play/400.css'
-import '@fontsource/play/700.css'
+// Use custom font variables from app.scss
 
 export const metadata: Metadata = {
   title: {
