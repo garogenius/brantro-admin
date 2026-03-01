@@ -77,14 +77,7 @@ const AdSlotCard = ({ slot, onView, onEdit, onDelete }: AdSlotCardProps) => {
 
   return (
     <Card className="position-relative h-100 w-100 d-flex flex-column">
-      <Image
-        src={thumbnailUrl ? formatUrl(thumbnailUrl) : (slot as any)?.mediaUrls?.[0] ? formatUrl((slot as any).mediaUrls[0]) : `https://picsum.photos/seed/adslot-${id}/500/300`}
-        alt={title}
-        className="img-fluid rounded-top w-100"
-        width={500}
-        height={300}
-        style={{ objectFit: 'cover', height: '180px' }}
-      />
+
       <CardBody className="bg-light-subtle d-flex flex-column flex-grow-1">
         {/* Platform with Icons and Status */}
         <div className="d-flex align-items-center justify-content-between gap-2 mb-3">
@@ -180,7 +173,20 @@ const AdSlotCard = ({ slot, onView, onEdit, onDelete }: AdSlotCardProps) => {
           <div className="position-relative flex-grow-1">
             <Link
               href={`/ad-campaigns?adSlotId=${id}&slotName=${encodeURIComponent(title)}`}
-              className="btn w-100 btn-outline-dark border border-secondary-subtle d-flex align-items-center justify-content-center gap-1"
+              className="btn w-100 d-flex align-items-center justify-content-center gap-1"
+              style={{
+                backgroundColor: '#003380',
+                borderColor: '#003380',
+                color: '#ffffff',
+              }}
+              onMouseEnter={(e) => {
+                e.currentTarget.style.backgroundColor = '#002966';
+                e.currentTarget.style.borderColor = '#002966';
+              }}
+              onMouseLeave={(e) => {
+                e.currentTarget.style.backgroundColor = '#003380';
+                e.currentTarget.style.borderColor = '#003380';
+              }}
             >
               <IconifyIcon icon="solar:cart-large-bold-duotone" className="align-middle fs-18" /> View Orders
             </Link>

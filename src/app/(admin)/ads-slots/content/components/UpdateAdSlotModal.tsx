@@ -10,8 +10,6 @@ import { AdSlotModel } from "@/types/ad-slot.model";
 import { NIGERIA_STATES } from "@/types/location.model";
 import { NGStateAPI } from "@/lib/api/ngstate.api";
 import CreatableSelectFormInput from "@/components/form/CreatableSelectFormInput";
-import ThumbnailUpload from "@/components/ThumbnailUpload";
-import { Controller } from "react-hook-form";
 
 interface UpdateAdSlotModalProps {
   show: boolean;
@@ -198,23 +196,7 @@ const UpdateAdSlotModal: React.FC<UpdateAdSlotModalProps> = ({
               />
             </Col>
 
-            <Col md={12}>
-              <Form.Label>Thumbnail (Optional)</Form.Label>
-              <Controller
-                name="thumbnailFile"
-                control={control as any}
-                render={({ field, fieldState }) => (
-                  <ThumbnailUpload
-                    title="Upload Thumbnail"
-                    required={false}
-                    value={field.value}
-                    defaultUrl={getValues("thumbnailUrl") as string | undefined}
-                    onChange={field.onChange}
-                    error={fieldState.error?.message}
-                  />
-                )}
-              />
-            </Col>
+
 
             <Col md={6}>
               <SelectFormInput

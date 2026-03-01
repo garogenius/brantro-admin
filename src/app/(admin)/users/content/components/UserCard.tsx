@@ -123,11 +123,7 @@ const UserCard: React.FC<UserCardProps> = ({ user, onEdit, onDelete, onView }) =
                   Audience: <strong>{additional.audienceSizeRange}</strong>
                 </div>
               )}
-              {['HOST', 'MEDIA_HOUSE'].includes(user.role as string) && (
-                <div className="mt-2 text-end small text-muted">
-                  Total Ad Slots: <strong>{(user as any)?.totalAdSlots ?? (user as any)?.adSlotsCount ?? 0}</strong>
-                </div>
-              )}
+
             </div>
           </div>
 
@@ -148,25 +144,39 @@ const UserCard: React.FC<UserCardProps> = ({ user, onEdit, onDelete, onView }) =
               <IconifyIcon icon="solar:calendar-bold-duotone" className="fs-18" style={{ color: '#003380' }} />
               Joined {user.createdAt ? new Date(user.createdAt).toLocaleDateString() : '-'}
             </p>
+            {['HOST', 'MEDIA_HOUSE'].includes(user.role as string) && (
+              <p className="d-flex align-items-center gap-2 mt-1 mb-0 small text-muted">
+                <IconifyIcon icon="solar:layers-bold-duotone" className="fs-18" style={{ color: '#003380' }} />
+                Total Ad Slots: <strong className="ms-1 text-dark">{(user as any)?.totalAdSlots ?? (user as any)?.adSlotsCount ?? 0}</strong>
+              </p>
+            )}
           </div>
         </div>
       </CardBody>
       <CardFooter className="border-top gap-1 hstack">
         <Button
-          className="w-100"
+          className="btn btn-light w-100"
           onClick={onView}
-          style={{ backgroundColor: '#003380', borderColor: '#003380', color: '#fff' }}
-          onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#002966'; e.currentTarget.style.borderColor = '#002966'; }}
-          onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#003380'; e.currentTarget.style.borderColor = '#003380'; }}
         >
           View Profile
         </Button>
-        <Link
-          href={`/ads-slots?userId=${user.id}&userName=${encodeURIComponent(displayName)}&type=${encodeURIComponent(user.role || 'INFLUENCER')}`}
-          className="btn btn-light w-100"
-        >
-          View Slots
-        </Link>
+        <div className="position-relative w-100">
+          <Link
+            href={`/ads-slots?userId=${user.id}&userName=${encodeURIComponent(displayName)}&type=${encodeURIComponent(user.role || 'INFLUENCER')}`}
+            className="btn w-100 d-flex align-items-center justify-content-center gap-1"
+            style={{ backgroundColor: '#003380', borderColor: '#003380', color: '#fff' }}
+            onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#002966'; e.currentTarget.style.borderColor = '#002966'; }}
+            onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#003380'; e.currentTarget.style.borderColor = '#003380'; }}
+          >
+            <IconifyIcon icon="solar:layers-bold-duotone" className="align-middle fs-18" /> View Slots
+          </Link>
+          <span
+            className="position-absolute top-0 start-100 translate-middle badge rounded-pill"
+            style={{ fontSize: '10px', padding: '4px 6px', backgroundColor: '#ff6c2f', color: '#fff' }}
+          >
+            {((user as any)?.totalAdSlots ?? (user as any)?.adSlotsCount ?? 0) > 99 ? '99+' : ((user as any)?.totalAdSlots ?? (user as any)?.adSlotsCount ?? 0)}
+          </span>
+        </div>
         <Button variant="soft-danger" size="sm" className="d-inline-flex align-items-center p-1" onClick={onDelete} aria-label="Delete User">
           <IconifyIcon icon="solar:trash-bin-minimalistic-2-broken" className="align-middle fs-18" />
         </Button>

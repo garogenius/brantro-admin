@@ -6,11 +6,9 @@ import Spinner from "@/components/Spinner";
 import TextFormInput from "@/components/form/TextFormInput";
 import SelectFormInput from "@/components/form/SelectFormInput";
 import useAdSlots from "@/hooks/useAdSlots";
-import ThumbnailUpload from "@/components/ThumbnailUpload";
 import { NIGERIA_STATES } from "@/types/location.model";
 import { NGStateAPI } from "@/lib/api/ngstate.api";
 import CreatableSelectFormInput from "@/components/form/CreatableSelectFormInput";
-import { Controller } from "react-hook-form";
 
 interface CreateAdSlotModalProps {
   show: boolean;
@@ -173,23 +171,7 @@ const CreateAdSlotModal: React.FC<CreateAdSlotModalProps> = ({
               />
             </Col>
 
-            <Col md={12}>
-              <Form.Label>Thumbnail (Optional)</Form.Label>
-              <Controller
-                name="thumbnailFile"
-                control={control as any}
-                render={({ field, fieldState }) => (
-                  <ThumbnailUpload
-                    title="Upload Thumbnail"
-                    required={false}
-                    value={field.value}
-                    defaultUrl={getValues("thumbnailUrl") as string | undefined}
-                    onChange={field.onChange}
-                    error={fieldState.error?.message}
-                  />
-                )}
-              />
-            </Col>
+
 
             <Col md={6}>
               <SelectFormInput
