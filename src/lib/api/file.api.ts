@@ -29,21 +29,11 @@ export const FileAPI = {
     files: File[],
     options: UploadFileOptions
   ): Promise<UploadedFileResponse[]> => {
-    const formData = new FormData();
-
-    files.forEach((file) => formData.append("files", file));
-    formData.append("prefix", options.prefix);
-    if (options.parentId) formData.append("parentId", String(options.parentId));
-
-    const res = await api.post("/file/uploads", formData, {
-      headers: { "Content-Type": "multipart/form-data" },
-    });
-
-    const payload = res.data?.payload;
-
-    if (!payload)
-      throw new Error("Upload failed: No files payload returned from server.");
-
-    return payload as UploadedFileResponse[];
+    // We send individual requests concurrently using uploadSingle to ensure fields exactly match the backend interceptor
+    const uploadPromises = files.map((file) =>
+      FileAPI.uploadSingle(file, options)
+    );
+    const responses = await Promise.all(uploadPromises);
+    return responses;
   },
 };

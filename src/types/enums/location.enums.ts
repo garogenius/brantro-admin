@@ -2,6 +2,7 @@ export enum LocationType {
   BILLBOARD = "BILLBOARD",
   SCREEN = "SCREEN",
   WALL = "WALL",
+  VEHICLE = "VEHICLE",
 }
 
 export enum RateUnit {

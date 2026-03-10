@@ -30,6 +30,9 @@ const LocationDetails = ({ id }: { id: number }) => {
 
   const images: string[] = []
   if (location?.thumbnail) images.push(formatUrl(location.thumbnail))
+  if (location?.gallery && Array.isArray(location.gallery)) {
+    location.gallery.forEach(img => images.push(formatUrl(img)))
+  }
 
   const handleSelect = (selectedIndex: number) => setActiveIndex(selectedIndex)
 
@@ -115,7 +118,52 @@ const LocationDetails = ({ id }: { id: number }) => {
             </CardFooter>
           </Card>
 
-          {/* Reviews Summary moved below to align with Top Reviews */}
+          {/* Reviews Summary */}
+          <Card className="mt-3">
+            <CardBody>
+              <h4 className="mb-0 text-dark fw-medium text-center">Reviews Summary</h4>
+              <div className="p-2 d-flex gap-3 bg-light align-items-center justify-content-center mt-3 rounded">
+                <ul className="d-flex text-warning m-0 fs-24 list-unstyled">
+                  {Array.from({ length: 5 }).map((_, index) => {
+                    const full = index + 1 <= Math.floor(avgRating)
+                    const half = !full && index < avgRating
+                    return (
+                      <li key={index}>
+                        <IconifyIcon icon={full ? 'bxs:star' : half ? 'bxs:star-half' : 'bx:star'} />
+                      </li>
+                    )
+                  })}
+                </ul>
+                <p className="mb-0 text-dark fw-medium fs-16">{avgRating.toFixed(1)} Out of 5</p>
+              </div>
+              <p className="text-primary mt-2 fw-medium text-center">Based on {totalReviews.toLocaleString()} Review{totalReviews === 1 ? '' : 's'}</p>
+              <div className="my-3">
+                {[
+                  { star: 5, count: Number(analytics?.fiveStar ?? 0) },
+                  { star: 4, count: Number(analytics?.fourStar ?? 0) },
+                  { star: 3, count: Number(analytics?.threeStar ?? 0) },
+                  { star: 2, count: Number(analytics?.twoStar ?? 0) },
+                  { star: 1, count: Number(analytics?.oneStar ?? 0) },
+                ].map((item) => {
+                  const pct = totalReviews > 0 ? Math.min(100, Math.round((item.count / totalReviews) * 100)) : 0
+                  return (
+                    <div className="d-flex align-items-center gap-3 my-2" key={item.star}>
+                      <h6 className="mb-0 flex-shrink-0">{item.star}&nbsp;star :</h6>
+                      <div className="w-100">
+                        <div className="progress rounded" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
+                          <div className="progress-bar bg-warning" style={{ width: `${pct}%` }} />
+                        </div>
+                      </div>
+                      <span className="text-muted small flex-shrink-0" style={{ minWidth: 48, textAlign: 'right' }}>{item.count}</span>
+                    </div>
+                  )
+                })}
+              </div>
+              <div className="text-center mt-2">
+                <span className="badge bg-light text-dark">Total Likes: {totalLikes.toLocaleString()}</span>
+              </div>
+            </CardBody>
+          </Card>
         </Col>
 
         <Col md={7} lg={8}>
@@ -138,8 +186,12 @@ const LocationDetails = ({ id }: { id: number }) => {
 
               {/* Pricing */}
               <div className="d-flex align-items-end gap-2 mt-3">
-                <span className="text-dark fw-semibold fs-3">{location?.rateAmount || '—'}</span>
-                <span className="text-muted fs-14">/ {location?.rateUnit?.toString().toLowerCase() || '—'}</span>
+                <span className="text-dark fw-semibold fs-3">
+                  ₦{location?.baseRateAmount !== undefined && location?.baseRateAmount !== null ? location.baseRateAmount.toLocaleString() : '—'}
+                </span>
+                <span className="text-muted fs-14">
+                  / {location?.rateUnit ? location.rateUnit.toString().toLowerCase() : '—'}
+                </span>
               </div>
 
               {/* Description */}
@@ -177,7 +229,7 @@ const LocationDetails = ({ id }: { id: number }) => {
                 <Col md={6}>
                   <div className="d-flex align-items-center gap-2 text-muted mb-2">
                     <span className="text-primary"><IconifyIcon icon="solar:widget-6-bold-duotone" /></span>
-                    <span><span className="text-dark fw-medium">Total Slots:</span> {location?.totalSlots ?? '—'}</span>
+                    <span><span className="text-dark fw-medium">Total Slots:</span> {(location as any)?.totalAdSlots ?? '—'}</span>
                   </div>
                   <div className="d-flex align-items-center gap-2 text-muted mb-0">
                     <span className="text-primary"><IconifyIcon icon="solar:document-add-bold-duotone" /></span>
@@ -188,12 +240,55 @@ const LocationDetails = ({ id }: { id: number }) => {
 
               <Row className="mt-3 g-3">
                 <Col md={6}>
-                  <div className="d-flex align-items-center gap-2 text-muted">
+                  <div className="d-flex align-items-center gap-2 text-muted mb-2">
+                    <span className="text-primary"><IconifyIcon icon="solar:star-bold-duotone" /></span>
+                    <span><span className="text-dark fw-medium">Class:</span> {location?.class || '—'}</span>
+                  </div>
+                  <div className="d-flex align-items-center gap-2 text-muted mb-0">
+                    <span className="text-primary"><IconifyIcon icon="solar:users-group-rounded-bold-duotone" /></span>
+                    <span><span className="text-dark fw-medium">Estimated Reach:</span> {Array.isArray(location?.estimatedReach) ? location.estimatedReach[0]?.toLocaleString() : (location?.estimatedReach?.toLocaleString() || '—')}</span>
+                  </div>
+                </Col>
+                <Col md={6}>
+                  <div className="d-flex align-items-center gap-2 text-muted mb-2">
                     <span className="text-primary"><IconifyIcon icon="solar:calendar-bold-duotone" /></span>
                     <span><span className="text-dark fw-medium">Created:</span> {location?.createdAt ? new Date(location.createdAt).toLocaleString() : '—'}</span>
                   </div>
                 </Col>
               </Row>
+
+              {location?.coverageAreas && location.coverageAreas.length > 0 && (
+                <div className="mt-3">
+                  <div className="d-flex align-items-center gap-2 mb-1">
+                    <span className="text-primary"><IconifyIcon icon="solar:map-point-bold-duotone" /></span>
+                    <h6 className="mb-0 text-dark fw-medium">Coverage Areas</h6>
+                  </div>
+                  <div className="d-flex flex-wrap gap-2 mt-2">
+                    {location.coverageAreas.map((area, idx) => (
+                      <span key={idx} className="badge bg-primary-subtle text-primary px-2 py-1">{area}</span>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {location?.videoClip && (
+                <div className="mt-4">
+                  <div className="d-flex align-items-center gap-2 mb-2">
+                    <span className="text-primary"><IconifyIcon icon="solar:videocamera-record-bold-duotone" /></span>
+                    <h6 className="mb-0 text-dark fw-medium">Video Clip</h6>
+                  </div>
+                  <div className="ratio ratio-16x9 rounded overflow-hidden bg-light border">
+                    <video
+                      src={formatUrl(location.videoClip)}
+                      controls
+                      className="w-100 h-100"
+                      poster={location.thumbnail ? formatUrl(location.thumbnail) : undefined}
+                    >
+                      Your browser does not support the video tag.
+                    </video>
+                  </div>
+                </div>
+              )}
 
             </CardBody>
           </Card>
@@ -275,55 +370,10 @@ const LocationDetails = ({ id }: { id: number }) => {
           )}
         </Col>
       </Row>
-      <Row className="mt-0 g-2 align-items-start">
-        <Col md={5} lg={4}>
-          <Card>
-            <CardBody>
-              <h4 className="mb-0 text-dark fw-medium text-center">Reviews Summary</h4>
-              <div className="p-2 d-flex gap-3 bg-light align-items-center justify-content-center mt-3 rounded">
-                <ul className="d-flex text-warning m-0 fs-24 list-unstyled">
-                  {Array.from({ length: 5 }).map((_, index) => {
-                    const full = index + 1 <= Math.floor(avgRating)
-                    const half = !full && index < avgRating
-                    return (
-                      <li key={index}>
-                        <IconifyIcon icon={full ? 'bxs:star' : half ? 'bxs:star-half' : 'bx:star'} />
-                      </li>
-                    )
-                  })}
-                </ul>
-                <p className="mb-0 text-dark fw-medium fs-16">{avgRating.toFixed(1)} Out of 5</p>
-              </div>
-              <p className="text-primary mt-2 fw-medium text-center">Based on {totalReviews.toLocaleString()} Review{totalReviews === 1 ? '' : 's'}</p>
-              <div className="my-3">
-                {[
-                  { star: 5, count: Number(analytics?.fiveStar ?? 0) },
-                  { star: 4, count: Number(analytics?.fourStar ?? 0) },
-                  { star: 3, count: Number(analytics?.threeStar ?? 0) },
-                  { star: 2, count: Number(analytics?.twoStar ?? 0) },
-                  { star: 1, count: Number(analytics?.oneStar ?? 0) },
-                ].map((item) => {
-                  const pct = totalReviews > 0 ? Math.min(100, Math.round((item.count / totalReviews) * 100)) : 0
-                  return (
-                    <div className="d-flex align-items-center gap-3 my-2" key={item.star}>
-                      <h6 className="mb-0 flex-shrink-0">{item.star}&nbsp;star :</h6>
-                      <div className="w-100">
-                        <div className="progress rounded" role="progressbar" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
-                          <div className="progress-bar bg-warning" style={{ width: `${pct}%` }} />
-                        </div>
-                      </div>
-                      <span className="text-muted small flex-shrink-0" style={{ minWidth: 48, textAlign: 'right' }}>{item.count}</span>
-                    </div>
-                  )
-                })}
-              </div>
-              <div className="text-center mt-2">
-                <span className="badge bg-light text-dark">Total Likes: {totalLikes.toLocaleString()}</span>
-              </div>
-            </CardBody>
-          </Card>
+      <Row className="mt-3">
+        <Col md={12}>
+          <Review colMd={12} colLg={12} targetType={'LOCATION'} targetId={id} />
         </Col>
-        <Review colMd={7} colLg={8} targetType={'LOCATION'} targetId={id} />
       </Row>
     </>
   )

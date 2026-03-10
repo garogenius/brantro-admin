@@ -18,6 +18,7 @@ const DropzoneFormInput = ({
   textClassName,
   accept,
   onFileUpload,
+  maxFiles, // Removed default here
 }: DropzoneFormInputProps) => {
   const { selectedFiles, handleAcceptedFiles, removeFile } =
     useFileUploader(showPreview);
@@ -29,22 +30,28 @@ const DropzoneFormInput = ({
         onDrop={(acceptedFiles) =>
           handleAcceptedFiles(acceptedFiles, onFileUpload)
         }
-        maxFiles={5}
+        maxFiles={maxFiles}
+        accept={accept}
       >
         {({ getRootProps, getInputProps }) => (
           <>
-            <div className={`dropzone dropzone-custom ${className}`}>
-              <div className="dz-message" {...getRootProps()}>
-                <input {...getInputProps()} accept={accept} />
+            <div
+              className={`border border-dashed rounded-4 overflow-hidden bg-light-subtle position-relative cursor-pointer d-flex justify-content-center align-items-center p-4 mt-2 ${className || ''}`}
+              {...getRootProps()}
+              style={{ minHeight: "200px" }}
+            >
+              <input {...getInputProps()} />
+              <div className="text-center">
                 <IconifyIcon
                   icon={iconProps?.icon ?? "bx:cloud-upload"}
+                  className="fs-3 text-dark mb-2"
                   {...iconProps}
                 />
-                <h3 className={textClassName}>{text}</h3>
+                <p className={`text-muted small mb-1 fw-semibold ${textClassName || ''}`}>{text}</p>
                 {helpText && typeof helpText === "string" ? (
-                  <FormText>{helpText}</FormText>
+                  <FormText className="d-block text-muted small">{helpText}</FormText>
                 ) : (
-                  helpText
+                  <div className="text-muted small">{helpText}</div>
                 )}
               </div>
             </div>

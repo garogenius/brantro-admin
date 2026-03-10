@@ -4,6 +4,8 @@ import TextFormInput from "@/components/form/TextFormInput";
 import SelectFormInput from "@/components/form/SelectFormInput";
 import CategorySelectFormInput from "@/components/form/CategorySelectFormInput";
 import RichTextFormInput from "@/components/form/RichTextFormInput";
+import CreatableSelectFormInput from "@/components/form/CreatableSelectFormInput";
+import DropzoneFormInput from "@/components/form/DropzoneFormInput";
 import ThumbnailUpload from "@/components/ThumbnailUpload";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
@@ -35,12 +37,64 @@ const LocationAddUpdate = ({ id }: { id?: number }) => {
   } = useLocations();
 
   // Country/State/City dependent selects
-  const [countryOptions, setCountryOptions] = useState<{ label: string; value: string }[]>([]);
-  const [stateOptions, setStateOptions] = useState<{ label: string; value: string }[]>([]);
-  const [cityOptions, setCityOptions] = useState<{ label: string; value: string }[]>([]);
+  const countryOptions = useState<{ label: string; value: string }[]>([]);
+  const stateOptions = useState<{ label: string; value: string }[]>([]);
+  const cityOptions = useState<{ label: string; value: string }[]>([]);
+
+  const _countryOptions = countryOptions[0];
+  const _stateOptions = stateOptions[0];
+  const _cityOptions = cityOptions[0];
+  const setCountryOptions = countryOptions[1];
+  const setStateOptions = stateOptions[1];
+  const setCityOptions = cityOptions[1];
 
   const country = useWatch({ control, name: "country" }) as string | undefined;
   const state = useWatch({ control, name: "state" }) as string | undefined;
+  const currentType = useWatch({ control, name: "type" }) as string | undefined;
+
+  const getClassOptions = (type: string) => {
+    switch (type) {
+      case "BILLBOARD":
+        return [
+          { value: "UNIPOLAR", label: "Unipolar" },
+          { value: "GANTRY", label: "Gantry" },
+          { value: "BACKLIT", label: "Backlit" },
+          { value: "ROOFTOP", label: "Rooftop" },
+          { value: "DIGITAL_BILLBOARD", label: "Digital Billboard" },
+          { value: "STREET_POLE", label: "Street Pole" },
+          { value: "BUS_SHELTER", label: "Bus Shelter" },
+          { value: "LIGHTBOX", label: "Lightbox" },
+        ];
+      case "SCREEN":
+        return [
+          { value: "LED_SCREEN", label: "LED Screen" },
+          { value: "LCD_SCREEN", label: "LCD Screen" },
+          { value: "VIDEO_WALL", label: "Video Wall" },
+          { value: "PROJECTION", label: "Projection Screen" },
+          { value: "MALL_SCREEN", label: "Mall Screen" },
+          { value: "ELEVATOR_SCREEN", label: "Elevator Screen" },
+          { value: "AIRPORT_SCREEN", label: "Airport Screen" },
+          { value: "STADIUM_SCREEN", label: "Stadium Screen" },
+        ];
+      case "WALL":
+        return [
+          { value: "PAINTED_WALL", label: "Painted Wall" },
+          { value: "BUILDING_WRAP", label: "Building Wrap" },
+          { value: "WALL_BANNER", label: "Wall Banner" },
+        ];
+      case "VEHICLE":
+        return [
+          { value: "BUS", label: "Bus" },
+          { value: "TAXI", label: "Taxi" },
+          { value: "KEKE", label: "Keke" },
+          { value: "TRUCK", label: "Truck" },
+          { value: "DELIVERY_BIKE", label: "Delivery Bike" },
+          { value: "TRAIN", label: "Train" },
+        ];
+      default:
+        return [];
+    }
+  };
 
   // Fetch countries once and default to Nigeria if creating
   useEffect(() => {
@@ -116,9 +170,10 @@ const LocationAddUpdate = ({ id }: { id?: number }) => {
       city: location.city ?? "",
       state: location.state ?? "",
       country: location.country ?? "",
-      rateAmount: location.rateAmount ?? "",
+      baseRateAmount: location.baseRateAmount ?? "",
       rateUnit: (location.rateUnit as any) ?? "DAY",
       totalSlots: location.totalSlots ?? 0,
+      estimatedReach: Array.isArray(location.estimatedReach) ? location.estimatedReach[0] : (location.estimatedReach ?? ""),
       thumbnail: location.thumbnail ?? "",
       latitude: location.latitude ?? null,
       longitude: location.longitude ?? null,
@@ -134,6 +189,7 @@ const LocationAddUpdate = ({ id }: { id?: number }) => {
     if (typeParam === "BILLBOARD") return "Create or Upload Billboard";
     if (typeParam === "SCREEN") return "Create or Upload Digital Screen";
     if (typeParam === "WALL") return "Create or Upload Wall";
+    if (typeParam === "VEHICLE") return "Create or Upload Vehicle Advertising";
     return "Create Location";
   };
 
@@ -169,13 +225,48 @@ const LocationAddUpdate = ({ id }: { id?: number }) => {
                       { label: "Billboard", value: "BILLBOARD" },
                       { label: "Screen", value: "SCREEN" },
                       { label: "Wall", value: "WALL" },
+                      { label: "Vehicle Advertising", value: "VEHICLE" },
                     ]}
                     isDisabled={!!typeParam}
                   />
                 </Col>
 
                 <Col md={6}>
+                  <SelectFormInput
+                    control={control}
+                    name="class"
+                    label="Class"
+                    options={getClassOptions(currentType || "SCREEN")}
+                    placeholder="Select class"
+                    required={false}
+                  />
+                </Col>
+
+                <Col md={6}>
                   <CategorySelectFormInput control={control} name="categoryId" label="Category" type="location" />
+                </Col>
+
+                <Col md={6}>
+                  <CreatableSelectFormInput
+                    control={control as any}
+                    name="coverageAreas"
+                    label="Additional Coverage Areas"
+                    isMulti={true}
+                    options={[]} // No pre-defined options for custom areas
+                    placeholder="Type and press enter (e.g. Wuse)"
+                    required={false}
+                  />
+                </Col>
+
+                <Col md={6}>
+                  <TextFormInput
+                    control={control as any}
+                    name="estimatedReach"
+                    type="number"
+                    label="Estimated Reach"
+                    placeholder="e.g. 500000"
+                    required={false}
+                  />
                 </Col>
 
                 <Col md={12}>
@@ -198,7 +289,7 @@ const LocationAddUpdate = ({ id }: { id?: number }) => {
                     control={control}
                     name="country"
                     label="Country"
-                    options={countryOptions}
+                    options={_countryOptions}
                     placeholder="Select country"
                   />
                 </Col>
@@ -207,7 +298,7 @@ const LocationAddUpdate = ({ id }: { id?: number }) => {
                     control={control}
                     name="state"
                     label="State"
-                    options={stateOptions}
+                    options={_stateOptions}
                     placeholder={country ? "Select state" : "Select country first"}
                     isDisabled={!country}
                   />
@@ -218,9 +309,9 @@ const LocationAddUpdate = ({ id }: { id?: number }) => {
                     control={control}
                     name="city"
                     label="City"
-                    options={cityOptions}
-                    placeholder={state ? (cityOptions.length ? "Select city" : "No cities found") : "Select state first"}
-                    isDisabled={!state || cityOptions.length === 0}
+                    options={_cityOptions}
+                    placeholder={state ? (_cityOptions.length ? "Select city" : "No cities found") : "Select state first"}
+                    isDisabled={!state || _cityOptions.length === 0}
                   />
                 </Col>
                 <Col md={6}>
@@ -228,7 +319,7 @@ const LocationAddUpdate = ({ id }: { id?: number }) => {
                 </Col>
 
                 <Col md={6}>
-                  <TextFormInput control={control} name="rateAmount" label="Range Amount" placeholder="20k - 100k" />
+                  <TextFormInput control={control} name="baseRateAmount" type="number" label="Range Amount (₦)" placeholder="50000" />
                 </Col>
                 <Col md={6}>
                   <SelectFormInput
@@ -246,6 +337,37 @@ const LocationAddUpdate = ({ id }: { id?: number }) => {
                       { label: "Half Year", value: "HALF_YEAR" },
                       { label: "Year", value: "YEAR" },
                     ]}
+                  />
+                </Col>
+
+                <Col md={12}>
+                  <hr />
+                  <h6 className="mb-3">Media Section</h6>
+                </Col>
+
+                <Col md={6}>
+                  <DropzoneFormInput
+                    label="Gallery"
+                    text="Drop images here or click to upload."
+                    helpText={<span className="text-muted fs-13">Upload 1 – 8 images</span>}
+                    iconProps={{ icon: "bx:images", height: 36, width: 36 }}
+                    showPreview
+                    accept={{ "image/*": [] }}
+                    onFileUpload={(files) => setValue("galleryFiles", files)}
+                    maxFiles={8}
+                  />
+                </Col>
+
+                <Col md={6}>
+                  <DropzoneFormInput
+                    label="Video Clip"
+                    text="Drop video here or click to upload."
+                    helpText={<span className="text-muted fs-13">Upload 1 short video</span>}
+                    iconProps={{ icon: "bx:video-plus", height: 36, width: 36 }}
+                    showPreview
+                    accept={{ "video/*": [] }}
+                    onFileUpload={(files) => setValue("videoClipFile", files[0])}
+                    maxFiles={1}
                   />
                 </Col>
 

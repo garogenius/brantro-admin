@@ -1,8 +1,13 @@
 export interface LocationModel {
   id: number;
   title: string;
-  type: "BILLBOARD" | "SCREEN" | "WALL";
+  type: "BILLBOARD" | "SCREEN" | "WALL" | "VEHICLE";
   categoryId: number;
+  class?: string;
+  coverageAreas?: string[];
+  estimatedReach?: number[] | number;
+  gallery?: string[];
+  videoClip?: string;
   description?: string;
   features?: string;
   address?: string;
@@ -12,7 +17,7 @@ export interface LocationModel {
   latitude?: number | null;
   longitude?: number | null;
   thumbnail?: string | null;
-  rateAmount?: string;
+  baseRateAmount?: number;
   rateUnit?:
   | "SECOND"
   | "MINUTE"
