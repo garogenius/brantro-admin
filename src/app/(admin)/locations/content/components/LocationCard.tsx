@@ -15,7 +15,7 @@ interface LocationCardProps {
 }
 
 const LocationCard = ({ location, onDelete, onView }: LocationCardProps) => {
-  const { id, title, address, thumbnail, rateAmount, rateUnit, city, state, country } = location;
+  const { id, title, address, thumbnail, baseRateAmount, rateUnit, city, state, country } = location;
   const availableCount = (() => {
     const v = (location as any)?.availableSlots;
     if (typeof v === "number") return v;
@@ -46,24 +46,32 @@ const LocationCard = ({ location, onDelete, onView }: LocationCardProps) => {
           </p>
         )}
 
-        {/* Rating & Likes */}
-        <div className="d-flex align-items-center gap-2 mt-2">
-          {Array.from({ length: 5 }).map((_, i) => {
-            const rating = Number((location as any)?.averageRating ?? 0);
-            const filled = i < Math.round(rating);
-            return (
-              <IconifyIcon
-                key={i}
-                icon={filled ? "solar:star-bold" : "solar:star-linear"}
-                className={filled ? "text-warning" : "text-muted"}
-              />
-            );
-          })}
-          <span className="small text-muted">{Number((location as any)?.averageRating ?? 0).toFixed(1)}</span>
-          <span className="ms-2 d-inline-flex align-items-center gap-1 small">
-            <IconifyIcon icon="solar:heart-bold" className="text-danger" />
-            {(location as any)?.totalLikes ?? 0}
-          </span>
+        {/* Rating, Likes & Reach */}
+        <div className="d-flex align-items-center justify-content-between mt-2">
+          <div className="d-flex align-items-center gap-2">
+            {Array.from({ length: 5 }).map((_, i) => {
+              const rating = Number((location as any)?.averageRating ?? 0);
+              const filled = i < Math.round(rating);
+              return (
+                <IconifyIcon
+                  key={i}
+                  icon={filled ? "solar:star-bold" : "solar:star-linear"}
+                  className={filled ? "text-warning" : "text-muted"}
+                />
+              );
+            })}
+            <span className="small text-muted">{Number((location as any)?.averageRating ?? 0).toFixed(1)}</span>
+            <span className="ms-2 d-inline-flex align-items-center gap-1 small text-muted">
+              <IconifyIcon icon="solar:heart-bold" className="text-danger" />
+              {(location as any)?.totalLikes ?? 0}
+            </span>
+          </div>
+          {(location as any)?.estimatedReach !== undefined && (location as any)?.estimatedReach !== null && (
+            <span className="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-2 py-1 fs-12">
+              <IconifyIcon icon="solar:users-group-rounded-bold-duotone" className="me-1 align-middle" />
+              Reach: {Array.isArray((location as any).estimatedReach) ? (location as any).estimatedReach[0]?.toLocaleString() : (location as any).estimatedReach?.toLocaleString()}
+            </span>
+          )}
         </div>
 
         {/* Base Rate */}
@@ -74,9 +82,11 @@ const LocationCard = ({ location, onDelete, onView }: LocationCardProps) => {
         )}
 
         {/* Price using Template formatter */}
-        {rateAmount && rateUnit && (
-          <h4 className="fw-semibold text-dark mt-0 d-flex align-items-center gap-2">
-            {formatCurrency(Number(rateAmount))} <span className="text-muted small">/ {rateUnit.toString().toLowerCase()}</span>
+
+        {baseRateAmount !== undefined && baseRateAmount !== null && rateUnit && (
+          <h4 className="fw-semibold text-dark mt-2 d-flex align-items-center gap-2">
+            ₦{baseRateAmount.toLocaleString()} <span className="text-muted">/ {rateUnit.toString().toLowerCase()}</span>
+
           </h4>
         )}
 
@@ -134,7 +144,7 @@ const LocationCard = ({ location, onDelete, onView }: LocationCardProps) => {
               className="position-absolute top-0 start-100 translate-middle badge rounded-pill"
               style={{ fontSize: '10px', padding: '4px 6px', backgroundColor: '#ff6c2f', color: '#fff' }}
             >
-              {((location as any)?.totalSlots ?? 0) > 99 ? '99+' : ((location as any)?.totalSlots ?? 0)}
+              {((location as any)?.totalAdSlots ?? 0) > 99 ? '99+' : ((location as any)?.totalAdSlots ?? 0)}
             </span>
           </div>
         </div>

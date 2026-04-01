@@ -17,7 +17,9 @@ export const locationSchema = z.object({
   country: z.string().min(1, "Country is required"),
 
   // Rate amount & unit
-  rateAmount: z.preprocess((val) => Number(val), z.number().min(1, "Range amount is required")),
+
+  baseRateAmount: z.coerce.number().min(0, "Range amount is required"),
+
   rateUnit: z.nativeEnum(RateUnit),
 
   totalSlots: z.preprocess(
@@ -45,6 +47,17 @@ export const locationSchema = z.object({
 
   // Include file field so zodResolver does not strip it
   thumbnailFile: z.any().nullable().optional(),
+  class: z.string().optional(),
+  coverageAreas: z.array(z.string()).optional(),
+  estimatedReach: z.preprocess((val) => {
+    if (Array.isArray(val)) return val.map(Number);
+    if (val !== undefined && val !== null && val !== "") return [Number(val)];
+    return undefined;
+  }, z.array(z.number()).optional()),
+  gallery: z.array(z.string()).optional(),
+  videoClip: z.string().optional(),
+  galleryFiles: z.array(z.any()).optional(),
+  videoClipFile: z.any().optional(),
 })
   // Mirror template behavior: require either a new file or an existing thumbnail value
   .refine(

@@ -40,7 +40,7 @@ export default function useLocations(initialFilter?: Filter) {
       city: "",
       state: "",
       country: "",
-      rateAmount: 0,
+      baseRateAmount: 0,
       rateUnit: "DAY",
       totalSlots: 0,
       thumbnail: "",
@@ -48,10 +48,14 @@ export default function useLocations(initialFilter?: Filter) {
       longitude: null,
       thumbnailFile: undefined,
 
-      videoClip: null,
-      gallery: null,
-      specifications: null,
-      baseRateAmount: 0,
+      class: "",
+      coverageAreas: [],
+      estimatedReach: 0,
+      gallery: [],
+      videoClip: "",
+      galleryFiles: [],
+      videoClipFile: undefined,
+
     },
   });
 
@@ -132,6 +136,18 @@ export default function useLocations(initialFilter?: Filter) {
     }
   }, []);
 
+  useEffect(() => {
+    if (!location) return;
+    const loadFields = () => {
+      setValue("class", (location as any).class || "");
+      setValue("coverageAreas", (location as any).coverageAreas || []);
+      setValue("estimatedReach", (location as any).estimatedReach || 0);
+      setValue("gallery", (location as any).gallery || []);
+      setValue("videoClip", (location as any).videoClip || "");
+    };
+    loadFields();
+  }, [location, setValue]);
+
   const addLocation = handleSubmit(async (values: any) => {
     try {
       setLoading(true);
@@ -155,6 +171,26 @@ export default function useLocations(initialFilter?: Filter) {
 
       delete values.thumbnailFile;
       delete values.videoFile;
+
+      if (values.videoClipFile) {
+        const videoRes: UploadedFileResponse = await FileAPI.uploadSingle(values.videoClipFile, {
+          prefix: "location-video",
+        });
+        values.videoClip = videoRes.s3Key;
+      }
+      delete values.videoClipFile;
+
+      if (values.galleryFiles && values.galleryFiles.length > 0) {
+        const galleryRes: UploadedFileResponse[] = await FileAPI.uploadBulk(values.galleryFiles, {
+          prefix: "location-gallery",
+        });
+        values.gallery = galleryRes.map(res => res.s3Key);
+      }
+      delete values.galleryFiles;
+
+      if (values.estimatedReach && !Array.isArray(values.estimatedReach)) {
+        values.estimatedReach = [Number(values.estimatedReach)];
+      }
 
       const response = await LocationAPI.create(values);
       if (response.success) {
@@ -181,16 +217,28 @@ export default function useLocations(initialFilter?: Filter) {
           });
           values.thumbnail = thumbnailRes.s3Key;
         }
+        delete values.thumbnailFile;
 
-        if (values.videoFile) {
-          const videoRes: UploadedFileResponse = await FileAPI.uploadSingle(values.videoFile, {
+        if (values.videoClipFile) {
+          const videoRes: UploadedFileResponse = await FileAPI.uploadSingle(values.videoClipFile, {
             prefix: "location-video",
           });
           values.videoClip = videoRes.s3Key;
         }
+        delete values.videoClipFile;
 
-        delete values.thumbnailFile;
-        delete values.videoFile;
+        if (values.galleryFiles && values.galleryFiles.length > 0) {
+          const galleryRes: UploadedFileResponse[] = await FileAPI.uploadBulk(values.galleryFiles, {
+            prefix: "location-gallery",
+          });
+          values.gallery = galleryRes.map(res => res.s3Key);
+        }
+        delete values.galleryFiles;
+
+        if (values.estimatedReach && !Array.isArray(values.estimatedReach)) {
+          values.estimatedReach = [Number(values.estimatedReach)];
+        }
+
 
         const payload = getDiff(location as any, values);
         if (payload) {

@@ -74,8 +74,9 @@ export type DropzoneFormInputProps = {
   iconProps?: IconProps
   text?: string
   textClassName?: string
-  accept?: string
+  accept?: any
   onFileUpload?: (files: UploadFileType[]) => void
+  maxFiles?: number
 }
 
 export type CalendarFormType = {

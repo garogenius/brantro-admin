@@ -246,7 +246,9 @@ export const MENU_ITEMS: MenuItemType[] = [
   },
   {
     key: "vehicle-group",
-    label: "Vehicles Advertisement",
+
+    label: "Vehicle Advertising",
+
     icon: "solar:bus-bold-duotone",
     children: [
       {
