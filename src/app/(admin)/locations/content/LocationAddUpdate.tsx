@@ -5,6 +5,7 @@ import SelectFormInput from "@/components/form/SelectFormInput";
 import CategorySelectFormInput from "@/components/form/CategorySelectFormInput";
 import RichTextFormInput from "@/components/form/RichTextFormInput";
 import ThumbnailUpload from "@/components/ThumbnailUpload";
+import FileUpload from "@/components/FileUpload";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { Controller, useWatch } from "react-hook-form";
@@ -41,6 +42,7 @@ const LocationAddUpdate = ({ id }: { id?: number }) => {
 
   const country = useWatch({ control, name: "country" }) as string | undefined;
   const state = useWatch({ control, name: "state" }) as string | undefined;
+  const locationType = useWatch({ control, name: "type" }) as string | undefined;
 
   // Fetch countries once and default to Nigeria if creating
   useEffect(() => {
@@ -122,6 +124,10 @@ const LocationAddUpdate = ({ id }: { id?: number }) => {
       thumbnail: location.thumbnail ?? "",
       latitude: location.latitude ?? null,
       longitude: location.longitude ?? null,
+      videoClip: location.videoClip ?? null,
+      gallery: location.gallery ?? null,
+      specifications: location.specifications ?? null,
+      baseRateAmount: location.baseRateAmount ?? 0,
     });
   }, [location, reset]);
 
@@ -134,6 +140,7 @@ const LocationAddUpdate = ({ id }: { id?: number }) => {
     if (typeParam === "BILLBOARD") return "Create or Upload Billboard";
     if (typeParam === "SCREEN") return "Create or Upload Digital Screen";
     if (typeParam === "WALL") return "Create or Upload Wall";
+    if (typeParam === "VEHICLE") return "Create or Upload Vehicle";
     return "Create Location";
   };
 
@@ -169,13 +176,20 @@ const LocationAddUpdate = ({ id }: { id?: number }) => {
                       { label: "Billboard", value: "BILLBOARD" },
                       { label: "Screen", value: "SCREEN" },
                       { label: "Wall", value: "WALL" },
+                      { label: "Vehicle", value: "VEHICLE" },
                     ]}
                     isDisabled={!!typeParam}
                   />
                 </Col>
 
                 <Col md={6}>
-                  <CategorySelectFormInput control={control} name="categoryId" label="Category" type="location" />
+                  <CategorySelectFormInput
+                    control={control}
+                    name="categoryId"
+                    label="Category"
+                    type="location"
+                    subType={locationType}
+                  />
                 </Col>
 
                 <Col md={12}>
@@ -228,7 +242,10 @@ const LocationAddUpdate = ({ id }: { id?: number }) => {
                 </Col>
 
                 <Col md={6}>
-                  <TextFormInput control={control} name="rateAmount" label="Range Amount" placeholder="20k - 100k" />
+                  <TextFormInput control={control} name="rateAmount" label="Range Amount" type="number" placeholder="50000" />
+                </Col>
+                <Col md={6}>
+                  <TextFormInput control={control} name="baseRateAmount" label="Base Rate Amount" type="number" placeholder="10000" />
                 </Col>
                 <Col md={6}>
                   <SelectFormInput
@@ -260,6 +277,42 @@ const LocationAddUpdate = ({ id }: { id?: number }) => {
                 {loading ? "Please wait..." : id ? "Update Location" : "Create Location"}
               </Button>
             </CardFooter>
+          </Card>
+
+          <Card className="border-0 shadow-sm mt-4">
+            <CardHeader>
+              <CardTitle as="h4" className="mb-0">Media & Specifications</CardTitle>
+            </CardHeader>
+            <CardBody>
+              <Row className="g-3">
+                <Col md={12}>
+                  <Controller
+                    name="videoFile"
+                    control={control}
+                    render={({ field, fieldState }) => (
+                      <FileUpload
+                        title="Upload Video Clip (Optional)"
+                        type="videos"
+                        required={false}
+                        defaultUrl={id ? getValues("videoClip") : undefined}
+                        onChange={field.onChange}
+                        error={fieldState.error?.message}
+                      />
+                    )}
+                  />
+                </Col>
+                <Col md={12}>
+                  <RichTextFormInput
+                    control={control}
+                    name="specifications"
+                    label="Specifications"
+                    placeholder="Detail specifications like dimensions, visibility etc..."
+                    minHeight={200}
+                    height={250}
+                  />
+                </Col>
+              </Row>
+            </CardBody>
           </Card>
         </Col>
 

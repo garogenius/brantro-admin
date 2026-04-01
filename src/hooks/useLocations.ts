@@ -47,6 +47,11 @@ export default function useLocations(initialFilter?: Filter) {
       latitude: null,
       longitude: null,
       thumbnailFile: undefined,
+
+      videoClip: null,
+      gallery: null,
+      specifications: null,
+      baseRateAmount: 0,
     },
   });
 
@@ -141,7 +146,15 @@ export default function useLocations(initialFilter?: Filter) {
         return;
       }
 
+      if (values.videoFile) {
+        const videoRes: UploadedFileResponse = await FileAPI.uploadSingle(values.videoFile, {
+          prefix: "location-video",
+        });
+        values.videoClip = videoRes.s3Key;
+      }
+
       delete values.thumbnailFile;
+      delete values.videoFile;
 
       const response = await LocationAPI.create(values);
       if (response.success) {
@@ -169,7 +182,16 @@ export default function useLocations(initialFilter?: Filter) {
           values.thumbnail = thumbnailRes.s3Key;
         }
 
+        if (values.videoFile) {
+          const videoRes: UploadedFileResponse = await FileAPI.uploadSingle(values.videoFile, {
+            prefix: "location-video",
+          });
+          values.videoClip = videoRes.s3Key;
+        }
+
         delete values.thumbnailFile;
+        delete values.videoFile;
+
         const payload = getDiff(location as any, values);
         if (payload) {
           const response = await LocationAPI.update(location.id, payload);

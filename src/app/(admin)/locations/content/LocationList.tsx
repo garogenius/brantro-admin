@@ -21,7 +21,7 @@ const LocationList = () => {
   const typeParam = searchParams.get("type");
   const userIdParam = searchParams.get("userId");
 
-  const { getCategories, categories } = useCategories();
+  const { getCategories, categories, setFilter: setFilterCategories } = useCategories();
   const {
     fetching,
     loading,
@@ -63,8 +63,9 @@ const LocationList = () => {
   }, [currentPage, search, filter, getLocations]);
 
   useEffect(() => {
+    setFilterCategories({ type: "LOCATION", subType: typeParam || undefined });
     getCategories();
-  }, [getCategories]);
+  }, [typeParam, getCategories, setFilterCategories]);
 
   const [deleteId, setDeleteId] = useState<number | null>(null);
   const [showConfirm, setShowConfirm] = useState<boolean>(false);
@@ -73,6 +74,7 @@ const LocationList = () => {
     if (typeParam === "BILLBOARD") return "Manage Billboard";
     if (typeParam === "SCREEN") return "Digital Screen";
     if (typeParam === "WALL") return "Wall";
+    if (typeParam === "VEHICLE") return "Vehicles";
     return "All Locations";
   };
 
@@ -80,6 +82,7 @@ const LocationList = () => {
     if (typeParam === "BILLBOARD") return "Create or Upload Billboard";
     if (typeParam === "SCREEN") return "Create or Upload Digital Screen";
     if (typeParam === "WALL") return "Create or Upload Wall";
+    if (typeParam === "VEHICLE") return "Create or Upload Vehicle";
     return "Add Location";
   };
 

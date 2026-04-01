@@ -33,6 +33,10 @@ export interface LocationModel {
   updatedAt?: string;
   owner?: any;
   category?: any;
+  videoClip?: string | null;
+  gallery?: string[] | null;
+  specifications?: string | null;
+  baseRateAmount?: number;
 }
 
 export const NIGERIA_STATES = [

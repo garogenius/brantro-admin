@@ -113,6 +113,7 @@ const AdSlotList = () => {
     if (typeParam === 'BILLBOARD') return 'Billboard Ad Slots'
     if (typeParam === 'SCREEN') return 'Digital Screen Ad Slots'
     if (typeParam === 'WALL') return 'Wall Ad Slots'
+    if (typeParam === 'VEHICLE') return 'Vehicle Ad Slots'
     return 'All Ads Slots'
   }
 

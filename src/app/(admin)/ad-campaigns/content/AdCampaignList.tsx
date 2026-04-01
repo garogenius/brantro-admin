@@ -117,6 +117,7 @@ const AdCampaignList = ({ mode = "admin" }: AdCampaignListProps) => {
         if (typeParam === "BILLBOARD") return `Billboard ${baseTitle}`;
         if (typeParam === "SCREEN") return `Digital Screen ${baseTitle}`;
         if (typeParam === "WALL") return `Wall ${baseTitle}`;
+        if (typeParam === "VEHICLE") return `Vehicle ${baseTitle}`;
         return baseTitle;
     };
 

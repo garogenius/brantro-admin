@@ -3,6 +3,7 @@ export interface Filter {
   categoryName?: string;
   rating?: number;
   type?: string;
+  subType?: string;
   status?: string;
   cost?: string;
   minPrice?: number;

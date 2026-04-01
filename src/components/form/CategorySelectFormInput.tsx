@@ -11,6 +11,7 @@ interface CategorySelectFormInputProps<
   name: TName;
   label?: string;
   type: string;
+  subType?: string;
   control: any;
   containerClassName?: string;
   labelClassName?: string;
@@ -41,6 +42,7 @@ function CategorySelectFormInput<
   name,
   label,
   type,
+  subType,
   control,
   containerClassName,
   labelClassName,
@@ -54,8 +56,8 @@ function CategorySelectFormInput<
   useEffect(() => {
     // Reset to first page and set filter
     setCurrentPage(0);
-    setFilter({ type: type.toUpperCase() });
-  }, [type, setCurrentPage, setFilter]);
+    setFilter({ type: type.toUpperCase(), subType });
+  }, [type, subType, setCurrentPage, setFilter]);
 
   // Separate effect to fetch when filter or page changes
   useEffect(() => {

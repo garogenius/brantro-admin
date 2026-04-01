@@ -66,10 +66,17 @@ const LocationCard = ({ location, onDelete, onView }: LocationCardProps) => {
           </span>
         </div>
 
+        {/* Base Rate */}
+        {typeof location.baseRateAmount !== "undefined" && location.baseRateAmount > 0 && (
+          <p className="mb-0 text-primary small fw-medium">
+            Base Rate: {formatCurrency(location.baseRateAmount)}
+          </p>
+        )}
+
         {/* Price using Template formatter */}
         {rateAmount && rateUnit && (
-          <h4 className="fw-semibold text-dark mt-2 d-flex align-items-center gap-2">
-            {rateAmount} <span className="text-muted">/ {rateUnit.toString().toLowerCase()}</span>
+          <h4 className="fw-semibold text-dark mt-0 d-flex align-items-center gap-2">
+            {formatCurrency(Number(rateAmount))} <span className="text-muted small">/ {rateUnit.toString().toLowerCase()}</span>
           </h4>
         )}
 

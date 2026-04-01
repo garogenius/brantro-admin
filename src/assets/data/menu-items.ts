@@ -244,6 +244,43 @@ export const MENU_ITEMS: MenuItemType[] = [
       },
     ],
   },
+  {
+    key: "vehicle-group",
+    label: "Vehicles Advertisement",
+    icon: "solar:bus-bold-duotone",
+    children: [
+      {
+        key: "vehicle-list",
+        label: "Vehicles",
+        url: "/locations?type=VEHICLE",
+        parentKey: "vehicle-group",
+      },
+      {
+        key: "vehicle-slots",
+        label: "Ad Slots",
+        url: "/ads-slots?type=VEHICLE",
+        parentKey: "vehicle-group",
+      },
+      {
+        key: "vehicle-campaigns",
+        label: "Campaign Order",
+        url: "/ad-campaigns?type=VEHICLE",
+        parentKey: "vehicle-group",
+      },
+      {
+        key: "vehicle-placements",
+        label: "Placement",
+        url: "/ads-placements?type=VEHICLE",
+        parentKey: "vehicle-group",
+      },
+      {
+        key: "vehicle-proof",
+        label: "Ads Proof",
+        url: "/ads-proofs?type=VEHICLE",
+        parentKey: "vehicle-group",
+      },
+    ],
+  },
 
 
   // {
