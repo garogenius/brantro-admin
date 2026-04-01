@@ -58,6 +58,7 @@ const AdProofList = () => {
     if (typeParam === 'BILLBOARD') return 'Billboard Ads Proof'
     if (typeParam === 'SCREEN') return 'Digital Screen Ads Proof'
     if (typeParam === 'WALL') return 'Wall Ads Proof'
+    if (typeParam === 'VEHICLE') return 'Vehicle Ads Proof'
     return 'Campaign Proofs'
   }
 

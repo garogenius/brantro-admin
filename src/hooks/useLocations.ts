@@ -47,6 +47,7 @@ export default function useLocations(initialFilter?: Filter) {
       latitude: null,
       longitude: null,
       thumbnailFile: undefined,
+
       class: "",
       coverageAreas: [],
       estimatedReach: 0,
@@ -54,6 +55,7 @@ export default function useLocations(initialFilter?: Filter) {
       videoClip: "",
       galleryFiles: [],
       videoClipFile: undefined,
+
     },
   });
 
@@ -160,7 +162,15 @@ export default function useLocations(initialFilter?: Filter) {
         return;
       }
 
+      if (values.videoFile) {
+        const videoRes: UploadedFileResponse = await FileAPI.uploadSingle(values.videoFile, {
+          prefix: "location-video",
+        });
+        values.videoClip = videoRes.s3Key;
+      }
+
       delete values.thumbnailFile;
+      delete values.videoFile;
 
       if (values.videoClipFile) {
         const videoRes: UploadedFileResponse = await FileAPI.uploadSingle(values.videoClipFile, {
@@ -228,6 +238,7 @@ export default function useLocations(initialFilter?: Filter) {
         if (values.estimatedReach && !Array.isArray(values.estimatedReach)) {
           values.estimatedReach = [Number(values.estimatedReach)];
         }
+
 
         const payload = getDiff(location as any, values);
         if (payload) {

@@ -17,7 +17,9 @@ export const locationSchema = z.object({
   country: z.string().min(1, "Country is required"),
 
   // Rate amount & unit
+
   baseRateAmount: z.coerce.number().min(0, "Range amount is required"),
+
   rateUnit: z.nativeEnum(RateUnit),
 
   totalSlots: z.preprocess(
@@ -35,6 +37,14 @@ export const locationSchema = z.object({
     (val) => (val === null || val === undefined || val === "" ? null : Number(val)),
     z.number().nullable()
   ),
+  // Video/Gallery/Specs
+  videoClip: z.string().optional().nullable(),
+  gallery: z.array(z.string()).optional().nullable(),
+  specifications: z.string().optional().nullable(),
+
+  // Base rate amount
+  baseRateAmount: z.preprocess((val) => Number(val), z.number().min(0, "Base rate amount is required")),
+
   // Include file field so zodResolver does not strip it
   thumbnailFile: z.any().nullable().optional(),
   class: z.string().optional(),

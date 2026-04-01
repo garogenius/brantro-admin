@@ -97,6 +97,7 @@ const AdPlacementList = () => {
     if (typeParam === 'BILLBOARD') return 'Billboard Ad Placements'
     if (typeParam === 'SCREEN') return 'Digital Screen Ad Placements'
     if (typeParam === 'WALL') return 'Wall Ad Placements'
+    if (typeParam === 'VEHICLE') return 'Vehicle Ad Placements'
     return 'All Ads Placements'
   }
 

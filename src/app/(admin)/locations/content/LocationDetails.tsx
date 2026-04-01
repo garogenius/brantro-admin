@@ -185,6 +185,7 @@ const LocationDetails = ({ id }: { id: number }) => {
               </div>
 
               {/* Pricing */}
+              
               <div className="d-flex align-items-end gap-2 mt-3">
                 <span className="text-dark fw-semibold fs-3">
                   ₦{location?.baseRateAmount !== undefined && location?.baseRateAmount !== null ? location.baseRateAmount.toLocaleString() : '—'}
@@ -192,6 +193,7 @@ const LocationDetails = ({ id }: { id: number }) => {
                 <span className="text-muted fs-14">
                   / {location?.rateUnit ? location.rateUnit.toString().toLowerCase() : '—'}
                 </span>
+
               </div>
 
               {/* Description */}
@@ -211,6 +213,35 @@ const LocationDetails = ({ id }: { id: number }) => {
                     <h6 className="mb-0 text-dark fw-medium">Features</h6>
                   </div>
                   <p className="text-muted mb-0">{location.features}</p>
+                </div>
+              )}
+
+              {/* Specifications */}
+              {location?.specifications && (
+                <div className="mt-3">
+                  <div className="d-flex align-items-center gap-2 mb-1">
+                    <span className="text-primary"><IconifyIcon icon="solar:document-list-bold-duotone" /></span>
+                    <h6 className="mb-0 text-dark fw-medium">Specifications</h6>
+                  </div>
+                  <div className="text-muted mb-0" dangerouslySetInnerHTML={{ __html: location.specifications }} />
+                </div>
+              )}
+
+              {/* Video Clip */}
+              {location?.videoClip && (
+                <div className="mt-3 card border-primary-subtle bg-primary-subtle bg-opacity-10 p-2">
+                  <div className="d-flex align-items-center gap-2 mb-2">
+                    <span className="text-primary"><IconifyIcon icon="solar:video-library-bold-duotone" /></span>
+                    <h6 className="mb-0 text-dark fw-medium">Video Clip</h6>
+                  </div>
+                  <div className="ratio ratio-16x9">
+                    <video
+                      src={formatUrl(location.videoClip)}
+                      controls
+                      className="rounded"
+                      poster={location.thumbnail ? formatUrl(location.thumbnail) : undefined}
+                    />
+                  </div>
                 </div>
               )}
 
