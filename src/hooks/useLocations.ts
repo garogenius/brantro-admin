@@ -97,7 +97,10 @@ export default function useLocations(initialFilter?: Filter) {
       setFetching(true);
       const response = await LocationAPI.getScreenById(id);
       if (response.success) {
-        const payload = response.payload as LocationModel;
+        const payload = { ...response.payload } as any;
+        if (payload.baseRateUnit && !payload.rateUnit) {
+          payload.rateUnit = payload.baseRateUnit;
+        }
         setLocation((prev) => {
           const definedEntries = Object.entries(payload || {}).filter(([k, v]) => {
             if (v === undefined || v === null) return false;
@@ -119,7 +122,10 @@ export default function useLocations(initialFilter?: Filter) {
       setFetching(true);
       const response = await LocationAPI.getOne(id);
       if (response.success) {
-        const payload = response.payload as LocationModel;
+        const payload = { ...response.payload } as any;
+        if (payload.baseRateUnit && !payload.rateUnit) {
+          payload.rateUnit = payload.baseRateUnit;
+        }
         setLocation((prev) => {
           const definedEntries = Object.entries(payload || {}).filter(([k, v]) => {
             if (v === undefined || v === null) return false;
@@ -192,6 +198,11 @@ export default function useLocations(initialFilter?: Filter) {
         values.estimatedReach = [Number(values.estimatedReach)];
       }
 
+      if (typeof values.baseRateAmount !== "undefined") {
+        values.rateAmount = Number(values.baseRateAmount);
+        delete values.baseRateAmount;
+      }
+
       const response = await LocationAPI.create(values);
       if (response.success) {
         toast.success("Location created!");
@@ -240,8 +251,18 @@ export default function useLocations(initialFilter?: Filter) {
         }
 
 
-        const payload = getDiff(location as any, values);
+        const payload: any = getDiff(location as any, values);
         if (payload) {
+          if (typeof payload.baseRateAmount !== "undefined") {
+            payload.rateAmount = Number(payload.baseRateAmount);
+            delete payload.baseRateAmount;
+          }
+
+          if (Object.keys(payload).length === 0) {
+            toast.warning("No changes to update!");
+            return;
+          }
+
           const response = await LocationAPI.update(location.id, payload);
           if (response.success) {
             toast.success("Location updated!");

@@ -63,9 +63,13 @@ const LocationList = () => {
   }, [currentPage, search, filter, getLocations]);
 
   useEffect(() => {
-    setFilterCategories({ type: "LOCATION", subType: typeParam || undefined });
-    getCategories();
-  }, [typeParam, getCategories, setFilterCategories]);
+    setFilterCategories((prev) => {
+      const subType = typeParam || undefined;
+      if (prev?.type === "LOCATION" && prev?.subType === subType) return prev;
+      return { type: "LOCATION", subType };
+    });
+    // getCategories() will be triggered automatically if filter changes inside CategorySelectFormInput or useCategories logic.
+  }, [typeParam, setFilterCategories]);
 
   const [deleteId, setDeleteId] = useState<number | null>(null);
   const [showConfirm, setShowConfirm] = useState<boolean>(false);

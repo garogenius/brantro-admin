@@ -302,24 +302,7 @@ const LocationDetails = ({ id }: { id: number }) => {
                 </div>
               )}
 
-              {location?.videoClip && (
-                <div className="mt-4">
-                  <div className="d-flex align-items-center gap-2 mb-2">
-                    <span className="text-primary"><IconifyIcon icon="solar:videocamera-record-bold-duotone" /></span>
-                    <h6 className="mb-0 text-dark fw-medium">Video Clip</h6>
-                  </div>
-                  <div className="ratio ratio-16x9 rounded overflow-hidden bg-light border">
-                    <video
-                      src={formatUrl(location.videoClip)}
-                      controls
-                      className="w-100 h-100"
-                      poster={location.thumbnail ? formatUrl(location.thumbnail) : undefined}
-                    >
-                      Your browser does not support the video tag.
-                    </video>
-                  </div>
-                </div>
-              )}
+
 
             </CardBody>
           </Card>

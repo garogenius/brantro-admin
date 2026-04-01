@@ -28,7 +28,8 @@ const LocationCard = ({ location, onDelete, onView }: LocationCardProps) => {
       <Image
         src={thumbnail ? formatUrl(thumbnail) : `https://picsum.photos/seed/location-${id}/500/300`}
         alt={title}
-        className="img-fluid"
+        className="w-100 rounded-top"
+        style={{ height: "220px", objectFit: "cover" }}
         width={500}
         height={300}
       />
@@ -83,12 +84,10 @@ const LocationCard = ({ location, onDelete, onView }: LocationCardProps) => {
 
         {/* Price using Template formatter */}
 
-        {baseRateAmount !== undefined && baseRateAmount !== null && rateUnit && (
-          <h4 className="fw-semibold text-dark mt-2 d-flex align-items-center gap-2">
-            ₦{baseRateAmount.toLocaleString()} <span className="text-muted">/ {rateUnit.toString().toLowerCase()}</span>
-
-          </h4>
-        )}
+        <h4 className="fw-semibold text-dark mt-2 d-flex align-items-center gap-2">
+          ₦{baseRateAmount !== undefined && baseRateAmount !== null ? Number(baseRateAmount).toLocaleString() : "0.0"} 
+          <span className="text-muted">/ {rateUnit ? rateUnit.toString().toLowerCase() : "day"}</span>
+        </h4>
 
         {(typeof location.totalSlots !== 'undefined' || typeof location.bookedSlots !== 'undefined' || typeof availableCount !== 'undefined') && (
           <div className="text-muted mt-2 fs-14">

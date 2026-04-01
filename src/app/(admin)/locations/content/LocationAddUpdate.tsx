@@ -9,7 +9,7 @@ import DropzoneFormInput from "@/components/form/DropzoneFormInput";
 import ThumbnailUpload from "@/components/ThumbnailUpload";
 import FileUpload from "@/components/FileUpload";
 import { useSearchParams } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, useRef } from "react";
 import { Controller, useWatch } from "react-hook-form";
 import AlertModal from "@/components/AlertModal";
 import { Button, Card, CardBody, CardFooter, CardHeader, CardTitle, Col, Row } from "react-bootstrap";
@@ -51,6 +51,9 @@ const LocationAddUpdate = ({ id }: { id?: number }) => {
 
   const country = useWatch({ control, name: "country" }) as string | undefined;
   const state = useWatch({ control, name: "state" }) as string | undefined;
+
+  const prevCountryRef = useRef<string | undefined>(country);
+  const prevStateRef = useRef<string | undefined>(state);
 
   const currentType = useWatch({ control, name: "type" }) as string | undefined;
 
@@ -121,8 +124,11 @@ const LocationAddUpdate = ({ id }: { id?: number }) => {
       return;
     }
     const run = async () => {
-      setValue("state", "", { shouldValidate: true, shouldDirty: true });
-      setValue("city", "", { shouldValidate: true, shouldDirty: true });
+      if (prevCountryRef.current !== undefined && prevCountryRef.current !== country) {
+        setValue("state", "", { shouldValidate: true, shouldDirty: true });
+        setValue("city", "", { shouldValidate: true, shouldDirty: true });
+      }
+      prevCountryRef.current = country;
       // Instant fallback for Nigeria to ensure UX even if external API fails
       if (country === "Nigeria") {
         setStateOptions(NIGERIA_STATES.map((n) => ({ label: n, value: n })));
@@ -144,7 +150,10 @@ const LocationAddUpdate = ({ id }: { id?: number }) => {
       return;
     }
     const run = async () => {
-      setValue("city", "", { shouldValidate: true, shouldDirty: true });
+      if (prevStateRef.current !== undefined && prevStateRef.current !== state) {
+        setValue("city", "", { shouldValidate: true, shouldDirty: true });
+      }
+      prevStateRef.current = state;
       const options = await LocationAPI.listCities(country, state);
       setCityOptions(options);
     };
@@ -166,6 +175,8 @@ const LocationAddUpdate = ({ id }: { id?: number }) => {
     reset({
       title: location.title ?? "",
       type: (location.type as any) ?? "SCREEN",
+      class: location.class ?? "",
+      coverageAreas: location.coverageAreas ?? [],
       categoryId: location.categoryId ?? 0,
       description: location.description ?? "",
       features: location.features ?? "",
@@ -173,7 +184,7 @@ const LocationAddUpdate = ({ id }: { id?: number }) => {
       city: location.city ?? "",
       state: location.state ?? "",
       country: location.country ?? "",
-      baseRateAmount: location.baseRateAmount ?? "",
+      baseRateAmount: location.baseRateAmount ?? 0,
       rateUnit: (location.rateUnit as any) ?? "DAY",
       totalSlots: location.totalSlots ?? 0,
       estimatedReach: Array.isArray(location.estimatedReach) ? location.estimatedReach[0] : (location.estimatedReach ?? ""),
@@ -183,7 +194,6 @@ const LocationAddUpdate = ({ id }: { id?: number }) => {
       videoClip: location.videoClip ?? null,
       gallery: location.gallery ?? null,
       specifications: location.specifications ?? null,
-      baseRateAmount: location.baseRateAmount ?? 0,
     });
   }, [location, reset]);
 
@@ -297,6 +307,17 @@ const LocationAddUpdate = ({ id }: { id?: number }) => {
                   <TextFormInput control={control} name="features" label="Features" placeholder="Comma separated features" required={false} />
                 </Col>
 
+                <Col md={12}>
+                  <RichTextFormInput
+                    control={control}
+                    name="specifications"
+                    label="Specifications"
+                    placeholder="Detail specifications like dimensions, visibility etc..."
+                    minHeight={200}
+                    height={250}
+                  />
+                </Col>
+
                 <Col md={6}>
                   <SelectFormInput
                     control={control}
@@ -398,41 +419,7 @@ const LocationAddUpdate = ({ id }: { id?: number }) => {
             </CardFooter>
           </Card>
 
-          <Card className="border-0 shadow-sm mt-4">
-            <CardHeader>
-              <CardTitle as="h4" className="mb-0">Media & Specifications</CardTitle>
-            </CardHeader>
-            <CardBody>
-              <Row className="g-3">
-                <Col md={12}>
-                  <Controller
-                    name="videoFile"
-                    control={control}
-                    render={({ field, fieldState }) => (
-                      <FileUpload
-                        title="Upload Video Clip (Optional)"
-                        type="videos"
-                        required={false}
-                        defaultUrl={id ? getValues("videoClip") : undefined}
-                        onChange={field.onChange}
-                        error={fieldState.error?.message}
-                      />
-                    )}
-                  />
-                </Col>
-                <Col md={12}>
-                  <RichTextFormInput
-                    control={control}
-                    name="specifications"
-                    label="Specifications"
-                    placeholder="Detail specifications like dimensions, visibility etc..."
-                    minHeight={200}
-                    height={250}
-                  />
-                </Col>
-              </Row>
-            </CardBody>
-          </Card>
+
         </Col>
 
         <Col xl={5} lg={6}>

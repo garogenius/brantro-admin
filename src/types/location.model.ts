@@ -6,8 +6,8 @@ export interface LocationModel {
   class?: string;
   coverageAreas?: string[];
   estimatedReach?: number[] | number;
-  gallery?: string[];
-  videoClip?: string;
+  // gallery?: string[];
+  // videoClip?: string;
   description?: string;
   features?: string;
   address?: string;
@@ -41,7 +41,7 @@ export interface LocationModel {
   videoClip?: string | null;
   gallery?: string[] | null;
   specifications?: string | null;
-  baseRateAmount?: number;
+  // baseRateAmount?: number;
 }
 
 export const NIGERIA_STATES = [

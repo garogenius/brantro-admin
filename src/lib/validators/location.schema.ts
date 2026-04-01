@@ -42,9 +42,6 @@ export const locationSchema = z.object({
   gallery: z.array(z.string()).optional().nullable(),
   specifications: z.string().optional().nullable(),
 
-  // Base rate amount
-  baseRateAmount: z.preprocess((val) => Number(val), z.number().min(0, "Base rate amount is required")),
-
   // Include file field so zodResolver does not strip it
   thumbnailFile: z.any().nullable().optional(),
   class: z.string().optional(),
@@ -54,8 +51,6 @@ export const locationSchema = z.object({
     if (val !== undefined && val !== null && val !== "") return [Number(val)];
     return undefined;
   }, z.array(z.number()).optional()),
-  gallery: z.array(z.string()).optional(),
-  videoClip: z.string().optional(),
   galleryFiles: z.array(z.any()).optional(),
   videoClipFile: z.any().optional(),
 })
