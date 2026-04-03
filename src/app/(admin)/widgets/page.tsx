@@ -51,6 +51,7 @@ const WidgetsPage = async () => {
           <RecentTransactions />
         </Col>
       </Row>
+      
     </>
   );
 };
