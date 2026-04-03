@@ -271,7 +271,7 @@ const CreativeOrderDetails = () => {
                                 )}
                                 <div className="flex-grow-1">
                                     <Link
-                                        href={`/users/${order.creator.id}`}
+                                        href={`/user/details?id=${order.creator.id}`}
                                         className="fw-bold text-dark text-decoration-none d-flex align-items-center gap-1"
                                     >
                                         {order.creator.name}
@@ -320,7 +320,7 @@ const CreativeOrderDetails = () => {
                             )}
                             <div>
                                 <Link
-                                    href={`/users/${order.user?.id}`}
+                                    href={`/user/details?id=${order.user?.id}`}
                                     className="fw-bold text-dark text-decoration-none d-flex align-items-center gap-1"
                                 >
                                     {order.user?.name || 'N/A'}

@@ -184,7 +184,9 @@ const LocationAddUpdate = ({ id }: { id?: number }) => {
       city: location.city ?? "",
       state: location.state ?? "",
       country: location.country ?? "",
-      baseRateAmount: location.baseRateAmount ?? 0,
+      priceRangeStart: location.priceRange ? Number(location.priceRange.split("-")[0]?.trim()) : 0,
+      priceRangeEnd: location.priceRange ? Number(location.priceRange.split("-")[1]?.trim()) : 0,
+      priceRange: location.priceRange ?? "",
       rateUnit: (location.rateUnit as any) ?? "DAY",
       totalSlots: location.totalSlots ?? 0,
       estimatedReach: Array.isArray(location.estimatedReach) ? location.estimatedReach[0] : (location.estimatedReach ?? ""),
@@ -352,9 +354,11 @@ const LocationAddUpdate = ({ id }: { id?: number }) => {
                   <TextFormInput control={control} name="address" label="Address" placeholder="Zone 6, Wuse" />
                 </Col>
 
-                <Col md={6}>
-                  <TextFormInput control={control} name="baseRateAmount" type="number" label="Range Amount (₦)" placeholder="50000" />
-
+                <Col md={3}>
+                  <TextFormInput control={control} name="priceRangeStart" type="number" label="Start Range (₦)" placeholder="Min" />
+                </Col>
+                <Col md={3}>
+                  <TextFormInput control={control} name="priceRangeEnd" type="number" label="End Range (₦)" placeholder="Max" />
                 </Col>
                 <Col md={6}>
                   <SelectFormInput

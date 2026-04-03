@@ -325,7 +325,7 @@ const AdSlotDetailsModal: React.FC<AdSlotDetailsModalProps> = ({
           Close
         </Button>
         {slot.user && (
-          <Link href={`/users/${slot.user.id}`} className="btn btn-primary">
+          <Link href={`/user/details?id=${slot.user.id}`} className="btn btn-primary">
             <IconifyIcon icon="bx:user" className="me-1" />
             View Owner Profile
           </Link>

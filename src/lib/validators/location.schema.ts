@@ -18,7 +18,10 @@ export const locationSchema = z.object({
 
   // Rate amount & unit
 
-  baseRateAmount: z.coerce.number().min(0, "Range amount is required"),
+  // Range amount (compiled from start/end)
+  priceRangeStart: z.coerce.number().min(0, "Start range is required"),
+  priceRangeEnd: z.coerce.number().min(0, "End range is required"),
+  priceRange: z.string().optional(),
 
   rateUnit: z.nativeEnum(RateUnit),
 

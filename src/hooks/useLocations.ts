@@ -40,7 +40,9 @@ export default function useLocations(initialFilter?: Filter) {
       city: "",
       state: "",
       country: "",
-      baseRateAmount: 0,
+      priceRangeStart: 0,
+      priceRangeEnd: 0,
+      priceRange: "",
       rateUnit: "DAY",
       totalSlots: 0,
       thumbnail: "",
@@ -198,10 +200,11 @@ export default function useLocations(initialFilter?: Filter) {
         values.estimatedReach = [Number(values.estimatedReach)];
       }
 
-      if (typeof values.baseRateAmount !== "undefined") {
-        values.rateAmount = Number(values.baseRateAmount);
-        delete values.baseRateAmount;
+      if (values.priceRangeStart !== undefined && values.priceRangeEnd !== undefined) {
+        values.priceRange = `${values.priceRangeStart} - ${values.priceRangeEnd}`;
       }
+      delete values.priceRangeStart;
+      delete values.priceRangeEnd;
 
       const response = await LocationAPI.create(values);
       if (response.success) {
@@ -251,13 +254,14 @@ export default function useLocations(initialFilter?: Filter) {
         }
 
 
+        if (values.priceRangeStart !== undefined && values.priceRangeEnd !== undefined) {
+          values.priceRange = `${values.priceRangeStart} - ${values.priceRangeEnd}`;
+        }
+        delete values.priceRangeStart;
+        delete values.priceRangeEnd;
+
         const payload: any = getDiff(location as any, values);
         if (payload) {
-          if (typeof payload.baseRateAmount !== "undefined") {
-            payload.rateAmount = Number(payload.baseRateAmount);
-            delete payload.baseRateAmount;
-          }
-
           if (Object.keys(payload).length === 0) {
             toast.warning("No changes to update!");
             return;

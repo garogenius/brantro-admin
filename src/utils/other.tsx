@@ -39,6 +39,14 @@ export const getRatingStatus = (rating: number) => {
   return ratingStatus
 }
 
+export const formatPriceRange = (priceRange?: string | null) => {
+  if (!priceRange) return "0.0";
+  return priceRange.split('-').map(p => {
+    const num = Number(p.trim());
+    return isNaN(num) ? p.trim() : num.toLocaleString();
+  }).join(' - ');
+};
+
 export const getStatusBadge = (status?: string) => {
   if (!status) return <Badge bg="secondary" > Unknown </Badge>;
 

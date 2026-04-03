@@ -157,7 +157,7 @@ const CreativeOrderCard = ({
                             )}
                             <div className="flex-grow-1">
                                 <Link
-                                    href={`/users/${creator.id}`}
+                                    href={`/user/details?id=${creator.id}`}
                                     className="text-dark fw-medium small text-decoration-none d-inline-block"
                                     onClick={(e) => e.stopPropagation()}
                                     style={{ fontSize: '13px' }}
@@ -222,7 +222,7 @@ const CreativeOrderCard = ({
                             )}
                             <div className="flex-grow-1">
                                 <Link
-                                    href={`/users/${user.id}`}
+                                    href={`/user/details?id=${user.id}`}
                                     className="text-dark fw-medium small text-decoration-none d-inline-block"
                                     onClick={(e) => e.stopPropagation()}
                                     style={{ fontSize: '13px' }}

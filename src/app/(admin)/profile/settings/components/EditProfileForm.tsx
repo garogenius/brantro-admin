@@ -20,6 +20,7 @@ const schema = z.object({
     state: z.string().optional(),
     city: z.string().optional(),
     address: z.string().optional(),
+    priceRange: z.string().optional(),
     avatarFile: z.any().optional(),
     coverFile: z.any().optional(),
 });
@@ -43,6 +44,7 @@ const EditProfileForm = ({ user }: EditProfileFormProps) => {
             state: user.state || "",
             city: user.city || "",
             address: user.address || "",
+            priceRange: user.priceRange || "",
         },
     });
 
@@ -119,6 +121,14 @@ const EditProfileForm = ({ user }: EditProfileFormProps) => {
                                         name="address"
                                         label="Address"
                                         placeholder="Enter address"
+                                    />
+                                </Col>
+                                <Col md={12}>
+                                    <TextFormInput
+                                        control={control}
+                                        name="priceRange"
+                                        label="Price Range"
+                                        placeholder="e.g. 50k - 100k"
                                     />
                                 </Col>
                             </Row>

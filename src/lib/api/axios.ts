@@ -18,9 +18,13 @@ api.interceptors.request.use((config) => {
   const token = useAuthStore.getState().accessToken;
 
   config.headers = config.headers || {};
-  config.headers.Authorization = token
-    ? `Bearer ${token}`
-    : `Bearer ${process.env.NEXT_PUBLIC_API_DEFAULT_TOKEN}`;
+
+  // If Authorization is already set (e.g. forced for public endpoints), don't overwrite it
+  if (!config.headers.Authorization) {
+    config.headers.Authorization = token
+      ? `Bearer ${token}`
+      : `Bearer ${process.env.NEXT_PUBLIC_API_DEFAULT_TOKEN}`;
+  }
 
   return config;
 });

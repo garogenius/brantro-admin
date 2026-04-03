@@ -326,7 +326,7 @@ const ServiceOrderList = ({ mode = "admin" }: ServiceOrderListProps) => {
                                     )}
                                     <div>
                                       <Link
-                                        href={`/users/${order.creator.id}`}
+                                        href={`/user/details?id=${order.creator.id}`}
                                         className="text-dark fw-medium text-decoration-none d-inline-flex align-items-center gap-1"
                                       >
                                         {order.creator.name}

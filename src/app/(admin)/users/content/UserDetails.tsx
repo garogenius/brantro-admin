@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { useParams, useRouter } from "next/navigation";
+import { useSearchParams, useRouter } from "next/navigation";
 import { Button, Card, CardBody, CardFooter, CardHeader, CardTitle, Col, Dropdown, DropdownItem, DropdownMenu, DropdownToggle, Row, Spinner } from "react-bootstrap";
 import Image from "next/image";
 import Link from "next/link";
@@ -16,13 +16,15 @@ import { currency } from "@/context/constants";
 import useReviews from "@/hooks/useReviews";
 import Review from "@/app/(admin)/templates/content/components/Review";
 import { formatUrl } from "@/types/utils";
+import { formatPriceRange, getStatusBadge } from "@/utils/other";
 import { getRandomAvatar, getRandomCover } from "@/utils/avatar";
 import UserSocialAccounts from "@/app/(admin)/users/content/components/UserSocialAccounts";
 import KycAdminUserCard from "@/app/(admin)/users/content/components/KycAdminUserCard";
 import UserResourceActions from "@/app/(admin)/users/content/components/UserResourceActions";
 
 const UserDetails = () => {
-  const params = useParams<{ id: string }>();
+  const searchParams = useSearchParams();
+  const id = searchParams.get('id');
   const router = useRouter();
   const { getUserDetail, updateUser, updateUserStatus, deleteUser, loading, fetching } = useUsers();
   const { analytics, getAnalytics } = useReviews();
@@ -45,8 +47,8 @@ const UserDetails = () => {
 
   useEffect(() => {
     const run = async () => {
-      if (!params?.id) return;
-      const idNum = Number(params.id);
+      if (!id) return;
+      const idNum = Number(id);
       const res = await getUserDetail(idNum);
       if (res?.success) {
         setRawPayload(res.payload);
@@ -68,13 +70,14 @@ const UserDetails = () => {
           status: res.payload.status,
           lastLoginAt: res.payload.lastLoginAt,
           referredId: res.payload.referredId,
+          priceRange: res.payload.priceRange,
           createdAt: res.payload.createdAt,
           updatedAt: res.payload.updatedAt,
         });
       }
     };
     run();
-  }, [params?.id, getUserDetail]);
+  }, [id, getUserDetail]);
 
   const roleTargetType = useMemo(() => {
     const role = (rawPayload?.role || (user?.role as any)) as string | undefined;
@@ -84,11 +87,11 @@ const UserDetails = () => {
   }, [rawPayload?.role, user?.role]);
 
   useEffect(() => {
-    if (!params?.id) return;
-    const idNum = Number(params.id);
+    if (!id) return;
+    const idNum = Number(id);
     if (Number.isNaN(idNum)) return;
     getAnalytics({ targetType: roleTargetType as any, targetId: idNum });
-  }, [params?.id, getAnalytics, roleTargetType]);
+  }, [id, getAnalytics, roleTargetType]);
 
   const statusVariant = useMemo(() => {
     if (user?.status === "ACTIVE") return "success";
@@ -211,7 +214,7 @@ const UserDetails = () => {
                   <p className="mb-1">{user.emailAddress}</p>
                   <span className="badge bg-primary-subtle text-primary">{user.role}</span>
                 </div>
-                {(priceNumber !== null || pricingModel) && (
+                {(priceNumber !== null || pricingModel || user.priceRange) && (
                   <div className="ms-auto text-end d-flex flex-column align-items-end">
                     <div className="d-flex align-items-center gap-2 flex-wrap">
                       {pricingModel && (
@@ -222,6 +225,12 @@ const UserDetails = () => {
                           {currency}
                           {priceNumber.toLocaleString()}
                         </span>
+                      )}
+                      {user.priceRange && (
+                        <div className="d-flex align-items-center gap-1 text-dark fw-medium small border rounded-pill px-2 py-1 bg-light">
+                          <IconifyIcon icon="solar:tag-price-bold-duotone" className="text-secondary" />
+                          {formatPriceRange(user.priceRange)}
+                        </div>
                       )}
                     </div>
                   </div>
@@ -1426,8 +1435,8 @@ const UserDetails = () => {
           )}
           {/* Reviews list card occupies this space when additional info is absent too */}
           <Row className="mt-3">
-            {params?.id && (
-              <Review fullWidth targetType={roleTargetType as any} targetId={Number(params.id)} />
+            {id && (
+              <Review fullWidth targetType={roleTargetType as any} targetId={Number(id)} />
             )}
           </Row>
         </Col>

@@ -10,6 +10,7 @@ import { currency } from '@/context/constants'
 
 import { formatUrl } from '@/types/utils'
 import { getRandomAvatar, getRandomCover } from '@/utils/avatar'
+import { formatPriceRange } from '@/utils/other'
 
 interface UserCardProps {
   user: UserModel
@@ -104,6 +105,12 @@ const UserCard: React.FC<UserCardProps> = ({ user, onEdit, onDelete, onView }) =
                       {priceNumber.toLocaleString()}
                     </span>
                   )}
+                </div>
+              )}
+              {user.priceRange && (
+                <div className="mt-1 d-flex align-items-center gap-1 small">
+                  <IconifyIcon icon="solar:tag-price-bold-duotone" className="text-secondary" />
+                  <span className="fw-medium text-dark">{formatPriceRange(user.priceRange)}</span>
                 </div>
               )}
             </div>

@@ -32,6 +32,7 @@ export interface UserModel {
   referredById?: number | null;
   notificationToken?: string | null;
   notificationDeviceType?: string | null;
+  priceRange?: string | null;
   createdAt?: string;
   updatedAt?: string;
 

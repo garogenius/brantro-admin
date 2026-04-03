@@ -132,7 +132,7 @@ const WalletList = () => {
                                                                 <Button
                                                                     variant="light"
                                                                     size="sm"
-                                                                    onClick={() => router.push(`/users/${u.id}`)}
+                                                                    onClick={() => router.push(`/user/details?id=${u.id}`)}
                                                                 >
                                                                     View
                                                                 </Button>
@@ -159,7 +159,7 @@ const WalletList = () => {
                                             <UserWalletCard
                                                 user={u}
                                                 onAdjust={handleAdjust}
-                                                onView={() => router.push(`/users/${u.id}`)}
+                                                onView={() => router.push(`/user/details?id=${u.id}`)}
                                             />
                                         </Col>
                                     ))}

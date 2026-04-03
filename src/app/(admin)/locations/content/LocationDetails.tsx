@@ -188,7 +188,7 @@ const LocationDetails = ({ id }: { id: number }) => {
               
               <div className="d-flex align-items-end gap-2 mt-3">
                 <span className="text-dark fw-semibold fs-3">
-                  ₦{location?.baseRateAmount !== undefined && location?.baseRateAmount !== null ? location.baseRateAmount.toLocaleString() : '—'}
+                  {location?.priceRange ? `₦${location.priceRange}` : '—'}
                 </span>
                 <span className="text-muted fs-14">
                   / {location?.rateUnit ? location.rateUnit.toString().toLowerCase() : '—'}

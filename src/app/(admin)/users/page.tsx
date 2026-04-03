@@ -1,15 +1,25 @@
+"use client";
+
 import PageTItle from '@/components/PageTItle'
-import { Metadata } from 'next'
+import { useSearchParams } from 'next/navigation'
+import dynamic from 'next/dynamic'
+import { Suspense } from 'react'
 import UsersList from './content/UsersList'
 
-export const metadata: Metadata = { title: 'Users' }
-
-const UsersPage = () => {
+const UsersPageContent = () => {
   return (
     <>
       <PageTItle title="USERS" />
       <UsersList />
     </>
+  )
+}
+
+const UsersPage = () => {
+  return (
+    <Suspense fallback={<div>Loading users...</div>}>
+      <UsersPageContent />
+    </Suspense>
   )
 }
 

@@ -26,6 +26,7 @@ const schema = z.object({
   state: z.string().min(1, "State is required"),
   city: z.string().min(1, "City is required"),
   address: z.string().min(1, "Address is required"),
+  priceRange: z.string().optional(),
   influencerInfo: z.object({
     displayName: z.string().min(1, "Display name is required"),
     primaryPlatform: z.string().min(1, "Primary platform is required"),
@@ -100,6 +101,7 @@ const InfluencerAdd = () => {
         state: values.state,
         city: values.city,
         address: values.address,
+        priceRange: values.priceRange,
       };
 
       const res = await UserAPI.signup(payload);
@@ -157,7 +159,10 @@ const InfluencerAdd = () => {
                 <Col md={6}>
                   <TextFormInput control={control} name="city" label="City" placeholder="e.g. Abuja" />
                 </Col>
-                <Col md={6}>
+                <Col md={12}>
+                  <TextFormInput control={control} name="priceRange" label="Price Range" placeholder="e.g. 50k - 100k" />
+                </Col>
+                <Col md={12}>
                   <TextAreaFormInput control={control} name="address" label="Address" rows={2} />
                 </Col>
               </Row>

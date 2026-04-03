@@ -161,7 +161,7 @@ const RoleBasedUsersList = ({ roleKey }: RoleBasedUsersListProps) => {
                         <Col key={u.id} xs={12} sm={6} md={4} xl={3}>
                           <UserCard
                             user={u}
-                            onView={() => router.push(`/users/${u.id}`)}
+                            onView={() => router.push(`/user/details?id=${u.id}`)}
                             onEdit={() => {
                               setEditUser(u)
                               setShowEdit(true)
@@ -301,7 +301,7 @@ const RoleBasedUsersList = ({ roleKey }: RoleBasedUsersListProps) => {
                                     <div className="d-flex gap-2">
                                       <button
                                         className="btn btn-light btn-sm"
-                                        onClick={() => router.push(`/users/${u.id}`)}
+                                        onClick={() => router.push(`/user/details?id=${u.id}`)}
                                       >
                                         View
                                       </button>

@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Button, Card, CardBody, Dropdown, DropdownMenu, DropdownToggle } from "react-bootstrap";
 import { formatCurrency, formatUrl } from "@/types/utils";
-import { getStatusBadge } from "@/utils/other";
+import { formatPriceRange, getStatusBadge } from "@/utils/other";
 import { LocationModel } from "@/types/location.model";
 
 interface LocationCardProps {
@@ -15,7 +15,7 @@ interface LocationCardProps {
 }
 
 const LocationCard = ({ location, onDelete, onView }: LocationCardProps) => {
-  const { id, title, address, thumbnail, baseRateAmount, rateUnit, city, state, country } = location;
+  const { id, title, address, thumbnail, priceRange, rateUnit, city, state, country } = location;
   const availableCount = (() => {
     const v = (location as any)?.availableSlots;
     if (typeof v === "number") return v;
@@ -75,18 +75,9 @@ const LocationCard = ({ location, onDelete, onView }: LocationCardProps) => {
           )}
         </div>
 
-        {/* Base Rate */}
-        {typeof location.baseRateAmount !== "undefined" && location.baseRateAmount > 0 && (
-          <p className="mb-0 text-primary small fw-medium">
-            Base Rate: {formatCurrency(location.baseRateAmount)}
-          </p>
-        )}
-
-        {/* Price using Template formatter */}
-
         <h4 className="fw-semibold text-dark mt-2 d-flex align-items-center gap-2">
-          ₦{baseRateAmount !== undefined && baseRateAmount !== null ? Number(baseRateAmount).toLocaleString() : "0.0"} 
-          <span className="text-muted">/ {rateUnit ? rateUnit.toString().toLowerCase() : "day"}</span>
+          {priceRange ? `₦${formatPriceRange(priceRange)}` : "₦0.0"}
+          <span className="text-muted small">/ {rateUnit ? rateUnit.toString().toLowerCase() : "day"}</span>
         </h4>
 
         {(typeof location.totalSlots !== 'undefined' || typeof location.bookedSlots !== 'undefined' || typeof availableCount !== 'undefined') && (

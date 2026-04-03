@@ -510,7 +510,7 @@ const AdPlacementDetails = () => {
                 </div>
               </CardBody>
               <CardFooter>
-                <Link href={`/users/${placement.advertiser.id}`} className="btn btn-outline-primary btn-sm w-100">
+                <Link href={`/user/details?id=${placement.advertiser.id}`} className="btn btn-outline-primary btn-sm w-100">
                   View Profile
                 </Link>
               </CardFooter>
