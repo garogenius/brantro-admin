@@ -1,10 +1,12 @@
+'use client'
+
 import IconifyIcon from '@/components/wrappers/IconifyIcon'
 import SimplebarReactClient from '@/components/wrappers/SimplebarReactClient'
 import { getNotifications } from '@/helpers/data'
 import { NotificationType } from '@/types/data'
 import Image from 'next/image'
 import Link from 'next/link'
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { Dropdown, DropdownItem, DropdownMenu, DropdownToggle, Row } from 'react-bootstrap'
 
 const NotificationItem = ({ from, content, icon }: NotificationType) => {
@@ -29,8 +31,13 @@ const NotificationItem = ({ from, content, icon }: NotificationType) => {
   )
 }
 
-async function Notifications() {
-  const notificationList = await getNotifications()
+const Notifications = () => {
+  const [notificationList, setNotificationList] = useState<NotificationType[]>([])
+
+  useEffect(() => {
+    getNotifications().then((data) => setNotificationList(data))
+  }, [])
+
   return (
     <Dropdown className="topbar-item ">
       <DropdownToggle
