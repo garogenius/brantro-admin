@@ -1,12 +1,21 @@
+'use client'
+
 import IconifyIcon from '@/components/wrappers/IconifyIcon'
 import SimplebarReactClient from '@/components/wrappers/SimplebarReactClient'
 import { getAllProjects } from '@/helpers/data'
+import { ProjectType } from '@/types/data'
 import Image from 'next/image'
 import Link from 'next/link'
+import React, { useEffect, useState } from 'react'
 import { Card, CardBody, CardTitle, ProgressBar } from 'react-bootstrap'
 
-async function ProjectSummary() {
-  const projectData = await getAllProjects()
+const ProjectSummary = () => {
+  const [projectData, setProjectData] = useState<ProjectType[]>([])
+
+  useEffect(() => {
+    getAllProjects().then((data) => setProjectData(data))
+  }, [])
+
   return (
     <>
       <Card>

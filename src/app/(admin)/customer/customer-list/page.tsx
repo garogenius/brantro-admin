@@ -12,7 +12,6 @@ const CustomerPage = async () => {
       <PageTItle title="CUSTOMER LIST" />
       <CustomerDataCard />
      
-      {/* @ts-expect-error Async Server Component */}
       <CustomerDataList />
     </>
   )

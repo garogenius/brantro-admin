@@ -1,12 +1,20 @@
+'use client'
+
 import IconifyIcon from '@/components/wrappers/IconifyIcon'
 import { getProductData } from '@/helpers/data'
+import { ProductType } from '@/types/data'
 import Image from 'next/image'
 import Link from 'next/link'
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { Card, CardFooter, CardTitle, Col, Dropdown, DropdownItem, DropdownMenu, DropdownToggle, Row } from 'react-bootstrap'
 
-async function CouponsDataList() {
-  const couponsData = await getProductData()
+const CouponsDataList = () => {
+  const [couponsData, setCouponsData] = useState<ProductType[]>([])
+
+  useEffect(() => {
+    getProductData().then((data) => setCouponsData(data))
+  }, [])
+
 
   return (
     <Row>

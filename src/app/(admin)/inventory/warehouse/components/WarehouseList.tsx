@@ -1,10 +1,19 @@
+'use client'
+
 import IconifyIcon from '@/components/wrappers/IconifyIcon'
 import { getAllWareHouseProducts } from '@/helpers/data'
+import { WarehouseType } from '@/types/data'
 import Link from 'next/link'
+import React, { useEffect, useState } from 'react'
 import { Card, CardFooter, CardTitle, Col, Dropdown, DropdownItem, DropdownMenu, DropdownToggle, Row } from 'react-bootstrap'
 
-async function WarehouseList() {
-  const warehouseData = await getAllWareHouseProducts()
+const WarehouseList = () => {
+  const [warehouseData, setWarehouseData] = useState<WarehouseType[]>([])
+
+  useEffect(() => {
+    getAllWareHouseProducts().then((data) => setWarehouseData(data))
+  }, [])
+
 
   return (
     <Row>

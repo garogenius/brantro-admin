@@ -1,3 +1,6 @@
+'use client'
+
+import React from 'react'
 import IconifyIcon from '@/components/wrappers/IconifyIcon'
 import { Suspense } from 'react'
 import ActivityStreamToggle from './components/ActivityStreamToggle'
@@ -8,7 +11,7 @@ import ThemeCustomizerToggle from './components/ThemeCustomizerToggle'
 import ThemeModeToggle from './components/ThemeModeToggle'
 import TopBarTitle from './components/TopBarTitle'
 
-const TopNavigationBar = async () => {
+const TopNavigationBar = () => {
   return (
     <header className="topbar">
       <div className="container-fluid">

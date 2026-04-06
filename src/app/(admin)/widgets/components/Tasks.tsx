@@ -1,11 +1,20 @@
+'use client'
+
 import IconifyIcon from '@/components/wrappers/IconifyIcon'
 import SimplebarReactClient from '@/components/wrappers/SimplebarReactClient'
 import { getAllTasks } from '@/helpers/data'
+import { TodoType } from '@/types/data'
 import Link from 'next/link'
+import React, { useEffect, useState } from 'react'
 import { Card, CardBody, CardHeader, CardTitle } from 'react-bootstrap'
 
-async function Tasks() {
-  const tasksData = await getAllTasks()
+const Tasks = () => {
+  const [tasksData, setTasksData] = useState<TodoType[]>([])
+
+  useEffect(() => {
+    getAllTasks().then((data) => setTasksData(data))
+  }, [])
+
 
   return (
     <>

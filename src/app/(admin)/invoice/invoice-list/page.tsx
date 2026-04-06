@@ -12,7 +12,6 @@ const InvoiceListPage = async () => {
       <PageTItle title="INVOICES LIST" />
       <InvoiceCard />
      
-      {/* @ts-expect-error Async Server Component */}
       <InvoiceList />
     </>
   )

@@ -11,7 +11,6 @@ const WarehousePage = async () => {
       <PageTItle title="WAREHOUSE LIST" />
       <StockData />
      
-      {/* @ts-expect-error Async Server Component */}
       <WarehouseList />
     </>
   )

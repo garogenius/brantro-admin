@@ -13,7 +13,6 @@ async function DashboardPage() {
         <Stats />
         <Conversions />
        
-        {/* @ts-expect-error Async Server Component */}
         <Orders />
       </Row>
     </>

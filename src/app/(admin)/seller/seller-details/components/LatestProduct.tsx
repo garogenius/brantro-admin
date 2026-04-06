@@ -1,12 +1,21 @@
+'use client'
+
 import IconifyIcon from '@/components/wrappers/IconifyIcon'
 import { currency } from '@/context/constants'
 import { getProductData } from '@/helpers/data'
+import { ProductType } from '@/types/data'
 import Image from 'next/image'
 import Link from 'next/link'
+import React, { useEffect, useState } from 'react'
 import { Card, CardBody, CardFooter, CardTitle, Col, Dropdown, DropdownItem, DropdownMenu, DropdownToggle, ProgressBar, Row } from 'react-bootstrap'
 
-async function LatestProduct() {
-  const productData = await getProductData()
+const LatestProduct = () => {
+  const [productData, setProductData] = useState<ProductType[]>([])
+
+  useEffect(() => {
+    getProductData().then((data) => setProductData(data))
+  }, [])
+
   return (
     <Row>
       <Col lg={8}>

@@ -12,7 +12,6 @@ async function ProductListPage() {
       <Row>
         <Col xl={12}>
          
-          {/* @ts-expect-error Async Server Component */}
           <ProductList />
         </Col>
       </Row>

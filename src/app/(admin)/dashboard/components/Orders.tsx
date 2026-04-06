@@ -1,11 +1,20 @@
+'use client'
+
 import IconifyIcon from '@/components/wrappers/IconifyIcon'
 import { getAllOrders } from '@/helpers/data'
+import { OrderType } from '@/types/data'
 import Image from 'next/image'
 import Link from 'next/link'
+import React, { useEffect, useState } from 'react'
 import { Button, Card, CardBody, CardFooter, CardTitle, Col, Row } from 'react-bootstrap'
 
-async function Orders() {
-  const orderData = await getAllOrders()
+const Orders = () => {
+  const [orderData, setOrderData] = useState<OrderType[]>([])
+
+  useEffect(() => {
+    getAllOrders().then((data) => setOrderData(data))
+  }, [])
+
 
   return (
     <Col>

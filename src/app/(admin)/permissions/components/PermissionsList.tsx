@@ -1,11 +1,19 @@
+'use client'
+
 import IconifyIcon from '@/components/wrappers/IconifyIcon'
 import { getPermissionsListData } from '@/helpers/data'
+import { PermissionsListType } from '@/types/data'
 import Link from 'next/link'
-import React, { Fragment } from 'react'
+import React, { Fragment, useEffect, useState } from 'react'
 import { Card, CardFooter, CardTitle, Col, Dropdown, DropdownItem, DropdownMenu, DropdownToggle, Row } from 'react-bootstrap'
 
-async function PermissionsList() {
-  const permissionsData = await getPermissionsListData()
+const PermissionsList = () => {
+  const [permissionsData, setPermissionsData] = useState<PermissionsListType[]>([])
+
+  useEffect(() => {
+    getPermissionsListData().then((data) => setPermissionsData(data))
+  }, [])
+
   return (
     <Row>
       <Col xl={12}>
@@ -69,7 +77,7 @@ async function PermissionsList() {
                         <p className="fs-15 mb-0">{item.name}</p>
                       </td>
                       <td>
-                        {item.assignedTo.map((assignItem, idx) => (
+                        {item.assignedTo.map((assignItem: string, idx: number) => (
                           <Fragment key={idx}>
                             <span
                               className={`badge bg-${assignItem == 'Administrator' ? 'info-subtle' : assignItem == 'Analyst' ? 'success-subtle' : assignItem == 'Trial' ? 'warning-subtle' : assignItem == 'Developer' ? 'light' : 'primary-subtle'} text-${assignItem == 'Administrator' ? 'info' : assignItem == 'Analyst' ? 'success' : assignItem == 'Trial' ? 'warning' : assignItem == 'Developer' ? 'dark' : 'primary'} py-1 px-2 fs-11`}>

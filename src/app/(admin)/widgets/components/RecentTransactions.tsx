@@ -1,11 +1,20 @@
+'use client'
+
 import IconifyIcon from '@/components/wrappers/IconifyIcon'
 import SimplebarReactClient from '@/components/wrappers/SimplebarReactClient'
 import { getAllTransactions } from '@/helpers/data'
+import { TransactionType } from '@/types/data'
 import Link from 'next/link'
+import React, { useEffect, useState } from 'react'
 import { Card, CardBody, CardHeader, CardTitle } from 'react-bootstrap'
 
-async function RecentTransactions() {
-  const transactionsData = await getAllTransactions()
+const RecentTransactions = () => {
+  const [transactionsData, setTransactionsData] = useState<TransactionType[]>([])
+
+  useEffect(() => {
+    getAllTransactions().then((data) => setTransactionsData(data))
+  }, [])
+
   return (
     <Card>
       <CardHeader className="d-flex justify-content-between align-items-center">

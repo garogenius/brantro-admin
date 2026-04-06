@@ -1,12 +1,20 @@
+'use client'
+
 import { currency } from '@/context/constants'
 import { getAllOrders } from '@/helpers/data'
+import { OrderType } from '@/types/data'
 import Image from 'next/image'
 import Link from 'next/link'
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { Card, CardBody, CardHeader, CardTitle } from 'react-bootstrap'
 
-async function ProductDataList() {
-  const productData = await getAllOrders()
+const ProductDataList = () => {
+  const [productData, setProductData] = useState<OrderType[]>([])
+
+  useEffect(() => {
+    getAllOrders().then((data) => setProductData(data))
+  }, [])
+
   return (
     <Card>
       <CardHeader>

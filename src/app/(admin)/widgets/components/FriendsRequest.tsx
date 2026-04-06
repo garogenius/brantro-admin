@@ -1,13 +1,21 @@
+'use client'
+
 import IconifyIcon from '@/components/wrappers/IconifyIcon'
 import SimplebarReactClient from '@/components/wrappers/SimplebarReactClient'
 import { getAllUsers } from '@/helpers/data'
+import { UserType } from '@/types/data'
 import Image from 'next/image'
 import Link from 'next/link'
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { Card, CardBody, CardHeader, CardTitle, Dropdown, DropdownItem, DropdownMenu, DropdownToggle } from 'react-bootstrap'
 
-async function FriendsRequest() {
-  const friendsRequestData = await getAllUsers()
+const FriendsRequest = () => {
+  const [friendsRequestData, setFriendsRequestData] = useState<UserType[]>([])
+
+  useEffect(() => {
+    getAllUsers().then((data) => setFriendsRequestData(data))
+  }, [])
+
   return (
     <Card>
       <CardHeader className="d-flex justify-content-between align-items-center">
