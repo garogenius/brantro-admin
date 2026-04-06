@@ -40,6 +40,7 @@ const WidgetsPage = async () => {
         </Col>
       </Row>
       <Statistic3 />
+      
       <Row>
         <Col xl={4}>
           <Tasks />
