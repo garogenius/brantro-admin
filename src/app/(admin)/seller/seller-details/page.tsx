@@ -14,6 +14,7 @@ const SellerDetailsPage = async () => {
       <SellerDetails />
       <SellerChat />
      
+      {/* @ts-expect-error Async Server Component */}
       <LatestProduct />
     </>
   )

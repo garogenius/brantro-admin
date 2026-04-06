@@ -23,11 +23,26 @@ const UserCard: React.FC<UserCardProps> = ({ user, onEdit, onDelete, onView }) =
   const statusVariant = user.status === 'ACTIVE' ? 'success' : user.status === 'PENDING' ? 'warning' : 'secondary'
   const isBlocked = user.status === 'INACTIVE'
 
-  // derive designer pricing details (if present on list payload)
-  const additional: any = (user as any)?.additionalInfo || (user as any)?.designerInfo || null
+  // derive designer/influencer/role-specific pricing details (if present on list payload)
+  const additional: any = (user as any)?.additionalInfo ||
+    (user as any)?.designerInfo ||
+    (user as any)?.influencerInfo ||
+    (user as any)?.hostInfo ||
+    (user as any)?.advertiserInfo ||
+    (user as any)?.creativeInfo ||
+    (user as any)?.radioStationInfo ||
+    (user as any)?.tvStationInfo ||
+    (user as any)?.mediaHouseInfo ||
+    (user as any)?.artistInfo ||
+    (user as any)?.ugcCreatorInfo ||
+    (user as any)?.producerInfo ||
+    (user as any)?.talentManagerInfo ||
+    null
   const pricingModel: string | null = additional?.pricingModel ?? null
   const priceNumber: number | null = additional?.price != null && !isNaN(Number(additional?.price)) ? Number(additional?.price) : null
+  const displayPriceRange = user.priceRange || additional?.priceRange || null
   const displayName = user.role === 'MEDIA_HOUSE' ? (additional?.businessName || user.name) : user.name
+
 
   const fallbackAvatar = getRandomAvatar(user.id || user.name)
   const fallbackCover = getRandomCover(user.id || user.name)
@@ -97,22 +112,25 @@ const UserCard: React.FC<UserCardProps> = ({ user, onEdit, onDelete, onView }) =
               {user.role === 'DESIGNER' && (pricingModel || priceNumber !== null) && (
                 <div className="mt-1 d-flex align-items-center gap-2 flex-wrap">
                   {pricingModel && (
-                    <span className="badge bg-secondary-subtle text-secondary">{pricingModel}</span>
+                    <span className="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-2 py-1 fs-11">{pricingModel}</span>
                   )}
-                  {priceNumber !== null && (
-                    <span className="fw-semibold">
-                      {currency}
-                      {priceNumber.toLocaleString()}
+                  {priceNumber !== null && !displayPriceRange && (
+                    <span className="fw-bold text-dark fs-13">
+                      {currency}{priceNumber.toLocaleString()}
                     </span>
                   )}
                 </div>
               )}
-              {user.priceRange && (
-                <div className="mt-1 d-flex align-items-center gap-1 small">
-                  <IconifyIcon icon="solar:tag-price-bold-duotone" className="text-secondary" />
-                  <span className="fw-medium text-dark">{formatPriceRange(user.priceRange)}</span>
+              {displayPriceRange && (
+                <div className="mt-2">
+                  <div className="d-inline-flex align-items-center gap-1 px-2 py-1 rounded-pill bg-light border border-light-subtle shadow-xs">
+                    <IconifyIcon icon="solar:tag-price-bold-duotone" className="fs-16" style={{ color: '#ff6c2f' }} />
+                    <span className="fw-bold text-dark fs-12">{currency}{formatPriceRange(displayPriceRange)}</span>
+                  </div>
                 </div>
               )}
+
+
             </div>
             <div>
               <p className="mb-0 text-end">

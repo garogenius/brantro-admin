@@ -41,9 +41,13 @@ export default function useServices() {
       sampleUrl: "",
       thumbnail: "",
       gallery: [],
+      specifications: "",
+      coverageAreas: [],
+      estimatedReach: 0,
       tags: "",
       sampleFile: undefined,
       thumbnailFile: undefined,
+      galleryFiles: [],
     },
   });
 
@@ -113,6 +117,15 @@ export default function useServices() {
         values.tags = [];
       }
 
+      // Gallery upload
+      if (values.galleryFiles && values.galleryFiles.length > 0) {
+        const galleryRes: UploadedFileResponse[] = await FileAPI.uploadBulk(values.galleryFiles, {
+          prefix: "service-gallery",
+        });
+        values.gallery = galleryRes.map(res => res.s3Key);
+      }
+      delete values.galleryFiles;
+
       const response = await ServiceAPI.create(values);
       if (response.success) {
         toast.success("Service created!");
@@ -157,6 +170,15 @@ export default function useServices() {
       } else if (!values.tags) {
         values.tags = [];
       }
+
+      // Gallery upload
+      if (values.galleryFiles && values.galleryFiles.length > 0) {
+        const galleryRes: UploadedFileResponse[] = await FileAPI.uploadBulk(values.galleryFiles, {
+          prefix: "service-gallery",
+        });
+        values.gallery = galleryRes.map(res => res.s3Key);
+      }
+      delete values.galleryFiles;
 
       const payload = getDiff(service, values);
       if (!payload) {

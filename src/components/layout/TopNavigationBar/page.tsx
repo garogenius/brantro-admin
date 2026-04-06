@@ -21,6 +21,7 @@ const TopNavigationBar = async () => {
             <ThemeModeToggle />
 
             <Suspense>
+              {/* @ts-expect-error Async Server Component */}
               <Notifications />
             </Suspense>
 

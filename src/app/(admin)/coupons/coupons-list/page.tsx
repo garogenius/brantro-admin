@@ -12,6 +12,7 @@ const CouponsListPage = async () => {
       <PageTItle title="COUPONS" />
       <CouponsBoxs />
      
+      {/* @ts-expect-error Async Server Component */}
       <CouponsDataList />
     </>
   )

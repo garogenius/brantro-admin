@@ -15,6 +15,9 @@ export interface Service {
   sampleUrl?: string;
   thumbnail?: string;
   gallery?: string[];
+  specifications?: string;
+  coverageAreas?: string[];
+  estimatedReach?: number;
   tags?: string | string[];
   createdAt?: string;
   updatedAt?: string;

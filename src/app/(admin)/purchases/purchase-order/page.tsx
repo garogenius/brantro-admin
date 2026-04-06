@@ -12,6 +12,7 @@ const PurchaseOrderPage = async () => {
       <PageTItle title="PURCHASE ORDER" />
       <PurchaseOrder />
      
+      {/* @ts-expect-error Async Server Component */}
       <PurchaseList />
     </>
   )

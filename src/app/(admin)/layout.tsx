@@ -16,6 +16,7 @@ const AdminLayout = async ({ children }: ChildrenType) => {
       <div className="wrapper">
         <Suspense>
          
+          {/* @ts-expect-error Async Server Component */}
           <TopNavigationBar />
         </Suspense>
 

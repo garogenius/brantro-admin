@@ -16,9 +16,13 @@ export const serviceSchema = z
     sampleUrl: z.string().optional().or(z.literal("")),
     thumbnail: z.string().optional().or(z.literal("")),
     gallery: z.array(z.string()).optional().nullable(),
+    specifications: z.string().optional().nullable(),
+    coverageAreas: z.array(z.string()).optional().nullable(),
+    estimatedReach: z.coerce.number().min(0).optional().nullable(),
     tags: z.string().optional().or(z.literal("")),
     sampleFile: z.any().optional().nullable(),
     thumbnailFile: z.any().optional().nullable(),
+    galleryFiles: z.array(z.any()).optional().nullable(),
   })
   .refine(
     (data) => !!data.thumbnailFile || (data.thumbnail && String(data.thumbnail).trim() !== ""),

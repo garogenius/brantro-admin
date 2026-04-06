@@ -16,7 +16,7 @@ interface ServiceCardProps {
 }
 
 const ServiceCard: React.FC<ServiceCardProps> = ({ service, onEdit, onDelete, onView }) => {
-  const { id, title, thumbnail, type, price, deliveryDays, durationDays, pricingUnit, tags } = service;
+  const { id, title, thumbnail, type, price, deliveryDays, durationDays, estimatedReach, pricingUnit, tags } = service;
 
   // Convert service type enum to user-friendly text
   const getFriendlyTypeName = (serviceType: string): string => {
@@ -113,6 +113,30 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ service, onEdit, onDelete, on
             />
             <span className="small text-muted fw-medium" style={{ fontSize: '13px' }}>
               {(service as any)?.totalLikes ?? 0}
+            </span>
+          </div>
+        </div>
+
+        {/* Reach & Delivery */}
+        <div className="d-flex align-items-center justify-content-between mt-2">
+          <div className="d-flex align-items-center gap-1">
+            <IconifyIcon
+              icon="solar:users-group-rounded-bold-duotone"
+              className="text-primary"
+              style={{ fontSize: '16px' }}
+            />
+            <span className="small text-muted fw-medium" style={{ fontSize: '13px' }}>
+              {estimatedReach ? Number(estimatedReach).toLocaleString() : '0'} Reach
+            </span>
+          </div>
+          <div className="d-flex align-items-center gap-1">
+            <IconifyIcon
+              icon="solar:calendar-bold-duotone"
+              className="text-primary"
+              style={{ fontSize: '16px' }}
+            />
+            <span className="small text-muted fw-medium" style={{ fontSize: '13px' }}>
+              {deliveryDays || 0} Days
             </span>
           </div>
         </div>

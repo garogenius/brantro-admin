@@ -11,6 +11,7 @@ const PurchaseReturnsPage = async () => {
       <PageTItle title="PURCHASE ORDER" />
       <ReturnDataCard />
      
+      {/* @ts-expect-error Async Server Component */}
       <ReturnDataList />
     </>
   )

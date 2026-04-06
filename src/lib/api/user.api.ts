@@ -71,7 +71,7 @@ export const UserAPI = {
   },
 
   detail: async (id?: number): Promise<ApiResponse> => {
-    const url = id !== undefined ? `/user/details?id=${id}` : `/user/details`;
+    const url = id !== undefined ? `/user/details/${id}` : `/user/details`;
     const headers: Record<string, string> = {};
 
     // If ID is provided, it's considered a public endpoint. Forces the use of default token.

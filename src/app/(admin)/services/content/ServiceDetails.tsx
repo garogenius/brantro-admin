@@ -319,6 +319,46 @@ const ServiceDetails = ({ id }: { id: number }) => {
                   </div>
                 )}
 
+                {/* New Fields Grid */}
+                <Row className="mt-4 g-3">
+                  {service.estimatedReach !== undefined && service.estimatedReach !== null && (
+                    <Col md={6}>
+                      <div className="p-3 border rounded bg-light-subtle h-100">
+                        <div className="d-flex align-items-center gap-2 mb-2">
+                          <IconifyIcon icon="solar:users-group-rounded-bold-duotone" className="text-primary fs-20" />
+                          <div className="text-muted small">Estimated Reach</div>
+                        </div>
+                        <div className="fw-semibold fs-5">{Number(service.estimatedReach).toLocaleString()}</div>
+                      </div>
+                    </Col>
+                  )}
+                  {service.coverageAreas && service.coverageAreas.length > 0 && (
+                    <Col md={6}>
+                      <div className="p-3 border rounded bg-light-subtle h-100">
+                        <div className="d-flex align-items-center gap-2 mb-2">
+                          <IconifyIcon icon="solar:map-point-bold-duotone" className="text-primary fs-20" />
+                          <div className="text-muted small">Coverage Areas</div>
+                        </div>
+                        <div className="d-flex flex-wrap gap-1 mt-2">
+                          {service.coverageAreas.map((area, idx) => (
+                            <Badge key={idx} bg="primary-subtle" className="text-primary border border-primary-subtle">
+                              {area}
+                            </Badge>
+                          ))}
+                        </div>
+                      </div>
+                    </Col>
+                  )}
+                </Row>
+
+                {/* Specifications */}
+                {service.specifications && (
+                  <div className="mt-4">
+                    <h5 className="fw-medium mb-2">Specifications</h5>
+                    <div className="text-muted p-3 border rounded bg-light-subtle" dangerouslySetInnerHTML={{ __html: service.specifications }} />
+                  </div>
+                )}
+
                 {/* Gallery */}
                 {service.gallery && service.gallery.length > 0 && (
                   <div className="mt-4">

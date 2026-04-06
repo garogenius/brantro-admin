@@ -31,7 +31,7 @@ const useLayoutContext = () => {
   return context;
 };
 
-// const getPreferredTheme = (): ThemeType => (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+const getPreferredTheme = (): ThemeType => (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
 
 const LayoutProvider = ({ children }: ChildrenType) => {
   const queryParams = useQueryParams();
@@ -46,7 +46,7 @@ const LayoutProvider = ({ children }: ChildrenType) => {
   const INIT_STATE: LayoutState = {
     theme: queryParams["layout_theme"]
       ? (queryParams["layout_theme"] as ThemeType)
-      : "light",
+      : getPreferredTheme(),
     topbarTheme: queryParams["topbar_theme"]
       ? (queryParams["topbar_theme"] as ThemeType)
       : "light",

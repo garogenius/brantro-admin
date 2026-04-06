@@ -18,6 +18,8 @@ import TextFormInput from "@/components/form/TextFormInput";
 import SelectFormInput from "@/components/form/SelectFormInput";
 import MultiSelectFormInput from "@/components/form/MultiSelectFormInput";
 import RichTextFormInput from "@/components/form/RichTextFormInput";
+import DropzoneFormInput from "@/components/form/DropzoneFormInput";
+import CreatableSelectFormInput from "@/components/form/CreatableSelectFormInput";
 import ThumbnailUpload from "@/components/ThumbnailUpload";
 import FileUpload from "@/components/FileUpload";
 import useServices from "@/hooks/useServices";
@@ -92,9 +94,13 @@ const ServiceAddUpdate = ({ id }: { id?: number }) => {
       sampleUrl: service.sampleUrl ?? "",
       thumbnail: service.thumbnail ?? "",
       gallery: service.gallery ?? [],
+      specifications: service.specifications ?? "",
+      coverageAreas: service.coverageAreas ?? [],
+      estimatedReach: service.estimatedReach ?? 0,
       tags: Array.isArray(service.tags) ? service.tags.join(', ') : (service.tags || ''),
       sampleFile: undefined,
       thumbnailFile: undefined,
+      galleryFiles: [],
     });
   }, [service, reset]);
 
@@ -245,6 +251,40 @@ const ServiceAddUpdate = ({ id }: { id?: number }) => {
                     placeholder={!selectedType ? "Select a service type first" : availableRequirements.length === 0 ? "No requirements available" : "Select requirements..."}
                   />
                 </Col>
+
+                <Col lg={12}>
+                  <RichTextFormInput
+                    name="specifications"
+                    label="Specifications"
+                    placeholder="Enter detailed specifications..."
+                    control={control}
+                    minHeight={200}
+                    height={250}
+                  />
+                </Col>
+
+                <Col lg={6}>
+                  <CreatableSelectFormInput
+                    name="coverageAreas"
+                    label="Coverage Areas"
+                    control={control}
+                    placeholder="Type and press enter to add areas..."
+                    isMulti={true}
+                    options={[]}
+                    required={false}
+                  />
+                </Col>
+
+                <Col lg={6}>
+                  <TextFormInput
+                    name="estimatedReach"
+                    label="Estimated Reach"
+                    type="number"
+                    placeholder="e.g. 50000"
+                    control={control}
+                    required={false}
+                  />
+                </Col>
               </Row>
             </CardBody>
           </Card>
@@ -320,6 +360,20 @@ const ServiceAddUpdate = ({ id }: { id?: number }) => {
                     required={false}
                   />
                 )}
+              </div>
+
+              {/* Gallery upload */}
+              <div className="mt-4">
+                <DropzoneFormInput
+                  label="Gallery"
+                  text="Drop images here or click to upload."
+                  helpText={<span className="text-muted fs-13">Upload up to 8 images</span>}
+                  iconProps={{ icon: "bx:images", height: 36, width: 36 }}
+                  showPreview
+                  accept={{ "image/*": [] }}
+                  onFileUpload={(files) => setValue("galleryFiles", files)}
+                  maxFiles={8}
+                />
               </div>
             </CardBody>
 

@@ -191,7 +191,7 @@ const LocationDetails = ({ id }: { id: number }) => {
                   {location?.priceRange ? `₦${location.priceRange}` : '—'}
                 </span>
                 <span className="text-muted fs-14">
-                  / {location?.rateUnit ? location.rateUnit.toString().toLowerCase() : '—'}
+                  / {location?.rateUnit ? location.rateUnit.toString().toLowerCase().replace(/_/g, ' ') : (location as any)?.baseRateUnit ? (location as any).baseRateUnit.toString().toLowerCase().replace(/_/g, ' ') : '—'}
                 </span>
 
               </div>

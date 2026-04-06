@@ -77,7 +77,7 @@ const LocationCard = ({ location, onDelete, onView }: LocationCardProps) => {
 
         <h4 className="fw-semibold text-dark mt-2 d-flex align-items-center gap-2">
           {priceRange ? `₦${formatPriceRange(priceRange)}` : "₦0.0"}
-          <span className="text-muted small">/ {rateUnit ? rateUnit.toString().toLowerCase() : "day"}</span>
+          <span className="text-muted small">/ {(rateUnit || (location as any).baseRateUnit || "day").toString().toLowerCase().replace(/_/g, ' ')}</span>
         </h4>
 
         {(typeof location.totalSlots !== 'undefined' || typeof location.bookedSlots !== 'undefined' || typeof availableCount !== 'undefined') && (

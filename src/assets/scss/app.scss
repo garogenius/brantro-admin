@@ -10,10 +10,6 @@
   --heading-font-two: "Exo", sans-serif;
   --heading-font-three: "Outfit", sans-serif;
   --heading-font-four: "Dancing Script", cursive;
-
-  /* HSL Colors */
-  --body-color: 210, 10.8%, 14.5%; /* #212529 */
-  --white: 0, 0%, 100%;
 }
 
 
@@ -56,9 +52,7 @@ h6,
 
 body {
   font-family: var(--body-font);
-  color: hsl(var(--body-color));
   word-break: break-word;
-  background-color: hsl(var(--white));
   min-height: 100vh;
   display: flex;
   flex-direction: column;
