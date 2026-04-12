@@ -23,6 +23,12 @@ const ProfileMain = ({ user, analytics }: ProfileMainProps) => {
   const avatarSrc = user.avatarUrl ? formatUrl(user.avatarUrl) : fallbackAvatar;
   const coverSrc = user.coverUrl ? formatUrl(user.coverUrl) : (fallbackCover as any)?.src;
 
+    const displayName =
+    additional?.businessName ||
+    additional?.displayName ||
+    additional?.stageName ||
+    user.name;
+
   return (
     <Row>
       <Col xl={8} lg={7}>
@@ -52,7 +58,7 @@ const ProfileMain = ({ user, analytics }: ProfileMainProps) => {
             <div className="mt-5 d-flex flex-wrap align-items-center justify-content-between">
               <div>
                 <h4 className="mb-1">
-                  {user.name} {user.isVerified && <IconifyIcon icon="bxs:badge-check" className="text-success align-middle" />}
+                  {displayName} {user.isVerified && <IconifyIcon icon="bxs:badge-check" className="text-success align-middle" />}
                 </h4>
                 <p className="mb-0 text-capitalize">{user.role.toLowerCase().replace(/_/g, ' ')}</p>
               </div>

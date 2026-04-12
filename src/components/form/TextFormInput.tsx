@@ -15,6 +15,7 @@ import {
 } from "react-hook-form";
 
 import type { FormInputProps } from "@/types/component-props";
+import { formatNumber } from "@/types/utils";
 
 const TextIconFormInput = <
   TFieldValues extends FieldValues = FieldValues,
@@ -29,12 +30,14 @@ const TextIconFormInput = <
   noValidate,
   icon,
   required = true,
+  tips = "",
   ...other
 }: FormInputProps<TFieldValues> &
   FormControlProps &
   InputHTMLAttributes<HTMLInputElement | HTMLTextAreaElement> & {
     icon?: React.ReactNode;
     rows?: number;
+    tips?: string;
   }) => {
   return (
     <Controller<TFieldValues, TName>
@@ -73,6 +76,11 @@ const TextIconFormInput = <
               className={`${other.className ?? ""} text-dark fs-6`}
               isInvalid={Boolean(fieldState.error?.message)}
             />
+          )}
+          {field.value > 900 && (
+            <small className="text-primary">
+              {tips} {formatNumber(field.value)} 
+            </small>
           )}
 
           {/* ERROR */}

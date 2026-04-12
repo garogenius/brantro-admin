@@ -31,7 +31,8 @@ const useLayoutContext = () => {
   return context;
 };
 
-const getPreferredTheme = (): ThemeType => (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+const getPreferredTheme = (): ThemeType =>
+  window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 
 const LayoutProvider = ({ children }: ChildrenType) => {
   const queryParams = useQueryParams();
@@ -55,17 +56,14 @@ const LayoutProvider = ({ children }: ChildrenType) => {
         queryParams && queryParams["menu_theme"]
           ? (queryParams["menu_theme"] as MenuType["theme"])
           : "light",
-      size:
-        queryParams && queryParams["menu_size"]
-          ? (queryParams["menu_size"] as MenuType["size"])
-          : ("default" as MenuType["size"]),
+      size: "default",
     },
   };
 
   const [settings, setSettings] = useLocalStorage<LayoutState>(
     "__REBACK_NEXT_CONFIG__",
     INIT_STATE,
-    override
+    override,
   );
   const [offcanvasStates, setOffcanvasStates] =
     useState<LayoutOffcanvasStatesType>({
@@ -144,17 +142,7 @@ const LayoutProvider = ({ children }: ChildrenType) => {
       changeTopbarTheme(topbar_theme === "light" ? "light" : "dark");
     if (menu_theme) changeMenuTheme(menu_theme === "light" ? "light" : "dark");
     if (menu_size) {
-      switch (menu_size) {
-        case "default":
-        case "condensed":
-        case "hidden":
-        case "sm-hover":
-          changeMenuSize(menu_size);
-          break;
-        default:
-          changeMenuSize("sm-hover-active");
-          break;
-      }
+     changeMenuSize('default');
     }
   }, [queryParams]);
 
@@ -162,12 +150,12 @@ const LayoutProvider = ({ children }: ChildrenType) => {
     toggleDocumentAttribute("data-bs-theme", settings.theme);
     toggleDocumentAttribute("data-topbar-color", settings.topbarTheme);
     toggleDocumentAttribute("data-menu-color", settings.menu.theme);
-    toggleDocumentAttribute("data-menu-size", settings.menu.size);
+    toggleDocumentAttribute("data-menu-size", "default");
     return () => {
       toggleDocumentAttribute("data-bs-theme", settings.theme, true);
       toggleDocumentAttribute("data-topbar-color", settings.topbarTheme, true);
       toggleDocumentAttribute("data-menu-color", settings.menu.theme, true);
-      toggleDocumentAttribute("data-menu-size", settings.menu.size, true);
+      toggleDocumentAttribute("data-menu-size", "default", true);
     };
   }, [settings]);
 
@@ -190,7 +178,7 @@ const LayoutProvider = ({ children }: ChildrenType) => {
           toggleBackdrop,
           resetSettings,
         }),
-        [settings, offcanvasStates]
+        [settings, offcanvasStates],
       )}
     >
       {children}

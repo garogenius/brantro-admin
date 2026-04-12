@@ -11,16 +11,15 @@ export default function useProfile() {
     const [user, setUser] = useState<UserModel | null>(null);
     const [loading, setLoading] = useState(false);
     const [fetching, setFetching] = useState(false);
-    const setGlobalUser = useAuthStore(s => s.setUser);
 
-    const getProfile = useCallback(async () => {
+
+    const getProfile = useCallback(async (id?: number) => {
         try {
             setFetching(true);
-            const response = await UserAPI.detail();
+            const response = await UserAPI.detail(id);
             if (response.success) {
                 const u = response.payload as UserModel;
                 setUser(u);
-                setGlobalUser(u);
             } else {
                 toast.error(response.message || "Failed to load profile");
             }

@@ -1,15 +1,14 @@
 import { Col, Container, Row } from "react-bootstrap";
-import IconifyIcon from "../wrappers/IconifyIcon";
 
 const Footer = () => {
   return (
-    <footer className="footer">
+    <footer className="footer my-20">
       <Container fluid>
         <Row>
           <Col xs={12} className="text-center">
             © Brantro. Developed by{" "}
             <a
-              className="fw-bold footer-text"
+              className="fw-bold "
               href="https://syroltech.com"
               target="_blank"
             >

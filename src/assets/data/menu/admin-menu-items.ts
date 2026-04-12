@@ -1,0 +1,354 @@
+import { MenuItemType } from "@/types/menu";
+
+export const ADMIN_MENU_ITEMS: MenuItemType[] = [
+  {
+    key: "general",
+    label: "GENERAL",
+    isTitle: true,
+  },
+  {
+    key: "dashboard",
+    label: "Dashboard",
+    icon: "solar:widget-5-bold-duotone",
+    url: "/dashboard",
+  },
+  {
+    key: "manage-users",
+    label: "Manage Users",
+    icon: "solar:users-group-two-rounded-bold-duotone",
+    children: [
+      {
+        key: "users-influencer",
+        label: "Influencer",
+        url: "/users/influencer",
+      },
+      {
+        key: "users-artist",
+        label: "Artist",
+        url: "/users/artist",
+      },
+      {
+        key: "users-radio-station",
+        label: "Radio Station",
+        url: "/users/radio-station",
+      },
+      {
+        key: "users-tv-station",
+        label: "TV Station",
+        url: "/users/tv-station",
+      },
+      {
+        key: "users-media-house",
+        label: "Media House",
+        url: "/users/media-house",
+      },
+      {
+        key: "users-advertiser",
+        label: "Advertiser",
+        url: "/users/advertiser",
+      },
+      {
+        key: "users-host",
+        label: "Host",
+        url: "/users/host",
+      },
+      {
+        key: "users-producer",
+        label: "Producer",
+        url: "/users/producer",
+      },
+      {
+        key: "users-talent-manager",
+        label: "Talent Manager",
+        url: "/users/talent-manager",
+      },
+      {
+        key: "users-ugc-creator",
+        label: "UGC Creator",
+        url: "/users/ugc-creator",
+      },
+    ],
+  },
+  {
+    key: "category",
+    icon: "solar:clipboard-list-bold-duotone",
+    label: "Categories",
+    url: "/categories",
+  },
+  {
+    key: "templates-group",
+    label: "Templates",
+    icon: "solar:t-shirt-bold-duotone",
+    children: [
+      {
+        key: "templates-list",
+        label: "Marketplace",
+        url: "/templates",
+        parentKey: "templates-group",
+      },
+      {
+        key: "template-orders",
+        label: "Orders",
+        url: "/template-orders",
+        parentKey: "templates-group",
+      },
+    ],
+  },
+  {
+    key: "creatives-group",
+    label: "Creatives",
+    icon: "bx:palette",
+    children: [
+      {
+        key: "creatives-list",
+        label: "Marketplace",
+        url: "/creatives",
+        parentKey: "creatives-group",
+      },
+      {
+        key: "creative-orders",
+        label: "Orders",
+        url: "/creative-orders",
+        parentKey: "creatives-group",
+      },
+    ],
+  },
+  {
+    key: "services-group",
+    label: "Services",
+    icon: "solar:case-round-bold-duotone",
+    children: [
+      {
+        key: "services-list",
+        label: "Marketplace",
+        url: "/services",
+        parentKey: "services-group",
+      },
+      {
+        key: "service-orders",
+        label: "Orders",
+        url: "/service-orders",
+        parentKey: "services-group",
+      },
+    ],
+  },
+
+  {
+    key: "billboard-group",
+    label: "Billboards",
+    icon: "solar:streets-map-point-bold-duotone",
+    children: [
+      {
+        key: "billboard-list",
+        label: "Billboards",
+        url: "/locations?type=BILLBOARD",
+        parentKey: "billboard-group",
+      },
+      {
+        key: "billboard-slots",
+        label: "Ad Slots",
+        url: "/ads-slots?type=BILLBOARD",
+        parentKey: "billboard-group",
+      },
+      {
+        key: "billboard-campaigns",
+        label: "Campaign Order",
+        url: "/ad-campaigns?type=BILLBOARD",
+        parentKey: "billboard-group",
+      },
+      {
+        key: "billboard-placements",
+        label: "Placement",
+        url: "/ads-placements?type=BILLBOARD",
+        parentKey: "billboard-group",
+      },
+      {
+        key: "billboard-proof",
+        label: "Ads Proof",
+        url: "/ads-proofs?type=BILLBOARD",
+        parentKey: "billboard-group",
+      },
+    ],
+  },
+  {
+    key: "digital-screen-group",
+    label: "Digital Screens",
+    icon: "solar:videocamera-record-bold-duotone",
+    children: [
+      {
+        key: "digital-screen-list",
+        label: "Digital Screens",
+        url: "/locations?type=SCREEN",
+        parentKey: "digital-screen-group",
+      },
+      {
+        key: "digital-screen-slots",
+        label: "Ad Slots",
+        url: "/ads-slots?type=SCREEN",
+        parentKey: "digital-screen-group",
+      },
+      {
+        key: "digital-screen-campaigns",
+        label: "Campaign Order",
+        url: "/ad-campaigns?type=SCREEN",
+        parentKey: "digital-screen-group",
+      },
+      {
+        key: "digital-screen-placements",
+        label: "Placement",
+        url: "/ads-placements?type=SCREEN",
+        parentKey: "digital-screen-group",
+      },
+      {
+        key: "digital-screen-proof",
+        label: "Ads Proof",
+        url: "/ads-proofs?type=SCREEN",
+        parentKey: "digital-screen-group",
+      },
+    ],
+  },
+  {
+    key: "wall-group",
+    label: "Advertisement Wall",
+    icon: "solar:streets-map-point-bold-duotone",
+    children: [
+      {
+        key: "wall-list",
+        label: "Walls",
+        url: "/locations?type=WALL",
+        parentKey: "wall-group",
+      },
+      {
+        key: "wall-slots",
+        label: "Ad Slots",
+        url: "/ads-slots?type=WALL",
+        parentKey: "wall-group",
+      },
+      {
+        key: "wall-campaigns",
+        label: "Campaign Order",
+        url: "/ad-campaigns?type=WALL",
+        parentKey: "wall-group",
+      },
+      {
+        key: "wall-placements",
+        label: "Placement",
+        url: "/ads-placements?type=WALL",
+        parentKey: "wall-group",
+      },
+      {
+        key: "wall-proof",
+        label: "Ads Proof",
+        url: "/ads-proofs?type=WALL",
+        parentKey: "wall-group",
+      },
+    ],
+  },
+  {
+    key: "vehicle-group",
+
+    label: "Vehicle Advertising",
+
+    icon: "solar:bus-bold-duotone",
+    children: [
+      {
+        key: "vehicle-list",
+        label: "Vehicles",
+        url: "/locations?type=VEHICLE",
+        parentKey: "vehicle-group",
+      },
+      {
+        key: "vehicle-slots",
+        label: "Ad Slots",
+        url: "/ads-slots?type=VEHICLE",
+        parentKey: "vehicle-group",
+      },
+      {
+        key: "vehicle-campaigns",
+        label: "Campaign Order",
+        url: "/ad-campaigns?type=VEHICLE",
+        parentKey: "vehicle-group",
+      },
+      {
+        key: "vehicle-placements",
+        label: "Placement",
+        url: "/ads-placements?type=VEHICLE",
+        parentKey: "vehicle-group",
+      },
+      {
+        key: "vehicle-proof",
+        label: "Ads Proof",
+        url: "/ads-proofs?type=VEHICLE",
+        parentKey: "vehicle-group",
+      },
+    ],
+  },
+
+  // {
+  //   key: "social-accounts",
+  //   label: "Social Accounts",
+  //   icon: "solar:share-circle-bold-duotone",
+  //   url: "/social-accounts",
+  // },
+  {
+    key: "vetting-plans",
+    label: "Vetting Plans",
+    icon: "solar:clipboard-list-bold-duotone",
+    url: "/vetting-plans",
+  },
+  {
+    key: "vetting-requests",
+    label: "Vetting Requests",
+    icon: "solar:document-bold-duotone",
+    url: "/vetting-requests",
+  },
+
+  {
+    key: "wallet",
+    label: "Transactions",
+    icon: "solar:wallet-money-bold-duotone",
+    url: "/wallet",
+  },
+  {
+    key: "wallet-list",
+    label: "Wallets",
+    icon: "solar:wallet-money-bold-duotone",
+    url: "/wallet-list",
+  },
+  {
+    key: "complaints",
+    label: "Complaints",
+    icon: "bx:message-dots",
+    url: "/complaints",
+  },
+  {
+    key: "faqs-admin",
+    label: "FAQs",
+    icon: "solar:question-circle-bold-duotone",
+    url: "/faqs",
+  },
+  {
+    key: "contacts",
+    label: "Contact Messages",
+    icon: "solar:mailbox-bold-duotone",
+    url: "/contacts",
+  },
+  {
+    key: "announcements",
+    label: "Announcements",
+    icon: "solar:bell-bing-bold-duotone",
+    url: "/announcements",
+  },
+  {
+    key: "kyc",
+    label: "KYC",
+    icon: "solar:shield-user-bold-duotone",
+    url: "/kyc",
+  },
+  {
+    key: "kyc-admin",
+    label: "KYC Admin",
+    icon: "solar:shield-user-bold-duotone",
+    url: "/kyc/admin",
+  },
+];

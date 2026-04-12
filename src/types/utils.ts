@@ -12,7 +12,7 @@ export function buildQueryParams(filter?: Filter): URLSearchParams {
 
 export function getDiff<T extends Record<string, any>>(
   original: T,
-  updated: T
+  updated: T,
 ): Partial<T> {
   const changes: Partial<T> = {};
 
@@ -43,6 +43,17 @@ export function formatCurrency(value: number | string | undefined): string {
     currency: "NGN",
     maximumFractionDigits: 0,
   }).format(Number(value));
+}
+
+export function formatNumber(value: number | string | undefined): string {
+  return new Intl.NumberFormat("en-NG", {
+    style: "currency",
+    currency: "NGN",
+    maximumFractionDigits: 0,
+  })
+    .format(Number(value))
+    .toString()
+    .replaceAll("₦", "");
 }
 
 export function greetPerson(authenticatedUser: any) {

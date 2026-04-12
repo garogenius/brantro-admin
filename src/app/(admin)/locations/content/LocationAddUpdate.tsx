@@ -12,7 +12,16 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useMemo, useState, useRef } from "react";
 import { Controller, useWatch } from "react-hook-form";
 import AlertModal from "@/components/AlertModal";
-import { Button, Card, CardBody, CardFooter, CardHeader, CardTitle, Col, Row } from "react-bootstrap";
+import {
+  Button,
+  Card,
+  CardBody,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+  Col,
+  Row,
+} from "react-bootstrap";
 import useLocations from "@/hooks/useLocations";
 import LocationFormShimmer from "./components/LocationFormShimmer";
 import { LocationAPI } from "@/lib/api/location.api";
@@ -66,6 +75,7 @@ const LocationAddUpdate = ({ id }: { id?: number }) => {
           { value: "BACKLIT", label: "Backlit" },
           { value: "ROOFTOP", label: "Rooftop" },
           { value: "DIGITAL_BILLBOARD", label: "Digital Billboard" },
+          { value: "BILLBOARD", label: "Billboard" },
           { value: "STREET_POLE", label: "Street Pole" },
           { value: "BUS_SHELTER", label: "Bus Shelter" },
           { value: "LIGHTBOX", label: "Lightbox" },
@@ -101,15 +111,20 @@ const LocationAddUpdate = ({ id }: { id?: number }) => {
     }
   };
 
-
   // Fetch countries once and default to Nigeria if creating
   useEffect(() => {
     const run = async () => {
       const options = await LocationAPI.listCountries();
       setCountryOptions(options);
       const currentCountry = getValues("country");
-      if (!location && (!currentCountry || String(currentCountry).trim() === "")) {
-        setValue("country", "Nigeria", { shouldValidate: true, shouldDirty: true });
+      if (
+        !location &&
+        (!currentCountry || String(currentCountry).trim() === "")
+      ) {
+        setValue("country", "Nigeria", {
+          shouldValidate: true,
+          shouldDirty: true,
+        });
       }
     };
     run();
@@ -124,7 +139,10 @@ const LocationAddUpdate = ({ id }: { id?: number }) => {
       return;
     }
     const run = async () => {
-      if (prevCountryRef.current !== undefined && prevCountryRef.current !== country) {
+      if (
+        prevCountryRef.current !== undefined &&
+        prevCountryRef.current !== country
+      ) {
         setValue("state", "", { shouldValidate: true, shouldDirty: true });
         setValue("city", "", { shouldValidate: true, shouldDirty: true });
       }
@@ -150,7 +168,10 @@ const LocationAddUpdate = ({ id }: { id?: number }) => {
       return;
     }
     const run = async () => {
-      if (prevStateRef.current !== undefined && prevStateRef.current !== state) {
+      if (
+        prevStateRef.current !== undefined &&
+        prevStateRef.current !== state
+      ) {
         setValue("city", "", { shouldValidate: true, shouldDirty: true });
       }
       prevStateRef.current = state;
@@ -166,7 +187,7 @@ const LocationAddUpdate = ({ id }: { id?: number }) => {
         setValue("type", typeParam);
       }
       return;
-    };
+    }
     getLocationById(id);
   }, [id, getLocationById, typeParam, setValue]);
 
@@ -184,12 +205,12 @@ const LocationAddUpdate = ({ id }: { id?: number }) => {
       city: location.city ?? "",
       state: location.state ?? "",
       country: location.country ?? "",
-      priceRangeStart: location.priceRange ? Number(location.priceRange.split("-")[0]?.trim()) : 0,
-      priceRangeEnd: location.priceRange ? Number(location.priceRange.split("-")[1]?.trim()) : 0,
-      priceRange: location.priceRange ?? "",
+      rate: location.rate ?? 0,
       rateUnit: (location.rateUnit as any) ?? "DAY",
       totalSlots: location.totalSlots ?? 0,
-      estimatedReach: Array.isArray(location.estimatedReach) ? location.estimatedReach[0] : (location.estimatedReach ?? ""),
+      estimatedReach: Array.isArray(location.estimatedReach)
+        ? location.estimatedReach[0]
+        : (location.estimatedReach ?? ""),
       thumbnail: location.thumbnail ?? "",
       latitude: location.latitude ?? null,
       longitude: location.longitude ?? null,
@@ -220,7 +241,11 @@ const LocationAddUpdate = ({ id }: { id?: number }) => {
         <AlertModal
           show={success}
           title={id ? "Location Updated" : "Location Created"}
-          message={id ? "Location updated successfully" : "Location created successfully"}
+          message={
+            id
+              ? "Location updated successfully"
+              : "Location created successfully"
+          }
           onClose={() => setSuccess(false)}
         />
 
@@ -234,7 +259,12 @@ const LocationAddUpdate = ({ id }: { id?: number }) => {
             <CardBody>
               <Row className="g-3">
                 <Col md={12}>
-                  <TextFormInput control={control} name="title" label="Title" placeholder="Wuse Billboard" />
+                  <TextFormInput
+                    control={control}
+                    name="title"
+                    label="Title"
+                    placeholder="Wuse Billboard"
+                  />
                 </Col>
 
                 <Col md={6}>
@@ -248,14 +278,12 @@ const LocationAddUpdate = ({ id }: { id?: number }) => {
                       { label: "Wall", value: "WALL" },
 
                       { label: "Vehicle Advertising", value: "VEHICLE" },
-
                     ]}
                     isDisabled={!!typeParam}
                   />
                 </Col>
 
                 <Col md={6}>
-
                   <SelectFormInput
                     control={control}
                     name="class"
@@ -267,19 +295,11 @@ const LocationAddUpdate = ({ id }: { id?: number }) => {
                 </Col>
 
                 <Col md={6}>
-                  <CategorySelectFormInput control={control} name="categoryId" label="Category" type="location" />
-
-                </Col>
-
-                <Col md={6}>
-                  <CreatableSelectFormInput
-                    control={control as any}
-                    name="coverageAreas"
-                    label="Additional Coverage Areas"
-                    isMulti={true}
-                    options={[]} // No pre-defined options for custom areas
-                    placeholder="Type and press enter (e.g. Wuse)"
-                    required={false}
+                  <CategorySelectFormInput
+                    control={control}
+                    name="categoryId"
+                    label="Category"
+                    type="location"
                   />
                 </Col>
 
@@ -289,77 +309,23 @@ const LocationAddUpdate = ({ id }: { id?: number }) => {
                     name="estimatedReach"
                     type="number"
                     label="Estimated Reach"
-                    placeholder="e.g. 500000"
+                    placeholder="e.g. 500,000"
                     required={false}
-                  />
-                </Col>
-
-                <Col md={12}>
-                  <RichTextFormInput
-                    control={control}
-                    name="description"
-                    label="Description"
-                    placeholder="Describe the location..."
-                    minHeight={200}
-                    height={250}
-                  />
-                </Col>
-
-                <Col md={12}>
-                  <TextFormInput control={control} name="features" label="Features" placeholder="Comma separated features" required={false} />
-                </Col>
-
-                <Col md={12}>
-                  <RichTextFormInput
-                    control={control}
-                    name="specifications"
-                    label="Specifications"
-                    placeholder="Detail specifications like dimensions, visibility etc..."
-                    minHeight={200}
-                    height={250}
+                    tips="Reach"
                   />
                 </Col>
 
                 <Col md={6}>
-                  <SelectFormInput
+                  <TextFormInput
                     control={control}
-                    name="country"
-                    label="Country"
-                    options={_countryOptions}
-                    placeholder="Select country"
-                  />
-                </Col>
-                <Col md={6}>
-                  <SelectFormInput
-                    control={control}
-                    name="state"
-                    label="State"
-                    options={_stateOptions}
-                    placeholder={country ? "Select state" : "Select country first"}
-                    isDisabled={!country}
+                    name="rate"
+                    type="number"
+                    label="Minimum rice rate (₦)"
+                    placeholder="Min"
+                    tips="Starting from"
                   />
                 </Col>
 
-                <Col md={6}>
-                  <SelectFormInput
-                    control={control}
-                    name="city"
-                    label="City"
-                    options={_cityOptions}
-                    placeholder={state ? (_cityOptions.length ? "Select city" : "No cities found") : "Select state first"}
-                    isDisabled={!state || _cityOptions.length === 0}
-                  />
-                </Col>
-                <Col md={6}>
-                  <TextFormInput control={control} name="address" label="Address" placeholder="Zone 6, Wuse" />
-                </Col>
-
-                <Col md={3}>
-                  <TextFormInput control={control} name="priceRangeStart" type="number" label="Start Range (₦)" placeholder="Min" />
-                </Col>
-                <Col md={3}>
-                  <TextFormInput control={control} name="priceRangeEnd" type="number" label="End Range (₦)" placeholder="Max" />
-                </Col>
                 <Col md={6}>
                   <SelectFormInput
                     control={control}
@@ -378,101 +344,164 @@ const LocationAddUpdate = ({ id }: { id?: number }) => {
                     ]}
                   />
                 </Col>
+                <Col md={6}>
+                  <SelectFormInput
+                    control={control}
+                    name="state"
+                    label="State"
+                    options={_stateOptions}
+                    placeholder={
+                      country ? "Select state" : "Select country first"
+                    }
+                    isDisabled={!country}
+                  />
+                </Col>
+
+                <Col md={6}>
+                  <SelectFormInput
+                    control={control}
+                    name="city"
+                    label="City"
+                    options={_cityOptions}
+                    placeholder={
+                      state
+                        ? _cityOptions.length
+                          ? "Select city"
+                          : "No cities found"
+                        : "Select state first"
+                    }
+                    isDisabled={!state || _cityOptions.length === 0}
+                  />
+                </Col>
+                <Col md={12}>
+                  <TextFormInput
+                    control={control}
+                    name="address"
+                    label="Address"
+                    placeholder="Zone 6, Wuse"
+                  />
+                </Col>
+
+                <Col md={6}>
+                  <TextFormInput
+                    control={control}
+                    name="latitude"
+                    label="Latitude"
+                    placeholder="Optional"
+                    required={false}
+                  />
+                </Col>
+                <Col md={6}>
+                  <TextFormInput
+                    control={control}
+                    name="longitude"
+                    label="Longitude"
+                    placeholder="Optional"
+                    required={false}
+                  />
+                </Col>
+                <Col md={12}>
+                  <RichTextFormInput
+                    control={control}
+                    name="description"
+                    label="Description"
+                    placeholder="Describe the location..."
+                    minHeight={200}
+                    height={250}
+                  />
+                </Col>
 
                 <Col md={12}>
-                  <hr />
-                  <h6 className="mb-3">Media Section</h6>
-                </Col>
-
-                <Col md={6}>
-                  <DropzoneFormInput
-                    label="Gallery"
-                    text="Drop images here or click to upload."
-                    helpText={<span className="text-muted fs-13">Upload 1 – 8 images</span>}
-                    iconProps={{ icon: "bx:images", height: 36, width: 36 }}
-                    showPreview
-                    accept={{ "image/*": [] }}
-                    onFileUpload={(files) => setValue("galleryFiles", files)}
-                    maxFiles={8}
+                  <RichTextFormInput
+                    control={control}
+                    name="features"
+                    label="Features"
+                    placeholder="Comma separated features"
+                    required={false}
+                    minHeight={200}
+                    height={250}
                   />
                 </Col>
 
-                <Col md={6}>
-                  <DropzoneFormInput
-                    label="Video Clip"
-                    text="Drop video here or click to upload."
-                    helpText={<span className="text-muted fs-13">Upload 1 short video</span>}
-                    iconProps={{ icon: "bx:video-plus", height: 36, width: 36 }}
-                    showPreview
-                    accept={{ "video/*": [] }}
-                    onFileUpload={(files) => setValue("videoClipFile", files[0])}
-                    maxFiles={1}
+                <Col md={12}>
+                  <RichTextFormInput
+                    control={control}
+                    name="specifications"
+                    label="Specifications"
+                    placeholder="Detail specifications like dimensions, visibility etc..."
+                    minHeight={200}
+                    height={250}
+                    required={false}
                   />
                 </Col>
-
-
               </Row>
             </CardBody>
-            <CardFooter className="bg-light-subtle d-flex gap-2 justify-content-end">
-              <Button variant="outline-secondary" disabled={loading} onClick={() => reset()}>
-                Reset
-              </Button>
-              <Button variant="primary" disabled={loading} type="submit">
-                {loading ? "Please wait..." : id ? "Update Location" : "Create Location"}
-              </Button>
-            </CardFooter>
           </Card>
-
-
         </Col>
 
         <Col xl={5} lg={6}>
-          <Card>
-            <CardBody>
-              <Controller
-                name="thumbnailFile"
-                control={control}
-                render={({ field, fieldState }) => (
-                  <ThumbnailUpload
-                    title="Upload Thumbnail"
-                    required={!id}
-                    value={field.value}
-                    defaultUrl={id ? getValues("thumbnail") : undefined}
-                    onChange={field.onChange}
-                    error={fieldState.error?.message}
-                  />
-                )}
+          <Controller
+            name="thumbnailFile"
+            control={control}
+            render={({ field, fieldState }) => (
+              <ThumbnailUpload
+                title="Upload Thumbnail"
+                required={!id}
+                value={field.value}
+                defaultUrl={id ? getValues("thumbnail") : undefined}
+                onChange={field.onChange}
+                error={fieldState.error?.message}
               />
+            )}
+          />
 
-              <div className="mt-4">
-                <Row className="g-3">
-                  <Col md={12}>
-                    <TextFormInput control={control} name="totalSlots" label="Total Slots" type="number" placeholder="24" />
-                  </Col>
-                  <Col md={6}>
-                    <TextFormInput control={control} name="latitude" label="Latitude" placeholder="Optional" required={false} />
-                  </Col>
-                  <Col md={6}>
-                    <TextFormInput control={control} name="longitude" label="Longitude" placeholder="Optional" required={false} />
-                  </Col>
-                </Row>
-              </div>
-            </CardBody>
-          </Card>
+          <Col md={12}>
+            <DropzoneFormInput
+              label="Gallery"
+              text="Drop images here or click to upload."
+              helpText={
+                <span className="text-muted fs-13">Upload 1 – 8 images</span>
+              }
+              iconProps={{ icon: "bx:images", height: 36, width: 36 }}
+              showPreview
+              accept={{ "image/*": [] }}
+              onFileUpload={(files) => setValue("galleryFiles", files)}
+              maxFiles={8}
+            />
+          </Col>
+
+          <Col md={12}>
+            <DropzoneFormInput
+              label="Video Clip"
+              text="Drop video here or click to upload."
+              helpText={
+                <span className="text-muted fs-13">Upload 1 short video</span>
+              }
+              iconProps={{ icon: "bx:video-plus", height: 36, width: 36 }}
+              showPreview
+              accept={{ "video/*": [] }}
+              onFileUpload={(files) => setValue("videoClipFile", files[0])}
+              maxFiles={1}
+            />
+          </Col>
 
           <Card className="bg-light-subtle mt-3">
-            <CardHeader className="border-0">
-              <CardTitle as="h5" className="mb-0">
-                Tips
-              </CardTitle>
-            </CardHeader>
-            <CardBody>
-              <ul className="mb-0 text-muted">
-                <li>Provide a clear and concise title.</li>
-                <li>Ensure rate amount and unit are accurate.</li>
-                <li>Describe key features and exact address.</li>
-              </ul>
-            </CardBody>
+            <CardFooter className="bg-light-subtle d-flex gap-2 justify-content-end">
+              <Button
+                variant="outline-secondary"
+                disabled={loading}
+                onClick={() => reset()}
+              >
+                Reset
+              </Button>
+              <Button variant="primary" disabled={loading} type="submit">
+                {loading
+                  ? "Please wait..."
+                  : id
+                    ? "Update Location"
+                    : "Create Location"}
+              </Button>
+            </CardFooter>
           </Card>
         </Col>
       </Row>

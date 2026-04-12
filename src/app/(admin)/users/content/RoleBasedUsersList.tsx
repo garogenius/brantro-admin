@@ -158,7 +158,7 @@ const RoleBasedUsersList = ({ roleKey }: RoleBasedUsersListProps) => {
                   ) : (
                     <Row className="g-3">
                       {users.map((u) => (
-                        <Col key={u.id} xs={12} sm={6} md={4} xl={3}>
+                        <Col key={u.id} xs={12} sm={6} md={3} xl={3}>
                           <UserCard
                             user={u}
                             onView={() => router.push(`/user/details?id=${u.id}`)}

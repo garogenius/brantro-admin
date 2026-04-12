@@ -1,7 +1,6 @@
 "use client";
 import logoDark from "@/assets/images/logo-dark.png";
 import logoLight from "@/assets/images/logo-light.png";
-import IconifyIcon from "@/components/wrappers/IconifyIcon";
 import Image from "next/image";
 import LoginFrom from "./LoginFrom";
 import { Card, Col, Row } from "react-bootstrap";
@@ -19,9 +18,12 @@ const SignIn = () => {
     <div className="d-flex flex-column vh-100">
       <div className="d-flex flex-column flex-grow-1">
         <Row className="h-100">
-          <Col xxl={7}>
+          <Col lg={7} className="d-none d-lg-flex position-relative p-0 h-100">
+            <SideAuthImage />
+          </Col>
+          <Col lg={5}>
             <Row className="justify-content-center h-100 p-3">
-              <Col lg={6} className="py-lg-5">
+              <Col lg={12} className="py-lg-5 ">
                 <div className="d-flex flex-column h-100 justify-content-center">
                   <div className="auth-logo mb-4">
                     <Link href="/dashboard" className="logo-dark">
@@ -37,20 +39,6 @@ const SignIn = () => {
                   </p>
                   <div className="mb-5">
                     <LoginFrom />
-                    <p className="mt-3 fw-semibold no-span">OR sign with</p>
-                    <div className="d-grid gap-2">
-                      <Link href="" className="btn btn-soft-dark">
-                        <IconifyIcon icon="bxl:google" className="fs-20 me-1" />{" "}
-                        Sign in with Google
-                      </Link>
-                      <Link href="" className="btn btn-soft-primary">
-                        <IconifyIcon
-                          icon="bxl:facebook"
-                          className="fs-20 me-1"
-                        />{" "}
-                        Sign in with Facebook
-                      </Link>
-                    </div>
                   </div>
                   <p className="text-danger text-center">
                     Don&apos;t have an account?{" "}
@@ -64,13 +52,6 @@ const SignIn = () => {
                 </div>
               </Col>
             </Row>
-          </Col>
-
-          <Col
-            xxl={5}
-            className="d-none d-xxl-flex position-relative p-0 h-100"
-          >
-            <SideAuthImage />
           </Col>
         </Row>
       </div>

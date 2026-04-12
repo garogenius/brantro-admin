@@ -1,0 +1,67 @@
+import { MenuItemType } from "@/types/menu";
+
+export const INFLUENCER_MENU_ITEMS: MenuItemType[] = [
+  {
+    key: "general",
+    label: "GENERAL",
+    isTitle: true,
+  },
+  {
+    key: "dashboard",
+    label: "Dashboard",
+    icon: "solar:widget-5-bold-duotone",
+    url: "/dashboard",
+  },
+
+  {
+    key: "adslots-group",
+    label: "Ad Slots",
+    icon: "solar:streets-map-point-bold-duotone",
+    children: [
+      {
+        key: "billboard-slots",
+        label: "Ad Slots",
+        url: "/ads-slots?type=BILLBOARD",
+        parentKey: "billboard-group",
+      },
+    ],
+  },
+
+  {
+    key: "services-group",
+    label: "Services",
+    icon: "solar:case-round-bold-duotone",
+    children: [
+      {
+        key: "services-list",
+        label: "Marketplace",
+        url: "/services",
+        parentKey: "services-group",
+      },
+      {
+        key: "service-orders",
+        label: "Orders",
+        url: "/service-orders",
+        parentKey: "services-group",
+      },
+    ],
+  },
+  {
+    key: "wallet",
+    label: "Wallet",
+    icon: "solar:wallet-money-bold-duotone",
+    url: "/wallet",
+  },
+  {
+    key: "faqs-admin",
+    label: "FAQs",
+    icon: "solar:question-circle-bold-duotone",
+    url: "/faqs",
+  },
+  {
+    key: "announcements",
+    label: "Announcements",
+    icon: "solar:bell-bing-bold-duotone",
+    url: "/announcements",
+  },
+];

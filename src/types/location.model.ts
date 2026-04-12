@@ -17,17 +17,17 @@ export interface LocationModel {
   latitude?: number | null;
   longitude?: number | null;
   thumbnail?: string | null;
-  priceRange?: string | null;
+  rate?: number | null;
   rateUnit?:
-  | "SECOND"
-  | "MINUTE"
-  | "HOUR"
-  | "DAY"
-  | "WEEK"
-  | "MONTH"
-  | "QUARTER"
-  | "HALF_YEAR"
-  | "YEAR";
+    | "SECOND"
+    | "MINUTE"
+    | "HOUR"
+    | "DAY"
+    | "WEEK"
+    | "MONTH"
+    | "QUARTER"
+    | "HALF_YEAR"
+    | "YEAR";
   totalSlots?: number;
   totalAdSlots?: number;
   bookedSlots?: number;
