@@ -1,22 +1,14 @@
-import { Row } from 'react-bootstrap'
-import Conversions from './components/Conversions'
-import Orders from './components/Orders'
-import Stats from './components/Stats'
-import { Metadata } from 'next'
+import { Metadata } from "next";
+import Dashboard from "./components/dashboard";
 
-export const metadata: Metadata = { title: 'Dashboard' }
+export const metadata: Metadata = { title: "Dashboard" };
 
 async function DashboardPage() {
   return (
     <>
-      <Row>
-        <Stats />
-        <Conversions />
-       
-        <Orders />
-      </Row>
+     <Dashboard/>
     </>
-  )
+  );
 }
 
-export default DashboardPage
+export default DashboardPage;
