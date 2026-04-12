@@ -213,7 +213,7 @@ const AdCampaignCard = ({
                             <Dropdown.Item
                                 onClick={(e) => {
                                     e.stopPropagation();
-                                    router.push(`/ads-placements?campaignId=${id}`);
+                                    router.push(`/ad-placements?campaignId=${id}`);
                                 }}
                             >
                                 <IconifyIcon icon="solar:clapperboard-edit-bold-duotone" className="me-2" />

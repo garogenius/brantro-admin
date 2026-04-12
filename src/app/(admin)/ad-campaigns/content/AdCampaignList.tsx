@@ -259,7 +259,7 @@ const AdCampaignList = ({ mode = "admin" }: AdCampaignListProps) => {
                                                                     <IconifyIcon icon="bx:show" />
                                                                 </button>
                                                                 <button
-                                                                    onClick={() => router.push(`/ads-placements?campaignId=${campaign.id}`)}
+                                                                    onClick={() => router.push(`/ad-placements?campaignId=${campaign.id}`)}
                                                                     className="btn btn-sm btn-soft-primary"
                                                                     title="View Placements"
                                                                 >

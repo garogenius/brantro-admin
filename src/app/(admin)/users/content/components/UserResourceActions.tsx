@@ -67,7 +67,7 @@ const UserResourceActions = ({ userId }: UserResourceActionsProps) => {
         { label: "User Walls", icon: "solar:wall-bold-duotone", count: counts.walls, href: `/locations?type=WALL&userId=${userId}` },
         { label: "User Screens", icon: "solar:monitor-bold-duotone", count: counts.screens, href: `/locations?type=SCREEN&userId=${userId}` },
         { label: "User Creatives", icon: "solar:clapperboard-edit-bold-duotone", count: counts.creatives, href: `/creatives?userId=${userId}` },
-        { label: "User Ad Slots", icon: "solar:layers-bold-duotone", count: counts.adSlots, href: `/ads-slots?userId=${userId}` },
+        { label: "User Ad Slots", icon: "solar:layers-bold-duotone", count: counts.adSlots, href: `/ad-slots?userId=${userId}` },
     ].filter(a => a.count > 0);
 
     if (actions.length === 0) return null;

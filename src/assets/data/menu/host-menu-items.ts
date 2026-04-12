@@ -60,6 +60,7 @@ export const HOST_MENU_ITEMS: MenuItemType[] = [
         url: "/ad-campaigns?type=SCREEN",
         parentKey: "digital-screen-group",
       },
+
     ],
   },
   {
@@ -85,6 +86,7 @@ export const HOST_MENU_ITEMS: MenuItemType[] = [
         url: "/ad-campaigns?type=WALL",
         parentKey: "wall-group",
       },
+
     ],
   },
   {
