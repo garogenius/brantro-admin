@@ -112,7 +112,7 @@ const LocationCard = ({ location, onDelete, onView }: LocationCardProps) => {
           </Dropdown>
           <div className="position-relative flex-grow-1 w-100">
             <Link
-              href={`/ads-slots?locationId=${id}&locationName=${encodeURIComponent(title)}&type=${encodeURIComponent(location.type || "BILLBOARD")}`}
+              href={`/ad-slots?locationId=${id}&locationName=${encodeURIComponent(title)}&type=${encodeURIComponent(location.type || "BILLBOARD")}`}
               className="btn w-100 d-flex align-items-center justify-content-center gap-1"
               style={{
                 backgroundColor: '#003380',

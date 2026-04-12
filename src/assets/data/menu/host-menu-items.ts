@@ -26,7 +26,7 @@ export const HOST_MENU_ITEMS: MenuItemType[] = [
       {
         key: "billboard-slots",
         label: "All Billboards",
-        url: "/ads-slots?type=BILLBOARD",
+        url: "/ad-slots?type=BILLBOARD",
         parentKey: "billboard-group",
       },
       {
@@ -51,7 +51,7 @@ export const HOST_MENU_ITEMS: MenuItemType[] = [
       {
         key: "digital-screen-slots",
         label: "Ad Slots",
-        url: "/ads-slots?type=SCREEN",
+        url: "/ad-slots?type=SCREEN",
         parentKey: "digital-screen-group",
       },
       {
@@ -63,13 +63,13 @@ export const HOST_MENU_ITEMS: MenuItemType[] = [
       {
         key: "digital-screen-placements",
         label: "Placement",
-        url: "/ads-placements?type=SCREEN",
+        url: "/ad-placements?type=SCREEN",
         parentKey: "digital-screen-group",
       },
       {
         key: "digital-screen-proof",
         label: "Ads Proof",
-        url: "/ads-proofs?type=SCREEN",
+        url: "/ad-proofs?type=SCREEN",
         parentKey: "digital-screen-group",
       },
     ],
@@ -88,7 +88,7 @@ export const HOST_MENU_ITEMS: MenuItemType[] = [
       {
         key: "wall-slots",
         label: "Ad Slots",
-        url: "/ads-slots?type=WALL",
+        url: "/ad-slots?type=WALL",
         parentKey: "wall-group",
       },
       {
@@ -100,13 +100,13 @@ export const HOST_MENU_ITEMS: MenuItemType[] = [
       {
         key: "wall-placements",
         label: "Placement",
-        url: "/ads-placements?type=WALL",
+        url: "/ad-placements?type=WALL",
         parentKey: "wall-group",
       },
       {
         key: "wall-proof",
         label: "Ads Proof",
-        url: "/ads-proofs?type=WALL",
+        url: "/ad-proofs?type=WALL",
         parentKey: "wall-group",
       },
     ],

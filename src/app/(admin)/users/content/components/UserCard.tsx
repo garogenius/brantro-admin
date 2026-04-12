@@ -283,7 +283,7 @@ const UserCard: React.FC<UserCardProps> = ({
       <CardFooter className="border-top gap-1 hstack">
         <div className="position-relative w-100">
           <Link
-            href={`/ads-slots?userId=${user.id}&userName=${encodeURIComponent(displayName)}&type=${encodeURIComponent(user.role || "INFLUENCER")}`}
+            href={`/ad-slots?userId=${user.id}&userName=${encodeURIComponent(displayName)}&type=${encodeURIComponent(user.role || "INFLUENCER")}`}
             className="btn w-100 d-flex align-items-center justify-content-center gap-1"
             style={{
               backgroundColor: "#003380",

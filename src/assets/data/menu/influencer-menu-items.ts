@@ -20,8 +20,14 @@ export const INFLUENCER_MENU_ITEMS: MenuItemType[] = [
     children: [
       {
         key: "billboard-slots",
-        label: "Ad Slots",
-        url: "/ads-slots?type=BILLBOARD",
+        label: "Add New Slot",
+        url: "/add-adslot",
+        parentKey: "billboard-group",
+      },
+      {
+        key: "billboard-slots",
+        label: "All Slots",
+        url: "/ad-slots",
         parentKey: "billboard-group",
       },
     ],

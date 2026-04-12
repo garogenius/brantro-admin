@@ -267,7 +267,7 @@ const AdPlacementList = () => {
                         onAccept={(id) => handleAction('accept', id)}
                         onReject={(id) => handleAction('reject', id)}
                         onComplete={(id) => handleAction('complete', id)}
-                        onView={(id) => router.push(`/ads-placements/${id}`)}
+                        onView={(id) => router.push(`/ad-placements/${id}`)}
                         onUploadProof={handleUploadProof}
                       />
                     </div>
@@ -345,7 +345,7 @@ const AdPlacementList = () => {
                                   <Button
                                     size="sm"
                                     variant="outline-dark"
-                                    onClick={() => router.push(`/ads-placements/${item.id}`)}
+                                    onClick={() => router.push(`/ad-placements/${item.id}`)}
                                   >
                                     View
                                   </Button>

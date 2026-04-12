@@ -15,7 +15,7 @@ import AdPlacementDetailsShimmer from "./components/AdPlacementDetailsShimmer";
 import { currency } from "@/context/constants";
 import UploadProofForPlacementModal from "./components/UploadProofForPlacementModal";
 import ProofPreviewModal from "../../ads-proofs/content/components/ProofPreviewModal";
-import AdSlotDetailsModal from '../../ads-slots/content/components/AdSlotDetailsModal';
+import AdSlotDetailsModal from '../../ad-slots/content/components/AdSlotDetailsModal';
 import RejectPlacementModal from "./components/RejectPlacementModal";
 import EmptyState from "@/components/EmptyState";
 import { toast } from "react-toastify";
