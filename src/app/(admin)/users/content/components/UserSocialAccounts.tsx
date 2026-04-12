@@ -126,11 +126,11 @@ const UserSocialAccounts = ({ userId, isMine, hideTotalFollowers = false }: User
           <CardHeader className="d-flex justify-content-between align-items-center">
             <CardTitle as="h4" className="mb-0">Social Media Accounts</CardTitle>
             <button
-              className="btn btn-sm btn-primary d-flex align-items-center gap-1"
+              className="btn btn-sm btn-primary d-flex align-items-center gap-1 text-nowrap"
               style={{ backgroundColor: '#003380', borderColor: '#003380' }}
               onClick={() => setShowAddModal(true)}
             >
-              <IconifyIcon icon="bx:plus" /> Add Account
+              <IconifyIcon icon="bx:plus" /> Add
             </button>
           </CardHeader>
           <CardBody>
@@ -138,7 +138,7 @@ const UserSocialAccounts = ({ userId, isMine, hideTotalFollowers = false }: User
               <IconifyIcon icon="solar:share-circle-bold-duotone" className="fs-1 mb-2 placeholder-glow" />
               <p className="mb-3">No social accounts linked</p>
               <button
-                className="btn btn-outline-primary btn-sm"
+                className="btn btn-outline-primary btn-sm text-nowrap"
                 onClick={() => setShowAddModal(true)}
               >
                 Link your first account
@@ -171,7 +171,7 @@ const UserSocialAccounts = ({ userId, isMine, hideTotalFollowers = false }: User
             </Badge>
           )}
           <button
-            className="btn btn-sm btn-primary d-flex align-items-center gap-1"
+            className="btn btn-sm btn-primary d-flex align-items-center gap-1 text-nowrap"
 
             style={{ backgroundColor: '#003380', borderColor: '#003380' }}
             onClick={() => setShowAddModal(true)}

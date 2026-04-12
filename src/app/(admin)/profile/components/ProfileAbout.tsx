@@ -71,6 +71,9 @@ const ProfileAbout = ({ user, isMine, userId, analytics }: ProfileAboutProps) =>
   const additional = (user as any).additionalInfo || (user as any).artistInfo || (user as any).influencerInfo || (user as any).creativeInfo || {};
   const skills = getSkills();
 
+  const displayName = additional?.businessName || additional?.displayName || additional?.stageName || user.name;
+  const profileUrl = `https://brantro.com/u/${displayName?.toLowerCase().replace(/\s+/g, '-') || user.id}`;
+
 
   return (
     <Row>
@@ -258,10 +261,10 @@ const ProfileAbout = ({ user, isMine, userId, analytics }: ProfileAboutProps) =>
             </ul>
             <p className="text-muted">Copy the URL below and share it with your friends:</p>
             <p className="d-flex align-items-center border p-2 rounded-2 border-dashed bg-body text-start mb-0 text-truncate">
-              https://screensy.com/profile/{user.id}
+              {profileUrl}
               <Link href="" className="ms-auto fs-4" onClick={(e) => {
                 e.preventDefault();
-                navigator.clipboard.writeText(`https://screensy.com/profile/${user.id}`);
+                navigator.clipboard.writeText(profileUrl);
               }}>
                 <IconifyIcon icon="bx:copy" />
               </Link>

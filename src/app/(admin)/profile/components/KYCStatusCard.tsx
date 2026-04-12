@@ -85,7 +85,7 @@ const KYCStatusCard = () => {
                             <h5 className="mb-1 text-danger fw-bold">KYC Rejected</h5>
                             <p className="text-muted small mb-0">Your verification was not successful. Please try again.</p>
                         </div>
-                        <Link href="/kyc" className="ms-auto btn btn-soft-danger btn-sm">
+                        <Link href="/kyc" className="ms-auto btn btn-soft-danger btn-sm text-nowrap">
                             Re-submit
                         </Link>
                     </div>
@@ -100,8 +100,8 @@ const KYCStatusCard = () => {
                             <h5 className="mb-1 text-dark fw-bold">Identity Verification</h5>
                             <p className="text-muted small mb-0">Verify your identity to unlock all premium features.</p>
                         </div>
-                        <Link href="/kyc" className="ms-auto btn btn-sm" style={{ backgroundColor: '#003380', color: '#fff' }}>
-                            Set up KYC
+                        <Link href="/kyc" className="ms-auto btn btn-sm text-nowrap" style={{ backgroundColor: '#003380', color: '#fff' }}>
+                            Complete KYC
                         </Link>
                     </div>
                 );
