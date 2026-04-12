@@ -56,6 +56,9 @@ const AdSlotDetailsModal: React.FC<AdSlotDetailsModalProps> = ({
               ))}
             </div>
           )}
+          {slot.description && (
+            <p className="text-muted mt-3 mb-0">{slot.description}</p>
+          )}
         </div>
 
         <Row className="g-4">
@@ -115,6 +118,19 @@ const AdSlotDetailsModal: React.FC<AdSlotDetailsModalProps> = ({
                     </div>
                   </div>
                 </Col>
+                {slot.adFormat && (
+                  <Col sm={6}>
+                    <div className="d-flex align-items-center gap-2">
+                      <div className="avatar-sm bg-light d-flex align-items-center justify-content-center rounded">
+                        <IconifyIcon icon="solar:tag-bold-duotone" className="fs-20 text-secondary" />
+                      </div>
+                      <div>
+                        <small className="text-muted d-block">Ad Format</small>
+                        <span className="fw-medium">{slot.adFormat.split('_').map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(' ')}</span>
+                      </div>
+                    </div>
+                  </Col>
+                )}
               </Row>
             </div>
           </Col>
@@ -236,6 +252,25 @@ const AdSlotDetailsModal: React.FC<AdSlotDetailsModalProps> = ({
               </Row>
             </div>
           </Col>
+
+          {/* Content Requirements */}
+          {slot.contentRequirements && slot.contentRequirements.length > 0 && (
+            <Col md={12}>
+              <div className="border rounded p-3 bg-light-subtle">
+                <h6 className="mb-3 text-danger">
+                  <IconifyIcon icon="solar:checklist-minimalistic-bold-duotone" className="me-2" />
+                  Content Requirements
+                </h6>
+                <ul className="mb-0 ps-3">
+                  {slot.contentRequirements.map((req, index) => (
+                    <li key={index} className="text-dark fw-medium mb-1">
+                      {req}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </Col>
+          )}
 
           {/* Owner Information */}
           {slot.user && (

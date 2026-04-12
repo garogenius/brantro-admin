@@ -7,14 +7,12 @@ import Pagination from '@/components/Pagination'
 import FilterButton from '@/components/FilterButton'
 import SearchInput from '@/components/SearchInput'
 import ConfirmModal from '@/components/ConfirmModal'
-import { useSearchParams } from 'next/navigation'
+import { useSearchParams, useRouter } from 'next/navigation'
 import { useEffect, useState, useCallback } from 'react'
 import useAdSlots from '@/hooks/useAdSlots'
 import AdSlotCard from './components/AdSlotCard'
 import AdSlotCardShimmer from './components/AdSlotCardShimmer'
 import AdSlotTableShimmer from './components/AdSlotTableShimmer'
-import CreateAdSlotModal from './components/CreateAdSlotModal'
-import UpdateAdSlotModal from './components/UpdateAdSlotModal'
 import AdSlotDetailsModal from './components/AdSlotDetailsModal'
 import FilterSummary from '@/components/FilterSummary'
 import { AdSlotModel } from '@/types/ad-slot.model'
@@ -22,6 +20,7 @@ import { formatCurrency } from '@/types/utils'
 import { currency } from '@/context/constants'
 
 const AdSlotList = () => {
+  const router = useRouter()
   const searchParams = useSearchParams()
   const typeParam = searchParams.get('type')
   const userIdParam = searchParams.get('userId')
@@ -42,16 +41,12 @@ const AdSlotList = () => {
     setSearch,
     filter,
     setFilter,
-    success,
-    setSuccess,
   } = useAdSlots({
     ...(typeParam ? { type: typeParam } : {}),
     ...(userIdParam ? { userId: Number(userIdParam) } : {}),
     ...(locationIdParam ? { locationId: Number(locationIdParam) } : {})
   } as any)
 
-  const [showCreateModal, setShowCreateModal] = useState(false)
-  const [showUpdateModal, setShowUpdateModal] = useState(false)
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid')
   const [showDetailsModal, setShowDetailsModal] = useState(false)
   const [selectedSlot, setSelectedSlot] = useState<AdSlotModel | null>(null)
@@ -98,15 +93,6 @@ const AdSlotList = () => {
     getAdSlots()
   }, [getAdSlots, filter])
 
-  useEffect(() => {
-    if (success) {
-      getAdSlots()
-      setSuccess(false)
-      setShowCreateModal(false)
-      setShowUpdateModal(false)
-    }
-  }, [success, getAdSlots, setSuccess])
-
   const getPageTitle = () => {
     if (userNameParam) return `All Slots for ${userNameParam}`
     if (locationNameParam) return `All Ad Slots for ${locationNameParam}`
@@ -123,8 +109,7 @@ const AdSlotList = () => {
   }
 
   const handleEditSlot = (slot: AdSlotModel) => {
-    setSelectedSlot(slot)
-    setShowUpdateModal(true)
+    router.push(`/ads-slots/update/${slot.id}`)
   }
 
   const handleDeleteClick = useCallback((id: number) => {
@@ -188,24 +173,6 @@ const AdSlotList = () => {
 
   return (
     <Row>
-      <CreateAdSlotModal
-        show={showCreateModal}
-        onHide={() => setShowCreateModal(false)}
-        onSuccess={() => getAdSlots()}
-        type={typeParam}
-        locationId={locationIdParam ? Number(locationIdParam) : undefined}
-      />
-
-      <UpdateAdSlotModal
-        show={showUpdateModal}
-        slot={selectedSlot}
-        onHide={() => {
-          setShowUpdateModal(false)
-          setSelectedSlot(null)
-        }}
-        onSuccess={() => getAdSlots()}
-      />
-
       <AdSlotDetailsModal
         show={showDetailsModal}
         slot={selectedSlot}
@@ -293,7 +260,13 @@ const AdSlotList = () => {
 
               <Button
                 size="sm"
-                onClick={() => setShowCreateModal(true)}
+                onClick={() => {
+                  const params = new URLSearchParams()
+                  if (typeParam) params.set('type', typeParam)
+                  if (userIdParam) params.set('userId', userIdParam)
+                  if (locationIdParam) params.set('locationId', locationIdParam)
+                  router.push(`/ads-slots/upload?${params.toString()}`)
+                }}
                 style={{ backgroundColor: '#003380', borderColor: '#003380', color: '#fff' }}
                 onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#002966'; e.currentTarget.style.borderColor = '#002966'; }}
                 onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#003380'; e.currentTarget.style.borderColor = '#003380'; }}

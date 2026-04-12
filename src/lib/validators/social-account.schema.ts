@@ -10,6 +10,7 @@ export const socialAccountSchema = z.object({
   }).pipe(z.number().min(0, "Followers must be >= 0")),
   isPrimary: z.boolean().default(false),
   isActive: z.boolean().default(true),
+  userId: z.number().optional(),
 });
 
 export type SocialAccountSchemaType = z.infer<typeof socialAccountSchema>;

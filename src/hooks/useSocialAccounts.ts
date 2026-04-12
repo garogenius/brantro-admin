@@ -30,6 +30,7 @@ export default function useSocialAccounts() {
       followers: "1", // Default to first range option
       isPrimary: false,
       isActive: true,
+      userId: undefined,
     },
   });
 

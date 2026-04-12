@@ -15,8 +15,12 @@ export const adSlotSchema = z.object({
   selectedStates: z.array(z.string()).optional(),
   selectedCities: z.array(z.string()).optional(),
   locationId: z.number().optional(),
+  userId: z.number().optional(),
   thumbnailUrl: z.any().optional(),
   thumbnailFile: z.any().optional(),
+  adFormat: z.string().optional(),
+  description: z.string().optional(),
+  contentRequirements: z.array(z.string()).optional().default([]),
 }).superRefine((data, ctx) => {
   const isPhysical = ["BILLBOARD", "SCREEN", "WALL"].includes(data.partnerType);
   if (!isPhysical) {

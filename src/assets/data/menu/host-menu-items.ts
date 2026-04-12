@@ -18,15 +18,15 @@ export const HOST_MENU_ITEMS: MenuItemType[] = [
     icon: "solar:streets-map-point-bold-duotone",
     children: [
       {
-        key: "billboard-list",
+        key: "billboard-add",
         label: "Add New Billboard",
-        url: "/locations?type=BILLBOARD",
+        url: "/locations/upload?type=BILLBOARD",
         parentKey: "billboard-group",
       },
       {
-        key: "billboard-slots",
+        key: "billboard-list",
         label: "All Billboards",
-        url: "/ads-slots?type=BILLBOARD",
+        url: "/locations?type=BILLBOARD",
         parentKey: "billboard-group",
       },
       {
@@ -43,33 +43,21 @@ export const HOST_MENU_ITEMS: MenuItemType[] = [
     icon: "solar:videocamera-record-bold-duotone",
     children: [
       {
+        key: "digital-screen-add",
+        label: "Add New Digital Screen",
+        url: "/locations/upload?type=SCREEN",
+        parentKey: "digital-screen-group",
+      },
+      {
         key: "digital-screen-list",
-        label: "Digital Screens",
+        label: "All Digital Screens",
         url: "/locations?type=SCREEN",
         parentKey: "digital-screen-group",
       },
       {
-        key: "digital-screen-slots",
-        label: "Ad Slots",
-        url: "/ads-slots?type=SCREEN",
-        parentKey: "digital-screen-group",
-      },
-      {
         key: "digital-screen-campaigns",
-        label: "Campaign Order",
+        label: "Campaign Orders",
         url: "/ad-campaigns?type=SCREEN",
-        parentKey: "digital-screen-group",
-      },
-      {
-        key: "digital-screen-placements",
-        label: "Placement",
-        url: "/ads-placements?type=SCREEN",
-        parentKey: "digital-screen-group",
-      },
-      {
-        key: "digital-screen-proof",
-        label: "Ads Proof",
-        url: "/ads-proofs?type=SCREEN",
         parentKey: "digital-screen-group",
       },
     ],
@@ -80,33 +68,21 @@ export const HOST_MENU_ITEMS: MenuItemType[] = [
     icon: "solar:streets-map-point-bold-duotone",
     children: [
       {
+        key: "wall-add",
+        label: "Add New Wall",
+        url: "/locations/upload?type=WALL",
+        parentKey: "wall-group",
+      },
+      {
         key: "wall-list",
-        label: "Walls",
+        label: "All Walls",
         url: "/locations?type=WALL",
         parentKey: "wall-group",
       },
       {
-        key: "wall-slots",
-        label: "Ad Slots",
-        url: "/ads-slots?type=WALL",
-        parentKey: "wall-group",
-      },
-      {
         key: "wall-campaigns",
-        label: "Campaign Order",
+        label: "Campaign Orders",
         url: "/ad-campaigns?type=WALL",
-        parentKey: "wall-group",
-      },
-      {
-        key: "wall-placements",
-        label: "Placement",
-        url: "/ads-placements?type=WALL",
-        parentKey: "wall-group",
-      },
-      {
-        key: "wall-proof",
-        label: "Ads Proof",
-        url: "/ads-proofs?type=WALL",
         parentKey: "wall-group",
       },
     ],
@@ -119,9 +95,9 @@ export const HOST_MENU_ITEMS: MenuItemType[] = [
     icon: "solar:bus-bold-duotone",
     children: [
       {
-        key: "vehicle-list",
+        key: "vehicle-add",
         label: "Add New Vehicle Ad",
-        url: "/locations?type=VEHICLE",
+        url: "/locations/upload?type=VEHICLE",
         parentKey: "vehicle-group",
       },
       {
@@ -132,7 +108,7 @@ export const HOST_MENU_ITEMS: MenuItemType[] = [
       },
       {
         key: "vehicle-campaigns",
-        label: "Vehicle Campaigns",
+        label: "Campaign Orders",
         url: "/ad-campaigns?type=VEHICLE",
         parentKey: "vehicle-group",
       },

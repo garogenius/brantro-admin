@@ -42,6 +42,9 @@ export default function useAdSlots(initialFilter?: Filter) {
       selectedCities: [],
       thumbnailUrl: "",
       thumbnailFile: undefined,
+      adFormat: "",
+      description: "",
+      contentRequirements: [],
     },
   });
 
@@ -150,6 +153,7 @@ export default function useAdSlots(initialFilter?: Filter) {
 
   return {
     control,
+    handleSubmit,
     reset,
     setValue,
     getValues,

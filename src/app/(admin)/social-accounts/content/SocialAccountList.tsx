@@ -13,8 +13,11 @@ import SocialAccountTableShimmer from './components/SocialAccountTableShimmer'
 import SocialAccountModal from './components/SocialAccountModal'
 import ConfirmModal from '@/components/ConfirmModal'
 import { SocialAccount } from '@/types/social-account.model'
+import { useSearchParams } from 'next/navigation'
 
 const SocialAccountList = () => {
+  const searchParams = useSearchParams()
+  const userIdParam = searchParams.get('userId')
   const {
     socialAccounts,
     fetching,
@@ -33,6 +36,7 @@ const SocialAccountList = () => {
     success,
     setSuccess,
     setSocialAccount,
+    setFilter,
   } = useSocialAccounts()
 
   const [showModal, setShowModal] = useState(false)
@@ -42,8 +46,11 @@ const SocialAccountList = () => {
   const [deleteId, setDeleteId] = useState<number | null>(null)
 
   useEffect(() => {
+    if (userIdParam) {
+      setFilter({ userId: Number(userIdParam) })
+    }
     getSocialAccounts()
-  }, [getSocialAccounts])
+  }, [getSocialAccounts, userIdParam, setFilter])
 
   useEffect(() => {
     if (success) {
@@ -63,6 +70,7 @@ const SocialAccountList = () => {
       followers: "1", // Default to first range option
       isPrimary: false,
       isActive: true,
+      userId: userIdParam ? Number(userIdParam) : undefined,
     })
     setShowModal(true)
   }

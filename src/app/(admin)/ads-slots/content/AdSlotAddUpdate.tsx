@@ -1,0 +1,617 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import {
+  Button,
+  Card,
+  CardBody,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+  Col,
+  Row,
+} from "react-bootstrap";
+import { toast } from "react-toastify";
+import TextFormInput from "@/components/form/TextFormInput";
+import SelectFormInput from "@/components/form/SelectFormInput";
+import CreatableSelectFormInput from "@/components/form/CreatableSelectFormInput";
+import RichTextFormInput from "@/components/form/RichTextFormInput";
+import AlertModal from "@/components/AlertModal";
+import useAdSlots from "@/hooks/useAdSlots";
+import { NIGERIA_STATES } from "@/types/location.model";
+import { NGStateAPI } from "@/lib/api/ngstate.api";
+import AdSlotFormShimmer from "./components/AdSlotFormShimmer";
+import { AD_SLOT_REQUIREMENTS } from "@/assets/data/ad-slot-requirements";
+import { AD_SLOT_FEATURES } from "@/assets/data/ad-slot-features";
+
+const AdSlotAddUpdate = ({ id }: { id?: number }) => {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const typeParam = searchParams.get("type");
+  const userIdParam = searchParams.get("userId");
+  const locationIdParam = searchParams.get("locationId");
+
+  const {
+    control,
+    handleSubmit,
+    addAdSlot,
+    updateAdSlot,
+    getAdSlotById,
+    loading,
+    fetching,
+    success,
+    setSuccess,
+    reset,
+    watch,
+    setValue,
+    getValues,
+    adSlot,
+  } = useAdSlots();
+
+  const [customFeatureOptions, setCustomFeatureOptions] = useState<{ value: string; label: string }[]>([]);
+  const [cityOptions, setCityOptions] = useState<{ value: string; label: string }[]>([]);
+  
+  const partnerTypeValue = watch("partnerType");
+
+  // Get dynamic feature options merged with custom ones
+  const featureOptions = [
+    ...(AD_SLOT_FEATURES[partnerTypeValue as keyof typeof AD_SLOT_FEATURES] || []).map(f => ({ value: f, label: f })),
+    ...customFeatureOptions
+  ];
+
+  // Load custom features from local storage
+  useEffect(() => {
+    try {
+      const stored = localStorage.getItem("customFeatures");
+      if (stored) {
+        const parsed = JSON.parse(stored);
+        if (Array.isArray(parsed)) {
+          setCustomFeatureOptions(parsed);
+        }
+      }
+    } catch (e) { }
+  }, []);
+
+  const handleCreateFeature = (inputValue: string) => {
+    const newOption = { value: inputValue, label: inputValue };
+    setCustomFeatureOptions((prev) => {
+      const updated = [...prev, newOption];
+      localStorage.setItem("customFeatures", JSON.stringify(updated));
+      return updated;
+    });
+    const currentValues = watch("features") || [];
+    setValue("features", [...currentValues, inputValue]);
+  };
+
+  // Set initial values from URL params when creating
+  useEffect(() => {
+    if (!id) {
+      if (typeParam) {
+        setValue("partnerType", typeParam as any);
+      }
+      if (userIdParam) {
+        setValue("userId" as any, Number(userIdParam));
+      }
+      if (locationIdParam) {
+        setValue("locationId" as any, Number(locationIdParam));
+      }
+    }
+  }, [id, typeParam, userIdParam, locationIdParam, setValue]);
+
+  // Content Requirements no longer auto-populated based on user feedback
+  useEffect(() => {
+    // Logic removed to prevent pre-filling selected data
+  }, [partnerTypeValue, id, setValue, getValues]);
+
+  // Fetch existing slot if editing
+  useEffect(() => {
+    if (id) {
+      getAdSlotById(id);
+    }
+  }, [id, getAdSlotById]);
+
+  // Populate form when slot data arrives
+  useEffect(() => {
+    if (!adSlot || !id) return;
+
+    const platformValue = Array.isArray(adSlot.platforms)
+      ? adSlot.platforms
+      : adSlot.platforms
+        ? [adSlot.platforms]
+        : [];
+
+    const contentTypeValue = Array.isArray(adSlot.contentTypes)
+      ? adSlot.contentTypes
+      : adSlot.contentTypes
+        ? [adSlot.contentTypes]
+        : [];
+
+    reset({
+      title: adSlot.title || "",
+      partnerType: adSlot.partnerType || "",
+      features: adSlot.features || [],
+      platforms: platformValue,
+      contentTypes: contentTypeValue,
+      price: Number(adSlot.price) || 0,
+      duration: adSlot.duration || "",
+      maxRevisions: adSlot.maxRevisions || 1,
+      coverageArea: adSlot.coverageArea || "",
+      audienceSize: adSlot.audienceSize || "",
+      timeWindow: adSlot.timeWindow || "",
+      thumbnailUrl: adSlot.thumbnailUrl || "",
+      adFormat: adSlot.adFormat || "",
+      contentRequirements: adSlot.contentRequirements || [],
+      selectedStates: Array.isArray(adSlot.selectedStates) ? adSlot.selectedStates : [],
+      selectedCities: Array.isArray(adSlot.selectedCities) ? adSlot.selectedCities : [],
+    });
+  }, [adSlot, id, reset]);
+
+  const coverageArea = watch("coverageArea");
+  const selectedStateValues = watch("selectedStates");
+
+  // Coverage area — dependent options
+  useEffect(() => {
+    if (coverageArea === "State") {
+      setCityOptions(NIGERIA_STATES.map((s) => ({ value: s, label: s })));
+    } else if (coverageArea === "City") {
+      if (selectedStateValues && selectedStateValues.length > 0) {
+        loadCitiesForStates(selectedStateValues);
+      } else {
+        setCityOptions([]);
+      }
+    } else {
+      setCityOptions([]);
+    }
+  }, [coverageArea, selectedStateValues]);
+
+  const loadCitiesForStates = async (states: string[]) => {
+    try {
+      const allCities: { value: string; label: string }[] = [];
+      for (const state of states) {
+        const cities = await NGStateAPI.listCities("Nigeria", state);
+        allCities.push(...cities);
+      }
+      const uniqueCities = Array.from(
+        new Map(allCities.map((city) => [city.value, city])).values()
+      );
+      setCityOptions(uniqueCities.sort((a, b) => a.label.localeCompare(b.label)));
+    } catch (error) {
+      console.error("Error loading cities:", error);
+      setCityOptions([]);
+    }
+  };
+
+  const getPageTitle = () => {
+    if (id) return "Update Ad Slot";
+    if (typeParam === "BILLBOARD") return "Create Billboard Ad Slot";
+    if (typeParam === "SCREEN") return "Create Screen Ad Slot";
+    if (typeParam === "WALL") return "Create Wall Ad Slot";
+    if (typeParam === "VEHICLE") return "Create Vehicle Ad Slot";
+    return "Create Ad Slot";
+  };
+
+  const getDurationOptions = () => {
+    if (partnerTypeValue === "BILLBOARD" || partnerTypeValue === "WALL") {
+      return [
+        { value: "Monthly", label: "Monthly" },
+        { value: "Quarterly", label: "Quarterly" },
+        { value: "Halfly", label: "Halfly" },
+        { value: "Yearly", label: "Yearly" },
+      ];
+    }
+    if (partnerTypeValue === "SCREEN") {
+      return [
+        { value: "15 Secs", label: "15 Secs" },
+        { value: "30 Secs", label: "30 Secs" },
+        { value: "45 Secs", label: "45 Secs" },
+        { value: "1 Minute", label: "1 Minute" },
+        { value: "2 Minute", label: "2 Minute" },
+        { value: "3 Minute", label: "3 Minute" },
+        { value: "4 Minute", label: "4 Minute" },
+        { value: "5 Minute", label: "5 Minute" },
+        { value: "10 Minute", label: "10 Minute" },
+        { value: "15 Minute", label: "15 Minute" },
+        { value: "30 Minute", label: "30 Minute" },
+        { value: "Hourly", label: "Hourly" },
+        { value: "Daily", label: "Daily" },
+        { value: "Weekly", label: "Weekly" },
+        { value: "Monthly", label: "Monthly" },
+        { value: "Quarterly", label: "Quarterly" },
+        { value: "Halfly", label: "Halfly" },
+        { value: "Yearly", label: "Yearly" },
+      ];
+    }
+    return [
+      { value: "24hrs", label: "24 Hours" },
+      { value: "48hrs", label: "48 Hours" },
+      { value: "3days", label: "3 Days" },
+      { value: "7days", label: "7 Days" },
+      { value: "14days", label: "14 Days" },
+      { value: "30days", label: "30 Days" },
+      { value: "Permanent", label: "Permanent" },
+      { value: "Other", label: "Other" },
+    ];
+  };
+
+  const onUpdate = (values: any) => {
+    if (id) updateAdSlot(id, values);
+  };
+
+  const onError = (errors: any) => {
+    console.error("Form errors:", errors);
+    const firstError = Object.values(errors)[0] as any;
+    if (firstError?.message) {
+      toast.error(firstError.message);
+    }
+  };
+
+  const onSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (id) {
+      handleSubmit(onUpdate, onError)(e);
+    } else {
+      addAdSlot(e);
+    }
+  };
+
+  if (id && fetching) {
+    return <AdSlotFormShimmer />;
+  }
+
+  const showSocialFields =
+    partnerTypeValue !== "BILLBOARD" &&
+    partnerTypeValue !== "SCREEN" &&
+    partnerTypeValue !== "WALL";
+
+  return (
+    <form onSubmit={onSubmit}>
+      <Row>
+        <AlertModal
+          show={success}
+          title={id ? "Ad Slot Updated" : "Ad Slot Created"}
+          message={id ? "Ad slot updated successfully" : "Ad slot created successfully"}
+          onClose={() => {
+            setSuccess(false);
+            router.push("/ads-slots");
+          }}
+        />
+
+        <Col xl={8} lg={8}>
+          <Card className="border-0 shadow-sm mb-0">
+            <CardHeader>
+              <CardTitle as="h4" className="mb-0">
+                {getPageTitle()}
+              </CardTitle>
+            </CardHeader>
+            <CardBody>
+              <Row className="g-3">
+                {/* Title */}
+                <Col md={12}>
+                  <TextFormInput
+                    control={control as any}
+                    name="title"
+                    label="Ad Slot Title"
+                    placeholder="e.g. Premium Instagram Story Placement"
+                    required={true}
+                  />
+                </Col>
+
+                {/* Partner Type */}
+                <Col md={6}>
+                  <SelectFormInput
+                    control={control as any}
+                    name="partnerType"
+                    label="Partner Type"
+                    options={[
+                      { value: "INFLUENCER", label: "Influencer" },
+                      { value: "ARTIST", label: "Artist" },
+                      { value: "RADIO_STATION", label: "Radio Station" },
+                      { value: "TV_STATION", label: "TV Station" },
+                      { value: "MEDIA_HOUSE", label: "Media House" },
+                      { value: "SCREEN", label: "Screen" },
+                      { value: "BILLBOARD", label: "Billboard" },
+                      { value: "WALL", label: "Wall" },
+                      { value: "UGC_CREATOR", label: "UGC Creator" },
+                      { value: "CREATIVE_DESIGNER", label: "Creative Designer" },
+                      { value: "EVENT_VENUE", label: "Event / Venue" },
+                    ]}
+                    placeholder="Select partner type"
+                    required={true}
+                    isDisabled={!!typeParam && !id}
+                  />
+                </Col>
+
+                {/* Platforms & Content Types — only for social/influencer types */}
+                {showSocialFields && (
+                  <>
+                    <Col md={6}>
+                      <SelectFormInput
+                        control={control as any}
+                        name="platforms"
+                        label="Platforms"
+                        isMulti={true}
+                        options={[
+                          { value: "Instagram", label: "Instagram" },
+                          { value: "TikTok", label: "TikTok" },
+                          { value: "YouTube", label: "YouTube" },
+                          { value: "X (Twitter)", label: "X (Twitter)" },
+                          { value: "Facebook", label: "Facebook" },
+                          { value: "Snapchat", label: "Snapchat" },
+                        ]}
+                        placeholder="Select platform(s)"
+                        required={true}
+                      />
+                    </Col>
+
+                    <Col md={6}>
+                      <SelectFormInput
+                        control={control as any}
+                        name="contentTypes"
+                        label="Content Types"
+                        isMulti={true}
+                        options={[
+                          { value: "Post", label: "Post" },
+                          { value: "Story", label: "Story" },
+                          { value: "Reel", label: "Reel" },
+                          { value: "Short Video", label: "Short Video" },
+                          { value: "Long Video", label: "Long Video" },
+                          { value: "Livestream", label: "Livestream" },
+                          { value: "Product Review", label: "Product Review" },
+                          { value: "Brand Mention", label: "Brand Mention" },
+                          { value: "Giveaway", label: "Giveaway" },
+                        ]}
+                        placeholder="Select content type(s)"
+                        required={true}
+                      />
+                    </Col>
+                  </>
+                )}
+
+                {/* Features */}
+                <Col md={6}>
+                  <CreatableSelectFormInput
+                    control={control as any}
+                    name="features"
+                    label="Features"
+                    isMulti={true}
+                    options={featureOptions}
+                    placeholder="Select or enter feature(s)"
+                    required={true}
+                    onCreateOption={handleCreateFeature}
+                  />
+                </Col>
+
+                {/* Content Requirements */}
+                <Col md={12}>
+                  <CreatableSelectFormInput
+                    control={control as any}
+                    name="contentRequirements"
+                    label="Content Requirements"
+                    isMulti={true}
+                    options={(AD_SLOT_REQUIREMENTS[partnerTypeValue as keyof typeof AD_SLOT_REQUIREMENTS] || []).map((req: string) => ({
+                      value: req,
+                      label: req
+                    }))}
+                    placeholder="Add requirements (e.g. '30-60 seconds mention')"
+                    required={false}
+                    onCreateOption={(val) => {
+                      const current = watch("contentRequirements") || [];
+                      setValue("contentRequirements", [...current, val]);
+                    }}
+                  />
+                </Col>
+
+                {/* Description - last field */}
+                <Col md={12}>
+                  <RichTextFormInput
+                    control={control as any}
+                    name="description"
+                    label="Description"
+                    placeholder="Provide a detailed description of this ad slot..."
+                    required={false}
+                  />
+                </Col>
+              </Row>
+            </CardBody>
+          </Card>
+        </Col>
+
+        <Col xl={4} lg={4}>
+          <Card className="border-0 shadow-sm mb-3">
+            <CardHeader>
+              <CardTitle as="h5" className="mb-0">Settings & Audience</CardTitle>
+            </CardHeader>
+            <CardBody>
+              <Row className="g-3">
+                {/* Price */}
+                <Col md={12}>
+                  <TextFormInput
+                    control={control as any}
+                    name="price"
+                    type="number"
+                    label="Price (NGN)"
+                    placeholder="e.g. 50000"
+                    required={true}
+                  />
+                </Col>
+
+                {/* Duration */}
+                <Col md={12}>
+                  <SelectFormInput
+                    control={control as any}
+                    name="duration"
+                    label="Duration"
+                    options={getDurationOptions()}
+                    placeholder="Select duration"
+                    required={true}
+                  />
+                </Col>
+
+                {/* Audience Size */}
+                <Col md={12}>
+                  <SelectFormInput
+                    control={control as any}
+                    name="audienceSize"
+                    label="Audience Size"
+                    options={[
+                      { value: "Below 10k", label: "Below 10k" },
+                      { value: "10k – 50k", label: "10k – 50k" },
+                      { value: "50k – 100k", label: "50k – 100k" },
+                      { value: "100k – 500k", label: "100k – 500k" },
+                      { value: "500k – 1M", label: "500k – 1M" },
+                      { value: "1M – 2M", label: "1M – 2M" },
+                      { value: "2M – 5M", label: "2M – 5M" },
+                      { value: "Above 5M", label: "Above 5M" },
+                    ]}
+                    placeholder="Select audience size"
+                    required={true}
+                  />
+                </Col>
+
+                {/* Time Window */}
+                <Col md={12}>
+                  <SelectFormInput
+                    control={control as any}
+                    name="timeWindow"
+                    label="Time Window"
+                    options={[
+                      { value: "Anytime", label: "Anytime" },
+                      { value: "Weekdays", label: "Weekdays" },
+                      { value: "Weekends", label: "Weekends" },
+                      { value: "Prime-time", label: "Prime-time" },
+                      { value: "Campaign-specific", label: "Campaign-specific" },
+                    ]}
+                    placeholder="Select time window"
+                    required={true}
+                  />
+                </Col>
+
+                {/* Coverage Area */}
+                <Col md={12}>
+                  <SelectFormInput
+                    control={control as any}
+                    name="coverageArea"
+                    label="Coverage Area"
+                    options={[
+                      { value: "Nationwide", label: "Nationwide" },
+                      { value: "Global", label: "Global" },
+                      { value: "State", label: "State" },
+                      { value: "City", label: "City" },
+                    ]}
+                    placeholder="Select coverage area"
+                    required={true}
+                  />
+                </Col>
+
+                {/* State selector */}
+                {coverageArea === "State" && (
+                  <Col md={12}>
+                    <SelectFormInput
+                      control={control as any}
+                      name="selectedStates"
+                      label="Select States"
+                      isMulti={true}
+                      options={NIGERIA_STATES.map((s) => ({ value: s, label: s }))}
+                      placeholder="Select state(s)"
+                      required={true}
+                    />
+                  </Col>
+                )}
+
+                {/* City selector */}
+                {coverageArea === "City" && (
+                  <>
+                    <Col md={12}>
+                      <SelectFormInput
+                        control={control as any}
+                        name="selectedStates"
+                        label="Select States"
+                        isMulti={true}
+                        options={NIGERIA_STATES.map((s) => ({ value: s, label: s }))}
+                        placeholder="Select state(s)"
+                        required={true}
+                      />
+                    </Col>
+                    {cityOptions.length > 0 && (
+                      <Col md={12}>
+                        <SelectFormInput
+                          control={control as any}
+                          name="selectedCities"
+                          label="Select Cities"
+                          isMulti={true}
+                          options={cityOptions}
+                          placeholder="Select city(ies)"
+                          required={true}
+                        />
+                      </Col>
+                    )}
+                  </>
+                )}
+              </Row>
+            </CardBody>
+          </Card>
+          <Card className="border-0 shadow-sm mt-3">
+            <CardHeader>
+              <CardTitle as="h5" className="mb-0">Publish</CardTitle>
+            </CardHeader>
+            <CardBody>
+              <Row className="g-3">
+                {/* Ad Format */}
+                <Col md={12}>
+                  <SelectFormInput
+                    control={control as any}
+                    name="adFormat"
+                    label="Ad Format"
+                    options={[
+                      { value: "VIDEO", label: "Video" },
+                      { value: "IMAGE", label: "Image" },
+                      { value: "AUDIO", label: "Audio" },
+                      { value: "LIVE", label: "Live" },
+                      { value: "DISPLAY", label: "Display" },
+                    ]}
+                    placeholder="Select ad format"
+                    required={false}
+                  />
+                </Col>
+
+                {/* Max Revisions */}
+                <Col md={12}>
+                  <TextFormInput
+                    control={control as any}
+                    name="maxRevisions"
+                    type="number"
+                    label="Max Revisions"
+                    placeholder="e.g. 1"
+                    required={true}
+                  />
+                </Col>
+              </Row>
+            </CardBody>
+            <CardFooter className="d-flex gap-2 justify-content-end bg-light-subtle">
+              <Button
+                variant="outline-secondary"
+                disabled={loading}
+                onClick={() => {
+                  reset();
+                  if (id) router.push("/ads-slots");
+                }}
+              >
+                {id ? "Cancel" : "Reset"}
+              </Button>
+              <Button variant="primary" disabled={loading} type="submit">
+                {loading
+                  ? "Please wait..."
+                  : id
+                    ? "Update Ad Slot"
+                    : "Create Ad Slot"}
+              </Button>
+            </CardFooter>
+          </Card>
+        </Col>
+      </Row>
+    </form>
+  );
+};
+
+export default AdSlotAddUpdate;
