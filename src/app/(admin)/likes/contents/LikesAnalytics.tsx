@@ -9,7 +9,7 @@ const targetTypeOptions = [
   { value: "TEMPLATE", label: "Template" },
   { value: "LOCATION", label: "Location" },
   { value: "USER", label: "User" },
-  { value: "DESIGNER", label: "Designer" },
+  { value: "CREATOR", label: "Designer" },
   { value: "HOST", label: "Host" },
 ] as const;
 

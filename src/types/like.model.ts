@@ -1,4 +1,4 @@
-export type LikeTargetType = "TEMPLATE" | "LOCATION" | "USER" | "DESIGNER" | "HOST";
+export type LikeTargetType = "TEMPLATE" | "LOCATION" | "USER" | "CREATOR" | "HOST";
 
 export interface LikeModel {
   id: number;

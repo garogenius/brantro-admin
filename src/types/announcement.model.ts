@@ -1,4 +1,4 @@
-export type AudienceRole = "USER" | "HOST" | "DESIGNER";
+export type AudienceRole = "USER" | "HOST" | "CREATOR";
 
 export interface Announcement {
   id: number;
