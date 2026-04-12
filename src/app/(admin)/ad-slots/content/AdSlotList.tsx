@@ -109,7 +109,7 @@ const AdSlotList = () => {
   }
 
   const handleEditSlot = (slot: AdSlotModel) => {
-    router.push(`/ads-slots/update/${slot.id}`)
+    router.push(`/ad-slots/update/${slot.id}`)
   }
 
   const handleDeleteClick = useCallback((id: number) => {
@@ -265,7 +265,7 @@ const AdSlotList = () => {
                   if (typeParam) params.set('type', typeParam)
                   if (userIdParam) params.set('userId', userIdParam)
                   if (locationIdParam) params.set('locationId', locationIdParam)
-                  router.push(`/ads-slots/upload?${params.toString()}`)
+                  router.push(`/ad-slots/upload?${params.toString()}`)
                 }}
                 style={{ backgroundColor: '#003380', borderColor: '#003380', color: '#fff' }}
                 onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#002966'; e.currentTarget.style.borderColor = '#002966'; }}

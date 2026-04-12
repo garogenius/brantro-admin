@@ -273,7 +273,7 @@ const AdSlotAddUpdate = ({ id }: { id?: number }) => {
           message={id ? "Ad slot updated successfully" : "Ad slot created successfully"}
           onClose={() => {
             setSuccess(false);
-            router.push("/ads-slots");
+            router.push("/ad-slots");
           }}
         />
 
@@ -594,7 +594,7 @@ const AdSlotAddUpdate = ({ id }: { id?: number }) => {
                 disabled={loading}
                 onClick={() => {
                   reset();
-                  if (id) router.push("/ads-slots");
+                  if (id) router.push("/ad-slots");
                 }}
               >
                 {id ? "Cancel" : "Reset"}

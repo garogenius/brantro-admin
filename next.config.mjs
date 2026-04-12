@@ -17,6 +17,15 @@ const nextConfig = {
       },
     ],
   },
+  async redirects() {
+    return [
+      {
+        source: "/ads-slots/:path*",
+        destination: "/ad-slots/:path*",
+        permanent: true,
+      },
+    ];
+  },
 };
 
 export default nextConfig;
