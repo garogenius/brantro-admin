@@ -25,8 +25,8 @@ const ProfilePage = () => {
       const roleTargetType =
         user.role === "HOST"
           ? "HOST"
-          : user.role === "DESIGNER" || user.role === "CREATIVE"
-            ? "DESIGNER"
+          : user.role === "CREATOR" || user.role === "CREATIVE"
+            ? "CREATOR"
             : "USER";
       getAnalytics({ targetType: roleTargetType as any, targetId: user.id });
     }

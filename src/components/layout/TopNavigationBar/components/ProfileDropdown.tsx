@@ -1,5 +1,5 @@
-'use client'
-import React from 'react'
+"use client";
+import React from "react";
 
 import { getRandomAvatar } from "@/utils/avatar";
 import IconifyIcon from "@/components/wrappers/IconifyIcon";
@@ -25,17 +25,26 @@ const ProfileDropdown = () => {
   }, []);
 
   const avatar = React.useMemo(() => {
-    if (!mounted || !user) return getRandomAvatar('Gaston');
-    return user.avatarUrl ? formatUrl(user.avatarUrl) : getRandomAvatar(user.name || 'Gaston');
+    if (!mounted || !user) return getRandomAvatar("Gaston");
+    return user.avatarUrl
+      ? formatUrl(user.avatarUrl)
+      : getRandomAvatar(user.name || "Gaston");
   }, [user, mounted]);
 
   const displayName = React.useMemo(() => {
-    if (!mounted || !user) return 'User';
-    return user.name?.split(' ')[0] || 'User';
+    if (!mounted || !user) return "User";
+
+    const additional = user.additionalInfo || {};
+    const displayName =
+      additional?.businessName ||
+      additional?.displayName ||
+      additional?.stageName ||
+      user.name;
+
+    return displayName?.split(" ")[0] || "User";
   }, [user, mounted]);
 
   return (
-
     <Dropdown className="topbar-item">
       <DropdownToggle
         as={"a"}
@@ -53,9 +62,8 @@ const ProfileDropdown = () => {
             height={32}
             src={avatar}
             alt="avatar-3"
-            style={{ objectFit: 'cover' }}
+            style={{ objectFit: "cover" }}
           />
-
         </span>
       </DropdownToggle>
       <DropdownMenu className="dropdown-menu-end">

@@ -175,7 +175,7 @@ const UserCard: React.FC<UserCardProps> = ({
                   {(user as any)?.totalLikes ?? 0}
                 </span>
               </div>
-              {user.role === "DESIGNER" &&
+              {user.role === "CREATOR" &&
                 (pricingModel || priceNumber !== null) && (
                   <div className="mt-1 d-flex align-items-center gap-2 flex-wrap">
                     {pricingModel && (

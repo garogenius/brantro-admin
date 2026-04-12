@@ -21,7 +21,7 @@ interface Props {
 const roles = [
   { value: "USER", label: "User" },
   { value: "HOST", label: "Host" },
-  { value: "DESIGNER", label: "Designer" },
+  { value: "CREATOR", label: "Designer" },
 ];
 
 const AnnouncementModal: React.FC<Props> = ({ show, isEditing, onHide, onSubmit, loading, control }) => {
