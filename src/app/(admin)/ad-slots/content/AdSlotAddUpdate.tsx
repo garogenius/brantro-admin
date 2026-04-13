@@ -31,6 +31,7 @@ const AdSlotAddUpdate = ({ id }: { id?: number }) => {
   const typeParam = searchParams.get("type");
   const userIdParam = searchParams.get("userId");
   const locationIdParam = searchParams.get("locationId");
+  const locationNameParam = searchParams.get("locationName");
 
   const {
     control,
@@ -184,6 +185,7 @@ const AdSlotAddUpdate = ({ id }: { id?: number }) => {
 
   const getPageTitle = () => {
     if (id) return "Update Ad Slot";
+    if (locationNameParam) return `Add Ad Slot to ${locationNameParam}`;
     if (typeParam === "BILLBOARD") return "Create Billboard Ad Slot";
     if (typeParam === "SCREEN") return "Create Screen Ad Slot";
     if (typeParam === "WALL") return "Create Wall Ad Slot";
@@ -273,7 +275,12 @@ const AdSlotAddUpdate = ({ id }: { id?: number }) => {
           message={id ? "Ad slot updated successfully" : "Ad slot created successfully"}
           onClose={() => {
             setSuccess(false);
-            router.push("/ad-slots");
+            const params = new URLSearchParams();
+            if (typeParam) params.set('type', typeParam);
+            if (userIdParam) params.set('userId', userIdParam);
+            if (locationIdParam) params.set('locationId', locationIdParam);
+            const queryString = params.toString();
+            router.push(`/ad-slots${queryString ? `?${queryString}` : ''}`);
           }}
         />
 
@@ -298,27 +305,41 @@ const AdSlotAddUpdate = ({ id }: { id?: number }) => {
                 </Col>
 
                 {/* Partner Type */}
+                {(!typeParam || !!id) && (
+                  <Col md={6}>
+                    <SelectFormInput
+                      control={control as any}
+                      name="partnerType"
+                      label="Partner Type"
+                      options={[
+                        { value: "INFLUENCER", label: "Influencer" },
+                        { value: "ARTIST", label: "Artist" },
+                        { value: "RADIO_STATION", label: "Radio Station" },
+                        { value: "TV_STATION", label: "TV Station" },
+                        { value: "MEDIA_HOUSE", label: "Media House" },
+                        { value: "SCREEN", label: "Screen" },
+                        { value: "BILLBOARD", label: "Billboard" },
+                        { value: "WALL", label: "Wall" },
+                        { value: "UGC_CREATOR", label: "UGC Creator" },
+                        { value: "CREATIVE_DESIGNER", label: "Creative Designer" },
+                        { value: "EVENT_VENUE", label: "Event / Venue" },
+                      ]}
+                      placeholder="Select partner type"
+                      required={true}
+                      isDisabled={!!typeParam && !id}
+                    />
+                  </Col>
+                )}
+
+                {/* Price */}
                 <Col md={6}>
-                  <SelectFormInput
+                  <TextFormInput
                     control={control as any}
-                    name="partnerType"
-                    label="Partner Type"
-                    options={[
-                      { value: "INFLUENCER", label: "Influencer" },
-                      { value: "ARTIST", label: "Artist" },
-                      { value: "RADIO_STATION", label: "Radio Station" },
-                      { value: "TV_STATION", label: "TV Station" },
-                      { value: "MEDIA_HOUSE", label: "Media House" },
-                      { value: "SCREEN", label: "Screen" },
-                      { value: "BILLBOARD", label: "Billboard" },
-                      { value: "WALL", label: "Wall" },
-                      { value: "UGC_CREATOR", label: "UGC Creator" },
-                      { value: "CREATIVE_DESIGNER", label: "Creative Designer" },
-                      { value: "EVENT_VENUE", label: "Event / Venue" },
-                    ]}
-                    placeholder="Select partner type"
+                    name="price"
+                    type="number"
+                    label="Price (NGN)"
+                    placeholder="e.g. 50000"
                     required={true}
-                    isDisabled={!!typeParam && !id}
                   />
                 </Col>
 
@@ -424,18 +445,6 @@ const AdSlotAddUpdate = ({ id }: { id?: number }) => {
             </CardHeader>
             <CardBody>
               <Row className="g-3">
-                {/* Price */}
-                <Col md={12}>
-                  <TextFormInput
-                    control={control as any}
-                    name="price"
-                    type="number"
-                    label="Price (NGN)"
-                    placeholder="e.g. 50000"
-                    required={true}
-                  />
-                </Col>
-
                 {/* Duration */}
                 <Col md={12}>
                   <SelectFormInput
@@ -594,7 +603,12 @@ const AdSlotAddUpdate = ({ id }: { id?: number }) => {
                 disabled={loading}
                 onClick={() => {
                   reset();
-                  if (id) router.push("/ad-slots");
+                  const params = new URLSearchParams();
+                  if (typeParam) params.set('type', typeParam);
+                  if (userIdParam) params.set('userId', userIdParam);
+                  if (locationIdParam) params.set('locationId', locationIdParam);
+                  const queryString = params.toString();
+                  router.push(`/ad-slots${queryString ? `?${queryString}` : ''}`);
                 }}
               >
                 {id ? "Cancel" : "Reset"}

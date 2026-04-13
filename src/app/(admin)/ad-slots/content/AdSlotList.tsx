@@ -265,6 +265,7 @@ const AdSlotList = () => {
                   if (typeParam) params.set('type', typeParam)
                   if (userIdParam) params.set('userId', userIdParam)
                   if (locationIdParam) params.set('locationId', locationIdParam)
+                  if (locationNameParam) params.set('locationName', locationNameParam)
                   router.push(`/ad-slots/upload?${params.toString()}`)
                 }}
                 style={{ backgroundColor: '#003380', borderColor: '#003380', color: '#fff' }}
@@ -290,7 +291,7 @@ const AdSlotList = () => {
               {viewMode === 'grid' ? (
                 <div className="row g-3">
                   {adSlots.map((item) => (
-                    <div key={item.id} className="col-md-6 col-xl-4 d-flex">
+                    <div key={item.id} className="col-md-6 col-xl-3 d-flex">
                       <AdSlotCard
                         slot={item}
                         onView={handleViewSlot}

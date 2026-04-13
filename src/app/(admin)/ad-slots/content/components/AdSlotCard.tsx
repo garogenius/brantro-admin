@@ -65,11 +65,21 @@ const AdSlotCard = ({ slot, onView, onEdit, onDelete }: AdSlotCardProps) => {
   // Get first 2 platforms for icon display
   const displayPlatforms = platformArray.slice(0, 2);
 
-  const isOfflineType = ['BILLBOARD', 'WALL', 'DIGITAL_SCREEN', 'NEWSPAPER', 'MAGAZINE', 'TV_STATION', 'RADIO_STATION', 'PODCAST', 'TRANSIT'].some(t => partnerType?.toUpperCase().includes(t));
+  const isOfflineType = ['BILLBOARD', 'WALL', 'SCREEN', 'DIGITAL_SCREEN', 'VEHICLE', 'NEWSPAPER', 'MAGAZINE', 'TV_STATION', 'RADIO_STATION', 'PODCAST', 'TRANSIT', 'EVENT_VENUE'].some(t => partnerType?.toUpperCase().includes(t));
+
+  const getOfflinePlatformText = (type?: string) => {
+    if (!type) return "N/A";
+    const typeUpper = type.toUpperCase();
+    if (typeUpper === 'SCREEN') return 'Digital Screen';
+    if (typeUpper === 'VEHICLE') return 'Vehicle';
+    if (typeUpper === 'WALL') return 'Wall';
+    if (typeUpper === 'BILLBOARD') return 'Billboard';
+    return formatPartnerType(type);
+  };
 
   // Display platform text - show first platform or all if multiple
   const displayPlatformText = isOfflineType
-    ? (slot as any).location?.name || formatPartnerType(partnerType)
+    ? (slot as any).location?.name || getOfflinePlatformText(partnerType)
     : platformArray.length > 0
       ? platformArray.length > 1 ? `${platformArray[0]} +${platformArray.length - 1}` : platformArray[0]
       : 'N/A';
@@ -80,7 +90,7 @@ const AdSlotCard = ({ slot, onView, onEdit, onDelete }: AdSlotCardProps) => {
 
       <CardBody className="bg-light-subtle d-flex flex-column flex-grow-1">
         {/* Platform with Icons and Status */}
-        <div className="d-flex align-items-center justify-content-between gap-2 mb-3">
+        <div className="d-flex align-items-center justify-content-between mb-2">
           <div className="d-flex align-items-center gap-2">
             {displayPlatforms.length > 0 && !isOfflineType ? (
               displayPlatforms.map((platform, index) => (
@@ -98,61 +108,48 @@ const AdSlotCard = ({ slot, onView, onEdit, onDelete }: AdSlotCardProps) => {
                 style={{ color: isOfflineType ? '#003380' : '#6c757d' }}
               />
             )}
-            <span className="text-dark fw-semibold fs-18">{displayPlatformText}</span>
+            <span className="text-dark fw-semibold fs-16 text-truncate" style={{ maxWidth: '140px' }}>{displayPlatformText}</span>
           </div>
           {getStatusBadge(status)}
         </div>
 
         {/* Title */}
-        <div className="mb-2">
-          <h5 className="text-dark fw-bold mb-0">{title}</h5>
-        </div>
+        <h5 className="text-dark fw-bold mb-1 text-truncate" title={title}>{title}</h5>
 
         {/* Content Type and Type - Same Line */}
-        <div className="d-flex align-items-center justify-content-between gap-2 mb-3">
-          <span className="text-muted">{isOfflineType ? (slot as any).coverageArea || formatPartnerType(partnerType) : (contentTypeValue || 'N/A')}</span>
-          <div className="d-flex align-items-center gap-2">
-            <span className="text-muted small">Type:</span>
-            <span className="text-dark fw-medium small">{formatPartnerType(partnerType)}</span>
-          </div>
-        </div>
-
-        {/* Price and Duration - Side by Side in Orange */}
-        <div className="mb-3 d-flex align-items-center justify-content-between gap-3">
-          <span
-            className="fw-bold fs-20"
-            style={{
-              color: "#ff6c2f",
-            }}
-          >
-            {formatCurrency(Number(price))}
+        <div className="d-flex align-items-center justify-content-between mb-3">
+          <span className="text-muted fs-14 text-truncate flex-grow-1 me-2" title={isOfflineType ? (slot as any).coverageArea || getOfflinePlatformText(partnerType) : (contentTypeValue || 'N/A')}>
+            {isOfflineType ? (slot as any).coverageArea || getOfflinePlatformText(partnerType) : (contentTypeValue || 'N/A')}
           </span>
-          <span
-            className="fw-semibold fs-16"
-            style={{
-              color: "#ff6c2f",
-            }}
-          >
-            {duration}
-          </span>
+          <span className="badge bg-secondary-subtle text-secondary">{formatPartnerType(partnerType)}</span>
         </div>
 
-        {/* Max Revisions and Audience - Single Line */}
-        <div className="mb-2 d-flex align-items-center justify-content-between gap-3">
-          <div className="d-flex align-items-center gap-2">
-            <span className="text-muted small">Max Revisions:</span>
-            <span className="text-dark fw-bold fs-16">{maxRevisions}</span>
-          </div>
-          <div className="d-flex align-items-center gap-2">
-            <span className="text-muted small">Audience:</span>
-            <span className="text-dark fw-bold fs-16">{audienceSize}</span>
+        {/* Price and Duration */}
+        <div className="mb-3 p-2 rounded bg-white border border-light">
+          <div className="d-flex align-items-center justify-content-between">
+            <span className="fw-bold fs-18" style={{ color: "#ff6c2f" }}>
+              ₦{formatCurrency(Number(price))}
+            </span>
+            <span className="badge" style={{ backgroundColor: "rgba(255, 108, 47, 0.1)", color: "#ff6c2f" }}>
+              {duration}
+            </span>
           </div>
         </div>
 
-        {/* Total Orders */}
-        <div className="mb-3 d-flex align-items-center gap-2">
-          <span className="text-muted small">Total Orders:</span>
-          <span className="text-dark fw-bold fs-16">{(slot as any)?.totalOrders ?? (slot as any)?.ordersCount ?? 0}</span>
+        {/* Stats Block: Max Revisions, Audience, Orders */}
+        <div className="d-flex gap-2 mb-3">
+          <div className="flex-fill bg-white border border-light rounded p-2 text-center">
+            <div className="text-muted fs-12 mb-1">Revisions</div>
+            <div className="text-dark fw-bold fs-14">{maxRevisions}</div>
+          </div>
+          <div className="flex-fill bg-white border border-light rounded p-2 text-center" style={{ minWidth: 0 }}>
+            <div className="text-muted fs-12 mb-1">Audience</div>
+            <div className="text-dark fw-bold fs-14 text-truncate">{audienceSize}</div>
+          </div>
+          <div className="flex-fill bg-white border border-light rounded p-2 text-center">
+            <div className="text-muted fs-12 mb-1">Orders</div>
+            <div className="text-dark fw-bold fs-14">{((slot as any)?.totalOrders ?? (slot as any)?.ordersCount ?? 0)}</div>
+          </div>
         </div>
 
         {/* Action buttons */}
@@ -162,6 +159,12 @@ const AdSlotCard = ({ slot, onView, onEdit, onDelete }: AdSlotCardProps) => {
               <IconifyIcon icon="bx:dots-horizontal-rounded" />
             </DropdownToggle>
             <DropdownMenu>
+              {onEdit && (
+                <button className="dropdown-item" onClick={() => onEdit(slot)}>
+                  <IconifyIcon icon="bx:edit" className="me-2" />
+                  Update
+                </button>
+              )}
               {onDelete && (
                 <button className="dropdown-item text-danger" onClick={() => onDelete(id)}>
                   <IconifyIcon icon="bx:trash" className="me-2" />
@@ -188,7 +191,7 @@ const AdSlotCard = ({ slot, onView, onEdit, onDelete }: AdSlotCardProps) => {
                 e.currentTarget.style.borderColor = '#003380';
               }}
             >
-              <IconifyIcon icon="solar:cart-large-bold-duotone" className="align-middle fs-18" /> View Orders
+              View Orders
             </Link>
             <span
               className="position-absolute top-0 start-100 translate-middle badge rounded-pill"
@@ -197,28 +200,6 @@ const AdSlotCard = ({ slot, onView, onEdit, onDelete }: AdSlotCardProps) => {
               {((slot as any)?.totalOrders ?? (slot as any)?.ordersCount ?? 0) > 99 ? '99+' : ((slot as any)?.totalOrders ?? (slot as any)?.ordersCount ?? 0)}
             </span>
           </div>
-          {onEdit && (
-            <Button
-              variant="primary"
-              className="d-flex align-items-center justify-content-center gap-1 flex-grow-1"
-              style={{
-                backgroundColor: '#003380',
-                borderColor: '#003380',
-                color: '#ffffff',
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.backgroundColor = '#002966';
-                e.currentTarget.style.borderColor = '#002966';
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.backgroundColor = '#003380';
-                e.currentTarget.style.borderColor = '#003380';
-              }}
-              onClick={() => onEdit(slot)}
-            >
-              <IconifyIcon icon="bx:edit" className="align-middle" /> Update
-            </Button>
-          )}
         </div>
       </CardBody>
     </Card>
