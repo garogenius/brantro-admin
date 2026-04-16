@@ -146,4 +146,54 @@
     border-top-left-radius: 0 !important;
     border-bottom-left-radius: 0 !important;
   }
+
+  // Signup Tab Bar
+  .signup-tab-bar {
+    display: flex;
+    gap: 0.5rem;
+    background-color: var(--sovereign-surface-container-low);
+    padding: 0.375rem;
+    border-radius: 50px;
+    margin-bottom: 1.5rem;
+    width: fit-content;
+
+    .signup-tab-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.625rem 1.25rem;
+      border: none;
+      background: transparent;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--sovereign-on-surface-variant);
+      transition: all 0.3s ease;
+      position: relative;
+      white-space: nowrap;
+
+      .signup-tab-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background-color: var(--sovereign-outline-variant);
+        transition: all 0.3s ease;
+      }
+
+      &:hover {
+        color: var(--sovereign-primary);
+      }
+
+      &.active {
+        background-color: white;
+        color: var(--sovereign-primary);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+
+        .signup-tab-dot {
+          background-color: #FD5E09; // Brantro orange
+          transform: scale(1.5);
+        }
+      }
+    }
+  }
 }

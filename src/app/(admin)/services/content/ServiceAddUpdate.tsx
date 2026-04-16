@@ -143,17 +143,6 @@ const ServiceAddUpdate = ({ id }: { id?: number }) => {
                   />
                 </Col>
 
-                <Col lg={12}>
-                  <RichTextFormInput
-                    name="description"
-                    label="Description"
-                    placeholder="Write a detailed description..."
-                    control={control}
-                    minHeight={200}
-                    height={250}
-                  />
-                </Col>
-
                 <Col lg={4}>
                   <TextFormInput name="price" label="Price" type="number" placeholder="25000" control={control} required={true} />
                 </Col>
@@ -218,6 +207,29 @@ const ServiceAddUpdate = ({ id }: { id?: number }) => {
                   />
                 </Col>
 
+                <Col lg={6}>
+                  <CreatableSelectFormInput
+                    name="coverageAreas"
+                    label="Coverage Areas"
+                    control={control}
+                    placeholder="Type and press enter to add areas..."
+                    isMulti={true}
+                    options={[]}
+                    required={false}
+                  />
+                </Col>
+
+                <Col lg={6}>
+                  <TextFormInput
+                    name="estimatedReach"
+                    label="Estimated Reach"
+                    type="number"
+                    placeholder="e.g. 50000"
+                    control={control}
+                    required={false}
+                  />
+                </Col>
+
                 <Col lg={12}>
                   <TextFormInput
                     name="tags"
@@ -254,34 +266,24 @@ const ServiceAddUpdate = ({ id }: { id?: number }) => {
 
                 <Col lg={12}>
                   <RichTextFormInput
+                    name="description"
+                    label="Description"
+                    placeholder="Write a detailed description..."
+                    control={control}
+                    minHeight={200}
+                    height={250}
+                    required={false}
+                  />
+                </Col>
+
+                <Col lg={12}>
+                  <RichTextFormInput
                     name="specifications"
                     label="Specifications"
                     placeholder="Enter detailed specifications..."
                     control={control}
                     minHeight={200}
                     height={250}
-                  />
-                </Col>
-
-                <Col lg={6}>
-                  <CreatableSelectFormInput
-                    name="coverageAreas"
-                    label="Coverage Areas"
-                    control={control}
-                    placeholder="Type and press enter to add areas..."
-                    isMulti={true}
-                    options={[]}
-                    required={false}
-                  />
-                </Col>
-
-                <Col lg={6}>
-                  <TextFormInput
-                    name="estimatedReach"
-                    label="Estimated Reach"
-                    type="number"
-                    placeholder="e.g. 50000"
-                    control={control}
                     required={false}
                   />
                 </Col>

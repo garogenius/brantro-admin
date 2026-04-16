@@ -149,7 +149,7 @@ const LocationDetails = ({ id }: { id: number }) => {
                   <Link
                     href={mapViewUrl}
                     target="_blank"
-                    className="btn btn-primary d-flex align-items-center justify-content-center gap-2 w-100"
+                    className="btn btn-primary d-flex align-items-center justify-content-center gap-2 w-100 text-nowrap"
                   >
                     <IconifyIcon icon="bx:map" className="fs-18" /> View Map
                   </Link>
@@ -157,7 +157,7 @@ const LocationDetails = ({ id }: { id: number }) => {
                 <Col lg={5}>
                   <Link
                     href="#"
-                    className="btn btn-light d-flex align-items-center justify-content-center gap-2 w-100"
+                    className="btn btn-light d-flex align-items-center justify-content-center gap-2 w-100 text-nowrap"
                   >
                     <IconifyIcon icon="bx:share-alt" className="fs-18" /> Share
                   </Link>
@@ -310,7 +310,7 @@ const LocationDetails = ({ id }: { id: number }) => {
 
               <div className="d-flex align-items-end gap-2 mt-3">
                 <span className="text-dark fw-semibold fs-3">
-                  {location?.rate ? `₦${formatCurrency(location?.rate)}` : "—"}
+                  {location?.rate ? formatCurrency(location?.rate) : "—"}
                 </span>
                 <span className="text-muted fs-14">
                   / {location?.rateUnit ? location.rateUnit : "-"}
@@ -339,7 +339,7 @@ const LocationDetails = ({ id }: { id: number }) => {
                     </span>
                     <h6 className="mb-0 text-dark fw-medium">Features</h6>
                   </div>
-                  <p className="text-muted mb-0">{location.features}</p>
+                  <p className="text-muted mb-0">{stripHtml(location.features)}</p>
                 </div>
               )}
 

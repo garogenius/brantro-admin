@@ -135,5 +135,18 @@ export const AD_SLOT_FEATURES: Record<string, string[]> = {
     "VIP Access",
     "Custom Setup Allowed",
     "On-site Support"
+  ],
+  VEHICLE: [
+    "High Traffic Routes",
+    "Mobile Visibility",
+    "Daily City Coverage",
+    "Eye-level Exposure",
+    "Long-Term Campaign Options",
+    "Strategic Demographics Reach",
+    "Full Wrap Option",
+    "Partial Wrap Option",
+    "Installation Included",
+    "Maintenance Included",
+    "Tracking/Reporting Available"
   ]
 };

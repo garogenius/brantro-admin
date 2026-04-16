@@ -37,14 +37,31 @@ const StepFive = ({ formData, updateFormData }: Props) => {
       <div className="row g-2">
         {/* Personal Info */}
         <div className="col-12">
-          <label className="fw-bold small d-block mb-1">Full Name <span className="text-danger">*</span></label>
-          <input
-            type="text"
-            className="form-control-custom w-100 border-0"
-            placeholder="e.g. John Doe"
-            value={formData.name}
-            onChange={e => updateFormData({ name: e.target.value })}
-          />
+          {formData.managementType === 'MANAGED' ? (
+            <>
+              <label className="fw-bold small d-block mb-1">
+                Your Manager's Name <span className="text-danger">*</span>
+              </label>
+              <input
+                type="text"
+                className="form-control-custom w-100 border-0"
+                placeholder="Enter your manager's full name"
+                value={formData.managerName}
+                onChange={e => updateFormData({ managerName: e.target.value })}
+              />
+            </>
+          ) : (
+            <>
+              <label className="fw-bold small d-block mb-1">Full Name <span className="text-danger">*</span></label>
+              <input
+                type="text"
+                className="form-control-custom w-100 border-0"
+                placeholder="e.g. John Doe"
+                value={formData.name}
+                onChange={e => updateFormData({ name: e.target.value })}
+              />
+            </>
+          )}
         </div>
 
         <div className="col-12 col-md-6">

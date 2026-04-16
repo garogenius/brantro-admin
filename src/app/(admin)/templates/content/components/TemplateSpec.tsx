@@ -4,6 +4,7 @@ import Link from "next/link";
 import React from "react";
 import { Card, CardBody, CardHeader, CardTitle, Col } from "react-bootstrap";
 import EmptyState from "@/components/EmptyState";
+import { formatCurrency } from "@/types/utils";
 
 const TemplateSpec = ({ template }: { template: Template }) => {
   const hasData = Boolean(
@@ -48,8 +49,8 @@ const TemplateSpec = ({ template }: { template: Template }) => {
             {/* PRICE */}
             <li>
               <span className="fw-medium text-dark">Price</span>
-              <span className="mx-2">:</span>₦
-              {Number(template.price).toLocaleString()}
+              <span className="mx-2">:</span>
+              {formatCurrency(template.price)}
             </li>
 
             {/* DISCOUNT */}

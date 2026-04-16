@@ -128,7 +128,7 @@ const AdSlotCard = ({ slot, onView, onEdit, onDelete }: AdSlotCardProps) => {
         <div className="mb-3 p-2 rounded bg-white border border-light">
           <div className="d-flex align-items-center justify-content-between">
             <span className="fw-bold fs-18" style={{ color: "#ff6c2f" }}>
-              ₦{formatCurrency(Number(price))}
+              {formatCurrency(Number(price))}
             </span>
             <span className="badge" style={{ backgroundColor: "rgba(255, 108, 47, 0.1)", color: "#ff6c2f" }}>
               {duration}

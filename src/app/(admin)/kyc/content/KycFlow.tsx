@@ -21,7 +21,7 @@ import {
 import type { KycHistoryItem, KycStatusPayload } from "@/types/kyc.model";
 
 const KycFlow = () => {
-  const authenticatedUser = useAuthStore.getState().user;
+  const authenticatedUser = useAuthStore(state => state.user);
 
   const isBusinessAccount = useMemo(() => {
     const accountType =
@@ -105,8 +105,21 @@ const KycFlow = () => {
   };
 
   useEffect(() => {
-    fetchStatus();
-  }, []);
+    if (authenticatedUser) {
+      initiateForm.reset({
+        documentNumber: "",
+        fullName: authenticatedUser.name || "",
+        phoneNumber: authenticatedUser.phoneNumber || "",
+        address: authenticatedUser.address || "",
+      });
+    }
+  }, [authenticatedUser, initiateForm]);
+
+  useEffect(() => {
+    if (authenticatedUser?.id) {
+       fetchStatus();
+    }
+  }, [authenticatedUser]);
 
   const getStatusBadge = (status?: string) => {
     if (!status) return <Badge bg="secondary">N/A</Badge>;

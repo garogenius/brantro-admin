@@ -214,7 +214,7 @@ const OnboardingLayout = ({
           <div 
             className="position-absolute inset-0 z-1 flex-column d-flex justify-content-end p-5 p-lg-6"
             style={{
-              background: 'linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.4) 50%, transparent 100%)',
+              background: 'linear-gradient(to top, rgba(5, 28, 73, 0.95) 0%, rgba(5, 28, 73, 0.8) 100%)',
               backdropFilter: 'none'
             }}
           >

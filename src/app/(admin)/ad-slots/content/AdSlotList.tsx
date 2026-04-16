@@ -94,13 +94,13 @@ const AdSlotList = () => {
   }, [getAdSlots, filter])
 
   const getPageTitle = () => {
-    if (userNameParam) return `All Slots for ${userNameParam}`
-    if (locationNameParam) return `All Ad Slots for ${locationNameParam}`
+    if (userNameParam) return `All Advertisement Slots for ${userNameParam}`
+    if (locationNameParam) return `All Advertisement Slots for ${locationNameParam}`
     if (typeParam === 'BILLBOARD') return 'Billboard Ad Slots'
     if (typeParam === 'SCREEN') return 'Digital Screen Ad Slots'
     if (typeParam === 'WALL') return 'Wall Ad Slots'
     if (typeParam === 'VEHICLE') return 'Vehicle Ad Slots'
-    return 'All Ads Slots'
+    return 'All Advertisement Slots'
   }
 
   const handleViewSlot = (slot: AdSlotModel) => {
@@ -291,7 +291,7 @@ const AdSlotList = () => {
               {viewMode === 'grid' ? (
                 <div className="row g-3">
                   {adSlots.map((item) => (
-                    <div key={item.id} className="col-md-6 col-xl-3 d-flex">
+                    <div key={item.id} className="col-md-6 col-xl-4 d-flex">
                       <AdSlotCard
                         slot={item}
                         onView={handleViewSlot}

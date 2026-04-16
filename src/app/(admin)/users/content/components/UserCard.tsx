@@ -67,7 +67,7 @@ const UserCard: React.FC<UserCardProps> = ({
     additional?.price != null && !isNaN(Number(additional?.price))
       ? Number(additional?.price)
       : null;
-  const displayPriceRange = user.priceRange || additional?.priceRange || null;
+  const displayPriceRange = user.rate || additional?.rate || null;
 
   const displayName =
     additional?.businessName ||

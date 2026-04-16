@@ -78,7 +78,7 @@ const LocationCard = ({ location, onDelete, onView }: LocationCardProps) => {
         </div>
 
         <h4 className="fw-semibold text-dark mt-2 d-flex align-items-center gap-2">
-          {location.rate ? `₦${formatCurrency(Number(location.rate))}` : "₦0.0"}
+          {location.rate ? formatCurrency(Number(location.rate)) : formatCurrency(0)}
           <span className="text-muted small">/ {(rateUnit || (location as any).baseRateUnit || "day").toString().toLowerCase().replace(/_/g, ' ')}</span>
         </h4>
 

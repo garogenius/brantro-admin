@@ -70,7 +70,7 @@ const UserDetails = () => {
           status: res.payload.status,
           lastLoginAt: res.payload.lastLoginAt,
           referredId: res.payload.referredId,
-          priceRange: res.payload.priceRange,
+          rate: res.payload.rate,
           createdAt: res.payload.createdAt,
           updatedAt: res.payload.updatedAt,
         });
@@ -214,7 +214,7 @@ const UserDetails = () => {
                   <p className="mb-1">{user.emailAddress}</p>
                   <span className="badge bg-primary-subtle text-primary">{user.role}</span>
                 </div>
-                {(priceNumber !== null || pricingModel || user.priceRange) && (
+                {(priceNumber !== null || pricingModel || user.rate) && (
                   <div className="ms-auto text-end d-flex flex-column align-items-end">
                     <div className="d-flex align-items-center gap-2 flex-wrap">
                       {pricingModel && (
@@ -226,10 +226,10 @@ const UserDetails = () => {
                           {priceNumber.toLocaleString()}
                         </span>
                       )}
-                      {user.priceRange && (
+                      {user.rate && (
                         <div className="d-flex align-items-center gap-1 text-dark fw-medium small border rounded-pill px-2 py-1 bg-light">
                           <IconifyIcon icon="solar:tag-price-bold-duotone" className="text-secondary" />
-                          {formatPriceRange(user.priceRange)}
+                          {formatPriceRange(user.rate)}
                         </div>
                       )}
                     </div>

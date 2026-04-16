@@ -152,8 +152,16 @@ const AppMenu = () => {
       case "SUPER_ADMIN":
         return ADMIN_MENU_ITEMS;
       case "HOST":
+      case "RADIO_STATION":
+      case "TV_STATION":
+      case "MEDIA_HOUSE":
         return HOST_MENU_ITEMS;
       case "INFLUENCER":
+      case "ARTIST":
+      case "UGC_CREATOR":
+      case "CREATIVE":
+      case "TALENT_MANAGER":
+      case "PRODUCER":
         return INFLUENCER_MENU_ITEMS;
       default:
         return DEFAULT_MENU_ITEMS;

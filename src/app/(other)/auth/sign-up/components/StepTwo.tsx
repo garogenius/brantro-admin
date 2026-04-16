@@ -30,10 +30,25 @@ const MultiSelectDropdown = ({ options, selected, onChange, placeholder }: { opt
 const StepTwo = ({ formData, updateFormData }: Props) => {
   const role = formData.role
 
+  const roleDisplayNames: Record<string, string> = {
+    INFLUENCER: 'Influencer',
+    ARTIST: 'Artist',
+    RADIO_STATION: 'Radio Station',
+    TV_STATION: 'TV Station',
+    MEDIA_HOUSE: 'Media House',
+    HOST: 'Host',
+    PRODUCER: 'Producer',
+    TALENT_MANAGER: 'Talent Manager',
+    CREATIVE: 'Creative',
+    UGC_CREATOR: 'UGC Creator'
+  }
+
   return (
     <>
       <div className="mb-2">
-        <h2 className="font-headline fs-2 fw-bold mb-1 tracking-tight">Professional Profile</h2>
+        <h2 className="font-headline fs-2 fw-bold mb-1 tracking-tight">
+          Signup as {roleDisplayNames[role] || 'Partner'}
+        </h2>
         <p className="text-muted small">Help us understand your business and reach on the platform.</p>
       </div>
 
@@ -82,6 +97,23 @@ const StepTwo = ({ formData, updateFormData }: Props) => {
         {/* ── ARTIST ── */}
         {role === 'ARTIST' && (
           <>
+            {/* Management Type Tabs — TOP */}
+            <div className="col-12">
+              <div className="signup-tab-bar">
+                {MANAGEMENT_TYPES.map(m => (
+                  <button
+                    key={m}
+                    type="button"
+                    onClick={() => updateFormData({ managementType: m as 'SELF' | 'MANAGED' })}
+                    className={`signup-tab-item${formData.managementType === m ? ' active' : ''}`}
+                  >
+                    <span className="signup-tab-dot" />
+                    {m === 'SELF' ? 'Self-Managed' : 'I Have a Manager'}
+                  </button>
+                ))}
+              </div>
+            </div>
+
             <div className="col-12">
               <label className="fw-bold small d-block mb-1">Stage Name <span className="text-danger">*</span></label>
               <input className="form-control-custom w-100 border-0" placeholder="e.g. Big Zee"
@@ -96,19 +128,6 @@ const StepTwo = ({ formData, updateFormData }: Props) => {
               <label className="fw-bold small d-block mb-1">Specialization</label>
               <input className="form-control-custom w-100 border-0" placeholder="e.g. Film Acting"
                 value={formData.specialization} onChange={e => updateFormData({ specialization: e.target.value })} />
-            </div>
-            <div className="col-12">
-              <label className="fw-bold small d-block mb-1">Management Type</label>
-              <div className="d-flex gap-3 mt-1">
-                {MANAGEMENT_TYPES.map(m => (
-                  <button key={m} type="button"
-                    onClick={() => updateFormData({ managementType: m as 'SELF' | 'MANAGED' })}
-                    className={`btn rounded-pill px-4 py-2 border-1 flex-grow-1 ${formData.managementType === m ? 'fw-bold' : 'btn-outline-secondary text-muted'}`}
-                    style={{ fontSize: '12px', backgroundColor: formData.managementType === m ? '#ff6c2f' : 'transparent', color: formData.managementType === m ? '#ffffff' : '', borderColor: formData.managementType === m ? '#ff6c2f' : '' }}>
-                    {m === 'SELF' ? 'Self-Managed' : 'I Have a Manager'}
-                  </button>
-                ))}
-              </div>
             </div>
           </>
         )}
@@ -188,21 +207,25 @@ const StepTwo = ({ formData, updateFormData }: Props) => {
         {/* ── PRODUCER / TALENT MANAGER ── */}
         {['PRODUCER', 'TALENT_MANAGER'].includes(role) && (
           <>
-            <div className="col-12 col-md-6">
-              <label className="fw-bold small d-block mb-1">Account Type <span className="text-danger">*</span></label>
-              <div className="d-flex gap-2 mt-1">
-                {['INDIVIDUAL', 'BUSINESS'].map(a => (
-                  <button key={a} type="button"
-                    onClick={() => updateFormData({ accountType: a as 'INDIVIDUAL' | 'BUSINESS' })}
-                    className={`btn rounded-pill px-3 py-2 border-1 flex-grow-1 ${formData.accountType === a ? 'fw-bold' : 'btn-outline-secondary text-muted'}`}
-                    style={{ fontSize: '12px', backgroundColor: formData.accountType === a ? '#ff6c2f' : 'transparent', color: formData.accountType === a ? '#ffffff' : '', borderColor: formData.accountType === a ? '#ff6c2f' : '' }}>
-                    {a}
+            {/* Account Type Tabs — TOP */}
+            <div className="col-12">
+              <div className="signup-tab-bar">
+                {[{ id: 'INDIVIDUAL', label: 'Personal' }, { id: 'BUSINESS', label: 'Business' }].map(a => (
+                  <button
+                    key={a.id}
+                    type="button"
+                    onClick={() => updateFormData({ accountType: a.id as 'INDIVIDUAL' | 'BUSINESS' })}
+                    className={`signup-tab-item${formData.accountType === a.id ? ' active' : ''}`}
+                  >
+                    <span className="signup-tab-dot" />
+                    {a.label}
                   </button>
                 ))}
               </div>
             </div>
+
             {formData.accountType === 'BUSINESS' ? (
-              <div className="col-12 col-md-6">
+              <div className="col-12">
                 <label className="fw-bold small d-block mb-1">
                   {role === 'PRODUCER' ? 'Production Company Name' : 'Agency / Management Name'} <span className="text-danger">*</span>
                 </label>
@@ -211,7 +234,7 @@ const StepTwo = ({ formData, updateFormData }: Props) => {
                   value={formData.businessName} onChange={e => updateFormData({ businessName: e.target.value })} />
               </div>
             ) : (
-              <div className="col-12 col-md-6">
+              <div className="col-12">
                 <label className="fw-bold small d-block mb-1">Full Name <span className="text-danger">*</span></label>
                 <input className="form-control-custom w-100 border-0" placeholder="e.g. Mason Watts"
                   value={formData.displayName} onChange={e => updateFormData({ displayName: e.target.value })} />
