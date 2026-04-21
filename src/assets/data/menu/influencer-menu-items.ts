@@ -39,8 +39,14 @@ export const INFLUENCER_MENU_ITEMS: MenuItemType[] = [
     icon: "solar:case-round-bold-duotone",
     children: [
       {
+        key: "services-upload",
+        label: "Add New Service",
+        url: "/services/upload",
+        parentKey: "services-group",
+      },
+      {
         key: "services-list",
-        label: "Marketplace",
+        label: "All Services",
         url: "/services",
         parentKey: "services-group",
       },
@@ -51,12 +57,6 @@ export const INFLUENCER_MENU_ITEMS: MenuItemType[] = [
         parentKey: "services-group",
       },
     ],
-  },
-  {
-    key: "wallet",
-    label: "Wallet",
-    icon: "solar:wallet-money-bold-duotone",
-    url: "/wallet",
   },
   {
     key: "faqs-admin",

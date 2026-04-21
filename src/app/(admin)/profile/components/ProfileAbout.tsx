@@ -25,7 +25,7 @@ const RoleInfo = ({ user }: { user: UserModel }) => {
       </div>
     );
   }
-  if (user.role === 'CREATIVE' && user.creativeInfo) {
+  if (user.role === 'CREATOR' && user.creativeInfo) {
     return (
       <div className="mt-4">
         <CardTitle as={'h4'} className="mb-2">Creative Focus</CardTitle>
@@ -169,7 +169,7 @@ const ProfileAbout = ({ user, isMine, userId, analytics }: ProfileAboutProps) =>
 
         {/* Reviews Section */}
         <div className="mt-4">
-          <Review fullWidth targetType={(user.role === 'HOST' ? 'HOST' : (user.role === 'DESIGNER' || user.role === 'CREATIVE' ? 'DESIGNER' : 'USER'))} targetId={user.id} />
+          <Review fullWidth targetType={(user.role === 'HOST' ? 'HOST' : (user.role === 'CREATOR' || user.role === 'CREATOR' ? 'CREATOR' : 'USER'))} targetId={user.id} />
         </div>
       </Col>
       <Col xl={4} lg={5}>

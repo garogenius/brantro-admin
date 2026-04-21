@@ -47,18 +47,26 @@ const ServiceAddUpdate = ({ id }: { id?: number }) => {
   const [activeTab, setActiveTab] = useState<"file" | "url">("file");
 
   // Watch the service type to filter features and requirements
-  const selectedType = useWatch({ control, name: "type" }) as ServiceType | string;
+  const selectedType = useWatch({ control, name: "type" }) as
+    | ServiceType
+    | string;
 
   // Get filtered features and requirements based on selected type
   const availableFeatures = useMemo(() => {
-    if (!selectedType || !Object.values(ServiceType).includes(selectedType as ServiceType)) {
+    if (
+      !selectedType ||
+      !Object.values(ServiceType).includes(selectedType as ServiceType)
+    ) {
       return [];
     }
     return SERVICE_FEATURES[selectedType as ServiceType] || [];
   }, [selectedType]);
 
   const availableRequirements = useMemo(() => {
-    if (!selectedType || !Object.values(ServiceType).includes(selectedType as ServiceType)) {
+    if (
+      !selectedType ||
+      !Object.values(ServiceType).includes(selectedType as ServiceType)
+    ) {
       return [];
     }
     return SERVICE_REQUIREMENTS[selectedType as ServiceType] || [];
@@ -97,7 +105,9 @@ const ServiceAddUpdate = ({ id }: { id?: number }) => {
       specifications: service.specifications ?? "",
       coverageAreas: service.coverageAreas ?? [],
       estimatedReach: service.estimatedReach ?? 0,
-      tags: Array.isArray(service.tags) ? service.tags.join(', ') : (service.tags || ''),
+      tags: Array.isArray(service.tags)
+        ? service.tags.join(", ")
+        : service.tags || "",
       sampleFile: undefined,
       thumbnailFile: undefined,
       galleryFiles: [],
@@ -114,7 +124,11 @@ const ServiceAddUpdate = ({ id }: { id?: number }) => {
         show={success}
         onClose={() => setSuccess(false)}
         title={id ? "Service Updated!" : "Service Created!"}
-        message={id ? "Your service has been successfully updated." : "Your service has been successfully created."}
+        message={
+          id
+            ? "Your service has been successfully updated."
+            : "Your service has been successfully created."
+        }
         type="success"
       />
 
@@ -123,21 +137,30 @@ const ServiceAddUpdate = ({ id }: { id?: number }) => {
         <Col xl={7} lg={8}>
           <Card>
             <CardHeader>
-              <CardTitle as="h4">{id ? "Update Service Information" : "Service Information"}</CardTitle>
+              <CardTitle as="h4">
+                {id ? "Update Service Information" : "Service Information"}
+              </CardTitle>
             </CardHeader>
             <CardBody>
               <Row className="g-3">
                 <Col lg={6}>
-                  <TextFormInput name="title" label="Service Title" placeholder="Logo Design" control={control} />
+                  <TextFormInput
+                    name="title"
+                    label="Service Title"
+                    placeholder="Logo Design"
+                    control={control}
+                  />
                 </Col>
                 <Col lg={6}>
                   <SelectFormInput
                     name="type"
                     label="Type"
                     control={control}
-                    options={Object.values(ServiceType).map(value => ({
+                    options={Object.values(ServiceType).map((value) => ({
                       value,
-                      label: value.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase())
+                      label: value
+                        .replace(/_/g, " ")
+                        .replace(/\b\w/g, (l) => l.toUpperCase()),
                     }))}
                     required={true}
                   />
@@ -245,10 +268,19 @@ const ServiceAddUpdate = ({ id }: { id?: number }) => {
                     name="features"
                     label="Features"
                     control={control}
-                    options={availableFeatures.map(f => ({ value: f, label: f }))}
+                    options={availableFeatures.map((f) => ({
+                      value: f,
+                      label: f,
+                    }))}
                     required={false}
                     isDisabled={!selectedType || availableFeatures.length === 0}
-                    placeholder={!selectedType ? "Select a service type first" : availableFeatures.length === 0 ? "No features available" : "Select features..."}
+                    placeholder={
+                      !selectedType
+                        ? "Select a service type first"
+                        : availableFeatures.length === 0
+                          ? "No features available"
+                          : "Select features..."
+                    }
                   />
                 </Col>
 
@@ -257,7 +289,10 @@ const ServiceAddUpdate = ({ id }: { id?: number }) => {
                     name="requirements"
                     label="Requirements"
                     control={control}
-                    options={availableRequirements.map(r => ({ value: r, label: r }))}
+                    options={availableRequirements.map((r) => ({
+                      value: r,
+                      label: r,
+                    }))}
                     required={false}
                     isDisabled={!selectedType || availableRequirements.length === 0}
                     placeholder={!selectedType ? "Select a service type first" : availableRequirements.length === 0 ? "No requirements available" : "Select requirements..."}
@@ -285,6 +320,30 @@ const ServiceAddUpdate = ({ id }: { id?: number }) => {
                     minHeight={200}
                     height={250}
                     required={false}
+                  />
+                </Col>
+
+                <Col lg={12}>
+                  <RichTextFormInput
+                    name="description"
+                    label="Description"
+                    placeholder="Write a detailed description..."
+                    control={control}
+                    minHeight={200}
+                    height={250}
+                      required={false}
+                  />
+                </Col>
+
+                <Col lg={12}>
+                  <RichTextFormInput
+                    name="specifications"
+                    label="Specifications"
+                    placeholder="Enter detailed specifications..."
+                    control={control}
+                    minHeight={200}
+                    height={250}
+                      required={false}
                   />
                 </Col>
               </Row>
@@ -369,7 +428,11 @@ const ServiceAddUpdate = ({ id }: { id?: number }) => {
                 <DropzoneFormInput
                   label="Gallery"
                   text="Drop images here or click to upload."
-                  helpText={<span className="text-muted fs-13">Upload up to 8 images</span>}
+                  helpText={
+                    <span className="text-muted fs-13">
+                      Upload up to 8 images
+                    </span>
+                  }
                   iconProps={{ icon: "bx:images", height: 36, width: 36 }}
                   showPreview
                   accept={{ "image/*": [] }}
@@ -380,32 +443,40 @@ const ServiceAddUpdate = ({ id }: { id?: number }) => {
             </CardBody>
 
             <CardFooter className="bg-light-subtle d-flex justify-content-end gap-2">
-              <Button variant="outline-secondary" disabled={loading} onClick={() => reset()}>
+              <Button
+                variant="outline-secondary"
+                disabled={loading}
+                onClick={() => reset()}
+              >
                 Reset
               </Button>
-              <Button 
-                variant="primary" 
-                disabled={loading} 
+              <Button
+                variant="primary"
+                disabled={loading}
                 type="submit"
-                style={{ 
-                  backgroundColor: '#003380',
-                  borderColor: '#003380',
-                  color: '#ffffff',
+                style={{
+                  backgroundColor: "#003380",
+                  borderColor: "#003380",
+                  color: "#ffffff",
                 }}
                 onMouseEnter={(e) => {
                   if (!loading) {
-                    e.currentTarget.style.backgroundColor = '#002966';
-                    e.currentTarget.style.borderColor = '#002966';
+                    e.currentTarget.style.backgroundColor = "#002966";
+                    e.currentTarget.style.borderColor = "#002966";
                   }
                 }}
                 onMouseLeave={(e) => {
                   if (!loading) {
-                    e.currentTarget.style.backgroundColor = '#003380';
-                    e.currentTarget.style.borderColor = '#003380';
+                    e.currentTarget.style.backgroundColor = "#003380";
+                    e.currentTarget.style.borderColor = "#003380";
                   }
                 }}
               >
-                {loading ? "Please wait..." : id ? "Update Service" : "Create Service"}
+                {loading
+                  ? "Please wait..."
+                  : id
+                    ? "Update Service"
+                    : "Create Service"}
               </Button>
             </CardFooter>
           </Card>

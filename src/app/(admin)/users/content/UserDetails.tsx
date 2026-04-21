@@ -81,7 +81,7 @@ const UserDetails = () => {
 
   const roleTargetType = useMemo(() => {
     const role = (rawPayload?.role || (user?.role as any)) as string | undefined;
-    if (role === 'DESIGNER' || role === 'CREATIVE') return 'DESIGNER';
+    if (role === 'CREATOR' || role === 'CREATIVE') return 'CREATOR';
     if (role === 'HOST') return 'HOST';
     return 'USER';
   }, [rawPayload?.role, user?.role]);

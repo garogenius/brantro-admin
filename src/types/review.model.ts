@@ -1,4 +1,4 @@
-export type ReviewTargetType = "TEMPLATE" | "LOCATION" | "USER" | "DESIGNER" | "HOST" | "SERVICE";
+export type ReviewTargetType = "TEMPLATE" | "LOCATION" | "USER" | "CREATOR" | "HOST" | "SERVICE";
 
 export interface ReviewModel {
   id: number;
