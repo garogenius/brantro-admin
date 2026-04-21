@@ -117,7 +117,7 @@ const CampaignList = () => {
             <EmptyState title="Campaigns" message="No campaigns found" />
           )}
 
-          <div className="row g-3">
+          <div className="row g-2">
             {campaigns.map((item) => (
               <div key={item.id} className="col-md-6 col-xl-4 d-flex">
                 <CampaignCard

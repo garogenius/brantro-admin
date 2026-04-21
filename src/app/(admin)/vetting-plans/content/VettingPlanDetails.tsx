@@ -43,7 +43,7 @@ const VettingPlanDetails = () => {
         <CardTitle as="h4">Vetting Plan Details</CardTitle>
       </CardHeader>
       <CardBody>
-        <Row className="g-3">
+        <Row className="g-2">
           <Col md={6}>
             <div>
               <p className="text-muted small mb-1">Title</p>

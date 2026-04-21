@@ -53,7 +53,7 @@ const UpdateVettingPlanModal = ({ show, onHide, plan, onSuccess }: UpdateVetting
         </Modal.Header>
 
         <Modal.Body>
-          <Row className="g-3">
+          <Row className="g-2">
             <Col xs={12}>
               <TextFormInput
                 control={control as any}

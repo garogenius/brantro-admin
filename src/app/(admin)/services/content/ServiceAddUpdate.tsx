@@ -151,7 +151,7 @@ const ServiceAddUpdate = ({ id }: { id?: number }) => {
               </CardTitle>
             </CardHeader>
             <CardBody>
-              <Row className="g-3">
+              <Row className="g-2">
                 <Col lg={6}>
                   <TextFormInput
                     name="title"

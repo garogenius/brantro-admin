@@ -20,7 +20,7 @@ const ViewSocialAccountModal: React.FC<ViewSocialAccountModalProps> = ({ show, a
         <Modal.Title>Social Account Details</Modal.Title>
       </Modal.Header>
       <Modal.Body>
-        <Row className="g-3">
+        <Row className="g-2">
           <Col md={12}>
             <div className="mb-2">
               <strong>Platform:</strong> {account.platform}

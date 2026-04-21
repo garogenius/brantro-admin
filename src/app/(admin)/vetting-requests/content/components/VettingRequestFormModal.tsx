@@ -138,7 +138,7 @@ const VettingRequestFormModal = ({
 
         <Modal.Body>
           {!isUpdate && (
-            <Row className="g-3 mb-3">
+            <Row className="g-2 mb-3">
               <Col md={6}>
                 <Form.Group>
                   <Form.Label>Vetting Plan</Form.Label>
@@ -167,7 +167,7 @@ const VettingRequestFormModal = ({
             </Row>
           )}
 
-          <Row className="g-3">
+          <Row className="g-2">
             <Col md={6}>
               <TextFormInput
                 control={control}
@@ -198,7 +198,7 @@ const VettingRequestFormModal = ({
                     </Button>
                   )}
                 </div>
-                <Row className="g-3">
+                <Row className="g-2">
                   <Col md={4}>
                     <TextFormInput
                       control={control}

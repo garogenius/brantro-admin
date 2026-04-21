@@ -116,7 +116,7 @@ const TemplateList = () => {
           )}
 
           {/* TEMPLATE GRID */}
-          <div className="row g-3">
+          <div className="row g-2">
             {templates.map((item) => (
               <div key={item.id} className="col-md-6 col-xl-6">
                 <TemplateCard

@@ -155,7 +155,7 @@ const ServiceOrderDetails = () => {
               </CardTitle>
             </CardHeader>
             <CardBody>
-              <Row className="g-3">
+              <Row className="g-2">
                 <Col md={6}>
                   <div className="text-muted small">Order ID</div>
                   <div className="fw-semibold text-dark">#{order.id}</div>
@@ -204,7 +204,7 @@ const ServiceOrderDetails = () => {
               <CardTitle as="h4" className="mb-0">Parties</CardTitle>
             </CardHeader>
             <CardBody>
-              <Row className="g-3">
+              <Row className="g-2">
                 {order.buyer && (
                   <Col md={6}>
                     <div className="text-muted small">Buyer</div>
@@ -230,12 +230,12 @@ const ServiceOrderDetails = () => {
                 <CardTitle as="h4" className="mb-0">Services</CardTitle>
               </CardHeader>
               <CardBody>
-                <Row className="g-3">
+                <Row className="g-2">
                   {services.map((service) => (
                     <Col key={service.id} md={12}>
                       <Card className="border shadow-none mb-2">
                         <CardBody>
-                          <Row className="align-items-center g-3">
+                          <Row className="align-items-center g-2">
                             <Col md={3}>
                               <div className="bg-light rounded overflow-hidden" style={{ height: 100, position: 'relative' }}>
                                 {service.thumbnail ? (

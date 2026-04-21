@@ -206,7 +206,7 @@ const AdCampaignList = ({ mode = "admin" }: AdCampaignListProps) => {
                     {!fetching && adCampaigns.length > 0 && (
                         <>
                             {viewMode === "grid" ? (
-                                <div className="row g-3">
+                                <div className="row g-2">
                                     {adCampaigns.map((campaign) => (
                                         <div key={campaign.id} className="col-md-6 col-xl-4 d-flex">
                                             <AdCampaignCard

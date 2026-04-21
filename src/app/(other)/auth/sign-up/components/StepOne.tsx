@@ -90,7 +90,7 @@ const StepOne = ({ formData, updateFormData }: StepOneProps) => {
         <p className="text-muted small">Choose the path that best fits your business operations.</p>
       </div>
 
-      <div className="row g-3 pb-5">
+      <div className="row g-2 pb-5">
         {accountTypes.map((type) => {
           const isActive = formData.role === type.id
           return (

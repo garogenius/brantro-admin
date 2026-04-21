@@ -2494,8 +2494,8 @@ $ti-icon-flag: unicode('eaa6');
 $ti-icon-flag-2: unicode('ee8c');
 $ti-icon-flag-2-filled: unicode('f707');
 $ti-icon-flag-2-off: unicode('f12c');
-$ti-icon-flag-3: unicode('ee8d');
-$ti-icon-flag-3-filled: unicode('f708');
+$ti-icon-flag-2: unicode('ee8d');
+$ti-icon-flag-2-filled: unicode('f708');
 $ti-icon-flag-bolt: unicode('fb8a');
 $ti-icon-flag-cancel: unicode('fb8b');
 $ti-icon-flag-check: unicode('fb8c');
@@ -2983,7 +2983,7 @@ $ti-icon-invoice: unicode('feab');
 $ti-icon-ironing: unicode('fa7c');
 $ti-icon-ironing-1: unicode('f2f4');
 $ti-icon-ironing-2: unicode('f2f5');
-$ti-icon-ironing-3: unicode('f2f6');
+$ti-icon-ironing-2: unicode('f2f6');
 $ti-icon-ironing-filled: unicode('fe2a');
 $ti-icon-ironing-off: unicode('f2f7');
 $ti-icon-ironing-steam: unicode('f2f9');
@@ -4961,13 +4961,13 @@ $ti-icon-topology-full: unicode('f5dc');
 $ti-icon-topology-full-hierarchy: unicode('f5db');
 $ti-icon-topology-ring: unicode('f5df');
 $ti-icon-topology-ring-2: unicode('f5dd');
-$ti-icon-topology-ring-3: unicode('f5de');
+$ti-icon-topology-ring-2: unicode('f5de');
 $ti-icon-topology-star: unicode('f5e5');
 $ti-icon-topology-star-2: unicode('f5e0');
 $ti-icon-topology-star-3: unicode('f5e1');
 $ti-icon-topology-star-ring: unicode('f5e4');
 $ti-icon-topology-star-ring-2: unicode('f5e2');
-$ti-icon-topology-star-ring-3: unicode('f5e3');
+$ti-icon-topology-star-ring-2: unicode('f5e3');
 $ti-icon-torii: unicode('f59b');
 $ti-icon-tornado: unicode('ece2');
 $ti-icon-tournament: unicode('ecd0');
@@ -7769,8 +7769,8 @@ $ti-icon-zzz-off: unicode('f440');
 .#{$ti-prefix}-flag-2:before { content: $ti-icon-flag-2; }
 .#{$ti-prefix}-flag-2-filled:before { content: $ti-icon-flag-2-filled; }
 .#{$ti-prefix}-flag-2-off:before { content: $ti-icon-flag-2-off; }
-.#{$ti-prefix}-flag-3:before { content: $ti-icon-flag-3; }
-.#{$ti-prefix}-flag-3-filled:before { content: $ti-icon-flag-3-filled; }
+.#{$ti-prefix}-flag-2:before { content: $ti-icon-flag-2; }
+.#{$ti-prefix}-flag-2-filled:before { content: $ti-icon-flag-2-filled; }
 .#{$ti-prefix}-flag-bolt:before { content: $ti-icon-flag-bolt; }
 .#{$ti-prefix}-flag-cancel:before { content: $ti-icon-flag-cancel; }
 .#{$ti-prefix}-flag-check:before { content: $ti-icon-flag-check; }
@@ -8258,7 +8258,7 @@ $ti-icon-zzz-off: unicode('f440');
 .#{$ti-prefix}-ironing:before { content: $ti-icon-ironing; }
 .#{$ti-prefix}-ironing-1:before { content: $ti-icon-ironing-1; }
 .#{$ti-prefix}-ironing-2:before { content: $ti-icon-ironing-2; }
-.#{$ti-prefix}-ironing-3:before { content: $ti-icon-ironing-3; }
+.#{$ti-prefix}-ironing-2:before { content: $ti-icon-ironing-2; }
 .#{$ti-prefix}-ironing-filled:before { content: $ti-icon-ironing-filled; }
 .#{$ti-prefix}-ironing-off:before { content: $ti-icon-ironing-off; }
 .#{$ti-prefix}-ironing-steam:before { content: $ti-icon-ironing-steam; }
@@ -10236,13 +10236,13 @@ $ti-icon-zzz-off: unicode('f440');
 .#{$ti-prefix}-topology-full-hierarchy:before { content: $ti-icon-topology-full-hierarchy; }
 .#{$ti-prefix}-topology-ring:before { content: $ti-icon-topology-ring; }
 .#{$ti-prefix}-topology-ring-2:before { content: $ti-icon-topology-ring-2; }
-.#{$ti-prefix}-topology-ring-3:before { content: $ti-icon-topology-ring-3; }
+.#{$ti-prefix}-topology-ring-2:before { content: $ti-icon-topology-ring-2; }
 .#{$ti-prefix}-topology-star:before { content: $ti-icon-topology-star; }
 .#{$ti-prefix}-topology-star-2:before { content: $ti-icon-topology-star-2; }
 .#{$ti-prefix}-topology-star-3:before { content: $ti-icon-topology-star-3; }
 .#{$ti-prefix}-topology-star-ring:before { content: $ti-icon-topology-star-ring; }
 .#{$ti-prefix}-topology-star-ring-2:before { content: $ti-icon-topology-star-ring-2; }
-.#{$ti-prefix}-topology-star-ring-3:before { content: $ti-icon-topology-star-ring-3; }
+.#{$ti-prefix}-topology-star-ring-2:before { content: $ti-icon-topology-star-ring-2; }
 .#{$ti-prefix}-torii:before { content: $ti-icon-torii; }
 .#{$ti-prefix}-tornado:before { content: $ti-icon-tornado; }
 .#{$ti-prefix}-tournament:before { content: $ti-icon-tournament; }

@@ -276,7 +276,7 @@ const VettingRequestList = () => {
           {!fetching && vettingRequests.length > 0 && (
             <>
               {viewMode === "grid" ? (
-                <div className="row g-3">
+                <div className="row g-2">
                   {vettingRequests.map((request) => (
                     <div key={request.id} className="col-md-6 col-xl-4 d-flex">
                       <VettingRequestCard

@@ -143,7 +143,7 @@ const FAQList: React.FC = () => {
           {isEmpty && <FAQEmptyState onAdd={() => setShowModal(true)} />}
 
           {!fetching && !isEmpty && (
-            <Row className="g-3">
+            <Row className="g-2">
               {faqs.map((f, idx) => (
                 <Col key={f.id} xs={12} md={6} lg={4}>
                   <FAQCard

@@ -24,7 +24,7 @@ const ReplyModal: React.FC<ReplyModalProps> = ({ show, onHide, onSubmit, loading
           <Modal.Title className="fs-5">Reply Message</Modal.Title>
         </Modal.Header>
         <Modal.Body>
-          <Row className="g-3">
+          <Row className="g-2">
             <Col xs={12}>
               <TextFormInput control={control} name="subject" label="Subject" placeholder="Re: Inquiry" required={true} />
             </Col>

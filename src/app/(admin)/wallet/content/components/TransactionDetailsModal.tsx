@@ -43,7 +43,7 @@ const TransactionDetailsModal: React.FC<TransactionDetailsModalProps> = ({
         </div>
 
         <div className="border-top pt-4">
-          <div className="row g-3">
+          <div className="row g-2">
             <div className="col-6">
               <p className="text-muted small mb-1">Transaction ID</p>
               <p className="fw-semibold mb-0">#{transaction.id}</p>

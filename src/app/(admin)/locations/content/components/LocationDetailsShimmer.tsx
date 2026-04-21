@@ -4,7 +4,7 @@ import { Card, CardBody, CardFooter, CardHeader, CardTitle, CarouselItem, Col, R
 
 const LocationDetailsShimmer = () => {
   return (
-    <Row className="g-3">
+    <Row className="g-2">
       <Col md={5} lg={4}>
         <Card>
           <CardBody className="placeholder-glow">
@@ -58,7 +58,7 @@ const LocationDetailsShimmer = () => {
               <div className="placeholder col-8" />
             </div>
 
-            <Row className="mt-3 g-3">
+            <Row className="mt-3 g-2">
               {Array.from({ length: 4 }).map((_, i) => (
                 <Col md={6} key={i}>
                   <div className="text-muted placeholder-glow">

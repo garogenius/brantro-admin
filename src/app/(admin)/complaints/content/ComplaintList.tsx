@@ -70,7 +70,7 @@ const ComplaintList = () => {
         onCancel={() => setShowConfirm(false)}
       />
       {analytics && (
-        <div className="row g-3 mt-3">
+        <div className="row g-2 mt-3">
           <div className="col-md-3">
             <StatCard title="Pending" value={analytics.pending ?? 0} icon="solar:clock-circle-bold-duotone" />
           </div>
@@ -128,7 +128,7 @@ const ComplaintList = () => {
             )}
 
             {/* Match Category grid: 3 per row on lg */}
-            <div className="row g-3">
+            <div className="row g-2">
               {complaints.map((item) => (
                 <div key={item.id} className="col-12 col-md-6 col-lg-4">
                   <ComplaintCard

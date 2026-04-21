@@ -153,7 +153,7 @@ const WalletList = () => {
                                     </div>
                                 </Card>
                             ) : (
-                                <Row className="g-3">
+                                <Row className="g-2">
                                     {users.map((u) => (
                                         <Col key={u.id} sm={6} md={4} xl={3}>
                                             <UserWalletCard

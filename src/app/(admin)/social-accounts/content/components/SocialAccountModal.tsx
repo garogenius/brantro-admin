@@ -52,7 +52,7 @@ const SocialAccountModal: React.FC<SocialAccountModalProps> = ({
         </Modal.Header>
 
         <Modal.Body>
-          <Row className="g-3">
+          <Row className="g-2">
             {/* PLATFORM */}
             <Col md={6}>
               <SelectFormInput

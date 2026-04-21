@@ -159,7 +159,7 @@ const LocationList = () => {
             <EmptyState title="Locations" message="No location found" />
           )}
 
-          <div className="row g-3">
+          <div className="row g-2">
             {locations.map((item) => (
               <div key={item.id} className="col-md-6 col-xl-6 d-flex">
                 <LocationCard

@@ -103,7 +103,7 @@ const LikesAnalytics: React.FC = () => {
         </Col>
       </Row>
 
-      <Row className="g-3">
+      <Row className="g-2">
         <Col md={6} lg={3}>
           <Card className="border-0 shadow-sm h-100">
             <Card.Body>
@@ -139,7 +139,7 @@ const LikesAnalytics: React.FC = () => {
         </Col>
       </Row>
 
-      <Row className="g-3 mt-1">
+      <Row className="g-2 mt-1">
         <Col md={6} lg={3}>
           <Card className="border-0 shadow-sm h-100">
             <Card.Body>

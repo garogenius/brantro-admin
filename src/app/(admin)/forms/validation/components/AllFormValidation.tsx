@@ -19,7 +19,7 @@ const BrowserDefault = () => {
       id="browser-defaults"
       title="Browser Default"
       description={<>Depending on your browser and OS, you’ll see a slightly different style of feedback.</>}>
-      <form className="row g-3">
+      <form className="row g-2">
         <Col md={4}>
           <FormLabel htmlFor="validationDefault01">First name</FormLabel>
           <FormControl type="text" id="validationDefault01" defaultValue="Mark" required />
@@ -88,7 +88,7 @@ const CustomStyles = () => {
           JavaScript. When attempting to submit, you’ll see the <code>:invalid</code> and <code>:valid</code> styles applied to your form controls.
         </>
       }>
-      <Form className="row g-3 needs-validation" noValidate validated={validated} onSubmit={handleSubmit}>
+      <Form className="row g-2 needs-validation" noValidate validated={validated} onSubmit={handleSubmit}>
         <FormGroup className="col-md-4">
           <FormLabel>First name</FormLabel>
           <FormControl type="text" id="validationCustom01" placeholder="First name" defaultValue="Mark" required />
@@ -179,7 +179,7 @@ const ServerSideValidation = () => {
           with <code>.is-invalid</code> and <code>.is-valid</code>. Note that <code>.invalid-feedback</code> is also supported with these classes.
         </>
       }>
-      <Form className="row g-3" onSubmit={handleSubmit} noValidate>
+      <Form className="row g-2" onSubmit={handleSubmit} noValidate>
         <FormGroup className="col-md-4" controlId="firstNameInput">
           <FormLabel>First name</FormLabel>
           <InputGroup hasValidation>
@@ -326,7 +326,7 @@ const Tooltips = () => {
           positioning. In the example below, our column classes have this already, but your project may require an alternative setup.{' '}
         </>
       }>
-      <Form className="row g-3 needs-validation" noValidate validated={validated} onSubmit={handleSubmit}>
+      <Form className="row g-2 needs-validation" noValidate validated={validated} onSubmit={handleSubmit}>
         <FormGroup className="position-relative col-md-4">
           <FormLabel>First name</FormLabel>
           <FormControl type="text" placeholder="First name" defaultValue="Mark" required />

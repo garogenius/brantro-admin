@@ -3,7 +3,7 @@
 const ComplaintDetailsShimmer = () => {
   return (
     <div className="container">
-      <div className="row g-3">
+      <div className="row g-2">
         <div className="col-lg-4">
           <div className="card">
             <div className="card-body placeholder-glow">
@@ -34,7 +34,7 @@ const ComplaintDetailsShimmer = () => {
 
               <div className="row g-2 mt-4">
                 {[...Array(8)].map((_, i) => (
-                  <div key={i} className="col-6 col-md-4 col-lg-3">
+                  <div key={i} className="col-6 col-md-4 col-lg-2">
                     <div className="bg-light placeholder w-100" style={{ aspectRatio: '1 / 1' }} />
                   </div>
                 ))}

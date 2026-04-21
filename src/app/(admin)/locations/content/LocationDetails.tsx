@@ -82,7 +82,7 @@ const LocationDetails = ({ id }: { id: number }) => {
 
   return (
     <>
-      <Row className="g-3">
+      <Row className="g-2">
         <Col md={5} lg={4}>
           <Card>
             <CardBody>
@@ -386,7 +386,7 @@ const LocationDetails = ({ id }: { id: number }) => {
               )}
 
               {/* Meta grid */}
-              <Row className="mt-3 g-3">
+              <Row className="mt-3 g-2">
                 <Col md={6}>
                   <div className="d-flex align-items-center gap-2 text-muted mb-2">
                     <span className="text-primary">
@@ -429,7 +429,7 @@ const LocationDetails = ({ id }: { id: number }) => {
                 </Col>
               </Row>
 
-              <Row className="mt-3 g-3">
+              <Row className="mt-3 g-2">
                 <Col md={6}>
                   <div className="d-flex align-items-center gap-2 text-muted mb-2">
                     <span className="text-primary">
@@ -521,7 +521,7 @@ const LocationDetails = ({ id }: { id: number }) => {
                     getStatusBadge(location.owner.status)}
                 </div>
 
-                <Row className="g-3">
+                <Row className="g-2">
                   <Col md={6}>
                     <div className="d-flex align-items-start gap-2">
                       <span className="text-primary mt-1">

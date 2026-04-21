@@ -27,7 +27,7 @@ const CreateAdPlacementModal: React.FC<CreateAdPlacementModalProps> = ({
         </Modal.Header>
 
         <Modal.Body>
-          <Row className="g-3">
+          <Row className="g-2">
             <Col md={6}>
               <TextFormInput
                 control={control}

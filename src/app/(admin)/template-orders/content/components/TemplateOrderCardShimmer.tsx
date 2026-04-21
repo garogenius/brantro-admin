@@ -4,7 +4,7 @@ import { Card, CardBody, Col, Row } from "react-bootstrap";
 
 const TemplateOrderCardShimmer = () => {
     return (
-        <Row className="g-3">
+        <Row className="g-2">
             {[1, 2, 3, 4, 5, 6].map((i) => (
                 <Col key={i} xs={12} md={6} xl={4}>
                     <Card className="h-100">

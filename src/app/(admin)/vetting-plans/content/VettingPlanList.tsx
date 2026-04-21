@@ -218,7 +218,7 @@ const VettingPlanList = () => {
           {!fetching && vettingPlans.length > 0 && (
             <>
               {viewMode === "grid" ? (
-                <div className="row g-3">
+                <div className="row g-2">
                   {vettingPlans.map((plan) => (
                     <div key={plan.id} className="col-md-6 col-xl-4 d-flex">
                       <VettingPlanCard

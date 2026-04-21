@@ -83,7 +83,7 @@ const MessagesList: React.FC = () => {
           {isEmpty && <MessageEmptyState />}
 
           {!fetching && !isEmpty && (
-            <Row className="g-3">
+            <Row className="g-2">
               {messages.map((m, idx) => (
                 <Col key={m.id} xs={12} md={6} lg={4}>
                   <MessageCard

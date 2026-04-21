@@ -5,7 +5,7 @@ import { Col, Row, Card, CardBody, CardFooter } from 'react-bootstrap'
 const UsersGridShimmer = () => {
   return (
     <div className="mt-2">
-      <Row className="g-3">
+      <Row className="g-2">
         {Array.from({ length: 8 }).map((_, idx) => (
           <Col key={idx} md={6} xl={3}>
             <Card className="h-100 shadow-sm border-0">

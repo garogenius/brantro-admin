@@ -133,7 +133,7 @@ const ServiceList = () => {
           )}
 
           {!fetching && services.length > 0 && (
-            <div className="row g-3">
+            <div className="row g-2">
               {services.map((svc) => (
                 <div key={svc.id} className="col-md-4 col-xl-6">
                   <ServiceCard

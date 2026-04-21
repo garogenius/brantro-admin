@@ -23,7 +23,7 @@ const AnnouncementViewModal = ({ show, onHide, announcement }: { show: boolean; 
           <div className="py-4 text-center text-muted">Loading...</div>
         ) : (
           <div className="d-flex flex-column gap-4">
-            <Row className="g-3">
+            <Row className="g-2">
               <Col md={6}>
                 <div className="text-muted small">Created</div>
                 <div className="fw-semibold">{announcement.createdAt ? new Date(announcement.createdAt).toLocaleString() : '-'}</div>

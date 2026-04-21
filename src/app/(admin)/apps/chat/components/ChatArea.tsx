@@ -34,7 +34,7 @@ import { getFileExtensionIcon } from "@/utils/get-icons";
 
 import small1 from "@/assets/images/small/img-1.jpg";
 import small2 from "@/assets/images/small/img-2.jpg";
-import small3 from "@/assets/images/small/img-3.jpg";
+import small3 from "@/assets/images/small/img-2.jpg";
 import avatar10 from "@/assets/images/users/avatar-10.jpg";
 import Image from "next/image";
 
@@ -342,7 +342,7 @@ const ProfileDetail = ({ selectedUser }: { selectedUser: UserType }) => {
                   <div role="button">
                     <Image
                       src={small3}
-                      alt="img-3"
+                      alt="img-2"
                       className="img-fluid rounded"
                     />
                     <div className="bg-overlay bg-dark" />

@@ -130,7 +130,7 @@ const CreativeList = () => {
             <EmptyState title="Creatives" message="No creative found" />
           )}
 
-          <div className="row g-3">
+          <div className="row g-2">
             {creatives.map((item) => (
               <div key={item.id} className="col-md-6 col-xl-6 d-flex">
                 <CreativeCard

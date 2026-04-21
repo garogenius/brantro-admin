@@ -303,7 +303,7 @@ const AdSlotAddUpdate = ({ id }: { id?: number }) => {
               </CardTitle>
             </CardHeader>
             <CardBody>
-              <Row className="g-3">
+              <Row className="g-2">
                 {/* Title */}
                 <Col md={12}>
                   <TextFormInput
@@ -456,7 +456,7 @@ const AdSlotAddUpdate = ({ id }: { id?: number }) => {
               <CardTitle as="h5" className="mb-0">Settings & Audience</CardTitle>
             </CardHeader>
             <CardBody>
-              <Row className="g-3">
+              <Row className="g-2">
                 {/* Duration */}
                 <Col md={12}>
                   <SelectFormInput
@@ -577,7 +577,7 @@ const AdSlotAddUpdate = ({ id }: { id?: number }) => {
               <CardTitle as="h5" className="mb-0">Publish</CardTitle>
             </CardHeader>
             <CardBody>
-              <Row className="g-3">
+              <Row className="g-2">
                 {/* Ad Format */}
                 <Col md={12}>
                   <SelectFormInput

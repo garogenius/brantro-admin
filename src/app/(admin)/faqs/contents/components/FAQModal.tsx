@@ -25,7 +25,7 @@ const FAQModal: React.FC<FAQModalProps> = ({ show, isEditing, onHide, onSubmit, 
           <Modal.Title className="fs-5">{isEditing ? "Update FAQ" : "Add FAQ"}</Modal.Title>
         </Modal.Header>
         <Modal.Body>
-          <Row className="g-3">
+          <Row className="g-2">
             <Col xs={12}>
               <TextFormInput control={control} name="title" label="Title" placeholder="How to get house in castle estate?" required={true} />
             </Col>

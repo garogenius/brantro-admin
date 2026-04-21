@@ -137,7 +137,7 @@ const InfluencerAdd = () => {
               <CardTitle as="h4">Basic Information</CardTitle>
             </CardHeader>
             <CardBody>
-              <Row className="g-3">
+              <Row className="g-2">
                 <Col md={6}>
                   <TextFormInput control={control} name="name" label="Full Name" placeholder="e.g. suleiman garo" />
                 </Col>
@@ -174,7 +174,7 @@ const InfluencerAdd = () => {
               <CardTitle as="h4">Influencer Info</CardTitle>
             </CardHeader>
             <CardBody>
-              <Row className="g-3">
+              <Row className="g-2">
                 <Col md={6}>
                   <TextFormInput control={control} name="influencerInfo.displayName" label="Display Name" placeholder="e.g. Cathleen Allen" />
                 </Col>

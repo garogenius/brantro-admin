@@ -60,7 +60,7 @@ const UploadProofForPlacementModal: React.FC<UploadProofForPlacementModalProps> 
         </Modal.Header>
 
         <Modal.Body>
-          <Row className="g-3">
+          <Row className="g-2">
             <Col md={12}>
               <Controller
                 control={control}

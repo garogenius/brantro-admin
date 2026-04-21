@@ -31,7 +31,7 @@ const EditServiceModal: React.FC<EditServiceModalProps> = ({
         </Modal.Header>
 
         <Modal.Body>
-          <Row className="g-3">
+          <Row className="g-2">
             <Col md={6}>
               <TextFormInput
                 control={control}

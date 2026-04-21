@@ -33,7 +33,7 @@ const AnnouncementModal: React.FC<Props> = ({ show, isEditing, onHide, onSubmit,
         </Modal.Header>
 
         <Modal.Body>
-          <Row className="g-3">
+          <Row className="g-2">
             <Col md={8}>
               <TextFormInput control={control} name="title" label="Title" placeholder="e.g. Platform Update" required={true} />
             </Col>
