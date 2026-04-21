@@ -5,13 +5,17 @@ import PageTItle from '@/components/PageTItle'
 import useProfile from '@/hooks/useProfile'
 import { Spinner, Container } from 'react-bootstrap'
 import EditProfileForm from './components/EditProfileForm'
+import { useAuthStore } from '@/store/auth.store'
 
 const ProfileSettingsPage = () => {
     const { user, fetching, getProfile } = useProfile();
+    const authenticatedUser = useAuthStore(state => state.user);
 
     useEffect(() => {
-        getProfile();
-    }, [getProfile]);
+        if (authenticatedUser?.id) {
+            getProfile(authenticatedUser.id);
+        }
+    }, [getProfile, authenticatedUser]);
 
     if (fetching && !user) {
         return (

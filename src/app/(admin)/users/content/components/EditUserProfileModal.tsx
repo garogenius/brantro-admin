@@ -12,7 +12,7 @@ import { UserModel } from '@/types/user.model'
 const schema = z.object({
     name: z.string().min(1, 'Name is required'),
     emailAddress: z.string().email('Invalid email address'),
-    priceRange: z.string().optional().nullable(),
+    rate: z.string().optional().nullable(),
     avatarUrl: z.string().optional().nullable(),
     coverUrl: z.string().optional().nullable(),
 })
@@ -41,7 +41,7 @@ const EditUserProfileModal = ({ show, onHide, loading, user, onSubmit }: EditUse
             reset({
                 name: user.name || '',
                 emailAddress: user.emailAddress || '',
-                priceRange: user.priceRange || '',
+                rate: user.rate || '',
                 avatarUrl: user.avatarUrl || null,
                 coverUrl: user.coverUrl || null,
             })
@@ -113,10 +113,10 @@ const EditUserProfileModal = ({ show, onHide, loading, user, onSubmit }: EditUse
                         </Col>
                         <Col md={12}>
                             <Form.Group className="mb-3">
-                                <Form.Label>Price Range</Form.Label>
+                                <Form.Label>Rate</Form.Label>
                                 <Form.Control
-                                    {...register('priceRange')}
-                                    placeholder="e.g. 50k - 100k"
+                                    {...register('rate')}
+                                    placeholder="e.g. 50000"
                                 />
                             </Form.Group>
                         </Col>

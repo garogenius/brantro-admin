@@ -14,11 +14,13 @@ import { useAuthStore } from "@/store/auth.store";
 const ProfilePage = () => {
   const { user, fetching, getProfile } = useProfile();
   const { analytics, getAnalytics } = useReviews();
-  const authenticatedUser = useAuthStore.getState().user;
+  const authenticatedUser = useAuthStore((state) => state.user);
 
   useEffect(() => {
-    getProfile(authenticatedUser?.id);
-  }, [getProfile]);
+    if (authenticatedUser?.id) {
+        getProfile(authenticatedUser.id);
+    }
+  }, [getProfile, authenticatedUser]);
 
   useEffect(() => {
     if (user) {

@@ -21,7 +21,7 @@ export const INFLUENCER_MENU_ITEMS: MenuItemType[] = [
       {
         key: "billboard-slots",
         label: "Add New Slot",
-        url: "/upload-adslot",
+        url: "/ad-slots/upload?type=INFLUENCER",
         parentKey: "billboard-group",
       },
       {

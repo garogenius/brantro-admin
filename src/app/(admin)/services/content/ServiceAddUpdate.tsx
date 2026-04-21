@@ -167,14 +167,7 @@ const ServiceAddUpdate = ({ id }: { id?: number }) => {
                 </Col>
 
                 <Col lg={4}>
-                  <TextFormInput
-                    name="price"
-                    label="Price"
-                    type="number"
-                    placeholder="25000"
-                    control={control}
-                    required={true}
-                  />
+                  <TextFormInput name="price" label="Price" type="number" placeholder="25000" control={control} required={true} />
                 </Col>
                 <Col lg={4}>
                   <TextFormInput
@@ -238,6 +231,29 @@ const ServiceAddUpdate = ({ id }: { id?: number }) => {
                 </Col>
 
                 <Col lg={6}>
+                  <CreatableSelectFormInput
+                    name="coverageAreas"
+                    label="Coverage Areas"
+                    control={control}
+                    placeholder="Type and press enter to add areas..."
+                    isMulti={true}
+                    options={[]}
+                    required={false}
+                  />
+                </Col>
+
+                <Col lg={6}>
+                  <TextFormInput
+                    name="estimatedReach"
+                    label="Estimated Reach"
+                    type="number"
+                    placeholder="e.g. 50000"
+                    control={control}
+                    required={false}
+                  />
+                </Col>
+
+                <Col lg={12}>
                   <TextFormInput
                     name="tags"
                     label="Tags (comma-separated)"
@@ -278,38 +294,31 @@ const ServiceAddUpdate = ({ id }: { id?: number }) => {
                       label: r,
                     }))}
                     required={false}
-                    isDisabled={
-                      !selectedType || availableRequirements.length === 0
-                    }
-                    placeholder={
-                      !selectedType
-                        ? "Select a service type first"
-                        : availableRequirements.length === 0
-                          ? "No requirements available"
-                          : "Select requirements..."
-                    }
+                    isDisabled={!selectedType || availableRequirements.length === 0}
+                    placeholder={!selectedType ? "Select a service type first" : availableRequirements.length === 0 ? "No requirements available" : "Select requirements..."}
                   />
                 </Col>
 
-                <Col lg={6}>
-                  <CreatableSelectFormInput
-                    name="coverageAreas"
-                    label="Coverage Areas"
+                <Col lg={12}>
+                  <RichTextFormInput
+                    name="description"
+                    label="Description"
+                    placeholder="Write a detailed description..."
                     control={control}
-                    placeholder="Type and press enter to add areas..."
-                    isMulti={true}
-                    options={[]}
+                    minHeight={200}
+                    height={250}
                     required={false}
                   />
                 </Col>
 
-                <Col lg={6}>
-                  <TextFormInput
-                    name="estimatedReach"
-                    label="Estimated Reach"
-                    type="number"
-                    placeholder="e.g. 50000"
+                <Col lg={12}>
+                  <RichTextFormInput
+                    name="specifications"
+                    label="Specifications"
+                    placeholder="Enter detailed specifications..."
                     control={control}
+                    minHeight={200}
+                    height={250}
                     required={false}
                   />
                 </Col>

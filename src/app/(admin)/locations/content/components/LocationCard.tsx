@@ -15,7 +15,7 @@ interface LocationCardProps {
 }
 
 const LocationCard = ({ location, onDelete, onView }: LocationCardProps) => {
-  const { id, title, address, thumbnail, priceRange, rateUnit, city, state, country } = location;
+  const { id, title, address, thumbnail, rateUnit, city, state, country } = location;
   const availableCount = (() => {
     const v = (location as any)?.availableSlots;
     if (typeof v === "number") return v;
@@ -48,7 +48,15 @@ const LocationCard = ({ location, onDelete, onView }: LocationCardProps) => {
         )}
 
         {/* Rating, Likes & Reach */}
-        <div className="d-flex align-items-center justify-content-between mt-2">
+        <div className="mt-2">
+          {(location as any)?.estimatedReach !== undefined && (location as any)?.estimatedReach !== null && (
+            <div className="mb-2">
+              <span className="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-2 py-1 fs-12">
+                <IconifyIcon icon="solar:users-group-rounded-bold-duotone" className="me-1 align-middle" />
+                Reach: {Array.isArray((location as any).estimatedReach) ? (location as any).estimatedReach[0]?.toLocaleString() : (location as any).estimatedReach?.toLocaleString()}
+              </span>
+            </div>
+          )}
           <div className="d-flex align-items-center gap-2">
             {Array.from({ length: 5 }).map((_, i) => {
               const rating = Number((location as any)?.averageRating ?? 0);
@@ -67,16 +75,10 @@ const LocationCard = ({ location, onDelete, onView }: LocationCardProps) => {
               {(location as any)?.totalLikes ?? 0}
             </span>
           </div>
-          {(location as any)?.estimatedReach !== undefined && (location as any)?.estimatedReach !== null && (
-            <span className="badge bg-primary-subtle text-primary border border-primary-subtle rounded-pill px-2 py-1 fs-12">
-              <IconifyIcon icon="solar:users-group-rounded-bold-duotone" className="me-1 align-middle" />
-              Reach: {Array.isArray((location as any).estimatedReach) ? (location as any).estimatedReach[0]?.toLocaleString() : (location as any).estimatedReach?.toLocaleString()}
-            </span>
-          )}
         </div>
 
         <h4 className="fw-semibold text-dark mt-2 d-flex align-items-center gap-2">
-          {priceRange ? `₦${formatPriceRange(priceRange)}` : "₦0.0"}
+          {location.rate ? formatCurrency(Number(location.rate)) : formatCurrency(0)}
           <span className="text-muted small">/ {(rateUnit || (location as any).baseRateUnit || "day").toString().toLowerCase().replace(/_/g, ' ')}</span>
         </h4>
 
@@ -128,7 +130,7 @@ const LocationCard = ({ location, onDelete, onView }: LocationCardProps) => {
                 e.currentTarget.style.borderColor = '#003380';
               }}
             >
-              <IconifyIcon icon="solar:layers-bold-duotone" className="align-middle fs-18" /> View Slots
+              View Slots
             </Link>
             <span
               className="position-absolute top-0 start-100 translate-middle badge rounded-pill"

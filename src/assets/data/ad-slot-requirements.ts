@@ -117,6 +117,18 @@ export const AD_SLOT_REQUIREMENTS: Record<string, string[]> = {
     "Color guidelines",
     "Installation instructions",
     "Campaign duration"
+  ],
+  VEHICLE: [
+    "Artwork design file (high resolution)",
+    "Vehicle specific dimensions/templates",
+    "Brand logo",
+    "Message/content text",
+    "Color guidelines",
+    "Installation instructions",
+    "Campaign duration",
+    "Target routes/zones",
+    "Wrap type (Full/Partial)",
+    "Contact details for proof approval"
   ]
 };
 

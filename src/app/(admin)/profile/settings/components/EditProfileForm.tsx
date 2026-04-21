@@ -20,7 +20,7 @@ const schema = z.object({
     state: z.string().optional(),
     city: z.string().optional(),
     address: z.string().optional(),
-    priceRange: z.string().optional(),
+    rate: z.string().optional(),
     avatarFile: z.any().optional(),
     coverFile: z.any().optional(),
 });
@@ -44,12 +44,23 @@ const EditProfileForm = ({ user }: EditProfileFormProps) => {
             state: user.state || "",
             city: user.city || "",
             address: user.address || "",
-            priceRange: user.priceRange || "",
+            rate: user.rate ? user.rate.toString() : "",
         },
     });
 
     const onSubmit = handleSubmit(async (values) => {
-        await updateProfile(user.id, values);
+        const payload: any = { ...values };
+        if (payload.rate !== undefined && payload.rate !== "") {
+            const parsedRate = Number(payload.rate);
+            if (isNaN(parsedRate)) {
+                alert("Rate must be a valid numeric value.");
+                return;
+            }
+            payload.rate = parsedRate;
+        } else {
+            delete payload.rate;
+        }
+        await updateProfile(user.id, payload);
     });
 
     return (
@@ -126,9 +137,9 @@ const EditProfileForm = ({ user }: EditProfileFormProps) => {
                                 <Col md={12}>
                                     <TextFormInput
                                         control={control}
-                                        name="priceRange"
-                                        label="Price Range"
-                                        placeholder="e.g. 50k - 100k"
+                                        name="rate"
+                                        label="Rate"
+                                        placeholder="Enter your rate"
                                     />
                                 </Col>
                             </Row>

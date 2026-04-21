@@ -24,6 +24,7 @@ import { NGStateAPI } from "@/lib/api/ngstate.api";
 import AdSlotFormShimmer from "./components/AdSlotFormShimmer";
 import { AD_SLOT_REQUIREMENTS } from "@/assets/data/ad-slot-requirements";
 import { AD_SLOT_FEATURES } from "@/assets/data/ad-slot-features";
+import { useAuthStore } from "@/store/auth.store";
 
 const AdSlotAddUpdate = ({ id }: { id?: number }) => {
   const router = useRouter();
@@ -31,6 +32,11 @@ const AdSlotAddUpdate = ({ id }: { id?: number }) => {
   const typeParam = searchParams.get("type");
   const userIdParam = searchParams.get("userId");
   const locationIdParam = searchParams.get("locationId");
+  const locationNameParam = searchParams.get("locationName");
+
+  const authenticatedUser = useAuthStore(state => state.user);
+  const userRole = authenticatedUser?.role;
+  const isAdmin = userRole === 'ADMIN' || userRole === 'SUPER_ADMIN';
 
   const {
     control,
@@ -84,12 +90,16 @@ const AdSlotAddUpdate = ({ id }: { id?: number }) => {
     setValue("features", [...currentValues, inputValue]);
   };
 
-  // Set initial values from URL params when creating
+  // Set initial values from URL params or user role when creating
   useEffect(() => {
     if (!id) {
+      // First check URL param, then fallback to user's active role if not admin
       if (typeParam) {
         setValue("partnerType", typeParam as any);
+      } else if (!isAdmin && userRole) {
+        setValue("partnerType", userRole as any);
       }
+
       if (userIdParam) {
         setValue("userId" as any, Number(userIdParam));
       }
@@ -97,11 +107,12 @@ const AdSlotAddUpdate = ({ id }: { id?: number }) => {
         setValue("locationId" as any, Number(locationIdParam));
       }
     }
-  }, [id, typeParam, userIdParam, locationIdParam, setValue]);
+  }, [id, typeParam, userIdParam, locationIdParam, setValue, isAdmin, userRole]);
 
-  // Content Requirements no longer auto-populated based on user feedback
+  // Auto-populate default fields for the selected role
   useEffect(() => {
-    // Logic removed to prevent pre-filling selected data
+    // Only set the drop-down option lists to rely on `partnerTypeValue` 
+    // without automatically selecting all of them as pre-filled values.
   }, [partnerTypeValue, id, setValue, getValues]);
 
   // Fetch existing slot if editing
@@ -183,16 +194,17 @@ const AdSlotAddUpdate = ({ id }: { id?: number }) => {
   };
 
   const getPageTitle = () => {
-    if (id) return "Update Ad Slot";
-    if (typeParam === "BILLBOARD") return "Create Billboard Ad Slot";
-    if (typeParam === "SCREEN") return "Create Screen Ad Slot";
-    if (typeParam === "WALL") return "Create Wall Ad Slot";
-    if (typeParam === "VEHICLE") return "Create Vehicle Ad Slot";
-    return "Create Ad Slot";
+    if (id) return "Update Advertisement Slot";
+    if (locationNameParam) return `Add Advertisement Slot to ${locationNameParam}`;
+    if (typeParam === "BILLBOARD") return "Create Billboard Advertisement Slot";
+    if (typeParam === "SCREEN") return "Create Screen Advertisement Slot";
+    if (typeParam === "WALL") return "Create Wall Advertisement Slot";
+    if (typeParam === "VEHICLE") return "Create Vehicle Advertisement Slot";
+    return "Create Advertisement Slot";
   };
 
   const getDurationOptions = () => {
-    if (partnerTypeValue === "BILLBOARD" || partnerTypeValue === "WALL") {
+    if (partnerTypeValue === "BILLBOARD" || partnerTypeValue === "WALL" || partnerTypeValue === "VEHICLE") {
       return [
         { value: "Monthly", label: "Monthly" },
         { value: "Quarterly", label: "Quarterly" },
@@ -262,18 +274,24 @@ const AdSlotAddUpdate = ({ id }: { id?: number }) => {
   const showSocialFields =
     partnerTypeValue !== "BILLBOARD" &&
     partnerTypeValue !== "SCREEN" &&
-    partnerTypeValue !== "WALL";
+    partnerTypeValue !== "WALL" &&
+    partnerTypeValue !== "VEHICLE";
 
   return (
     <form onSubmit={onSubmit}>
       <Row>
         <AlertModal
           show={success}
-          title={id ? "Ad Slot Updated" : "Ad Slot Created"}
-          message={id ? "Ad slot updated successfully" : "Ad slot created successfully"}
+          title={id ? "Advertisement Slot Updated" : "Advertisement Slot Created"}
+          message={id ? "Advertisement slot updated successfully" : "Advertisement slot created successfully"}
           onClose={() => {
             setSuccess(false);
-            router.push("/ad-slots");
+            const params = new URLSearchParams();
+            if (typeParam) params.set('type', typeParam);
+            if (userIdParam) params.set('userId', userIdParam);
+            if (locationIdParam) params.set('locationId', locationIdParam);
+            const queryString = params.toString();
+            router.push(`/ad-slots${queryString ? `?${queryString}` : ''}`);
           }}
         />
 
@@ -291,34 +309,49 @@ const AdSlotAddUpdate = ({ id }: { id?: number }) => {
                   <TextFormInput
                     control={control as any}
                     name="title"
-                    label="Ad Slot Title"
+                    label="Advertisement Slot Title"
                     placeholder="e.g. Premium Instagram Story Placement"
                     required={true}
                   />
                 </Col>
 
                 {/* Partner Type */}
+                {(isAdmin || !!id) && (!typeParam || !!id) && (
+                  <Col md={6}>
+                    <SelectFormInput
+                      control={control as any}
+                      name="partnerType"
+                      label="Partner Type"
+                      options={[
+                        { value: "INFLUENCER", label: "Influencer" },
+                        { value: "ARTIST", label: "Artist" },
+                        { value: "RADIO_STATION", label: "Radio Station" },
+                        { value: "TV_STATION", label: "TV Station" },
+                        { value: "MEDIA_HOUSE", label: "Media House" },
+                        { value: "SCREEN", label: "Screen" },
+                        { value: "BILLBOARD", label: "Billboard" },
+                        { value: "WALL", label: "Wall" },
+                        { value: "VEHICLE", label: "Vehicle" },
+                        { value: "UGC_CREATOR", label: "UGC Creator" },
+                        { value: "CREATIVE_DESIGNER", label: "Creative Designer" },
+                        { value: "EVENT_VENUE", label: "Event / Venue" },
+                      ]}
+                      placeholder="Select partner type"
+                      required={true}
+                      isDisabled={!isAdmin || (!!typeParam && !id)}
+                    />
+                  </Col>
+                )}
+
+                {/* Price */}
                 <Col md={6}>
-                  <SelectFormInput
+                  <TextFormInput
                     control={control as any}
-                    name="partnerType"
-                    label="Partner Type"
-                    options={[
-                      { value: "INFLUENCER", label: "Influencer" },
-                      { value: "ARTIST", label: "Artist" },
-                      { value: "RADIO_STATION", label: "Radio Station" },
-                      { value: "TV_STATION", label: "TV Station" },
-                      { value: "MEDIA_HOUSE", label: "Media House" },
-                      { value: "SCREEN", label: "Screen" },
-                      { value: "BILLBOARD", label: "Billboard" },
-                      { value: "WALL", label: "Wall" },
-                      { value: "UGC_CREATOR", label: "UGC Creator" },
-                      { value: "CREATIVE_DESIGNER", label: "Creative Designer" },
-                      { value: "EVENT_VENUE", label: "Event / Venue" },
-                    ]}
-                    placeholder="Select partner type"
+                    name="price"
+                    type="number"
+                    label="Price (NGN)"
+                    placeholder="e.g. 50000"
                     required={true}
-                    isDisabled={!!typeParam && !id}
                   />
                 </Col>
 
@@ -408,7 +441,7 @@ const AdSlotAddUpdate = ({ id }: { id?: number }) => {
                     control={control as any}
                     name="description"
                     label="Description"
-                    placeholder="Provide a detailed description of this ad slot..."
+                    placeholder="Provide a detailed description of this advertisement slot..."
                     required={false}
                   />
                 </Col>
@@ -424,18 +457,6 @@ const AdSlotAddUpdate = ({ id }: { id?: number }) => {
             </CardHeader>
             <CardBody>
               <Row className="g-3">
-                {/* Price */}
-                <Col md={12}>
-                  <TextFormInput
-                    control={control as any}
-                    name="price"
-                    type="number"
-                    label="Price (NGN)"
-                    placeholder="e.g. 50000"
-                    required={true}
-                  />
-                </Col>
-
                 {/* Duration */}
                 <Col md={12}>
                   <SelectFormInput
@@ -594,7 +615,12 @@ const AdSlotAddUpdate = ({ id }: { id?: number }) => {
                 disabled={loading}
                 onClick={() => {
                   reset();
-                  if (id) router.push("/ad-slots");
+                  const params = new URLSearchParams();
+                  if (typeParam) params.set('type', typeParam);
+                  if (userIdParam) params.set('userId', userIdParam);
+                  if (locationIdParam) params.set('locationId', locationIdParam);
+                  const queryString = params.toString();
+                  router.push(`/ad-slots${queryString ? `?${queryString}` : ''}`);
                 }}
               >
                 {id ? "Cancel" : "Reset"}
@@ -603,8 +629,8 @@ const AdSlotAddUpdate = ({ id }: { id?: number }) => {
                 {loading
                   ? "Please wait..."
                   : id
-                    ? "Update Ad Slot"
-                    : "Create Ad Slot"}
+                    ? "Update Advertisement Slot"
+                    : "Create Advertisement Slot"}
               </Button>
             </CardFooter>
           </Card>

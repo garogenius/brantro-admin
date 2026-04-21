@@ -161,7 +161,7 @@ const LocationList = () => {
 
           <div className="row g-3">
             {locations.map((item) => (
-              <div key={item.id} className="col-md-6 col-xl-4 d-flex">
+              <div key={item.id} className="col-md-6 col-xl-6 d-flex">
                 <LocationCard
                   location={item}
                   onDelete={(id) => {

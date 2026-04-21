@@ -94,13 +94,13 @@ const AdSlotList = () => {
   }, [getAdSlots, filter])
 
   const getPageTitle = () => {
-    if (userNameParam) return `All Slots for ${userNameParam}`
-    if (locationNameParam) return `All Ad Slots for ${locationNameParam}`
+    if (userNameParam) return `All Advertisement Slots for ${userNameParam}`
+    if (locationNameParam) return `All Advertisement Slots for ${locationNameParam}`
     if (typeParam === 'BILLBOARD') return 'Billboard Ad Slots'
     if (typeParam === 'SCREEN') return 'Digital Screen Ad Slots'
     if (typeParam === 'WALL') return 'Wall Ad Slots'
     if (typeParam === 'VEHICLE') return 'Vehicle Ad Slots'
-    return 'All Ads Slots'
+    return 'All Advertisement Slots'
   }
 
   const handleViewSlot = (slot: AdSlotModel) => {
@@ -265,6 +265,7 @@ const AdSlotList = () => {
                   if (typeParam) params.set('type', typeParam)
                   if (userIdParam) params.set('userId', userIdParam)
                   if (locationIdParam) params.set('locationId', locationIdParam)
+                  if (locationNameParam) params.set('locationName', locationNameParam)
                   router.push(`/ad-slots/upload?${params.toString()}`)
                 }}
                 style={{ backgroundColor: '#003380', borderColor: '#003380', color: '#fff' }}

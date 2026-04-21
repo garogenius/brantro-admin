@@ -10,6 +10,7 @@
   --heading-font-two: "Exo", sans-serif;
   --heading-font-three: "Outfit", sans-serif;
   --heading-font-four: "Dancing Script", cursive;
+  --headline-font: "Manrope", sans-serif;
 }
 
 h1,
@@ -118,6 +119,7 @@ body {
 // Pages
 @import "pages/icon-demo";
 @import "pages/authentication";
+@import "pages/onboarding";
 @import "pages/pricing";
 @import "pages/timeline";
 @import "pages/custom-react";
