@@ -153,16 +153,20 @@ type AppMenuProps = {
 export const roleMenuMap: Record<string, MenuItemType[]> = {
   ADMIN: ADMIN_MENU_ITEMS,
   SUPER_ADMIN: ADMIN_MENU_ITEMS,
+
   HOST: HOST_MENU_ITEMS,
-  INFLUENCER: INFLUENCER_MENU_ITEMS,
-  ARTIST: ARTIST_MENU_ITEMS,
-  PRODUCER: PRODUCER_MENU_ITEMS,
-  TALENT_MANAGER: MANAGER_MENU_ITEMS,
-  UGC_CREATOR: UGC_MENU_ITEMS,
-  CREATOR: CREATOR_MENU_ITEMS,
+
   RADIO_STATION: RADIO_MENU_ITEMS,
   TV_STATION: TV_MENU_ITEMS,
   MEDIA_HOUSE: MEDIA_MENU_ITEMS,
+
+  INFLUENCER: INFLUENCER_MENU_ITEMS,
+  ARTIST: ARTIST_MENU_ITEMS,
+  UGC_CREATOR: UGC_MENU_ITEMS,
+  CREATOR: CREATOR_MENU_ITEMS,
+
+  TALENT_MANAGER: MANAGER_MENU_ITEMS,
+  PRODUCER: PRODUCER_MENU_ITEMS,
 };
 
 const AppMenu = () => {
@@ -170,26 +174,10 @@ const AppMenu = () => {
   const authenticatedUser = useAuthStore.getState().user;
 
   const getMenuItems = () => {
-    switch (authenticatedUser?.role) {
-      case "ADMIN":
-      case "SUPER_ADMIN":
-        return ADMIN_MENU_ITEMS;
-      case "HOST":
-      case "RADIO_STATION":
-      case "TV_STATION":
-      case "MEDIA_HOUSE":
-        return HOST_MENU_ITEMS;
-      case "INFLUENCER":
-      case "ARTIST":
-      case "UGC_CREATOR":
-      case "CREATIVE":
-      case "TALENT_MANAGER":
-      case "PRODUCER":
-        return INFLUENCER_MENU_ITEMS;
-      default:
-        return DEFAULT_MENU_ITEMS;
-    }
+    const role = authenticatedUser?.role;
+    return roleMenuMap[role] || DEFAULT_MENU_ITEMS;
   };
+
   const menuItems = getMenuItems();
 
   const [activeMenuItems, setActiveMenuItems] = useState<Array<string>>([]);

@@ -45,7 +45,7 @@ const TextIconFormInput = <
       defaultValue={"" as PathValue<TFieldValues, TName>}
       control={control}
       render={({ field, fieldState }) => (
-        <FormGroup className={`mb-3 ${containerClassName ?? ""}`}>
+        <FormGroup className={`${containerClassName ?? ""}`}>
           {/* LABEL */}
           {label && (
             <FormLabel htmlFor={id ?? name} className={labelClassName}>
@@ -79,7 +79,7 @@ const TextIconFormInput = <
           )}
           {field.value > 900 && (
             <small className="text-primary">
-              {tips} {formatNumber(field.value)} 
+              {tips} {formatNumber(field.value)}
             </small>
           )}
 

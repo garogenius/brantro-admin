@@ -1,6 +1,7 @@
 export interface Filter {
   categoryId?: number;
   categoryName?: string;
+  createdById?: number;
   rating?: number;
   type?: string;
   subType?: string;

@@ -1,5 +1,6 @@
 export interface Service {
   id: number;
+  categoryId?: number;
   title: string;
   description?: string;
   type: string;

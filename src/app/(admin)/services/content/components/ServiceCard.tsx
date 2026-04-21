@@ -1,7 +1,14 @@
 "use client";
 
 import React from "react";
-import { Button, Card, CardBody, Dropdown, DropdownMenu, DropdownToggle } from "react-bootstrap";
+import {
+  Button,
+  Card,
+  CardBody,
+  Dropdown,
+  DropdownMenu,
+  DropdownToggle,
+} from "react-bootstrap";
 import IconifyIcon from "@/components/wrappers/IconifyIcon";
 import { Service } from "@/types/service.model";
 import Image from "next/image";
@@ -15,61 +22,38 @@ interface ServiceCardProps {
   onView?: (id: number) => void;
 }
 
-const ServiceCard: React.FC<ServiceCardProps> = ({ service, onEdit, onDelete, onView }) => {
-  const { id, title, thumbnail, type, price, deliveryDays, durationDays, estimatedReach, pricingUnit, tags } = service;
+const ServiceCard: React.FC<ServiceCardProps> = ({
+  service,
+  onEdit,
+  onDelete,
+  onView,
+}) => {
+  const {
+    id,
+    title,
+    thumbnail,
+    type,
+    discount,
+    price,
+    deliveryDays,
+    durationDays,
+    estimatedReach,
+    pricingUnit,
+    tags,
+  } = service;
 
-  // Convert service type enum to user-friendly text
-  const getFriendlyTypeName = (serviceType: string): string => {
-    const typeMap: Record<string, string> = {
-      // Design Services
-      LOGO_DESIGN: "Logo Design",
-      BRAND_IDENTITY: "Brand Identity",
-      BRAND_GUIDELINES: "Brand Guidelines",
-      BANNER_DESIGN: "Banner Design",
-      FLYER_DESIGN: "Flyer Design",
-      POSTER_DESIGN: "Poster Design",
-      UI_UX_DESIGN: "UI/UX Design",
-      PACKAGING_DESIGN: "Packaging Design",
-      PRINT_DESIGN: "Print Design",
-
-      // Writing Services
-      CAPTION_WRITING: "Caption Writing",
-
-      // Video Services
-      VIDEO_AD: "Video Ad",
-      VIDEO_EDITING: "Video Editing",
-      MOTION_GRAPHICS: "Motion Graphics",
-      ANIMATED_AD: "Animated Ad",
-      SHORT_FORM_VIDEO: "Short Form Video",
-      LONG_FORM_VIDEO: "Long Form Video",
-      EXPLAINER_VIDEO: "Explainer Video",
-
-      // UGC Services
-      UGC_VIDEO: "UGC Video",
-      UGC_PHOTO: "UGC Photo",
-      PRODUCT_REVIEW: "Product Review",
-      TESTIMONIAL_VIDEO: "Testimonial Video",
-      LIFESTYLE_CONTENT: "Lifestyle Content",
-      UNBOXING_VIDEO: "Unboxing Video",
-
-      // Audio Services
-      VOICE_OVER: "Voice Over",
-      AUDIO_AD: "Audio Ad",
-      JINGLE_PRODUCTION: "Jingle Production",
-      SOUND_DESIGN: "Sound Design",
-    };
-
-    return typeMap[serviceType] || serviceType.replace(/_/g, " ").replace(/\b\w/g, (l) => l.toUpperCase());
-  };
   return (
     <Card className="h-100 w-100 d-flex flex-column position-relative">
-      <div className="position-relative w-100 overflow-hidden" style={{ height: '200px', backgroundColor: '#f8f9fa' }}>
+      <div
+        className="position-relative w-100 overflow-hidden"
+        style={{ height: "200px", backgroundColor: "#f8f9fa" }}
+      >
         <Image
-          src={thumbnail ? formatUrl(thumbnail) : '/favicon.png'}
+          src={thumbnail ? formatUrl(thumbnail) : "/favicon.png"}
           alt={title}
           fill
           className="shadow-sm"
-          style={{ objectFit: 'cover' }}
+          style={{ objectFit: "cover" }}
         />
       </div>
 
@@ -85,7 +69,7 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ service, onEdit, onDelete, on
         <div className="d-flex align-items-center gap-3 mt-2">
           {/* Rating Section */}
           <div className="d-flex align-items-center gap-1">
-            <div className="d-flex align-items-center" style={{ gap: '2px' }}>
+            <div className="d-flex align-items-center" style={{ gap: "2px" }}>
               {Array.from({ length: 5 }).map((_, i) => {
                 const rating = Number((service as any)?.averageRating ?? 0);
                 const filled = i < Math.round(rating);
@@ -94,12 +78,15 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ service, onEdit, onDelete, on
                     key={i}
                     icon={filled ? "solar:star-bold" : "solar:star-linear"}
                     className={filled ? "text-warning" : "text-muted"}
-                    style={{ fontSize: '14px' }}
+                    style={{ fontSize: "14px" }}
                   />
                 );
               })}
             </div>
-            <span className="small text-muted fw-medium ms-1" style={{ fontSize: '13px' }}>
+            <span
+              className="small text-muted fw-medium ms-1"
+              style={{ fontSize: "13px" }}
+            >
               {Number((service as any)?.averageRating ?? 0).toFixed(1)}
             </span>
           </div>
@@ -109,9 +96,12 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ service, onEdit, onDelete, on
             <IconifyIcon
               icon="solar:heart-bold"
               className="text-danger"
-              style={{ fontSize: '15px' }}
+              style={{ fontSize: "15px" }}
             />
-            <span className="small text-muted fw-medium" style={{ fontSize: '13px' }}>
+            <span
+              className="small text-muted fw-medium"
+              style={{ fontSize: "13px" }}
+            >
               {(service as any)?.totalLikes ?? 0}
             </span>
           </div>
@@ -123,38 +113,61 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ service, onEdit, onDelete, on
             <IconifyIcon
               icon="solar:users-group-rounded-bold-duotone"
               className="text-primary"
-              style={{ fontSize: '16px' }}
+              style={{ fontSize: "16px" }}
             />
-            <span className="small text-muted fw-medium" style={{ fontSize: '13px' }}>
-              {estimatedReach ? Number(estimatedReach).toLocaleString() : '0'} Reach
+            <span
+              className="small text-muted fw-medium"
+              style={{ fontSize: "13px" }}
+            >
+              {estimatedReach ? Number(estimatedReach).toLocaleString() : "0"}{" "}
+              Reach
             </span>
           </div>
           <div className="d-flex align-items-center gap-1">
             <IconifyIcon
               icon="solar:calendar-bold-duotone"
               className="text-primary"
-              style={{ fontSize: '16px' }}
+              style={{ fontSize: "16px" }}
             />
-            <span className="small text-muted fw-medium" style={{ fontSize: '13px' }}>
+            <span
+              className="small text-muted fw-medium"
+              style={{ fontSize: "13px" }}
+            >
               {deliveryDays || 0} Days
             </span>
           </div>
         </div>
 
-        {/* Price & duration */}
+        {/* PRICE */}
         <h4 className="fw-semibold text-dark mt-2 d-flex align-items-center gap-2">
-          {typeof price !== 'undefined' ? formatCurrency(price) : 0}
+          {discount && discount > 0
+            ? (formatCurrency(Number(price) - Number(discount)) ?? 0)
+            : (formatCurrency(price) ?? 0)}
+          {discount && discount > 0 && (
+            <span className="text-danger fs-14 text-decoration-line-through">
+              {formatCurrency(price)}
+            </span>
+          )}
           <span className="text-muted">
-            / {service.pricingUnit || `${service.deliveryDays || durationDays || 0} days`}
+            /{" "}
+            {service.pricingUnit ||
+              `${service.deliveryDays || durationDays || 0} days`}
           </span>
         </h4>
 
         {/* Tags */}
         {tags && (
-          <div className="text-muted mt-2 fs-14 text-truncate" title={Array.isArray(tags) ? tags.join(', ') : tags}>
-            {(Array.isArray(tags) ? tags : tags.split(',')).slice(0, 3).map((t, i) => (
-              <span key={i} className="me-2">#{String(t).trim()}</span>
-            ))}
+          <div
+            className="text-muted mt-2 fs-14 text-truncate"
+            title={Array.isArray(tags) ? tags.join(", ") : tags}
+          >
+            {(Array.isArray(tags) ? tags : tags.split(","))
+              .slice(0, 3)
+              .map((t, i) => (
+                <span key={i} className="me-2">
+                  #{String(t).trim()}
+                </span>
+              ))}
           </div>
         )}
 
@@ -178,7 +191,10 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ service, onEdit, onDelete, on
                 <IconifyIcon icon="bx:show" className="me-2" />
                 View
               </Link>
-              <button onClick={() => onDelete && onDelete(id)} className="dropdown-item text-danger">
+              <button
+                onClick={() => onDelete && onDelete(id)}
+                className="dropdown-item text-danger"
+              >
                 <IconifyIcon icon="bx:trash" className="me-2" />
                 Delete
               </button>
@@ -189,33 +205,50 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ service, onEdit, onDelete, on
               href={`/service-orders?serviceId=${id}&serviceName=${encodeURIComponent(title)}`}
               className="btn d-flex align-items-center justify-content-center gap-1 w-100"
               style={{
-                backgroundColor: '#003380',
-                borderColor: '#003380',
-                color: '#ffffff',
+                backgroundColor: "#003380",
+                borderColor: "#003380",
+                color: "#ffffff",
               }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.backgroundColor = '#002966';
-                e.currentTarget.style.borderColor = '#002966';
+                e.currentTarget.style.backgroundColor = "#002966";
+                e.currentTarget.style.borderColor = "#002966";
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.backgroundColor = '#003380';
-                e.currentTarget.style.borderColor = '#003380';
+                e.currentTarget.style.backgroundColor = "#003380";
+                e.currentTarget.style.borderColor = "#003380";
               }}
             >
-              <IconifyIcon icon="bx:shopping-bag" className="align-middle" /> View Orders
+              <IconifyIcon icon="bx:shopping-bag" className="align-middle" />{" "}
+              View Orders
             </Link>
             <span
               className="position-absolute top-0 start-100 translate-middle badge rounded-pill"
-              style={{ fontSize: '10px', padding: '4px 6px', backgroundColor: '#ff6c2f', color: '#fff' }}
+              style={{
+                fontSize: "10px",
+                padding: "4px 6px",
+                backgroundColor: "#ff6c2f",
+                color: "#fff",
+              }}
             >
-              {((service as any)?.totalOrders ?? (service as any)?.ordersCount ?? 0) > 99 ? '99+' : ((service as any)?.totalOrders ?? (service as any)?.ordersCount ?? 0)}
+              {((service as any)?.totalOrders ??
+                (service as any)?.ordersCount ??
+                0) > 99
+                ? "99+"
+                : ((service as any)?.totalOrders ??
+                  (service as any)?.ordersCount ??
+                  0)}
             </span>
           </div>
         </div>
 
         {/* Top-right type badge */}
         <span className="position-absolute top-0 end-0 p-3">
-          <span className="badge text-light" style={{ backgroundColor: '#003380' }}>{getFriendlyTypeName(type || "")}</span>
+          <span
+            className="badge text-light"
+            style={{ backgroundColor: "#003380" }}
+          >
+            {type || ""}
+          </span>
         </span>
       </CardBody>
     </Card>

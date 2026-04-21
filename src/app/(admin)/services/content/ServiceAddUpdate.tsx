@@ -27,6 +27,15 @@ import ServiceFormShimmer from "./components/ServiceFormShimmer";
 import { ServiceType } from "@/types/enums/service-type.enum";
 import { SERVICE_FEATURES } from "@/lib/constants/service-features";
 import { SERVICE_REQUIREMENTS } from "@/lib/constants/service-requirements";
+import {
+  PRICING_UNIT_OPTIONS,
+  SERVICE_TYPE_GROUPED_OPTIONS,
+} from "@/lib/constants/service-options";
+import { DELIVERY_FORMAT_GROUPED_OPTIONS } from "../../../../lib/constants/delivery-format-options";
+import { SERVICE_COVERAGE_GROUPED_OPTIONS } from "../../../../lib/constants/service-coverage-options";
+import { SERVICE_TAG_GROUPED_OPTIONS } from "@/lib/constants/service-tags-options";
+import { DELIVERY_TIME_UNIT_OPTIONS } from "@/lib/constants/delivery-time-options";
+import CategorySelectFormInput from "@/components/form/CategorySelectFormInput";
 
 const ServiceAddUpdate = ({ id }: { id?: number }) => {
   const {
@@ -156,46 +165,66 @@ const ServiceAddUpdate = ({ id }: { id?: number }) => {
                     name="type"
                     label="Type"
                     control={control}
-                    options={Object.values(ServiceType).map((value) => ({
-                      value,
-                      label: value
-                        .replace(/_/g, " ")
-                        .replace(/\b\w/g, (l) => l.toUpperCase()),
-                    }))}
+                    options={SERVICE_TYPE_GROUPED_OPTIONS}
                     required={true}
                   />
                 </Col>
-
+                <Col lg={12}>
+                  <CategorySelectFormInput
+                    type="service"
+                    subType="SERVICE"
+                    name="categoryId"
+                    label="Select Category"
+                    control={control}
+                  />
+                </Col>
                 <Col lg={4}>
-                  <TextFormInput name="price" label="Price" type="number" placeholder="25000" control={control} required={true} />
+                  <TextFormInput
+                    name="price"
+                    label="Price"
+                    type="number"
+                    placeholder="25000"
+                    control={control}
+                    required={true}
+                  />
                 </Col>
                 <Col lg={4}>
                   <TextFormInput
                     name="discount"
                     label="Discount"
                     type="number"
-                    placeholder="5000"
+                    placeholder="eg. 5000"
                     control={control}
                     required={false}
                   />
                 </Col>
                 <Col lg={4}>
-                  <TextFormInput
+                  <SelectFormInput
                     name="pricingUnit"
                     label="Pricing Unit"
-                    placeholder="per video"
                     control={control}
-                    required={false}
+                    options={PRICING_UNIT_OPTIONS}
+                    required={true}
+                  />
+                </Col>
+                <Col lg={6}>
+                  <TextFormInput
+                    name="deliveryTime"
+                    label="Delivery Time"
+                    type="number"
+                    placeholder="e.g. 3"
+                    control={control}
+                    required={true}
                   />
                 </Col>
 
+                {/* DELIVERY TIME UNIT */}
                 <Col lg={6}>
-                  <TextFormInput
-                    name="deliveryDays"
-                    label="Delivery Days"
-                    type="number"
-                    placeholder="3"
+                  <SelectFormInput
+                    name="deliveryTimeUnit"
+                    label="Time Unit"
                     control={control}
+                    options={DELIVERY_TIME_UNIT_OPTIONS}
                     required={true}
                   />
                 </Col>
@@ -209,39 +238,6 @@ const ServiceAddUpdate = ({ id }: { id?: number }) => {
                     required={false}
                   />
                 </Col>
-
-                <Col lg={6}>
-                  <MultiSelectFormInput
-                    name="deliveryFormats"
-                    label="Delivery Formats"
-                    control={control}
-                    options={[
-                      { value: "MP4", label: "MP4" },
-                      { value: "MOV", label: "MOV" },
-                      { value: "AVI", label: "AVI" },
-                      { value: "PNG", label: "PNG" },
-                      { value: "JPG", label: "JPG" },
-                      { value: "PDF", label: "PDF" },
-                      { value: "AI", label: "AI" },
-                      { value: "PSD", label: "PSD" },
-                      { value: "Figma", label: "Figma" },
-                    ]}
-                    required={false}
-                  />
-                </Col>
-
-                <Col lg={6}>
-                  <CreatableSelectFormInput
-                    name="coverageAreas"
-                    label="Coverage Areas"
-                    control={control}
-                    placeholder="Type and press enter to add areas..."
-                    isMulti={true}
-                    options={[]}
-                    required={false}
-                  />
-                </Col>
-
                 <Col lg={6}>
                   <TextFormInput
                     name="estimatedReach"
@@ -252,17 +248,38 @@ const ServiceAddUpdate = ({ id }: { id?: number }) => {
                     required={false}
                   />
                 </Col>
-
                 <Col lg={12}>
-                  <TextFormInput
-                    name="tags"
-                    label="Tags (comma-separated)"
-                    placeholder="ugc, tiktok, review, video"
+                  <CreatableSelectFormInput
+                    name="deliveryFormats"
+                    label="Delivery Formats"
                     control={control}
+                    isMulti={true}
+                    options={DELIVERY_FORMAT_GROUPED_OPTIONS}
                     required={false}
                   />
                 </Col>
-
+                <Col lg={12}>
+                  <CreatableSelectFormInput
+                    name="coverageAreas"
+                    label="Coverage Areas"
+                    control={control}
+                    placeholder="Type and press enter to add areas..."
+                    isMulti={true}
+                    options={SERVICE_COVERAGE_GROUPED_OPTIONS}
+                    required={false}
+                  />
+                </Col>
+                <Col lg={12}>
+                  <CreatableSelectFormInput
+                    name="tags"
+                    label="Tags"
+                    control={control}
+                    options={SERVICE_TAG_GROUPED_OPTIONS}
+                    placeholder="Select or add tags..."
+                    isMulti={true}
+                    required={false}
+                  />
+                </Col>
                 <Col lg={12}>
                   <MultiSelectFormInput
                     name="features"
@@ -283,7 +300,6 @@ const ServiceAddUpdate = ({ id }: { id?: number }) => {
                     }
                   />
                 </Col>
-
                 <Col lg={12}>
                   <MultiSelectFormInput
                     name="requirements"
@@ -294,11 +310,18 @@ const ServiceAddUpdate = ({ id }: { id?: number }) => {
                       label: r,
                     }))}
                     required={false}
-                    isDisabled={!selectedType || availableRequirements.length === 0}
-                    placeholder={!selectedType ? "Select a service type first" : availableRequirements.length === 0 ? "No requirements available" : "Select requirements..."}
+                    isDisabled={
+                      !selectedType || availableRequirements.length === 0
+                    }
+                    placeholder={
+                      !selectedType
+                        ? "Select a service type first"
+                        : availableRequirements.length === 0
+                          ? "No requirements available"
+                          : "Select requirements..."
+                    }
                   />
                 </Col>
-
                 <Col lg={12}>
                   <RichTextFormInput
                     name="description"
@@ -307,10 +330,9 @@ const ServiceAddUpdate = ({ id }: { id?: number }) => {
                     control={control}
                     minHeight={200}
                     height={250}
-                    required={false}
+                    required={true}
                   />
                 </Col>
-
                 <Col lg={12}>
                   <RichTextFormInput
                     name="specifications"
@@ -320,30 +342,6 @@ const ServiceAddUpdate = ({ id }: { id?: number }) => {
                     minHeight={200}
                     height={250}
                     required={false}
-                  />
-                </Col>
-
-                <Col lg={12}>
-                  <RichTextFormInput
-                    name="description"
-                    label="Description"
-                    placeholder="Write a detailed description..."
-                    control={control}
-                    minHeight={200}
-                    height={250}
-                      required={false}
-                  />
-                </Col>
-
-                <Col lg={12}>
-                  <RichTextFormInput
-                    name="specifications"
-                    label="Specifications"
-                    placeholder="Enter detailed specifications..."
-                    control={control}
-                    minHeight={200}
-                    height={250}
-                      required={false}
                   />
                 </Col>
               </Row>
@@ -476,7 +474,7 @@ const ServiceAddUpdate = ({ id }: { id?: number }) => {
                   ? "Please wait..."
                   : id
                     ? "Update Service"
-                    : "Create Service"}
+                    : "Upload Service"}
               </Button>
             </CardFooter>
           </Card>

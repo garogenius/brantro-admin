@@ -7,7 +7,6 @@ import InputGroupText from 'react-bootstrap/esm/InputGroupText'
 import { ValidationError } from 'yup'
 
 import ComponentContainerCard from '@/components/ComponentContainerCard'
-import { serverSideFormValidate } from '@/helpers/data'
 
 type ValidationErrorType = {
   name?: string
@@ -167,15 +166,7 @@ const ServerSideValidation = () => {
     event.preventDefault()
     event.stopPropagation()
     setValidated(true)
-    const validationReply = (await serverSideFormValidate(formValue)) as ValidationError
-    const allErrors: ValidationErrorType[] = []
-    validationReply?.inner?.forEach((e) => {
-      allErrors.push({
-        name: e.path,
-        message: e.message,
-      })
-    })
-    setFormErrors(allErrors)
+    
   }
 
   return (

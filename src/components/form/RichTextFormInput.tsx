@@ -37,7 +37,7 @@ const RichTextFormInput = <
       defaultValue={"" as PathValue<TFieldValues, TName>}
       control={control}
       render={({ field, fieldState }) => (
-        <FormGroup className={`mb-3 ${containerClassName ?? ""}`}>
+        <FormGroup className={`mb-4 ${containerClassName ?? ""}`}>
           {/* Label */}
           {label && (
             <FormLabel htmlFor={id ?? name}>

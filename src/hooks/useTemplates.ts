@@ -17,12 +17,6 @@ import { getDiff } from "@/types/utils";
 import { useAuthStore } from "@/store/auth.store";
 
 export default function useTemplates(initialFilter?: Filter) {
-  const authenticatedUser = useAuthStore((state) => state.user);
-
-  const isAdmin =
-    authenticatedUser?.role === "ADMIN" ||
-    authenticatedUser?.role === "SUPER_ADMIN";
-
   const [loading, setLoading] = useState(false); // submission loading
   const [fetching, setFetching] = useState(false); // data fetching loader
   const [templates, setTemplates] = useState<Template[]>([]);
@@ -46,8 +40,8 @@ export default function useTemplates(initialFilter?: Filter) {
       designUrl: "",
       thumbnail: "",
       fileUrl: "",
-      tags: "",
-      features: "",
+      tags: [],
+      features: [],
       specifications: "",
       videoClip: "",
       videoFile: undefined,
@@ -84,34 +78,18 @@ export default function useTemplates(initialFilter?: Filter) {
   // GET TEMPLATES (ADMIN or USER)
   // ---------------------------------------------------
   const getTemplates = useCallback(async () => {
-    if (!authenticatedUser) return;
     try {
       setFetching(true);
 
-      let response;
-
-      if (isAdmin) {
-        response = search
-          ? filter?.userId
-            ? await TemplateAPI.searchByUserId({ userId: filter.userId, page: currentPage, limit, search, ...filter })
-            : await TemplateAPI.search({ page: currentPage, limit, search, ...filter })
-          : filter?.userId
-            ? await TemplateAPI.getByUser(filter.userId, { page: currentPage, limit, ...filter })
-            : await TemplateAPI.list({ page: currentPage, limit, ...filter });
-      } else {
-        response = search
-          ? await TemplateAPI.getByUser(authenticatedUser.id, {
+      const response = search
+        ? await TemplateAPI.search({
             page: currentPage,
             limit,
             search,
             ...filter,
           })
-          : await TemplateAPI.getByUser(authenticatedUser.id, {
-            page: currentPage,
-            limit,
-            filter,
-          });
-      }
+        : await TemplateAPI.list({ page: currentPage, limit, ...filter });
+
       if (response?.success) {
         console.log("template:", response.payload?.page || []);
         setTemplates(response.payload?.page || []); // backend returns `page`
@@ -122,7 +100,7 @@ export default function useTemplates(initialFilter?: Filter) {
     } finally {
       setFetching(false);
     }
-  }, [currentPage, search, filter, authenticatedUser, isAdmin]);
+  }, [currentPage, search, filter]);
 
   // ---------------------------------------------------
   // GET SINGLE TEMPLATE
@@ -150,7 +128,7 @@ export default function useTemplates(initialFilter?: Filter) {
       if (values.thumbnailFile) {
         const thumbnailRes: UploadedFileResponse = await FileAPI.uploadSingle(
           values.thumbnailFile,
-          { prefix: "template-thumbnail" }
+          { prefix: "template-thumbnail" },
         );
         values.thumbnail = thumbnailRes.s3Key;
       } else {
@@ -161,7 +139,7 @@ export default function useTemplates(initialFilter?: Filter) {
       if (values.designFile) {
         const fileRes: UploadedFileResponse = await FileAPI.uploadSingle(
           values.designFile,
-          { prefix: "template-file" }
+          { prefix: "template-file" },
         );
         values.fileUrl = fileRes.s3Key;
       }
@@ -170,7 +148,7 @@ export default function useTemplates(initialFilter?: Filter) {
       if (values.videoFile) {
         const videoRes: UploadedFileResponse = await FileAPI.uploadSingle(
           values.videoFile,
-          { prefix: "template-video" }
+          { prefix: "template-video" },
         );
         values.videoClip = videoRes.s3Key;
       }
@@ -205,7 +183,7 @@ export default function useTemplates(initialFilter?: Filter) {
       if (values.thumbnailFile) {
         const thumbnailRes: UploadedFileResponse = await FileAPI.uploadSingle(
           values.thumbnailFile,
-          { prefix: "template-thumbnail" }
+          { prefix: "template-thumbnail" },
         );
         values.thumbnail = thumbnailRes.s3Key;
       }
@@ -214,7 +192,7 @@ export default function useTemplates(initialFilter?: Filter) {
       if (values.designFile) {
         const fileRes: UploadedFileResponse = await FileAPI.uploadSingle(
           values.designFile,
-          { prefix: "template-file" }
+          { prefix: "template-file" },
         );
         values.fileUrl = fileRes.s3Key;
       }
@@ -223,7 +201,7 @@ export default function useTemplates(initialFilter?: Filter) {
       if (values.videoFile) {
         const videoRes: UploadedFileResponse = await FileAPI.uploadSingle(
           values.videoFile,
-          { prefix: "template-video" }
+          { prefix: "template-video" },
         );
         values.videoClip = videoRes.s3Key;
       }
@@ -252,7 +230,7 @@ export default function useTemplates(initialFilter?: Filter) {
     } finally {
       setLoading(false);
     }
-  },);
+  });
 
   const deleteTemplate = useCallback(
     async (id: number) => {
@@ -270,7 +248,7 @@ export default function useTemplates(initialFilter?: Filter) {
         setLoading(false);
       }
     },
-    [getTemplates]
+    [getTemplates],
   );
 
   return {

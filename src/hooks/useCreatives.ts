@@ -3,7 +3,10 @@
 import { useCallback, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { creativeSchema, CreativeSchemaType } from "@/lib/validators/creative.schema";
+import {
+  creativeSchema,
+  CreativeSchemaType,
+} from "@/lib/validators/creative.schema";
 import { CreativeAPI } from "@/lib/api/creative.api";
 import { toast } from "react-toastify";
 import { Filter } from "@/types/filter.model";
@@ -13,7 +16,9 @@ import { CreativeModel } from "@/types/creative.model";
 
 export default function useCreatives(initialFilter?: Filter) {
   const [creatives, setCreatives] = useState<CreativeModel[]>([]);
-  const [creative, setCreative] = useState<CreativeModel | undefined>(undefined);
+  const [creative, setCreative] = useState<CreativeModel | undefined>(
+    undefined,
+  );
   const [loading, setLoading] = useState(false);
   const [fetching, setFetching] = useState(false);
   const [success, setSuccess] = useState(false);
@@ -23,13 +28,18 @@ export default function useCreatives(initialFilter?: Filter) {
   const [filter, setFilter] = useState<Filter | undefined>(initialFilter);
   const limit = 20;
 
-  const { control, handleSubmit, reset, setValue, getValues } = useForm<CreativeSchemaType | any>({
+  const { control, handleSubmit, reset, setValue, getValues } = useForm<
+    CreativeSchemaType | any
+  >({
     resolver: zodResolver(creativeSchema),
     defaultValues: {
       title: "",
+      categoryId: null,
       description: "",
       type: "IMAGE",
       format: "STANDARD",
+      tags: [],
+      features: [],
       fileUrl: "",
       thumbnail: "",
       durationInSeconds: 0,
@@ -39,6 +49,7 @@ export default function useCreatives(initialFilter?: Filter) {
       fileFile: undefined,
       thumbnailFile: undefined,
       price: 0,
+      discount: 0,
     },
   });
 
@@ -46,10 +57,13 @@ export default function useCreatives(initialFilter?: Filter) {
     try {
       setFetching(true);
       const response = search
-        ? await CreativeAPI.search({ q: search, page: currentPage, size: limit, filter })
-        : filter?.userId
-          ? await CreativeAPI.getByUser(filter.userId, { page: currentPage, size: limit, filter })
-          : await CreativeAPI.list({ page: currentPage, size: limit, filter });
+        ? await CreativeAPI.search({
+            q: search,
+            page: currentPage,
+            size: limit,
+            filter,
+          })
+        : await CreativeAPI.list({ page: currentPage, size: limit, filter });
 
       if (response?.success) {
         setCreatives((response.payload as any)?.page || []);
@@ -79,12 +93,18 @@ export default function useCreatives(initialFilter?: Filter) {
       setLoading(true);
       // Optional thumbnail
       if (values.thumbnailFile) {
-        const thumbRes: UploadedFileResponse = await FileAPI.uploadSingle(values.thumbnailFile, { prefix: "creative-thumbnail" });
+        const thumbRes: UploadedFileResponse = await FileAPI.uploadSingle(
+          values.thumbnailFile,
+          { prefix: "creative-thumbnail" },
+        );
         values.thumbnail = thumbRes.s3Key;
       }
       // File upload optional, sets fileUrl
       if (values.fileFile) {
-        const fileRes: UploadedFileResponse = await FileAPI.uploadSingle(values.fileFile, { prefix: "creative-file" });
+        const fileRes: UploadedFileResponse = await FileAPI.uploadSingle(
+          values.fileFile,
+          { prefix: "creative-file" },
+        );
         values.fileUrl = fileRes.s3Key;
       }
 
@@ -111,11 +131,17 @@ export default function useCreatives(initialFilter?: Filter) {
       if (!creative) return toast.error("No creative selected");
       setLoading(true);
       if (values.thumbnailFile) {
-        const thumbRes: UploadedFileResponse = await FileAPI.uploadSingle(values.thumbnailFile, { prefix: "creative-thumbnail" });
+        const thumbRes: UploadedFileResponse = await FileAPI.uploadSingle(
+          values.thumbnailFile,
+          { prefix: "creative-thumbnail" },
+        );
         values.thumbnail = thumbRes.s3Key;
       }
       if (values.fileFile) {
-        const fileRes: UploadedFileResponse = await FileAPI.uploadSingle(values.fileFile, { prefix: "creative-file" });
+        const fileRes: UploadedFileResponse = await FileAPI.uploadSingle(
+          values.fileFile,
+          { prefix: "creative-file" },
+        );
         values.fileUrl = fileRes.s3Key;
       }
       delete values.thumbnailFile;
@@ -135,20 +161,23 @@ export default function useCreatives(initialFilter?: Filter) {
     }
   });
 
-  const deleteCreative = useCallback(async (id: number) => {
-    try {
-      setLoading(true);
-      const res = await CreativeAPI.delete(id);
-      if (res.success) {
-        toast.success("Creative deleted!");
-        await getCreatives();
+  const deleteCreative = useCallback(
+    async (id: number) => {
+      try {
+        setLoading(true);
+        const res = await CreativeAPI.delete(id);
+        if (res.success) {
+          toast.success("Creative deleted!");
+          await getCreatives();
+        }
+      } catch (err: any) {
+        console.error("Delete error", err.message);
+      } finally {
+        setLoading(false);
       }
-    } catch (err: any) {
-      console.error("Delete error", err.message);
-    } finally {
-      setLoading(false);
-    }
-  }, [getCreatives]);
+    },
+    [getCreatives],
+  );
 
   return {
     control,

@@ -20,6 +20,12 @@ import ThumbnailUpload from "@/components/ThumbnailUpload";
 import FileUpload from "@/components/FileUpload";
 import useCreatives from "@/hooks/useCreatives";
 import CreativeFormShimmer from "./components/CreativeFormShimmer";
+import { CREATIVE_TYPE_GROUPED_OPTIONS } from "@/lib/constants/creative-type-options";
+import { CREATIVE_FORMAT_GROUPED_OPTIONS } from "@/lib/constants/creative-format-options";
+import CreatableSelectFormInput from "@/components/form/CreatableSelectFormInput";
+import { CREATIVE_TAG_GROUPED_OPTIONS } from "@/lib/constants/creative-tags-options";
+import { CREATIVE_FEATURE_GROUPED_OPTIONS } from "@/lib/constants/creative-features-options";
+import CategorySelectFormInput from "@/components/form/CategorySelectFormInput";
 
 const CreativeAddUpdate = ({ id }: { id?: number }) => {
   const {
@@ -47,6 +53,7 @@ const CreativeAddUpdate = ({ id }: { id?: number }) => {
     if (!creative) return;
     reset({
       title: creative.title ?? "",
+      categoryId: creative.categoryId ?? 0,
       description: creative.description ?? "",
       type: creative.type ?? "IMAGE",
       format: creative.format ?? "STANDARD",
@@ -59,6 +66,7 @@ const CreativeAddUpdate = ({ id }: { id?: number }) => {
       fileFile: undefined,
       thumbnailFile: undefined,
       price: (creative as any).price ?? 0,
+      discount: creative.discount ?? 0,
     });
   }, [creative, reset]);
 
@@ -72,7 +80,11 @@ const CreativeAddUpdate = ({ id }: { id?: number }) => {
         show={success}
         onClose={() => setSuccess(false)}
         title={id ? "Creative Updated!" : "Creative Created!"}
-        message={id ? "Your creative has been successfully updated." : "Your creative has been successfully created."}
+        message={
+          id
+            ? "Your creative has been successfully updated."
+            : "Your creative has been successfully created."
+        }
         type="success"
       />
 
@@ -81,55 +93,130 @@ const CreativeAddUpdate = ({ id }: { id?: number }) => {
         <Col xl={7} lg={8}>
           <Card>
             <CardHeader>
-              <CardTitle as="h4">{id ? "Update Creative" : "Creative Information"}</CardTitle>
+              <CardTitle as="h4">
+                {id ? "Update Creative" : "Creative Information"}
+              </CardTitle>
             </CardHeader>
             <CardBody>
               <Row className="g-3">
                 <Col lg={6}>
-                  <TextFormInput name="title" label="Title" placeholder="Product Launch Banner" control={control} />
+                  <TextFormInput
+                    name="title"
+                    label="Title"
+                    placeholder="Product Launch Banner"
+                    control={control}
+                  />
                 </Col>
                 <Col lg={6}>
                   <SelectFormInput
                     name="type"
-                    label="Type"
+                    label="Creative Type"
                     control={control}
-                    options={[
-                      { value: "IMAGE", label: "Image" },
-                      { value: "VIDEO", label: "Video" },
-                      { value: "HTML5", label: "HTML5" },
-                    ]}
+                    options={CREATIVE_TYPE_GROUPED_OPTIONS}
+                  />
+                </Col>
+
+                <Col lg={12}>
+                  <CategorySelectFormInput
+                    type="creative"
+                    subType="CREATIVE"
+                    name="categoryId"
+                    label="Select Category"
+                    control={control}
                   />
                 </Col>
 
                 <Col lg={6}>
                   <SelectFormInput
                     name="format"
-                    label="Format"
+                    label="Creative Format"
                     control={control}
-                    options={[
-                      { value: "STANDARD", label: "Standard" },
-                      { value: "RICH", label: "Rich" },
-                    ]}
+                    options={CREATIVE_FORMAT_GROUPED_OPTIONS}
                   />
                 </Col>
 
                 <Col lg={6}>
-                  <TextFormInput name="fileSizeMB" type="number" label="File Size (MB)" placeholder="2.3" control={control} required={false} />
+                  <TextFormInput
+                    name="fileSizeMB"
+                    type="number"
+                    label="File Size (MB)"
+                    placeholder="2.3"
+                    control={control}
+                    required={false}
+                  />
+                </Col>
+
+                <Col lg={4}>
+                  <TextFormInput
+                    name="durationInSeconds"
+                    type="number"
+                    label="Duration (seconds)"
+                    placeholder="15"
+                    control={control}
+                    required={false}
+                  />
+                </Col>
+
+                <Col lg={4}>
+                  <TextFormInput
+                    name="price"
+                    type="number"
+                    label="Price"
+                    placeholder="0"
+                    control={control}
+                    required={true}
+                  />
+                </Col>
+                <Col lg={4}>
+                  <TextFormInput
+                    name="discount"
+                    label="Discount"
+                    type="number"
+                    placeholder="eg. 5000"
+                    control={control}
+                    required={false}
+                  />
                 </Col>
 
                 <Col lg={6}>
-                  <TextFormInput name="durationInSeconds" type="number" label="Duration (seconds)" placeholder="15" control={control} />
+                  <TextFormInput
+                    name="width"
+                    type="number"
+                    label="Width"
+                    placeholder="1920"
+                    control={control}
+                    required={false}
+                  />
                 </Col>
-
                 <Col lg={6}>
-                  <TextFormInput name="price" type="number" label="Price" placeholder="0" control={control} required={true} />
+                  <TextFormInput
+                    name="height"
+                    type="number"
+                    label="Height"
+                    placeholder="1080"
+                    control={control}
+                    required={false}
+                  />
                 </Col>
-
-                <Col lg={6}>
-                  <div className="d-flex gap-2">
-                    <TextFormInput name="width" type="number" label="Width" placeholder="1920" control={control} required={false} />
-                    <TextFormInput name="height" type="number" label="Height" placeholder="1080" control={control} required={false} />
-                  </div>
+                <Col lg={12}>
+                  <CreatableSelectFormInput
+                    name="features"
+                    label="Creative Features"
+                    control={control}
+                    options={CREATIVE_FEATURE_GROUPED_OPTIONS}
+                    isMulti
+                    placeholder="Select or add creative features..."
+                  />
+                </Col>
+                <Col lg={12}>
+                  <CreatableSelectFormInput
+                    name="tags"
+                    label="Tags"
+                    control={control}
+                    options={CREATIVE_TAG_GROUPED_OPTIONS}
+                    placeholder="Select or add tags..."
+                    isMulti={true}
+                  />
                 </Col>
 
                 <Col lg={12}>
@@ -221,31 +308,39 @@ const CreativeAddUpdate = ({ id }: { id?: number }) => {
             </CardBody>
 
             <CardFooter className="bg-light-subtle d-flex justify-content-end gap-2">
-              <Button variant="outline-secondary" disabled={loading} onClick={() => reset()}>
+              <Button
+                variant="outline-secondary"
+                disabled={loading}
+                onClick={() => reset()}
+              >
                 Reset
               </Button>
               <Button
                 disabled={loading}
                 type="submit"
                 style={{
-                  backgroundColor: '#003380',
-                  borderColor: '#003380',
-                  color: '#ffffff',
+                  backgroundColor: "#003380",
+                  borderColor: "#003380",
+                  color: "#ffffff",
                 }}
                 onMouseEnter={(e) => {
                   if (!loading) {
-                    e.currentTarget.style.backgroundColor = '#002966';
-                    e.currentTarget.style.borderColor = '#002966';
+                    e.currentTarget.style.backgroundColor = "#002966";
+                    e.currentTarget.style.borderColor = "#002966";
                   }
                 }}
                 onMouseLeave={(e) => {
                   if (!loading) {
-                    e.currentTarget.style.backgroundColor = '#003380';
-                    e.currentTarget.style.borderColor = '#003380';
+                    e.currentTarget.style.backgroundColor = "#003380";
+                    e.currentTarget.style.borderColor = "#003380";
                   }
                 }}
               >
-                {loading ? "Please wait..." : id ? "Update Creative" : "Create Creative"}
+                {loading
+                  ? "Please wait..."
+                  : id
+                    ? "Update Creative"
+                    : "Upload Creative"}
               </Button>
             </CardFooter>
           </Card>

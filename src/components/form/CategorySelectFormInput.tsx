@@ -18,23 +18,6 @@ interface CategorySelectFormInputProps<
   required?: boolean;
 }
 
-const CATEGORY_OPTIONS: Record<
-  string,
-  { id: number; value: string; label: string }[]
-> = {
-  template: [
-    { id: 1, value: "fashion", label: "Fashion" },
-    { id: 2, value: "electronics", label: "Electronics" },
-    { id: 3, value: "footwear", label: "Footwear" },
-  ],
-
-  location: [
-    { id: 1, value: "ikka", label: "Ikka" },
-    { id: 2, value: "wuse", label: "Wuse Zone 6" },
-    { id: 3, value: "maitama", label: "Maitama" },
-  ],
-};
-
 function CategorySelectFormInput<
   TFieldValues extends FieldValues = FieldValues,
   TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
@@ -51,24 +34,15 @@ function CategorySelectFormInput<
   const choicesRef = useRef<HTMLSelectElement>(null);
 
   // Load categories from API and use when available
-  const { categories, getCategories, setFilter, setCurrentPage, filter, currentPage } = useCategories();
-
-  useEffect(() => {
-    // Reset to first page and set filter
-    setCurrentPage(0);
-    setFilter({ type: type.toUpperCase(), subType });
-  }, [type, subType, setCurrentPage, setFilter]);
-
-  // Separate effect to fetch when filter or page changes
-  useEffect(() => {
-    if (filter) {
-      getCategories();
-    }
-  }, [filter, currentPage, getCategories]);
+  const { categories } = useCategories({ type: subType });
 
   const apiOptions = useMemo(() => {
     if (!categories || categories.length === 0) return undefined;
-    return categories.map((c) => ({ id: c.id, value: String(c.id), label: c.name }));
+    return categories.map((c) => ({
+      id: c.id,
+      value: String(c.id),
+      label: c.name,
+    }));
   }, [categories]);
 
   return (
@@ -91,7 +65,9 @@ function CategorySelectFormInput<
             className={`form-control ${fieldState.error ? "is-invalid" : ""}`}
             id={name as string}
             value={field.value ?? ""}
-            onChange={(e: React.ChangeEvent<HTMLSelectElement>) => field.onChange(Number(e.target.value))}
+            onChange={(e: React.ChangeEvent<HTMLSelectElement>) =>
+              field.onChange(Number(e.target.value))
+            }
             disabled={!apiOptions || apiOptions.length === 0}
           >
             {!apiOptions || apiOptions.length === 0 ? (

@@ -1,38 +1,22 @@
-'use client'
-import { useChatContext } from '@/context/useChatContext'
-import { getAllUsers, getUserById } from '@/helpers/data'
-import { UserType } from '@/types/data'
-import React, { useEffect, useState } from 'react'
-import { Col, Offcanvas } from 'react-bootstrap'
-import ChatLeftSidebar from './ChatLeftSidebar'
-import ChatArea from './ChatArea'
+"use client";
+import { useChatContext } from "@/context/useChatContext";
+import { UserType } from "@/types/data";
+import React, { useEffect, useState } from "react";
+import { Col, Offcanvas } from "react-bootstrap";
+import ChatLeftSidebar from "./ChatLeftSidebar";
+import ChatArea from "./ChatArea";
 
-const fetchSingleUser = async (id: UserType['id']) => {
-  const data = await getUserById(id)
-  if (data) return data
-}
-
-const fetchUsers = async () => {
-  const data = await getAllUsers()
-  if (data) return data
-}
+const fetchUsers = async () => {};
 
 const ChatApp = () => {
-  const [selectedUser, setSelectedUser] = useState<UserType>()
-  const [users, setUsers] = useState<UserType[]>()
-  const { chatList } = useChatContext()
+  const [selectedUser, setSelectedUser] = useState<UserType>();
+  const [users, setUsers] = useState<UserType[]>();
+  const { chatList } = useChatContext();
 
   useEffect(() => {
-    const fetchInitial = async () => {
-      setSelectedUser(await fetchSingleUser('101'))
-      setUsers(await fetchUsers())
-    }
-    fetchInitial()
-  }, [])
-
-  const onUserChange = async (user: UserType) => {
-    setSelectedUser(await fetchSingleUser(user.id))
-  }
+    const fetchInitial = async () => {};
+    fetchInitial();
+  }, []);
 
   return (
     <>
@@ -45,18 +29,25 @@ const ChatApp = () => {
               className="offcanvas-xxl offcanvas-start h-100"
               tabIndex={-1}
               id="Contactoffcanvas"
-              aria-labelledby="ContactoffcanvasLabel">
-              <ChatLeftSidebar users={users} onUserSelect={onUserChange} selectedUser={selectedUser} />
+              aria-labelledby="ContactoffcanvasLabel"
+            >
+              <ChatLeftSidebar users={users} selectedUser={selectedUser} onUserSelect={function (value: UserType): void {
+                throw new Error("Function not implemented.");
+              } } />
             </Offcanvas>
             <div className="d-none d-xxl-block">
-              <ChatLeftSidebar users={users} onUserSelect={onUserChange} selectedUser={selectedUser} />
+              <ChatLeftSidebar users={users} selectedUser={selectedUser} onUserSelect={function (value: UserType): void {
+                throw new Error("Function not implemented.");
+              } } />
             </div>
           </>
         )}
       </Col>
-      <Col xxl={9}>{selectedUser && <ChatArea selectedUser={selectedUser} />}</Col>
+      <Col xxl={9}>
+        {selectedUser && <ChatArea selectedUser={selectedUser} />}
+      </Col>
     </>
-  )
-}
+  );
+};
 
-export default ChatApp
+export default ChatApp;

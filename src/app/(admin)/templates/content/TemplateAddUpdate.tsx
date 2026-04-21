@@ -24,6 +24,11 @@ import TermsSection from "@/components/form/TermsSectionProps";
 import { Controller } from "react-hook-form";
 import AlertModal from "@/components/AlertModal";
 import useTemplates from "@/hooks/useTemplates";
+import CreatableSelectFormInput from "@/components/form/CreatableSelectFormInput";
+import { SERVICE_TAG_GROUPED_OPTIONS } from "@/lib/constants/service-tags-options";
+import { TEMPLATE_TYPE_GROUPED_OPTIONS } from "@/lib/constants/template-type-options";
+import { TEMPLATE_TAG_GROUPED_OPTIONS } from "@/lib/constants/template-tag-options";
+import { TEMPLATE_FEATURE_GROUPED_OPTIONS } from "@/lib/constants/template-feature";
 
 const TemplateAddUpdate = ({ id }: { id?: number }) => {
   const {
@@ -57,7 +62,8 @@ const TemplateAddUpdate = ({ id }: { id?: number }) => {
       designUrl: template.designUrl ?? "",
       thumbnail: template.thumbnail ?? "",
       fileUrl: template.fileUrl ?? "",
-      tags: template.tags ?? "",
+      tags: template.tags ?? [],
+      features: template.features ?? [],
       price: template.price ?? 0,
       discount: template.discount ?? 0,
       thumbnailFile: undefined,
@@ -107,7 +113,7 @@ const TemplateAddUpdate = ({ id }: { id?: number }) => {
             </CardHeader>
 
             <CardBody>
-              <Row>
+              <Row className="g-2">
                 <Col lg={6}>
                   <TextFormInput
                     name="title"
@@ -122,21 +128,13 @@ const TemplateAddUpdate = ({ id }: { id?: number }) => {
                     name="type"
                     label="Type"
                     control={control}
-                    options={[
-                      { value: "PSD", label: "PSD" },
-                      { value: "PDF", label: "PDF" },
-                      { value: "CANVA", label: "CANVA" },
-                      { value: "AI", label: "AI" },
-                      { value: "Other", label: "Other" },
-                    ]}
+                    options={TEMPLATE_TYPE_GROUPED_OPTIONS}
                   />
                 </Col>
-              </Row>
-
-              <Row>
-                <Col lg={6}>
+                <Col lg={12}>
                   <CategorySelectFormInput
                     type="template"
+                    subType="TEMPLATE"
                     name="categoryId"
                     label="Template Category"
                     control={control}
@@ -145,16 +143,46 @@ const TemplateAddUpdate = ({ id }: { id?: number }) => {
 
                 <Col lg={6}>
                   <TextFormInput
-                    name="tags"
-                    label="Tags"
-                    placeholder="Photoshop, Illustrator"
+                    name="price"
+                    label="Price"
+                    type="number"
+                    placeholder="25000"
                     control={control}
                     required={false}
                   />
                 </Col>
-              </Row>
+                <Col lg={6}>
+                  <TextFormInput
+                    name="discount"
+                    label="Discount"
+                    type="number"
+                    placeholder="eg. 5000"
+                    control={control}
+                    required={false}
+                  />
+                </Col>
 
-              <Row>
+                <Col lg={12}>
+                  <CreatableSelectFormInput
+                    name="tags"
+                    label="Tags"
+                    control={control}
+                    options={TEMPLATE_TAG_GROUPED_OPTIONS}
+                    isMulti={true}
+                    required={false}
+                  />
+                </Col>
+                <Col lg={12}>
+                  <CreatableSelectFormInput
+                    name="features"
+                    label="Features"
+                    control={control}
+                    options={TEMPLATE_FEATURE_GROUPED_OPTIONS}
+                    isMulti={true}
+                    required={false}
+                  />
+                </Col>
+
                 <Col lg={12}>
                   <RichTextFormInput
                     name="description"
@@ -165,68 +193,19 @@ const TemplateAddUpdate = ({ id }: { id?: number }) => {
                     height={250}
                   />
                 </Col>
-              </Row>
-            </CardBody>
-          </Card>
 
-          {/* Pricing */}
-          <Card>
-            <CardHeader>
-              <CardTitle as="h4">Pricing Details</CardTitle>
-            </CardHeader>
-
-            <CardBody>
-              <Row>
-                <Col lg={6}>
-                  <TextFormInput
-                    name="price"
-                    label="Price"
-                    type="number"
-                    control={control}
-                    icon={<IconifyIcon icon="bx:dollar" />}
-                    placeholder="0"
-                    required={false}
-                  />
-                </Col>
-
-                <Col lg={6}>
-                  <TextFormInput
-                    name="discount"
-                    label="Discount"
-                    type="number"
-                    control={control}
-                    icon={<IconifyIcon icon="bxs:discount" />}
-                    placeholder="0"
-                    required={false}
-                  />
-                </Col>
-              </Row>
-            </CardBody>
-          </Card>
-
-          {/* Additional Details */}
-          <Card className="mt-3">
-            <CardHeader>
-              <CardTitle as="h4">Additional Details</CardTitle>
-            </CardHeader>
-            <CardBody>
-              <Row className="g-3">
-                <Col lg={12}>
-                  <RichTextFormInput
-                    name="features"
-                    label="Features (optional)"
-                    placeholder="e.g. Opening hours, demographic, estimated visitors..."
-                    control={control}
-                    minHeight={160}
-                    height={200}
-                    required={false}
-                  />
-                </Col>
                 <Col lg={12}>
                   <RichTextFormInput
                     name="specifications"
                     label="Specifications (optional)"
-                    placeholder="e.g. No of screens, Dimensions, Orientation, Content format, Audio support, Estimated plays..."
+                    placeholder="e.g. File Type: PSD, PDF
+Dimensions: 1080 x 1080px
+Color Mode: CMYK & RGB
+Resolution: 300 DPI (Print Ready)
+Editable Layers: Yes (Fully Layered)
+Software Required: Adobe Photoshop CS6 or higher
+Fonts: Free fonts used (download links included)
+Usage: Print & Digital.."
                     control={control}
                     minHeight={160}
                     height={220}
@@ -264,8 +243,9 @@ const TemplateAddUpdate = ({ id }: { id?: number }) => {
                   <li className="nav-item">
                     <button
                       type="button"
-                      className={`nav-link ${activeTab === "file" ? "active" : ""
-                        }`}
+                      className={`nav-link ${
+                        activeTab === "file" ? "active" : ""
+                      }`}
                       onClick={() => setActiveTab("file")}
                     >
                       Upload File
@@ -275,8 +255,9 @@ const TemplateAddUpdate = ({ id }: { id?: number }) => {
                   <li className="nav-item">
                     <button
                       type="button"
-                      className={`nav-link ${activeTab === "url" ? "active" : ""
-                        }`}
+                      className={`nav-link ${
+                        activeTab === "url" ? "active" : ""
+                      }`}
                       onClick={() => setActiveTab("url")}
                     >
                       Enter Design URL
@@ -317,8 +298,9 @@ const TemplateAddUpdate = ({ id }: { id?: number }) => {
                   <li className="nav-item">
                     <button
                       type="button"
-                      className={`nav-link ${videoTab === "file" ? "active" : ""
-                        }`}
+                      className={`nav-link ${
+                        videoTab === "file" ? "active" : ""
+                      }`}
                       onClick={() => setVideoTab("file")}
                     >
                       Upload Video Clip
@@ -328,8 +310,9 @@ const TemplateAddUpdate = ({ id }: { id?: number }) => {
                   <li className="nav-item">
                     <button
                       type="button"
-                      className={`nav-link ${videoTab === "url" ? "active" : ""
-                        }`}
+                      className={`nav-link ${
+                        videoTab === "url" ? "active" : ""
+                      }`}
                       onClick={() => setVideoTab("url")}
                     >
                       Enter Video Clip URL
@@ -375,20 +358,20 @@ const TemplateAddUpdate = ({ id }: { id?: number }) => {
                     className="btn w-100"
                     disabled={loading}
                     style={{
-                      backgroundColor: '#003380',
-                      borderColor: '#003380',
-                      color: '#ffffff',
+                      backgroundColor: "#003380",
+                      borderColor: "#003380",
+                      color: "#ffffff",
                     }}
                     onMouseEnter={(e) => {
                       if (!loading) {
-                        e.currentTarget.style.backgroundColor = '#002966';
-                        e.currentTarget.style.borderColor = '#002966';
+                        e.currentTarget.style.backgroundColor = "#002966";
+                        e.currentTarget.style.borderColor = "#002966";
                       }
                     }}
                     onMouseLeave={(e) => {
                       if (!loading) {
-                        e.currentTarget.style.backgroundColor = '#003380';
-                        e.currentTarget.style.borderColor = '#003380';
+                        e.currentTarget.style.backgroundColor = "#003380";
+                        e.currentTarget.style.borderColor = "#003380";
                       }
                     }}
                   >
@@ -411,7 +394,6 @@ const TemplateAddUpdate = ({ id }: { id?: number }) => {
             </CardFooter>
           </Card>
         </Col>
-
       </Row>
     </form>
   );
