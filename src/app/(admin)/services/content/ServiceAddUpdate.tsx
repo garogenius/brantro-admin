@@ -23,6 +23,7 @@ import CreatableSelectFormInput from "@/components/form/CreatableSelectFormInput
 import ThumbnailUpload from "@/components/ThumbnailUpload";
 import FileUpload from "@/components/FileUpload";
 import useServices from "@/hooks/useServices";
+import useCategories from "@/hooks/useCategories";
 import ServiceFormShimmer from "./components/ServiceFormShimmer";
 import { ServiceType } from "@/types/enums/service-type.enum";
 import { SERVICE_FEATURES } from "@/lib/constants/service-features";
@@ -43,6 +44,12 @@ const ServiceAddUpdate = ({ id }: { id?: number }) => {
     setValue,
     service,
   } = useServices();
+
+  const { categories, getCategories } = useCategories();
+
+  useEffect(() => {
+    getCategories();
+  }, [getCategories]);
 
   const [activeTab, setActiveTab] = useState<"file" | "url">("file");
 
@@ -86,7 +93,9 @@ const ServiceAddUpdate = ({ id }: { id?: number }) => {
       price: service.price ?? 0,
       discount: service.discount ?? null,
       pricingUnit: service.pricingUnit ?? "",
-      deliveryDays: service.deliveryDays ?? 0,
+      categoryId: service.categoryId ?? 0,
+      deliveryTime: service.deliveryTime ?? 1,
+      deliveryTimeUnit: service.deliveryTimeUnit ?? "days",
       revisionCount: service.revisionCount ?? null,
       deliveryFormats: service.deliveryFormats ?? [],
       features: service.features ?? [],
@@ -127,10 +136,22 @@ const ServiceAddUpdate = ({ id }: { id?: number }) => {
             </CardHeader>
             <CardBody>
               <Row className="g-3">
-                <Col lg={6}>
+                <Col lg={4}>
                   <TextFormInput name="title" label="Service Title" placeholder="Logo Design" control={control} />
                 </Col>
-                <Col lg={6}>
+                <Col lg={4}>
+                  <SelectFormInput
+                    name="categoryId"
+                    label="Category"
+                    control={control}
+                    options={categories.map(c => ({
+                      value: String(c.id),
+                      label: c.name
+                    }))}
+                    required={true}
+                  />
+                </Col>
+                <Col lg={4}>
                   <SelectFormInput
                     name="type"
                     label="Type"
@@ -166,13 +187,27 @@ const ServiceAddUpdate = ({ id }: { id?: number }) => {
                   />
                 </Col>
 
-                <Col lg={6}>
+                <Col lg={3}>
                   <TextFormInput
-                    name="deliveryDays"
-                    label="Delivery Days"
+                    name="deliveryTime"
+                    label="Delivery Time"
                     type="number"
                     placeholder="3"
                     control={control}
+                    required={true}
+                  />
+                </Col>
+                <Col lg={3}>
+                  <SelectFormInput
+                    name="deliveryTimeUnit"
+                    label="Time Unit"
+                    control={control}
+                    options={[
+                      { value: "hours", label: "Hours" },
+                      { value: "days", label: "Days" },
+                      { value: "weeks", label: "Weeks" },
+                      { value: "months", label: "Months" },
+                    ]}
                     required={true}
                   />
                 </Col>

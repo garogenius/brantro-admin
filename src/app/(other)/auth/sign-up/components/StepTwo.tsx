@@ -8,7 +8,7 @@ interface Props {
   updateFormData: (data: Partial<SignupFormData>) => void
 }
 
-const MANAGEMENT_TYPES = ['SELF', 'MANAGED']
+const MANAGEMENT_TYPES = ['SELF', 'TALENT_MANAGER', 'AGENCY']
 
 const MultiSelectDropdown = ({ options, selected, onChange, placeholder }: { options: string[], selected: string[], onChange: (v: string[]) => void, placeholder: string }) => {
   const formattedOptions = options.map(o => ({ label: o, value: o }))
@@ -85,7 +85,7 @@ const StepTwo = ({ formData, updateFormData }: Props) => {
                 <select className="form-control-custom w-100 border-0 appearance-none" style={{ WebkitAppearance: 'none', MozAppearance: 'none', appearance: 'none' }}
                   value={formData.contentCategory} onChange={e => updateFormData({ contentCategory: e.target.value })}>
                   <option value="">Select Category</option>
-                  {['Technology', 'Fashion', 'Finance', 'Gaming', 'Lifestyle', 'Health', 'Sports', 'Entertainment', 'Food', 'Travel'].map(c =>
+                  {['Technology', 'Fashion', 'Finance', 'Gaming', 'Lifestyle', 'Health', 'Sports', 'Entertainment', 'Food', 'Travel', 'Artist', 'Influencer', 'Creatives', 'Comedians', 'UGC creator'].map(c =>
                     <option key={c} value={c}>{c}</option>)}
                 </select>
                 <span className="material-symbols-outlined position-absolute end-0 top-50 translate-middle-y me-2 text-muted" style={{ pointerEvents: 'none', fontSize: '18px' }}>expand_more</span>
@@ -97,20 +97,16 @@ const StepTwo = ({ formData, updateFormData }: Props) => {
         {/* ── ARTIST ── */}
         {role === 'ARTIST' && (
           <>
-            {/* Management Type Tabs — TOP */}
             <div className="col-12">
-              <div className="signup-tab-bar">
-                {MANAGEMENT_TYPES.map(m => (
-                  <button
-                    key={m}
-                    type="button"
-                    onClick={() => updateFormData({ managementType: m as 'SELF' | 'MANAGED' })}
-                    className={`signup-tab-item${formData.managementType === m ? ' active' : ''}`}
-                  >
-                    <span className="signup-tab-dot" />
-                    {m === 'SELF' ? 'Self-Managed' : 'I Have a Manager'}
-                  </button>
-                ))}
+              <label className="fw-bold small d-block mb-1">Who manages you? <span className="text-danger">*</span></label>
+              <div className="position-relative">
+                <select className="form-control-custom w-100 border-0 appearance-none" style={{ WebkitAppearance: 'none', MozAppearance: 'none', appearance: 'none' }}
+                  value={formData.managementType} onChange={e => updateFormData({ managementType: e.target.value as any })}>
+                  <option value="SELF">Self-managed</option>
+                  <option value="TALENT_MANAGER">Managed by a talent manager</option>
+                  <option value="AGENCY">Managed by an agency</option>
+                </select>
+                <span className="material-symbols-outlined position-absolute end-0 top-50 translate-middle-y me-2 text-muted" style={{ pointerEvents: 'none', fontSize: '18px' }}>expand_more</span>
               </div>
             </div>
 
@@ -121,8 +117,15 @@ const StepTwo = ({ formData, updateFormData }: Props) => {
             </div>
             <div className="col-12 col-md-6">
               <label className="fw-bold small d-block mb-1">Primary Profession <span className="text-danger">*</span></label>
-              <input className="form-control-custom w-100 border-0" placeholder="e.g. Actor, Musician"
-                value={formData.primaryProfession} onChange={e => updateFormData({ primaryProfession: e.target.value })} />
+              <div className="position-relative">
+                <select className="form-control-custom w-100 border-0 appearance-none" style={{ WebkitAppearance: 'none', MozAppearance: 'none', appearance: 'none' }}
+                  value={formData.primaryProfession} onChange={e => updateFormData({ primaryProfession: e.target.value })}>
+                  <option value="">Select Profession</option>
+                  {['Musician', 'Actor', 'Comedian', 'Dj', 'MC', 'Dancer', 'Film maker', 'Content creator', 'Virtual artist'].map(p =>
+                    <option key={p} value={p}>{p}</option>)}
+                </select>
+                <span className="material-symbols-outlined position-absolute end-0 top-50 translate-middle-y me-2 text-muted" style={{ pointerEvents: 'none', fontSize: '18px' }}>expand_more</span>
+              </div>
             </div>
             <div className="col-12 col-md-6">
               <label className="fw-bold small d-block mb-1">Specialization</label>

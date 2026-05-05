@@ -3,12 +3,14 @@ import { z } from "zod";
 export const serviceSchema = z
   .object({
     title: z.string().min(1, "Title is required"),
+    categoryId: z.coerce.number().min(1, "Category is required"),
     description: z.string().optional(),
     type: z.string().min(1, "Type is required"),
     price: z.coerce.number().min(0, "Price must be >= 0"),
     discount: z.coerce.number().min(0).optional().nullable(),
     pricingUnit: z.string().optional().or(z.literal("")),
-    deliveryDays: z.coerce.number().min(0, "Delivery days must be >= 0"),
+    deliveryTime: z.coerce.number().min(1, "Delivery time must be >= 1"),
+    deliveryTimeUnit: z.string().min(1, "Delivery time unit is required"),
     revisionCount: z.coerce.number().min(0).optional().nullable(),
     deliveryFormats: z.array(z.string()).optional().nullable(),
     features: z.array(z.string()).optional().nullable(),

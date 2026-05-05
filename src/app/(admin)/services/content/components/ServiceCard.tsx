@@ -16,7 +16,7 @@ interface ServiceCardProps {
 }
 
 const ServiceCard: React.FC<ServiceCardProps> = ({ service, onEdit, onDelete, onView }) => {
-  const { id, title, thumbnail, type, price, deliveryDays, durationDays, estimatedReach, pricingUnit, tags } = service;
+  const { id, title, thumbnail, type, price, deliveryTime, deliveryTimeUnit, durationDays, estimatedReach, pricingUnit, tags } = service;
 
   // Convert service type enum to user-friendly text
   const getFriendlyTypeName = (serviceType: string): string => {
@@ -136,7 +136,7 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ service, onEdit, onDelete, on
               style={{ fontSize: '16px' }}
             />
             <span className="small text-muted fw-medium" style={{ fontSize: '13px' }}>
-              {deliveryDays || 0} Days
+              {deliveryTime || 0} {deliveryTimeUnit || 'Days'}
             </span>
           </div>
         </div>
@@ -145,7 +145,7 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ service, onEdit, onDelete, on
         <h4 className="fw-semibold text-dark mt-2 d-flex align-items-center gap-2">
           {typeof price !== 'undefined' ? formatCurrency(price) : 0}
           <span className="text-muted">
-            / {service.pricingUnit || `${service.deliveryDays || durationDays || 0} days`}
+            / {service.pricingUnit || `${service.deliveryTime || durationDays || 0} ${service.deliveryTimeUnit || 'days'}`}
           </span>
         </h4>
 

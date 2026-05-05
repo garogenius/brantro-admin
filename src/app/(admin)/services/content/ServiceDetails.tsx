@@ -241,7 +241,7 @@ const ServiceDetails = ({ id }: { id: number }) => {
                   {service.pricingUnit ? (
                     <small className="text-muted ms-2">/ {service.pricingUnit}</small>
                   ) : (
-                    <small className="text-muted ms-2">/ {service.deliveryDays || service.durationDays} days</small>
+                    <small className="text-muted ms-2">/ {service.deliveryTime || service.durationDays} {service.deliveryTimeUnit || 'days'}</small>
                   )}
                 </h4>
 
@@ -256,12 +256,12 @@ const ServiceDetails = ({ id }: { id: number }) => {
                 {/* Pricing Details */}
                 <div className="mt-4">
                   <Row className="g-3">
-                    {service.deliveryDays && (
-                      <Col md={6}>
-                        <div className="p-3 border rounded bg-light-subtle">
-                          <div className="text-muted small mb-1">Delivery Days</div>
-                          <div className="fw-medium">{service.deliveryDays}</div>
+                    {service.deliveryTime && (
+                      <Col xs={6}>
+                        <div className="text-muted mb-1 d-flex align-items-center gap-1">
+                          <i className="bx bx-time text-muted fs-5"></i> Delivery Time
                         </div>
+                        <div className="fw-medium">{service.deliveryTime} {service.deliveryTimeUnit}</div>
                       </Col>
                     )}
                     {service.revisionCount !== undefined && service.revisionCount !== null && (

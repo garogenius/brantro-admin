@@ -30,7 +30,7 @@ export interface SignupFormData {
   specialization: string;
   yearsOfExperience: string;
   numberOfProductions: string;
-  managementType: "SELF" | "MANAGED";
+  managementType: "SELF" | "TALENT_MANAGER" | "AGENCY";
   managerName: string;
   broadcastBand: string;
   primaryLanguage: string;
@@ -135,7 +135,7 @@ const initialFormData: SignupFormData = {
 /** Build the exact API payload depending on role */
 function buildPayload(f: SignupFormData): Record<string, any> {
   const base = {
-    name: f.managementType === 'MANAGED' ? f.managerName : f.name,
+    name: (f.managementType === 'TALENT_MANAGER' || f.managementType === 'AGENCY') ? f.managerName : f.name,
     emailAddress: f.emailAddress,
     phoneNumber: f.phoneNumber,
     password: f.password,
@@ -269,6 +269,7 @@ function buildPayload(f: SignupFormData): Record<string, any> {
           yearsOfExperience: f.yearsOfExperience ? Number(f.yearsOfExperience) : undefined,
           numberOfProductions: f.numberOfProductions ? Number(f.numberOfProductions) : undefined,
           portfolioLink: f.portfolioLink || undefined,
+          specialization: f.specialization || undefined,
         },
       };
     case "TALENT_MANAGER":
@@ -344,7 +345,7 @@ export default function useSignUp() {
   );
   
   const isStep3Valid = !!(
-    (formData.managementType === 'MANAGED' ? formData.managerName : formData.name) &&
+    ((formData.managementType === 'TALENT_MANAGER' || formData.managementType === 'AGENCY') ? formData.managerName : formData.name) &&
     formData.emailAddress &&
     formData.phoneNumber &&
     formData.password &&
