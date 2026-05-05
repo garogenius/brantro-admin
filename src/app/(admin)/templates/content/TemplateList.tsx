@@ -9,16 +9,18 @@ import useTemplates from "@/hooks/useTemplates";
 import { useEffect, useState } from "react";
 import Pagination from "@/components/Pagination";
 import TemplateCardShimmer from "./components/TemplateCardShimmer";
-import FilterButton from "@/components/FilterButton";
 import SearchInput from "@/components/SearchInput";
 import { useRouter, useSearchParams } from "next/navigation";
 import useCategories from "@/hooks/useCategories";
 import FilterSummary from "@/components/FilterSummary";
+import { Filter } from "@/types/filter.model";
 
 const TemplateList = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
   const userIdParam = searchParams.get("userId");
+  const targetFilter = {} as Filter;
+  if (userIdParam) targetFilter.createdById = Number(userIdParam);
 
   const {
     fetching,
@@ -33,10 +35,10 @@ const TemplateList = () => {
     setFilter,
     getTemplates,
     deleteTemplate,
-  } = useTemplates(userIdParam ? { userId: Number(userIdParam) } as any : undefined);
-
-  const { getCategories, categories } = useCategories();
-
+  } = useTemplates(targetFilter);
+  const { categories } = useCategories({
+    type: "TEMPLATE",
+  });
   const [deleteId, setDeleteId] = useState<number | null>(null);
   const [showConfirm, setShowConfirm] = useState<boolean>(false);
   const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -47,10 +49,6 @@ const TemplateList = () => {
   useEffect(() => {
     getTemplates();
   }, [currentPage, search, filter, getTemplates]);
-
-  useEffect(() => {
-    getCategories();
-  }, [getCategories]);
 
   return (
     <Row>
@@ -84,28 +82,24 @@ const TemplateList = () => {
                 onSearch={() => getTemplates()}
               />
 
-              <FilterButton
-                title="Filters"
-                options={[
-                  { label: "All", value: "" },
-                  { label: "Active", value: "ACTIVE" },
-                  { label: "Pending", value: "PENDING" },
-                  { label: "InActive", value: "INACTIVE" },
-                ]}
-                onSelect={(v) => {
-                  setFilter({ type: v.toString() });
-                  setCurrentPage(0);
-                  getTemplates();
-                }}
-              />
               <Button
                 size="sm"
                 onClick={() => {
                   router.push(`/templates/upload`);
                 }}
-                style={{ backgroundColor: '#003380', borderColor: '#003380', color: '#fff' }}
-                onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#002966'; e.currentTarget.style.borderColor = '#002966'; }}
-                onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#003380'; e.currentTarget.style.borderColor = '#003380'; }}
+                style={{
+                  backgroundColor: "#003380",
+                  borderColor: "#003380",
+                  color: "#fff",
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.backgroundColor = "#002966";
+                  e.currentTarget.style.borderColor = "#002966";
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.backgroundColor = "#003380";
+                  e.currentTarget.style.borderColor = "#003380";
+                }}
               >
                 <IconifyIcon icon="bx-upload" /> Upload Template
               </Button>
@@ -122,9 +116,9 @@ const TemplateList = () => {
           )}
 
           {/* TEMPLATE GRID */}
-          <div className="row g-3">
+          <div className="row g-2">
             {templates.map((item) => (
-              <div key={item.id} className="col-md-6 col-xl-4">
+              <div key={item.id} className="col-md-6 col-xl-6">
                 <TemplateCard
                   template={item}
                   onDelete={(id) => {

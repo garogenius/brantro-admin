@@ -5,7 +5,7 @@ import { Card, CardBody, Col, Row } from "react-bootstrap";
 
 const MessageShimmer: React.FC = () => {
   return (
-    <Row className="g-3">
+    <Row className="g-2">
       {Array.from({ length: 6 }).map((_, idx) => (
         <Col key={idx} xs={12} md={6} lg={4}>
           <Card className="border-0 shadow-sm h-100">

@@ -9,11 +9,11 @@ import {
 } from "@/lib/validators/category.schema";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { buildQueryParams, getDiff } from "@/types/utils";
+import { getDiff } from "@/types/utils";
 import { toast } from "react-toastify";
 import { Filter } from "@/types/filter.model";
 
-export default function useCategories() {
+export default function useCategories(initialFilter?: Filter) {
   const [categories, setCategories] = useState<Category[]>([]);
   const [category, setCategory] = useState<Category>();
   const [loading, setLoading] = useState(false);
@@ -24,7 +24,7 @@ export default function useCategories() {
   const [totalPages, setTotalPages] = useState(1);
 
   const [search, setSearch] = useState("");
-  const [filter, setFilter] = useState<Filter>();
+  const [filter, setFilter] = useState<Filter | undefined>(initialFilter);
   const limit = 20;
 
   const { control, handleSubmit, setValue, getValues, reset } =
@@ -155,8 +155,12 @@ export default function useCategories() {
         setLoading(false);
       }
     },
-    [getCategories]
+    [getCategories],
   );
+
+  useEffect(() => {
+    getCategories();
+  }, [filter]);
 
   return {
     // form

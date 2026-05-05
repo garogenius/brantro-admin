@@ -8,7 +8,7 @@ import { formatUrl } from "@/types/utils";
 
 interface FileUploadProps {
   title: string;
-  type?:"images" | "videos" | "files" | "design";
+  type?: "images" | "videos" | "files" | "design";
   required?: boolean;
   error?: string;
   defaultUrl?: string; // previous file download URL
@@ -48,17 +48,28 @@ const FileUpload = ({
     images: ["image/*"],
     videos: [".mp4", ".mov", ".avi", ".mkv"],
     files: [".pdf", ".doc", ".docx", ".zip", ".txt"],
-    design: [".psd", ".ai", ".xd", ".fig"],
+    design: [
+      ".psd",
+      ".ai",
+      ".xd",
+      ".fig",
+      ".png",
+      ".jpg",
+      ".jpeg",
+      ".webp",
+      ".gif",
+      ".pdf",
+    ],
   };
 
   const helperMap: Record<string, string> = {
     images: "PNG, JPG, JPEG (1600x1200 recommended)",
     videos: "MP4, MOV, AVI, MKV",
     files: "PDF, DOC, DOCX, ZIP, TXT",
-    design: "PSD, AI, XD, FIG formats",
+    design: "PSD, AI, XD, FIG formats,PNG, GIF,JPG,PDF",
   };
 
-  const fileType=type?type:'images';
+  const fileType = type ? type : "images";
   const accept = acceptMap[fileType]?.join(",") ?? "*";
   const helperText = helperMap[fileType] ?? "Upload your file";
 

@@ -60,7 +60,7 @@ const SubmitDeliveryModal: React.FC<SubmitDeliveryModalProps> = ({
         </Modal.Header>
 
         <Modal.Body>
-          <Row className="g-3">
+          <Row className="g-2">
             <Col xs={12}>
               <Controller
                 control={control}

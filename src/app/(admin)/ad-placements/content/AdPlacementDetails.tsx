@@ -14,7 +14,7 @@ import ConfirmModal from "@/components/ConfirmModal";
 import AdPlacementDetailsShimmer from "./components/AdPlacementDetailsShimmer";
 import { currency } from "@/context/constants";
 import UploadProofForPlacementModal from "./components/UploadProofForPlacementModal";
-import ProofPreviewModal from "../../ads-proofs/content/components/ProofPreviewModal";
+import ProofPreviewModal from "../../ad-proofs/content/components/ProofPreviewModal";
 import AdSlotDetailsModal from '../../ad-slots/content/components/AdSlotDetailsModal';
 import RejectPlacementModal from "./components/RejectPlacementModal";
 import EmptyState from "@/components/EmptyState";

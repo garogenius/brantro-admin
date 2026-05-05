@@ -69,7 +69,7 @@ const AdSlotDetailsModal: React.FC<AdSlotDetailsModalProps> = ({
                 <IconifyIcon icon="solar:info-circle-bold-duotone" className="me-2" />
                 Basic Information
               </h6>
-              <Row className="g-3">
+              <Row className="g-2">
                 <Col sm={6}>
                   <div className="d-flex align-items-center gap-2">
                     <div className="avatar-sm bg-light d-flex align-items-center justify-content-center rounded">
@@ -142,7 +142,7 @@ const AdSlotDetailsModal: React.FC<AdSlotDetailsModalProps> = ({
                 <IconifyIcon icon="solar:dollar-minimalistic-bold-duotone" className="me-2" />
                 Pricing & Duration
               </h6>
-              <Row className="g-3">
+              <Row className="g-2">
                 <Col sm={6}>
                   <div className="d-flex align-items-center gap-2">
                     <div className="avatar-sm bg-light d-flex align-items-center justify-content-center rounded">
@@ -200,7 +200,7 @@ const AdSlotDetailsModal: React.FC<AdSlotDetailsModalProps> = ({
                 <IconifyIcon icon="solar:users-group-rounded-bold-duotone" className="me-2" />
                 Audience & Coverage
               </h6>
-              <Row className="g-3">
+              <Row className="g-2">
                 <Col sm={6}>
                   <div className="d-flex align-items-center gap-2">
                     <div className="avatar-sm bg-light d-flex align-items-center justify-content-center rounded">

@@ -1,6 +1,5 @@
 import IconifyIcon from '@/components/wrappers/IconifyIcon'
 import SimplebarReactClient from '@/components/wrappers/SimplebarReactClient'
-import { getJoinedGroups } from '@/helpers/data'
 import { GroupType } from '@/types/data'
 import Link from 'next/link'
 import React, { useEffect, useState } from 'react'
@@ -10,8 +9,6 @@ const Group = () => {
 
   useEffect(() => {
     const fetchData = async () => {
-      const fetchedGroups = await getJoinedGroups()
-      setGroups(fetchedGroups)
     }
     fetchData()
   }, [])

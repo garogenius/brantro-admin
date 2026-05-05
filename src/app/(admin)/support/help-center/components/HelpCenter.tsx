@@ -1,7 +1,6 @@
 'use client'
 import IconifyIcon from '@/components/wrappers/IconifyIcon'
 import smallImg from '@/assets/images/small/img-2.jpg'
-import { getHelpData } from '@/helpers/data'
 import { HelpType } from '@/types/data'
 import Image from 'next/image'
 import { Card, CardBody, CardTitle, Col, Modal, ModalBody, ModalDialog, ModalFooter, ModalHeader, Row } from 'react-bootstrap'
@@ -58,16 +57,16 @@ const HelpCard = ({ avatar, description, icon, name, title, video, toggle }: Hel
 }
 
 const HelpCenter = () => {
-  const helpData = useFetchData(getHelpData)
+ 
 
   const { isTrue, toggle } = useToggle()
   return (
     <>
       <HelpBanner />
       <Row>
-        {helpData?.map((item, idx) => (
+        {[]?.map((item, idx) => (
           <Col lg={4} key={idx}>
-            <HelpCard {...item} toggle={toggle} />
+          {/* <HelpCard {...item} toggle={toggle} /> */}
           </Col>
         ))}
         <Modal

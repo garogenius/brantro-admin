@@ -1,5 +1,6 @@
 export interface CreativeModel {
   id: number;
+  categoryId?: number;
   title: string;
   description?: string;
   type: string;
@@ -11,7 +12,10 @@ export interface CreativeModel {
   height?: number | null;
   fileSizeMB?: number | null;
   price?: number;
+  discount?: number;
   approvalStatus?: string;
+  tags?: [];
+  features?: [];
   status?: string;
   ownerId?: number;
   createdAt?: string;

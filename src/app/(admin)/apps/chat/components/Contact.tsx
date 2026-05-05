@@ -1,6 +1,5 @@
 import IconifyIcon from '@/components/wrappers/IconifyIcon'
 import SimplebarReactClient from '@/components/wrappers/SimplebarReactClient'
-import { getAllUsers } from '@/helpers/data'
 import { UserType } from '@/types/data'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -11,8 +10,6 @@ const Contact = () => {
 
   useEffect(() => {
     const fetchData = async () => {
-      const fetchedContacts = await getAllUsers()
-      setAllContacts(fetchedContacts)
     }
     fetchData()
   }, [])

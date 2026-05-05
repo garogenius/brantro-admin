@@ -140,7 +140,7 @@ const CreativeOrderList = ({ mode = "admin" }: CreativeOrderListProps) => {
                     {!fetching && creativeOrders.length > 0 && (
                         <>
                             {viewMode === "grid" ? (
-                                <div className="row g-3">
+                                <div className="row g-2">
                                     {creativeOrders.map((order) => (
                                         <div key={order.id} className="col-md-6 col-xl-4 d-flex">
                                             <CreativeOrderCard

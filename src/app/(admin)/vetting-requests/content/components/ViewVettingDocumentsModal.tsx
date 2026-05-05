@@ -33,7 +33,7 @@ const ViewVettingDocumentsModal = ({ show, onHide, request }: ViewVettingDocumen
         {docs.length === 0 ? (
           <EmptyState title="Documents" message="No documents uploaded." />
         ) : (
-          <Row className="g-3">
+          <Row className="g-2">
             {docs.map((doc, idx) => (
               <Col xs={12} key={idx}>
                 <div

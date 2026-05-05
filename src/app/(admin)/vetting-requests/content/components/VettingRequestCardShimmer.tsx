@@ -2,7 +2,7 @@
 
 const VettingRequestCardShimmer = () => {
   return (
-    <div className="row g-3">
+    <div className="row g-2">
       {Array.from({ length: 6 }).map((_, index) => (
         <div key={index} className="col-md-6 col-xl-4">
           <div className="card">

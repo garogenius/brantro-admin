@@ -220,7 +220,7 @@ const AdminDashboard = () => {
         {fetching ? (
           <WalletStatsShimmer />
         ) : (
-          <Row className="mb-4 g-3">
+          <Row className="mb-4 g-2">
             {/* Wallet Balance Card */}
             <Col md={6} lg={3}>
               <Card className="border-0 shadow-sm overflow-hidden">

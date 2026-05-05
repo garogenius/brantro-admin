@@ -156,7 +156,7 @@ const RoleBasedUsersList = ({ roleKey }: RoleBasedUsersListProps) => {
                       </CardBody>
                     </Card>
                   ) : (
-                    <Row className="g-3">
+                    <Row className="g-2">
                       {users.map((u) => (
                         <Col key={u.id} xs={12} sm={6} md={3} xl={3}>
                           <UserCard

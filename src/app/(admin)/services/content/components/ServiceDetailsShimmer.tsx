@@ -4,7 +4,7 @@ import { Card, CardBody, CardFooter, Col, Row } from "react-bootstrap";
 
 const ServiceDetailsShimmer = () => {
   return (
-    <Row className="g-3">
+    <Row className="g-2">
       <Col md={5} lg={4}>
         <Card>
           <CardBody className="placeholder-glow">

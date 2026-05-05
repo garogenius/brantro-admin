@@ -1,8 +1,16 @@
 "use client";
 import { ADMIN_MENU_ITEMS } from "@/assets/data/menu/admin-menu-items";
+import { ARTIST_MENU_ITEMS } from "@/assets/data/menu/artist-menu-items";
+import { CREATOR_MENU_ITEMS } from "@/assets/data/menu/creator-menu-items";
 import { DEFAULT_MENU_ITEMS } from "@/assets/data/menu/default-menu-items";
 import { HOST_MENU_ITEMS } from "@/assets/data/menu/host-menu-items";
 import { INFLUENCER_MENU_ITEMS } from "@/assets/data/menu/influencer-menu-items";
+import { MANAGER_MENU_ITEMS } from "@/assets/data/menu/manager-menu-items";
+import { MEDIA_MENU_ITEMS } from "@/assets/data/menu/midia-menu-items";
+import { PRODUCER_MENU_ITEMS } from "@/assets/data/menu/producer-menu-items";
+import { RADIO_MENU_ITEMS } from "@/assets/data/menu/radio-menu-items";
+import { TV_MENU_ITEMS } from "@/assets/data/menu/tv-menu-items";
+import { UGC_MENU_ITEMS } from "@/assets/data/menu/ugc-menu-items";
 import IconifyIcon from "@/components/wrappers/IconifyIcon";
 import {
   findAllParent,
@@ -142,31 +150,34 @@ type AppMenuProps = {
   menuItems: Array<MenuItemType>;
 };
 
+export const roleMenuMap: Record<string, MenuItemType[]> = {
+  ADMIN: ADMIN_MENU_ITEMS,
+  SUPER_ADMIN: ADMIN_MENU_ITEMS,
+
+  HOST: HOST_MENU_ITEMS,
+
+  RADIO_STATION: RADIO_MENU_ITEMS,
+  TV_STATION: TV_MENU_ITEMS,
+  MEDIA_HOUSE: MEDIA_MENU_ITEMS,
+
+  INFLUENCER: INFLUENCER_MENU_ITEMS,
+  ARTIST: ARTIST_MENU_ITEMS,
+  UGC_CREATOR: UGC_MENU_ITEMS,
+  CREATOR: CREATOR_MENU_ITEMS,
+
+  TALENT_MANAGER: MANAGER_MENU_ITEMS,
+  PRODUCER: PRODUCER_MENU_ITEMS,
+};
+
 const AppMenu = () => {
   const pathname = usePathname();
   const authenticatedUser = useAuthStore.getState().user;
 
   const getMenuItems = () => {
-    switch (authenticatedUser?.role) {
-      case "ADMIN":
-      case "SUPER_ADMIN":
-        return ADMIN_MENU_ITEMS;
-      case "HOST":
-      case "RADIO_STATION":
-      case "TV_STATION":
-      case "MEDIA_HOUSE":
-        return HOST_MENU_ITEMS;
-      case "INFLUENCER":
-      case "ARTIST":
-      case "UGC_CREATOR":
-      case "CREATIVE":
-      case "TALENT_MANAGER":
-      case "PRODUCER":
-        return INFLUENCER_MENU_ITEMS;
-      default:
-        return DEFAULT_MENU_ITEMS;
-    }
+    const role = authenticatedUser?.role;
+    return roleMenuMap[role] || DEFAULT_MENU_ITEMS;
   };
+
   const menuItems = getMenuItems();
 
   const [activeMenuItems, setActiveMenuItems] = useState<Array<string>>([]);

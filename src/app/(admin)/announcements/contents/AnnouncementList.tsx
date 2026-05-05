@@ -138,7 +138,7 @@ const AnnouncementList: React.FC = () => {
           {!fetching && !isEmpty && (
             <>
               {viewMode === 'grid' ? (
-                <Row className="g-3">
+                <Row className="g-2">
                   {announcements.map((a, idx) => (
                     <Col key={a.id} xs={12} md={6} lg={4}>
                       <AnnouncementCard

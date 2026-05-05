@@ -104,7 +104,7 @@ const CampaignAddUpdate = ({ id }: { id?: number }) => {
               <CardTitle as="h4">{id ? "Update Campaign" : "Campaign Information"}</CardTitle>
             </CardHeader>
             <CardBody>
-              <Row className="g-3">
+              <Row className="g-2">
                 <Col lg={6}>
                   <TextFormInput name="title" label="Title" placeholder="Brand Awareness Campaign" control={control} />
                 </Col>

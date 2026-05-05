@@ -251,7 +251,7 @@ const ServiceOrderList = ({ mode = "admin" }: ServiceOrderListProps) => {
           {!fetching && serviceOrders.length > 0 && (
             <>
               {viewMode === "grid" ? (
-                <div className="row g-3">
+                <div className="row g-2">
                   {serviceOrders.map((order) => (
                     <div key={order.id} className="col-md-6 col-xl-4 d-flex">
                       <ServiceOrderCard

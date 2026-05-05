@@ -112,7 +112,7 @@ const UsersList = () => {
                 <UsersGridShimmer />
               ) : (
                 <div className="mt-3">
-                  <Row className="g-3">
+                  <Row className="g-2">
                     {users.map((u) => (
                       <Col key={u.id} xs={12} sm={6} md={4} xl={3}>
                         <UserCard

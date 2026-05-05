@@ -17,7 +17,7 @@ const ProfileMain = ({ user, analytics }: ProfileMainProps) => {
   const fallbackAvatar = getRandomAvatar(user.id || user.name)
   const fallbackCover = getRandomCover(user.id || user.name)
 
-  const additional = (user as any).additionalInfo || (user as any).artistInfo || (user as any).influencerInfo || (user as any).creativeInfo || {};
+  const additional = (user as any )?.additionalInfo|| {};
   const genres = additional.genres || additional.contentFormats || additional.skills || [];
 
   const avatarSrc = user.avatarUrl ? formatUrl(user.avatarUrl) : fallbackAvatar;

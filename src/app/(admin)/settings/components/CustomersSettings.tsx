@@ -13,7 +13,7 @@ const CustomersSettings = () => {
             </CardTitle>
           </CardHeader>
           <CardBody>
-            <Row className="justify-content-between g-3">
+            <Row className="justify-content-between g-2">
               <Col lg={2} className="border-end">
                 <p>Customers Online</p>
                 <div className="d-flex gap-2 align-items-center">

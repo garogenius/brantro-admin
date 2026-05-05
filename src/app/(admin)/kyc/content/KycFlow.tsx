@@ -323,7 +323,7 @@ const KycFlow = () => {
   };
 
   return (
-    <Row className="g-3">
+    <Row className="g-2">
       <Col xl={8}>
         <Card className="border-0 shadow-sm">
           <CardHeader className="d-flex justify-content-between align-items-center">
@@ -336,7 +336,7 @@ const KycFlow = () => {
           <CardBody>
             {activeStep === 1 && (
               <form onSubmit={onInitiate}>
-                <Row className="g-3">
+                <Row className="g-2">
                   <Col md={6}>
                     <TextFormInput
                       control={initiateForm.control}

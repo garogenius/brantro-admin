@@ -4,7 +4,7 @@ import { Card, CardBody, CardHeader, Col, Row } from "react-bootstrap";
 
 const AdSlotFormShimmer = () => {
   return (
-    <Row className="g-3">
+    <Row className="g-2">
       <Col xl={8} lg={8}>
         {/* Main Details Shimmer */}
         <Card className="border-0 shadow-sm mb-3">
@@ -14,7 +14,7 @@ const AdSlotFormShimmer = () => {
             </div>
           </CardHeader>
           <CardBody>
-            <Row className="g-3">
+            <Row className="g-2">
               <Col md={12}>
                 <div className="placeholder-glow">
                   <span className="placeholder col-3 mb-1 d-block rounded" style={{ height: 14 }} />

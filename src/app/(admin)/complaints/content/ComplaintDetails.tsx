@@ -160,7 +160,7 @@ const ComplaintDetails = ({ id }: { id: number }) => {
                     <h5 className="fw-medium">Photos</h5>
                     <div className="row g-2">
                       {complaint.photos.map((url, idx) => (
-                        <div key={idx} className="col-6 col-md-4 col-lg-3">
+                        <div key={idx} className="col-6 col-md-4 col-lg-2">
                           <button
                             type="button"
                             className="d-block border rounded overflow-hidden w-100 bg-white p-0"

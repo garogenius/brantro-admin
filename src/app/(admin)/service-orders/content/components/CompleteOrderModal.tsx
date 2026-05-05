@@ -32,7 +32,7 @@ const CompleteOrderModal: React.FC<CompleteOrderModalProps> = ({
         </Modal.Header>
 
         <Modal.Body>
-          <Row className="g-3">
+          <Row className="g-2">
             <Col xs={12}>
               <TextAreaFormInput
                 control={control}

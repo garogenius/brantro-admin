@@ -2,7 +2,7 @@
 
 import React from "react";
 import { Modal, Button, Form, Row, Col } from "react-bootstrap";
-import { Control, Controller } from "react-hook-form";
+import { Control } from "react-hook-form";
 import { CategorySchemaType } from "@/lib/validators/category.schema";
 import Spinner from "@/components/Spinner";
 import TextIconFormInput from "@/components/form/TextFormInput";
@@ -13,9 +13,9 @@ interface CategoryModalProps {
   show: boolean;
   isEditing: boolean;
   onHide: () => void;
-  onSubmit: (e?: React.BaseSyntheticEvent) => void; // handleSubmit returned
+  onSubmit: (e?: React.BaseSyntheticEvent) => void;
   loading: boolean;
-  control: Control<CategorySchemaType | any>;
+  control: Control<CategorySchemaType>;
 }
 
 const CategoryModal: React.FC<CategoryModalProps> = ({
@@ -36,7 +36,7 @@ const CategoryModal: React.FC<CategoryModalProps> = ({
         </Modal.Header>
 
         <Modal.Body>
-          <Row className="g-3">
+          <Row className="g-2">
             {/* NAME */}
             <Col md={6}>
               <TextIconFormInput

@@ -73,7 +73,7 @@ const SubmitRequirementsModal: React.FC<SubmitRequirementsModalProps> = ({
         </Modal.Header>
 
         <Modal.Body style={{ maxHeight: '50vh', overflowY: 'auto', padding: '1rem' }}>
-          <Row className="g-3">
+          <Row className="g-2">
             <Col xs={12}>
               <label className="form-label fw-semibold">
                 Requirements <span className="text-danger">*</span>

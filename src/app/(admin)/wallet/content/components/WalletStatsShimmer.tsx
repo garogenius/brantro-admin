@@ -4,7 +4,7 @@ import { Card, CardBody, Col, Row } from 'react-bootstrap'
 
 const WalletStatsShimmer = () => {
     return (
-        <Row className="mb-4 g-3">
+        <Row className="mb-4 g-2">
             {Array.from({ length: 4 }).map((_, idx) => (
                 <Col key={idx} md={6} lg={3}>
                     <Card className="border-0 shadow-sm overflow-hidden">

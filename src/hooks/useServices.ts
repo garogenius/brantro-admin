@@ -3,7 +3,10 @@
 import { useCallback, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { serviceSchema, ServiceSchemaType } from "@/lib/validators/service.schema";
+import {
+  serviceSchema,
+  ServiceSchemaType,
+} from "@/lib/validators/service.schema";
 import { ServiceAPI } from "@/lib/api/service.api";
 import { Service } from "@/types/service.model";
 import { toast } from "react-toastify";
@@ -11,8 +14,10 @@ import { getDiff } from "@/types/utils";
 import { Filter } from "@/types/filter.model";
 import { FileAPI } from "@/lib/api/file.api";
 import { UploadedFileResponse } from "@/types/file.model";
+import { useRouter } from "next/navigation";
 
 export default function useServices() {
+  const router = useRouter();
   const [services, setServices] = useState<Service[]>([]);
   const [service, setService] = useState<Service | undefined>(undefined);
   const [loading, setLoading] = useState(false);
@@ -24,33 +29,35 @@ export default function useServices() {
   const [filter, setFilter] = useState<Filter | undefined>(undefined);
   const limit = 20;
 
-  const { control, handleSubmit, reset, setValue, getValues, watch } = useForm<ServiceSchemaType | any>({
+  const defaultValues = {
+    title: "",
+    description: "",
+    type: "",
+    price: 0,
+    pricingUnit: "",
+    discount: null,
+    deliveryTime: 0,
+    deliveryTimeUnit: "",
+    revisionCount: null,
+    deliveryFormats: [],
+    features: [],
+    requirements: [],
+    sampleUrl: "",
+    thumbnail: "",
+    gallery: [],
+    specifications: "",
+    coverageAreas: [],
+    estimatedReach: 0,
+    tags: [],
+    sampleFile: undefined,
+    thumbnailFile: undefined,
+    galleryFiles: [],
+  };
+  const { control, handleSubmit, reset, setValue, getValues, watch } = useForm<
+    ServiceSchemaType | any
+  >({
     resolver: zodResolver(serviceSchema),
-    defaultValues: {
-      title: "",
-      categoryId: 0,
-      description: "",
-      type: "",
-      price: 0,
-      discount: null,
-      pricingUnit: "",
-      deliveryTime: 1,
-      deliveryTimeUnit: "days",
-      revisionCount: null,
-      deliveryFormats: [],
-      features: [],
-      requirements: [],
-      sampleUrl: "",
-      thumbnail: "",
-      gallery: [],
-      specifications: "",
-      coverageAreas: [],
-      estimatedReach: 0,
-      tags: "",
-      sampleFile: undefined,
-      thumbnailFile: undefined,
-      galleryFiles: [],
-    },
+    defaultValues: defaultValues,
   });
 
   const getServices = useCallback(async () => {
@@ -58,7 +65,12 @@ export default function useServices() {
       setFetching(true);
 
       const response = search
-        ? await ServiceAPI.search({ page: currentPage, size: limit, q: search, filter })
+        ? await ServiceAPI.search({
+            page: currentPage,
+            size: limit,
+            q: search,
+            filter,
+          })
         : await ServiceAPI.list({ page: currentPage, limit, filter });
 
       if (response?.success) {
@@ -92,9 +104,12 @@ export default function useServices() {
       setLoading(true);
       // Thumbnail required (mirror Template/Location behavior)
       if (values.thumbnailFile) {
-        const thumbnailRes: UploadedFileResponse = await FileAPI.uploadSingle(values.thumbnailFile, {
-          prefix: "service-thumbnail",
-        });
+        const thumbnailRes: UploadedFileResponse = await FileAPI.uploadSingle(
+          values.thumbnailFile,
+          {
+            prefix: "service-thumbnail",
+          },
+        );
         values.thumbnail = thumbnailRes.s3Key;
       } else {
         toast.error("Thumbnail is required");
@@ -103,9 +118,12 @@ export default function useServices() {
 
       // Sample file optional: if provided, upload and set sampleUrl
       if (values.sampleFile) {
-        const sampleRes: UploadedFileResponse = await FileAPI.uploadSingle(values.sampleFile, {
-          prefix: "service-sample",
-        });
+        const sampleRes: UploadedFileResponse = await FileAPI.uploadSingle(
+          values.sampleFile,
+          {
+            prefix: "service-sample",
+          },
+        );
         values.sampleUrl = sampleRes.s3Key;
       }
 
@@ -113,28 +131,35 @@ export default function useServices() {
       delete values.sampleFile;
 
       // Convert tags from comma-separated string to array
-      if (typeof values.tags === 'string' && values.tags.trim()) {
-        values.tags = values.tags.split(',').map((t: string) => t.trim()).filter(Boolean);
+      if (typeof values.tags === "string" && values.tags.trim()) {
+        values.tags = values.tags
+          .split(",")
+          .map((t: string) => t.trim())
+          .filter(Boolean);
       } else if (!values.tags) {
         values.tags = [];
       }
 
       // Gallery upload
       if (values.galleryFiles && values.galleryFiles.length > 0) {
-        const galleryRes: UploadedFileResponse[] = await FileAPI.uploadBulk(values.galleryFiles, {
-          prefix: "service-gallery",
-        });
-        values.gallery = galleryRes.map(res => res.s3Key);
+        const galleryRes: UploadedFileResponse[] = await FileAPI.uploadBulk(
+          values.galleryFiles,
+          {
+            prefix: "service-gallery",
+          },
+        );
+        values.gallery = galleryRes.map((res) => res.s3Key);
       }
       delete values.galleryFiles;
 
       const response = await ServiceAPI.create(values);
       if (response.success) {
-        toast.success("Service created!");
+        toast.success("Service uploaded!");
         setSuccess(true);
-        reset();
+        reset(defaultValues);
+        router.push("/services");
       } else {
-        toast.error(response.message || "Unable to create service");
+        toast.error(response.message || "Unable to upload service");
       }
     } catch (err: any) {
       toast.error(err.message || "Something went wrong");
@@ -150,16 +175,22 @@ export default function useServices() {
 
       // Optional thumbnail change
       if (values.thumbnailFile) {
-        const thumbnailRes: UploadedFileResponse = await FileAPI.uploadSingle(values.thumbnailFile, {
-          prefix: "service-thumbnail",
-        });
+        const thumbnailRes: UploadedFileResponse = await FileAPI.uploadSingle(
+          values.thumbnailFile,
+          {
+            prefix: "service-thumbnail",
+          },
+        );
         values.thumbnail = thumbnailRes.s3Key;
       }
       // Optional sample file change
       if (values.sampleFile) {
-        const sampleRes: UploadedFileResponse = await FileAPI.uploadSingle(values.sampleFile, {
-          prefix: "service-sample",
-        });
+        const sampleRes: UploadedFileResponse = await FileAPI.uploadSingle(
+          values.sampleFile,
+          {
+            prefix: "service-sample",
+          },
+        );
         values.sampleUrl = sampleRes.s3Key;
       }
 
@@ -167,18 +198,24 @@ export default function useServices() {
       delete values.sampleFile;
 
       // Convert tags from comma-separated string to array
-      if (typeof values.tags === 'string' && values.tags.trim()) {
-        values.tags = values.tags.split(',').map((t: string) => t.trim()).filter(Boolean);
+      if (typeof values.tags === "string" && values.tags.trim()) {
+        values.tags = values.tags
+          .split(",")
+          .map((t: string) => t.trim())
+          .filter(Boolean);
       } else if (!values.tags) {
         values.tags = [];
       }
 
       // Gallery upload
       if (values.galleryFiles && values.galleryFiles.length > 0) {
-        const galleryRes: UploadedFileResponse[] = await FileAPI.uploadBulk(values.galleryFiles, {
-          prefix: "service-gallery",
-        });
-        values.gallery = galleryRes.map(res => res.s3Key);
+        const galleryRes: UploadedFileResponse[] = await FileAPI.uploadBulk(
+          values.galleryFiles,
+          {
+            prefix: "service-gallery",
+          },
+        );
+        values.gallery = galleryRes.map((res) => res.s3Key);
       }
       delete values.galleryFiles;
 
@@ -192,6 +229,7 @@ export default function useServices() {
       if (response.success) {
         toast.success("Service updated!");
         setSuccess(true);
+        router.push("/services");
       } else {
         toast.error(response.message || "Unable to update");
       }
@@ -202,20 +240,23 @@ export default function useServices() {
     }
   });
 
-  const deleteService = useCallback(async (id: number) => {
-    try {
-      setLoading(true);
-      const response = await ServiceAPI.delete(id);
-      if (response.success) {
-        toast.success("Service deleted!");
-        await getServices();
+  const deleteService = useCallback(
+    async (id: number) => {
+      try {
+        setLoading(true);
+        const response = await ServiceAPI.delete(id);
+        if (response.success) {
+          toast.success("Service deleted!");
+          await getServices();
+        }
+      } catch (err: any) {
+        console.error("Delete error:", err.message);
+      } finally {
+        setLoading(false);
       }
-    } catch (err: any) {
-      console.error("Delete error:", err.message);
-    } finally {
-      setLoading(false);
-    }
-  }, [getServices]);
+    },
+    [getServices],
+  );
 
   return {
     // form

@@ -151,7 +151,7 @@ const KycAdminDashboard = () => {
 
   return (
     <>
-      <Row className="g-3">
+      <Row className="g-2">
         <Col md={3}>
           <StatCard title="Total" value={Number((stats as any)?.total ?? 0)} icon="solar:document-bold-duotone" />
         </Col>

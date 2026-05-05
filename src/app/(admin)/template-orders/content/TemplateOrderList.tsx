@@ -148,7 +148,7 @@ const TemplateOrderList = ({ mode = "admin" }: TemplateOrderListProps) => {
                     {!fetching && templateOrders.length > 0 && (
                         <>
                             {viewMode === "grid" ? (
-                                <div className="row g-3">
+                                <div className="row g-2">
                                     {templateOrders.map((order) => (
                                         <div key={order.id} className="col-md-6 col-xl-4 d-flex">
                                             <TemplateOrderCard

@@ -1,7 +1,5 @@
 'use client'
 import { createContext, useContext, useEffect, useState } from 'react'
-
-import { getUserById } from '@/helpers/data'
 import type { ChildrenType } from '@/types/component-props'
 import type { ChatContextType, ChatOffcanvasStatesType, OffcanvasControlType } from '@/types/context'
 import { UserType } from '@/types/data'
@@ -27,8 +25,7 @@ export const ChatProvider = ({ children }: ChildrenType) => {
   })
 
   const changeActiveChat = async (userId: UserType['id']) => {
-    const user = await getUserById(userId)
-    if (user) setActiveChat(user)
+   
   }
 
   const toggleChatList: OffcanvasControlType['toggle'] = () => {

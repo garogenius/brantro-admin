@@ -14,7 +14,7 @@ const ServiceFormShimmer = () => {
               </CardTitle>
             </CardHeader>
             <CardBody className="placeholder-glow">
-              <Row className="g-3">
+              <Row className="g-2">
                 <Col md={6}>
                   <div className="placeholder col-12" style={{ height: 40 }} />
                 </Col>
@@ -47,7 +47,7 @@ const ServiceFormShimmer = () => {
             <CardBody className="placeholder-glow">
               <div className="border rounded-4 overflow-hidden bg-light-subtle position-relative" style={{ height: 200 }} />
               <div className="mt-4">
-                <Row className="g-3">
+                <Row className="g-2">
                   <Col md={12}>
                     <div className="placeholder col-12" style={{ height: 40 }} />
                   </Col>

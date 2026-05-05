@@ -255,11 +255,12 @@ const ServiceDetails = ({ id }: { id: number }) => {
 
                 {/* Pricing Details */}
                 <div className="mt-4">
-                  <Row className="g-3">
-                    {service.deliveryTime && (
-                      <Col xs={6}>
-                        <div className="text-muted mb-1 d-flex align-items-center gap-1">
-                          <i className="bx bx-time text-muted fs-5"></i> Delivery Time
+                  <Row className="g-2">
+                    {service.deliveryDays && (
+                      <Col md={6}>
+                        <div className="p-3 border rounded bg-light-subtle">
+                          <div className="text-muted small mb-1">Delivery Days</div>
+                          <div className="fw-medium">{service.deliveryDays}</div>
                         </div>
                         <div className="fw-medium">{service.deliveryTime} {service.deliveryTimeUnit}</div>
                       </Col>
@@ -320,7 +321,7 @@ const ServiceDetails = ({ id }: { id: number }) => {
                 )}
 
                 {/* New Fields Grid */}
-                <Row className="mt-4 g-3">
+                <Row className="mt-4 g-2">
                   {service.estimatedReach !== undefined && service.estimatedReach !== null && (
                     <Col md={6}>
                       <div className="p-3 border rounded bg-light-subtle h-100">
@@ -363,7 +364,7 @@ const ServiceDetails = ({ id }: { id: number }) => {
                 {service.gallery && service.gallery.length > 0 && (
                   <div className="mt-4">
                     <h5 className="fw-medium mb-3">Gallery</h5>
-                    <Row className="g-3">
+                    <Row className="g-2">
                       {service.gallery.map((imageUrl, idx) => (
                         <Col md={4} key={idx}>
                           <div className="position-relative border rounded overflow-hidden shadow-sm" style={{ aspectRatio: '16/9' }}>

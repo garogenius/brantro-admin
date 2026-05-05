@@ -22,7 +22,7 @@ export default function MessageViewModal({ show, onHide, message }: { show: bool
           <div className="py-4 text-center text-muted">Loading...</div>
         ) : (
           <div className="d-flex flex-column gap-4">
-            <Row className="g-3 align-items-center">
+            <Row className="g-2 align-items-center">
               <Col xs="auto">
                 <div className="rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center" style={{ width: 48, height: 48 }}>
                   <span className="fw-semibold">{message.name?.[0]?.toUpperCase() || "?"}</span>

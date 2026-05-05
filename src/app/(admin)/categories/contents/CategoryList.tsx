@@ -178,7 +178,7 @@ const CategoryList: React.FC = () => {
 
           {/* Categories grid */}
           {!fetching && !isEmpty && (
-            <Row className="g-3">
+            <Row className="g-2">
               {categories.map((category: Category) => (
                 <Col key={category.id} xs={12} md={6} lg={4}>
                   <CategoryCard
