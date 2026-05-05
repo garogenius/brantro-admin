@@ -68,7 +68,7 @@ const StepThree = ({ formData, updateFormData }: Props) => {
               <input type="number" step="0.1" className="form-control-custom w-100 border-0" placeholder="e.g. 3.5"
                 value={formData.averageEngagementRate} onChange={e => updateFormData({ averageEngagementRate: e.target.value })} />
             </div>
-            <SelectField label="Availability" value={formData.availabilityType} options={['Full Time', 'Part Time', 'Campaign Based', 'Contract']} onChange={v => updateFormData({ availabilityType: v })} />
+            <SelectField label="Availability" value={formData.availabilityType} options={['Full time', 'Part time', 'On demand', 'Contract', 'Campaign based']} onChange={v => updateFormData({ availabilityType: v })} />
             <SelectField label="Primary Language" value={formData.primaryLanguage} options={['English', 'Yoruba', 'Igbo', 'Hausa', 'Pidgin', 'French']} onChange={v => updateFormData({ primaryLanguage: v })} />
             <div className="col-12">
               <label className="fw-bold small d-block mb-1">Content Formats</label>
@@ -94,7 +94,7 @@ const StepThree = ({ formData, updateFormData }: Props) => {
               <input type="number" className="form-control-custom w-100 border-0" placeholder="e.g. 7"
                 value={formData.numberOfProductions} onChange={e => updateFormData({ numberOfProductions: e.target.value })} />
             </div>
-            <SelectField label="Availability" value={formData.availabilityType} options={['Full Time', 'Part Time', 'Campaign Based', 'Freelance']} onChange={v => updateFormData({ availabilityType: v })} />
+            <SelectField label="Availability" value={formData.availabilityType} options={['Full time', 'Part time', 'On demand', 'Contract', 'Campaign based']} onChange={v => updateFormData({ availabilityType: v })} />
             <SelectField label="Primary Language" value={formData.primaryLanguage} options={['English', 'Yoruba', 'Igbo', 'Hausa', 'Pidgin', 'French']} onChange={v => updateFormData({ primaryLanguage: v })} />
             <div className="col-12">
               <label className="fw-bold small d-block mb-1">Genres</label>
@@ -223,8 +223,22 @@ const StepThree = ({ formData, updateFormData }: Props) => {
             </div>
             <div className="col-12">
               <label className="fw-bold small d-block mb-1">Service Types</label>
-              <MultiSelectDropdown options={role === 'PRODUCER' ? ['Movie Production', 'Music Production', 'Documentary', 'TV Show', 'Commercial'] : ['Influencer Management', 'Artist Management', 'Brand Deals', 'Tours & Events', 'PR Management']} selected={formData.serviceTypes} onChange={v => updateFormData({ serviceTypes: v })} placeholder="Select service types..." />
+              <MultiSelectDropdown options={role === 'PRODUCER' ? ['Short film production', 'Movie production', 'Music video production', 'Youtube video production', 'Skits and comedy video documentary production', 'Web series production'] : ['Influencer Management', 'Artist Management', 'Brand Deals', 'Tours & Events', 'PR Management']} selected={formData.serviceTypes} onChange={v => updateFormData({ serviceTypes: v })} placeholder="Select service types..." />
             </div>
+            {role === 'PRODUCER' && (
+              <div className="col-12">
+                <label className="fw-bold small d-block mb-1">Producer Specialization</label>
+                <div className="position-relative">
+                  <select className="form-control-custom w-100 border-0 appearance-none" style={{ WebkitAppearance: 'none', MozAppearance: 'none', appearance: 'none' }}
+                    value={formData.specialization} onChange={e => updateFormData({ specialization: e.target.value })}>
+                    <option value="">Select Specialization</option>
+                    {['Short film production', 'Movie production', 'Music video production', 'Youtube video production', 'Skits and comedy video documentary production', 'Web series', 'Social media video content', 'Brand and sponsored content'].map(s =>
+                      <option key={s} value={s}>{s}</option>)}
+                  </select>
+                  <span className="material-symbols-outlined position-absolute end-0 top-50 translate-middle-y me-2 text-muted" style={{ pointerEvents: 'none', fontSize: '18px' }}>expand_more</span>
+                </div>
+              </div>
+            )}
           </>
         )}
 
@@ -241,7 +255,7 @@ const StepThree = ({ formData, updateFormData }: Props) => {
               <input type="number" className="form-control-custom w-100 border-0" placeholder="e.g. 100"
                 value={formData.numberOfProjects} onChange={e => updateFormData({ numberOfProjects: e.target.value })} />
             </div>
-            <SelectField label="Availability" value={formData.availabilityType} options={['Full Time', 'Part Time', 'Freelance', 'Contract']} onChange={v => updateFormData({ availabilityType: v })} />
+            <SelectField label="Availability" value={formData.availabilityType} options={['Full time', 'Part time', 'On demand', 'Contract', 'Campaign based']} onChange={v => updateFormData({ availabilityType: v })} />
             <SelectField label="Primary Language" value={formData.primaryLanguage} options={['English', 'Yoruba', 'Igbo', 'Hausa', 'Pidgin', 'French']} onChange={v => updateFormData({ primaryLanguage: v })} />
             <div className="col-12">
               <label className="fw-bold small d-block mb-1">Contact Phone</label>
@@ -263,7 +277,7 @@ const StepThree = ({ formData, updateFormData }: Props) => {
               <input type="number" className="form-control-custom w-100 border-0" placeholder="e.g. 6"
                 value={formData.yearsOfExperience} onChange={e => updateFormData({ yearsOfExperience: e.target.value })} />
             </div>
-            <SelectField label="Availability" value={formData.availabilityType} options={['Campaign Based', 'Full Time', 'Freelance', 'Contract']} onChange={v => updateFormData({ availabilityType: v })} />
+            <SelectField label="Availability" value={formData.availabilityType} options={['Full time', 'Part time', 'On demand', 'Contract', 'Campaign based']} onChange={v => updateFormData({ availabilityType: v })} />
             <SelectField label="Primary Language" value={formData.primaryLanguage} options={['English', 'Yoruba', 'Igbo', 'Hausa', 'Pidgin', 'French']} onChange={v => updateFormData({ primaryLanguage: v })} />
             <div className="col-12 col-md-6">
               <label className="fw-bold small d-block mb-1">Contact Phone</label>

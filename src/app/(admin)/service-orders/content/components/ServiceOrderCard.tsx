@@ -36,7 +36,7 @@ const ServiceOrderCard = ({
   const serviceThumbnail = primaryService?.thumbnail;
   const serviceTitle = primaryService?.title;
   const serviceType = primaryService?.type;
-  const serviceDeliveryDays = primaryService?.deliveryDays || (order as any).deliveryDays;
+  const serviceDeliveryTime = primaryService?.deliveryTime || (order as any).deliveryTime;
 
   // Format service type for display
   const formatServiceType = (type: string | undefined): string => {
@@ -137,12 +137,12 @@ const ServiceOrderCard = ({
               </div>
             </div>
           )}
-          {serviceDeliveryDays && (
+          {serviceDeliveryTime && (
             <div className="text-end">
               <div className="text-muted small mb-1" style={{ fontSize: '11px' }}>Delivery</div>
               <div className="d-flex align-items-center gap-1 justify-content-end">
                 <IconifyIcon icon="solar:calendar-bold-duotone" className="fs-18" style={{ color: '#003380' }} />
-                <h5 className="mb-0 fw-bold text-dark" style={{ fontSize: '18px' }}>{serviceDeliveryDays} days</h5>
+                <h5 className="mb-0 fw-bold text-dark" style={{ fontSize: '18px' }}>{serviceDeliveryTime} {primaryService?.deliveryTimeUnit || (order as any).deliveryTimeUnit || 'Days'}</h5>
               </div>
             </div>
           )}

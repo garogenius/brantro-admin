@@ -45,7 +45,7 @@ export const artistSignupSchema = baseSignupSchema.extend({
     numberOfProductions: z.number().optional(),
     availabilityType: z.string().optional(),
     portfolioLink: z.string().url("Must be a valid URL").optional().or(z.literal("")),
-    managementType: z.enum(["SELF", "MANAGED"]).default("SELF"),
+    managementType: z.enum(["SELF", "TALENT_MANAGER", "AGENCY"]).default("SELF"),
   }),
 });
 
@@ -137,6 +137,7 @@ export const producerSignupSchema = baseSignupSchema.extend({
     yearsOfExperience: z.number().optional(),
     numberOfProductions: z.number().optional(),
     portfolioLink: z.string().url("Must be a valid URL").optional().or(z.literal("")),
+    specialization: z.string().optional(),
   }),
 });
 

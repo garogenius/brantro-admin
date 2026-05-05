@@ -7,7 +7,8 @@ export interface Service {
   price: number;
   discount?: number;
   pricingUnit?: string;
-  deliveryDays: number;
+  deliveryTime: number;
+  deliveryTimeUnit: string;
   durationDays?: number;
   revisionCount?: number;
   deliveryFormats?: string[];
