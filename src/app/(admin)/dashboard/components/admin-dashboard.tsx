@@ -218,36 +218,11 @@ const AdminDashboard = () => {
       <Col lg={12}>
         {/* Stats Cards Row */}
         {fetching ? (
-          <WalletStatsShimmer />
+          <WalletStatsShimmer count={3} lg={4} />
         ) : (
           <Row className="mb-4 g-2">
-            {/* Wallet Balance Card */}
-            <Col md={6} lg={3}>
-              <Card className="border-0 shadow-sm overflow-hidden">
-                <CardBody className="bg-primary text-white position-relative">
-                  <div className="d-flex align-items-center justify-content-between">
-                    <div className="flex-grow-1">
-                      <p className="text-white-50 mb-1 small">Wallet Balance</p>
-                      <h3 className="mb-0 fw-bold">
-                        {wallet ? formatCurrency(wallet.balance) : "₦0.00"}
-                      </h3>
-                      <small className="text-white-50">
-                        {wallet?.currency || "NGN"}
-                      </small>
-                    </div>
-                    <div className="avatar-md bg-white bg-opacity-20 rounded flex-centered">
-                      <IconifyIcon
-                        icon="solar:wallet-bold-duotone"
-                        className="fs-24 text-white"
-                      />
-                    </div>
-                  </div>
-                </CardBody>
-              </Card>
-            </Col>
-
             {/* Total Credits Card */}
-            <Col md={6} lg={3}>
+            <Col md={6} lg={4}>
               <Card className="border-0 shadow-sm overflow-hidden">
                 <CardBody className="bg-success-subtle position-relative">
                   <div className="d-flex align-items-center justify-content-between">
@@ -270,7 +245,7 @@ const AdminDashboard = () => {
             </Col>
 
             {/* Total Debits Card */}
-            <Col md={6} lg={3}>
+            <Col md={6} lg={4}>
               <Card className="border-0 shadow-sm overflow-hidden">
                 <CardBody className="bg-danger-subtle position-relative">
                   <div className="d-flex align-items-center justify-content-between">
@@ -293,7 +268,7 @@ const AdminDashboard = () => {
             </Col>
 
             {/* Total Transactions Card */}
-            <Col md={6} lg={3}>
+            <Col md={6} lg={4}>
               <Card className="border-0 shadow-sm overflow-hidden">
                 <CardBody className="bg-info-subtle position-relative">
                   <div className="d-flex align-items-center justify-content-between">

@@ -37,7 +37,7 @@ const StepFive = ({ formData, updateFormData }: Props) => {
       <div className="row g-2">
         {/* Personal Info */}
         <div className="col-12">
-          {formData.managementType === 'MANAGED' ? (
+          {(formData.managementType === 'TALENT_MANAGER' || formData.managementType === 'AGENCY') ? (
             <>
               <label className="fw-bold small d-block mb-1">
                 Your Manager's Name <span className="text-danger">*</span>

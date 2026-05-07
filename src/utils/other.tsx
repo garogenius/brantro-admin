@@ -39,9 +39,11 @@ export const getRatingStatus = (rating: number) => {
   return ratingStatus
 }
 
-export const formatPriceRange = (priceRange?: string | null) => {
-  if (!priceRange) return "0.0";
-  return priceRange.split('-').map(p => {
+export const formatPriceRange = (priceRange?: any) => {
+  if (priceRange === null || priceRange === undefined) return "0.0";
+  const str = typeof priceRange === 'string' ? priceRange : String(priceRange);
+  if (!str.trim()) return "0.0";
+  return str.split('-').map(p => {
     const num = Number(p.trim());
     return isNaN(num) ? p.trim() : num.toLocaleString();
   }).join(' - ');

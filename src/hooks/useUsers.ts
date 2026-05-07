@@ -5,7 +5,7 @@ import { toast } from "react-toastify";
 import { UserAPI } from "@/lib/api/user.api";
 import { UserModel, UserAnalytics, UsersListResponsePayload, UserStatusUpdatePayload } from "@/types/user.model";
 
-export default function useUsers() {
+export default function useUsers(initialFilter: Record<string, any> = {}) {
   const [users, setUsers] = useState<UserModel[]>([]);
   const [analytics, setAnalytics] = useState<UserAnalytics | null>(null);
   const [loading, setLoading] = useState(false);
@@ -14,7 +14,7 @@ export default function useUsers() {
   const [currentPage, setCurrentPage] = useState(0); // 0-based
   const [totalPages, setTotalPages] = useState(1);
   const [search, setSearch] = useState("");
-  const [filter, setFilter] = useState<Record<string, any>>({});
+  const [filter, setFilter] = useState<Record<string, any>>(initialFilter);
   const limit = 15;
 
   const getUsers = useCallback(async () => {

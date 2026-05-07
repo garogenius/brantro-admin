@@ -30,6 +30,12 @@ export const INFLUENCER_MENU_ITEMS: MenuItemType[] = [
         url: "/ad-slots",
         parentKey: "billboard-group",
       },
+      {
+        key: "billboard-placements",
+        label: "Ad Orders",
+        url: "/ad-placements",
+        parentKey: "billboard-group",
+      },
     ],
   },
 

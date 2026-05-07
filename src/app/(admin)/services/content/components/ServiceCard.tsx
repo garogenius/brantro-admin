@@ -71,7 +71,7 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
           <div className="d-flex align-items-center gap-1">
             <div className="d-flex align-items-center" style={{ gap: "2px" }}>
               {Array.from({ length: 5 }).map((_, i) => {
-                const rating = Number((service as any)?.averageRating ?? 0);
+                const rating = Number(service.averageRating ?? 0);
                 const filled = i < Math.round(rating);
                 return (
                   <IconifyIcon
@@ -87,7 +87,7 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
               className="small text-muted fw-medium ms-1"
               style={{ fontSize: "13px" }}
             >
-              {Number((service as any)?.averageRating ?? 0).toFixed(1)}
+              {Number(service.averageRating ?? 0).toFixed(1)}
             </span>
           </div>
 
@@ -102,7 +102,7 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
               className="small text-muted fw-medium"
               style={{ fontSize: "13px" }}
             >
-              {(service as any)?.totalLikes ?? 0}
+              {service.totalLikes ?? 0}
             </span>
           </div>
         </div>
@@ -230,12 +230,12 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
                 color: "#fff",
               }}
             >
-              {((service as any)?.totalOrders ??
-                (service as any)?.ordersCount ??
+              {(service.totalOrders ??
+                service.ordersCount ??
                 0) > 99
                 ? "99+"
-                : ((service as any)?.totalOrders ??
-                  (service as any)?.ordersCount ??
+                : (service.totalOrders ??
+                  service.ordersCount ??
                   0)}
             </span>
           </div>

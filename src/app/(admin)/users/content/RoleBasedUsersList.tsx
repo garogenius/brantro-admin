@@ -12,6 +12,7 @@ import UsersTableShimmer from './components/UsersTableShimmer'
 import UsersGridShimmer from './components/UsersGridShimmer'
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
+import { useAuthStore } from '@/store/auth.store'
 import EditUserModal from './components/EditUserModal'
 import UserCard from '@/app/(admin)/users/content/components/UserCard'
 import ConfirmModal from '@/components/modals/ConfirmModal'
@@ -26,10 +27,10 @@ const ROLE_MAP: Record<string, string> = {
   'tv-station': 'TV_STATION',
   'media-house': 'MEDIA_HOUSE',
   'advertiser': 'ADVERTISER',
-  'host': 'USER', // Host uses USER role
+  'host': 'HOST',
   'producer': 'PRODUCER',
   'talent-manager': 'TALENT_MANAGER',
-  'ugc-creator': 'UGC_CREATOR',
+  'ugc-creator': 'CREATOR',
 };
 
 // Role display names
@@ -54,7 +55,15 @@ const RoleBasedUsersList = ({ roleKey }: RoleBasedUsersListProps) => {
   const roleFilter = ROLE_MAP[roleKey] || '';
   const roleDisplayName = ROLE_DISPLAY_NAMES[roleKey] || 'Users';
 
-  const { users, analytics, fetching, loading, getUsers, updateUser, updateUserStatus, deleteUser, currentPage, totalPages, setCurrentPage, search, setSearch, filter, setFilter } = useUsers()
+  const { user: currentUser } = useAuthStore()
+  const isTalentManager = currentUser?.role === 'TALENT_MANAGER'
+
+  const initialFilter: Record<string, any> = roleFilter ? { role: roleFilter } : {}
+  if (isTalentManager && currentUser?.id) {
+    initialFilter.referredById = currentUser.id
+  }
+
+  const { users, analytics, fetching, loading, getUsers, updateUser, updateUserStatus, deleteUser, currentPage, totalPages, setCurrentPage, search, setSearch, filter, setFilter } = useUsers(initialFilter)
   const router = useRouter()
 
   const [operatingId, setOperatingId] = useState<number | null>(null)
@@ -64,12 +73,20 @@ const RoleBasedUsersList = ({ roleKey }: RoleBasedUsersListProps) => {
   const [confirmDeleteId, setConfirmDeleteId] = useState<number | null>(null)
   const [showConfirm, setShowConfirm] = useState(false)
 
+  const displayedUsers = isTalentManager && currentUser?.id
+    ? users.filter(u => u.referredById === currentUser.id)
+    : users
+
   // Set role filter on mount and when roleKey changes
   useEffect(() => {
     if (roleFilter) {
-      setFilter({ role: roleFilter })
+      const newFilter: Record<string, any> = { role: roleFilter }
+      if (isTalentManager && currentUser?.id) {
+        newFilter.referredById = currentUser.id
+      }
+      setFilter(newFilter)
     }
-  }, [roleFilter, setFilter])
+  }, [roleFilter, isTalentManager, currentUser?.id, setFilter])
 
   useEffect(() => {
     getUsers()
@@ -139,6 +156,19 @@ const RoleBasedUsersList = ({ roleKey }: RoleBasedUsersListProps) => {
                         Add Influencer
                       </Button>
                     )}
+
+                    {roleKey === 'artist' && (
+                      <Button
+                        size="sm"
+                        onClick={() => router.push('/users/artist/upload')}
+                        style={{ backgroundColor: '#003380', borderColor: '#003380', color: '#fff' }}
+                        onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#002966'; e.currentTarget.style.borderColor = '#002966'; }}
+                        onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#003380'; e.currentTarget.style.borderColor = '#003380'; }}
+                      >
+                        <IconifyIcon icon="bx:plus" className="me-1" />
+                        Add Artist
+                      </Button>
+                    )}
                   </div>
                 </CardHeader>
               </Card>
@@ -148,7 +178,7 @@ const RoleBasedUsersList = ({ roleKey }: RoleBasedUsersListProps) => {
                 <UsersGridShimmer />
               ) : (
                 <div className="mt-3">
-                  {users.length === 0 ? (
+                  {displayedUsers.length === 0 ? (
                     <Card>
                       <CardBody className="text-center py-5">
                         <IconifyIcon icon="solar:users-group-two-rounded-bold-duotone" className="fs-48 text-muted mb-3" />
@@ -157,7 +187,7 @@ const RoleBasedUsersList = ({ roleKey }: RoleBasedUsersListProps) => {
                     </Card>
                   ) : (
                     <Row className="g-2">
-                      {users.map((u) => (
+                      {displayedUsers.map((u) => (
                         <Col key={u.id} xs={12} sm={6} md={3} xl={3}>
                           <UserCard
                             user={u}
@@ -178,7 +208,7 @@ const RoleBasedUsersList = ({ roleKey }: RoleBasedUsersListProps) => {
                 </div>
               )}
 
-              {!fetching && users.length > 0 && (
+              {!fetching && displayedUsers.length > 0 && (
                 <div className="mt-3">
                   <Pagination currentPage={currentPage + 1} totalPages={totalPages} onPageChange={(p) => {
                     setCurrentPage(p - 1)
@@ -245,6 +275,19 @@ const RoleBasedUsersList = ({ roleKey }: RoleBasedUsersListProps) => {
                       Add Influencer
                     </Button>
                   )}
+
+                  {roleKey === 'artist' && (
+                    <Button
+                      size="sm"
+                      onClick={() => router.push('/users/artist/upload')}
+                      style={{ backgroundColor: '#003380', borderColor: '#003380', color: '#fff' }}
+                      onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#002966'; e.currentTarget.style.borderColor = '#002966'; }}
+                      onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#003380'; e.currentTarget.style.borderColor = '#003380'; }}
+                    >
+                      <IconifyIcon icon="bx:plus" className="me-1" />
+                      Add Artist
+                    </Button>
+                  )}
                 </div>
               </div>
 
@@ -254,7 +297,7 @@ const RoleBasedUsersList = ({ roleKey }: RoleBasedUsersListProps) => {
                 <UsersTableShimmer />
               ) : (
                 <>
-                  {users.length === 0 ? (
+                  {displayedUsers.length === 0 ? (
                     <CardBody className="text-center py-5">
                       <IconifyIcon icon="solar:users-group-two-rounded-bold-duotone" className="fs-48 text-muted mb-3" />
                       <p className="text-muted">No {roleDisplayName.toLowerCase()} found</p>
@@ -274,7 +317,7 @@ const RoleBasedUsersList = ({ roleKey }: RoleBasedUsersListProps) => {
                             </tr>
                           </thead>
                           <tbody>
-                            {users.map((u) => {
+                            {displayedUsers.map((u) => {
                               const fallbackImg = getRandomAvatar(u.id || u.name)
                               return (
                                 <tr key={u.id}>

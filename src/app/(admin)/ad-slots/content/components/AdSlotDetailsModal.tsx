@@ -359,12 +359,22 @@ const AdSlotDetailsModal: React.FC<AdSlotDetailsModalProps> = ({
         <Button variant="light" onClick={onHide}>
           Close
         </Button>
-        {slot.user && (
-          <Link href={`/user/details?id=${slot.user.id}`} className="btn btn-primary">
-            <IconifyIcon icon="bx:user" className="me-1" />
-            View Owner Profile
+        <div className="d-flex gap-2">
+          <Link 
+            href={`/ad-placements?adSlotId=${slot.id}&slotName=${encodeURIComponent(slot.title)}`}
+            className="btn btn-soft-info"
+            onClick={onHide}
+          >
+            <IconifyIcon icon="solar:clipboard-list-bold-duotone" className="me-1" />
+            View Orders
           </Link>
-        )}
+          {slot.user && (
+            <Link href={`/user/details?id=${slot.user.id}`} className="btn btn-primary">
+              <IconifyIcon icon="bx:user" className="me-1" />
+              View Owner Profile
+            </Link>
+          )}
+        </div>
       </Modal.Footer>
     </Modal>
   );

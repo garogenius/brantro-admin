@@ -175,7 +175,7 @@ const AdSlotCard = ({ slot, onView, onEdit, onDelete }: AdSlotCardProps) => {
           </Dropdown>
           <div className="position-relative flex-grow-1">
             <Link
-              href={`/ad-campaigns?adSlotId=${id}&slotName=${encodeURIComponent(title)}`}
+              href={`/ad-placements?adSlotId=${id}&slotName=${encodeURIComponent(title)}`}
               className="btn w-100 d-flex align-items-center justify-content-center gap-1"
               style={{
                 backgroundColor: '#003380',

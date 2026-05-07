@@ -9,6 +9,7 @@ import SearchInput from "@/components/SearchInput";
 import { useEffect, useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import useAdCampaigns from "@/hooks/useAdCampaigns";
+import { useAuthStore } from "@/store/auth.store";
 import AdCampaignCard from "./components/AdCampaignCard";
 import AdCampaignCardShimmer from "./components/AdCampaignCardShimmer";
 import AdCampaignAdminCancelModal from "./components/AdCampaignAdminCancelModal";
@@ -20,6 +21,7 @@ interface AdCampaignListProps {
 }
 
 const AdCampaignList = ({ mode = "admin" }: AdCampaignListProps) => {
+    const user = useAuthStore((s) => s.user);
     const searchParams = useSearchParams();
     const typeParam = searchParams.get("type");
     const adSlotIdParam = searchParams.get("adSlotId");
@@ -91,20 +93,22 @@ const AdCampaignList = ({ mode = "admin" }: AdCampaignListProps) => {
         }
     }, [locationIdParam, setFilter]);
 
+    const isAdmin = user?.role === "ADMIN" || user?.role === "SUPER_ADMIN";
+
     useEffect(() => {
-        if (mode === "admin") {
+        if (isAdmin) {
             getAllCampaigns();
         } else {
             getMyCampaigns();
         }
-    }, [mode, getAllCampaigns, getMyCampaigns, filter]);
+    }, [isAdmin, getAllCampaigns, getMyCampaigns, filter]);
 
     const handlePageChange = (page: number) => {
         setCurrentPage(page - 1);
     };
 
     const refreshList = () => {
-        if (mode === "admin") {
+        if (isAdmin) {
             getAllCampaigns();
         } else {
             getMyCampaigns();
@@ -112,7 +116,7 @@ const AdCampaignList = ({ mode = "admin" }: AdCampaignListProps) => {
     };
 
     const getPageTitle = () => {
-        let baseTitle = mode === "admin" ? "All Ad Campaigns" : "My Ad Campaigns";
+        let baseTitle = mode === "admin" ? "All Ad Campaigns" : (user?.role === 'ADVERTISER' ? "My Ad Campaigns" : "Ad Campaigns");
         if (slotNameParam) return `All Ad Campaigns for ${slotNameParam}`;
         if (typeParam === "BILLBOARD") return `Billboard ${baseTitle}`;
         if (typeParam === "SCREEN") return `Digital Screen ${baseTitle}`;
@@ -154,7 +158,7 @@ const AdCampaignList = ({ mode = "admin" }: AdCampaignListProps) => {
                                     setCurrentPage(0);
                                 }}
                                 onSearch={() => {
-                                    if (mode === "admin") getAllCampaigns();
+                                    if (isAdmin) getAllCampaigns();
                                     else getMyCampaigns();
                                 }}
                             />
@@ -285,10 +289,10 @@ const AdCampaignList = ({ mode = "admin" }: AdCampaignListProps) => {
                                                                         <IconifyIcon icon="bx:play" />
                                                                     </button>
                                                                 )}
-                                                                {campaign.status !== "CANCELLED" && (mode === "admin" || campaign.status === "PENDING") && (
+                                                                {campaign.status !== "CANCELLED" && (isAdmin || campaign.status === "PENDING") && (
                                                                     <button
                                                                         onClick={() => {
-                                                                            if (mode === "admin") {
+                                                                            if (isAdmin) {
                                                                                 setCancelTargetId(campaign.id);
                                                                                 setShowCancelModal(true);
                                                                             } else {
@@ -302,7 +306,7 @@ const AdCampaignList = ({ mode = "admin" }: AdCampaignListProps) => {
                                                                         <IconifyIcon icon="bx:x-circle" />
                                                                     </button>
                                                                 )}
-                                                                {campaign.status === "PENDING" && mode === "admin" && (
+                                                                {campaign.status === "PENDING" && isAdmin && (
                                                                     <button
                                                                         onClick={() => approveCampaign(campaign.id, refreshList)}
                                                                         className="btn btn-sm"

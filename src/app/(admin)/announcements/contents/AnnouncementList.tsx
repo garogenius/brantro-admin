@@ -11,6 +11,7 @@ import AnnouncementModal from "./components/AnnouncementModal";
 import AnnouncementCard from "./components/AnnouncementCard";
 import EmptyState from "@/components/EmptyState";
 import AnnouncementViewModal from "./components/AnnouncementViewModal";
+import { useAuthStore } from "@/store/auth.store";
 
 const AnnouncementList: React.FC = () => {
   const {
@@ -32,6 +33,7 @@ const AnnouncementList: React.FC = () => {
     success,
     setSuccess,
   } = useAnnouncements();
+  const user = useAuthStore((s) => s.user);
 
   const [showModal, setShowModal] = useState(false);
   const [editing, setEditing] = useState<Announcement | null>(null);
@@ -113,16 +115,18 @@ const AnnouncementList: React.FC = () => {
                     Grid
                   </Button>
                 </ButtonGroup>
-                <Button 
-                  size="sm" 
-                  onClick={handleAdd}
-                  style={{ backgroundColor: '#003380', borderColor: '#003380', color: '#fff' }}
-                  onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#002966'; e.currentTarget.style.borderColor = '#002966'; }}
-                  onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#003380'; e.currentTarget.style.borderColor = '#003380'; }}
-                >
-                  <IconifyIcon icon="solar:add-square-bold-duotone" className="me-1" />
-                  Add Announcement
-                </Button>
+                {(user?.role === "ADMIN" || user?.role === "SUPER_ADMIN") && (
+                  <Button 
+                    size="sm" 
+                    onClick={handleAdd}
+                    style={{ backgroundColor: '#003380', borderColor: '#003380', color: '#fff' }}
+                    onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#002966'; e.currentTarget.style.borderColor = '#002966'; }}
+                    onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#003380'; e.currentTarget.style.borderColor = '#003380'; }}
+                  >
+                    <IconifyIcon icon="solar:add-square-bold-duotone" className="me-1" />
+                    Add Announcement
+                  </Button>
+                )}
               </div>
             </CardHeader>
           </Card>
@@ -131,7 +135,7 @@ const AnnouncementList: React.FC = () => {
             <EmptyState
               title="No announcements yet"
               message="Create your first announcement to reach the right audience."
-              action={{ label: "Add Announcement", onClick: handleAdd }}
+              action={(user?.role === "ADMIN" || user?.role === "SUPER_ADMIN") ? { label: "Add Announcement", onClick: handleAdd } : undefined}
             />
           )}
 

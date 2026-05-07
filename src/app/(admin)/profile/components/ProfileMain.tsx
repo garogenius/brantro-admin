@@ -8,16 +8,25 @@ import KYCStatusCard from './KYCStatusCard'
 
 import { getRandomAvatar, getRandomCover } from '@/utils/avatar'
 
+import useProfile from '@/hooks/useProfile'
+import { useRef } from 'react'
+
 interface ProfileMainProps {
   user: UserModel
   analytics?: any
+  isMine?: boolean
 }
 
-const ProfileMain = ({ user, analytics }: ProfileMainProps) => {
+const ProfileMain = ({ user, analytics, isMine }: ProfileMainProps) => {
+  const isAdmin = user.role?.toUpperCase() === 'ADMIN' || user.role?.toUpperCase() === 'SUPER_ADMIN';
+  const { updateProfile, loading } = useProfile()
+  const avatarInputRef = useRef<HTMLInputElement>(null)
+  const coverInputRef = useRef<HTMLInputElement>(null)
+
   const fallbackAvatar = getRandomAvatar(user.id || user.name)
   const fallbackCover = getRandomCover(user.id || user.name)
 
-  const additional = (user as any )?.additionalInfo|| {};
+  const additional = (user as any)?.additionalInfo || {};
   const genres = additional.genres || additional.contentFormats || additional.skills || [];
 
   const avatarSrc = user.avatarUrl ? formatUrl(user.avatarUrl) : fallbackAvatar;
@@ -29,8 +38,30 @@ const ProfileMain = ({ user, analytics }: ProfileMainProps) => {
     additional?.stageName ||
     user.name;
 
+  const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>, type: 'avatar' | 'cover') => {
+    const file = e.target.files?.[0]
+    if (!file) return
+
+    const values = type === 'avatar' ? { avatarFile: file } : { coverFile: file }
+    await updateProfile(user.id, values)
+  }
+
   return (
     <Row>
+      <input
+        type="file"
+        ref={avatarInputRef}
+        className="d-none"
+        accept="image/*"
+        onChange={(e) => handleFileChange(e, 'avatar')}
+      />
+      <input
+        type="file"
+        ref={coverInputRef}
+        className="d-none"
+        accept="image/*"
+        onChange={(e) => handleFileChange(e, 'cover')}
+      />
       <Col xl={8} lg={7}>
         <Card className="overflow-hidden">
           <CardBody>
@@ -43,16 +74,41 @@ const ProfileMain = ({ user, analytics }: ProfileMainProps) => {
                 minHeight: '150px',
                 height: 'clamp(150px, 20vw, 250px)'
               }}
-
             >
-              <Image
-                src={avatarSrc}
-                alt="avatar"
-                width={128}
-                height={128}
-                className="avatar-xl border border-light border-3 rounded-circle position-absolute top-100 start-0 translate-middle ms-5"
-                style={{ objectFit: 'cover' }}
-              />
+              {isMine && (
+                <button
+                  type="button"
+                  className="btn btn-sm btn-light position-absolute bottom-0 end-0 m-2 rounded-circle d-flex align-items-center justify-content-center shadow-sm"
+                  style={{ width: '32px', height: '32px', zIndex: 2 }}
+                  onClick={() => coverInputRef.current?.click()}
+                  disabled={loading}
+                >
+                  <IconifyIcon icon="solar:camera-bold" className="fs-18 text-primary" />
+                </button>
+              )}
+              <div className="position-absolute top-100 start-0 translate-middle ms-5" style={{ zIndex: 3 }}>
+                <div className="position-relative">
+                  <Image
+                    src={avatarSrc}
+                    alt="avatar"
+                    width={128}
+                    height={128}
+                    className="avatar-xl border border-light border-3 rounded-circle"
+                    style={{ objectFit: 'cover' }}
+                  />
+                  {isMine && (
+                    <button
+                      type="button"
+                      className="btn btn-sm btn-light position-absolute bottom-0 end-0 rounded-circle d-flex align-items-center justify-content-center shadow-sm border border-light"
+                      style={{ width: '32px', height: '32px', transform: 'translate(10%, 10%)' }}
+                      onClick={() => avatarInputRef.current?.click()}
+                      disabled={loading}
+                    >
+                      <IconifyIcon icon="solar:camera-bold" className="fs-18 text-primary" />
+                    </button>
+                  )}
+                </div>
+              </div>
             </div>
 
             <div className="mt-5 d-flex flex-wrap align-items-center justify-content-between">
@@ -63,61 +119,71 @@ const ProfileMain = ({ user, analytics }: ProfileMainProps) => {
                 <p className="mb-0 text-capitalize">{user.role.toLowerCase().replace(/_/g, ' ')}</p>
               </div>
               <div className="d-flex align-items-center gap-2 my-2 my-lg-0">
-                <Link href="" className="btn btn-info">
-                  <IconifyIcon icon="bx:message-dots" /> Message
-                </Link>
-                <Link href="" className="btn btn-outline-primary">
-                  <IconifyIcon icon="bx:plus" /> Follow
-                </Link>
-                <Dropdown>
-                  <DropdownToggle as={'a'} href="#" className="dropdown-toggle arrow-none card-drop" data-bs-toggle="dropdown" aria-expanded="false">
-                    <IconifyIcon icon="solar:menu-dots-bold" className="fs-20 align-middle text-muted" />
-                  </DropdownToggle>
-                  <DropdownMenu className="dropdown-menu-end">
-                    <a href="" className="dropdown-item">Download</a>
-                    <a href="" className="dropdown-item">Export</a>
-                    <a href="" className="dropdown-item">Import</a>
-                  </DropdownMenu>
-                </Dropdown>
+                {isMine ? (
+                  <Link href="/profile/settings" className="btn btn-primary d-flex align-items-center gap-1">
+                    <IconifyIcon icon="solar:user-bold-duotone" /> Update Profile
+                  </Link>
+                ) : (
+                  <>
+                    <Link href="" className="btn btn-info">
+                      <IconifyIcon icon="bx:message-dots" /> Message
+                    </Link>
+                    <Link href="" className="btn btn-outline-primary">
+                      <IconifyIcon icon="bx:plus" /> Follow
+                    </Link>
+                    <Dropdown>
+                      <DropdownToggle as={'a'} href="#" className="dropdown-toggle arrow-none card-drop" data-bs-toggle="dropdown" aria-expanded="false">
+                        <IconifyIcon icon="solar:menu-dots-bold" className="fs-20 align-middle text-muted" />
+                      </DropdownToggle>
+                      <DropdownMenu className="dropdown-menu-end">
+                        <a href="" className="dropdown-item">Download</a>
+                        <a href="" className="dropdown-item">Export</a>
+                        <a href="" className="dropdown-item">Import</a>
+                      </DropdownMenu>
+                    </Dropdown>
+                  </>
+                )}
               </div>
             </div>
-            <Row className="mt-3 gy-2">
-              <Col lg={3} xs={6}>
-                <div className="d-flex align-items-center gap-2 border-end">
-                  <div>
-                    <IconifyIcon icon="solar:clock-circle-bold-duotone" className="fs-28 text-primary" />
-                  </div>
-                  <div>
-                    <h5 className="mb-1">{additional.yearsOfExperience || additional.experienceLevel || 0}+ Years</h5>
-                    <p className="mb-0">Experience</p>
-                  </div>
-                </div>
-              </Col>
-              <Col lg={3} xs={6}>
-                <div className="d-flex align-items-center gap-2 border-end">
-                  <div>
-                    <IconifyIcon icon="solar:cup-star-bold-duotone" className="fs-28 text-primary" />
-                  </div>
-                  <div>
-                    <h5 className="mb-1">{additional.numberOfProductions || (user as any).projectsCount || 0} Items</h5>
-                    <p className="mb-0">Productions</p>
-                  </div>
-                </div>
-              </Col>
-              {genres.length > 0 && (
-                <Col lg={6} xs={12}>
-                  <div className="d-flex align-items-center gap-2">
+            {!isAdmin && (
+              <Row className="mt-3 gy-2">
+                <Col lg={3} xs={6}>
+                  <div className="d-flex align-items-center gap-2 border-end">
                     <div>
-                      <IconifyIcon icon="solar:music-note-bold-duotone" className="fs-28 text-primary" />
+                      <IconifyIcon icon="solar:clock-circle-bold-duotone" className="fs-28 text-primary" />
                     </div>
                     <div>
-                      <h5 className="mb-1 text-truncate" style={{ maxWidth: '250px' }}>{genres.join(', ')}</h5>
-                      <p className="mb-0">Genres / Niche</p>
+                      <h5 className="mb-1">{additional.yearsOfExperience || additional.experienceLevel || 0}+ Years</h5>
+                      <p className="mb-0">Experience</p>
                     </div>
                   </div>
                 </Col>
-              )}
-            </Row>
+                <Col lg={3} xs={6}>
+                  <div className="d-flex align-items-center gap-2 border-end">
+                    <div>
+                      <IconifyIcon icon="solar:cup-star-bold-duotone" className="fs-28 text-primary" />
+                    </div>
+                    <div>
+                      <h5 className="mb-1">{additional.numberOfProductions || (user as any).projectsCount || 0} Items</h5>
+                      <p className="mb-0">Productions</p>
+                    </div>
+                  </div>
+                </Col>
+                {genres.length > 0 && (
+                  <Col lg={6} xs={12}>
+                    <div className="d-flex align-items-center gap-2">
+                      <div>
+                        <IconifyIcon icon="solar:music-note-bold-duotone" className="fs-28 text-primary" />
+                      </div>
+                      <div>
+                        <h5 className="mb-1 text-truncate" style={{ maxWidth: '250px' }}>{genres.join(', ')}</h5>
+                        <p className="mb-0">Genres / Niche</p>
+                      </div>
+                    </div>
+                  </Col>
+                )}
+              </Row>
+            )}
 
           </CardBody>
         </Card>
@@ -190,18 +256,15 @@ const ProfileMain = ({ user, analytics }: ProfileMainProps) => {
                 </p>
               </div>
 
-              <div className="mt-2">
-                <Link href="/profile/settings" className="text-primary">
-                  Settings
-                </Link>
-              </div>
             </div>
           </CardBody>
         </Card>
 
-        <div className="mt-3">
-          <KYCStatusCard />
-        </div>
+        {!isAdmin && (
+          <div className="mt-3">
+            <KYCStatusCard />
+          </div>
+        )}
       </Col>
     </Row>
   )

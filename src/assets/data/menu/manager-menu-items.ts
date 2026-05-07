@@ -34,6 +34,26 @@ export const MANAGER_MENU_ITEMS: MenuItemType[] = [
   },
 
   {
+    key: "artists-group",
+    label: "Artists",
+    icon: "solar:users-group-two-rounded-bold-duotone",
+    children: [
+      {
+        key: "artists-add",
+        label: "Add New Artist",
+        url: "/users/artist/upload",
+        parentKey: "artists-group",
+      },
+      {
+        key: "artists-list",
+        label: "All Artists",
+        url: "/users/artist",
+        parentKey: "artists-group",
+      },
+    ],
+  },
+
+  {
     key: "services-group",
     label: "Services",
     icon: "solar:case-round-bold-duotone",

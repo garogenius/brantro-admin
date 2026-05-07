@@ -2,8 +2,10 @@ import qrCodeImg from '@/assets/images/qr-code.png'
 import IconifyIcon from '@/components/wrappers/IconifyIcon'
 import Image from 'next/image'
 import Link from 'next/link'
-import { Card, CardBody, CardHeader, CardTitle, Col, Row } from 'react-bootstrap'
+import { Card, CardBody, CardHeader, CardTitle, Col, Row, Modal, Button, Form } from 'react-bootstrap'
 import { UserModel } from '@/types/user.model'
+import { useState, useEffect } from 'react'
+import useProfile from '@/hooks/useProfile'
 
 import UserSocialAccounts from '@/app/(admin)/users/content/components/UserSocialAccounts'
 import Review from '@/app/(admin)/templates/content/components/Review'
@@ -59,112 +61,204 @@ const RoleInfo = ({ user }: { user: UserModel }) => {
 };
 
 const ProfileAbout = ({ user, isMine, userId, analytics }: ProfileAboutProps) => {
+  const { updateProfile, loading } = useProfile()
+  const [showBioModal, setShowBioModal] = useState(false)
+  const [bioText, setBioText] = useState(user.bio || '')
+
+  useEffect(() => {
+    setBioText(user.bio || '')
+  }, [user.bio])
+
   const getSkills = () => {
-    const additional = (user as any).additionalInfo || (user as any).artistInfo || (user as any).influencerInfo || (user as any).creativeInfo || {};
+    const additional = (user as any).additionalInfo || {};
+    if (additional.contentFormats) return additional.contentFormats;
+    if (additional.skills) return additional.skills;
     if (additional.genres) return additional.genres;
-    if (user.influencerInfo?.contentFormats) return user.influencerInfo.contentFormats;
-    if (user.creativeInfo?.skills) return user.creativeInfo.skills;
-    if (user.artistInfo?.genres) return user.artistInfo.genres;
+
+    // Fallbacks
+    const other = (user as any).additionalInfo || (user as any).artistInfo || (user as any).influencerInfo || (user as any).creativeInfo || {};
+    if (other.genres) return other.genres;
+    if ((user as any).influencerInfo?.contentFormats) return (user as any).influencerInfo.contentFormats;
+    if ((user as any).creativeInfo?.skills) return (user as any).creativeInfo.skills;
+    if ((user as any).artistInfo?.genres) return (user as any).artistInfo.genres;
     return [];
   };
 
-  const additional = (user as any).additionalInfo || (user as any).artistInfo || (user as any).influencerInfo || (user as any).creativeInfo || {};
+  const additional = (user as any).additionalInfo || {};
   const skills = getSkills();
+
+  const [showSkillsModal, setShowSkillsModal] = useState(false)
+  const [skillsList, setSkillsList] = useState<string[]>([])
+  const [newSkill, setNewSkill] = useState('')
+
+  const handleUpdateBio = async () => {
+    const success = await updateProfile(user.id, { bio: bioText })
+    if (success) {
+      setShowBioModal(false)
+    }
+  }
+
+  const handleOpenSkillsModal = () => {
+    setSkillsList([...skills]);
+    setNewSkill('');
+    setShowSkillsModal(true);
+  };
+
+  const handleAddSkill = () => {
+    if (newSkill.trim() && !skillsList.includes(newSkill.trim())) {
+      setSkillsList([...skillsList, newSkill.trim()]);
+      setNewSkill('');
+    }
+  };
+
+  const handleRemoveSkill = (skillToRemove: string) => {
+    setSkillsList(skillsList.filter((s) => s !== skillToRemove));
+  };
+
+  const handleSaveSkills = async () => {
+    let payload: any = {};
+    const userAdd = (user as any).additionalInfo || {};
+    if (user.role === 'INFLUENCER') {
+      const influencerAdd = user.influencerInfo || {};
+      payload = { 
+        additionalInfo: { ...userAdd, contentFormats: skillsList },
+        influencerInfo: { ...influencerAdd, contentFormats: skillsList }
+      };
+    } else if (user.role === 'CREATIVE' || user.role === 'CREATOR') {
+      const creativeAdd = user.creativeInfo || {};
+      payload = { 
+        additionalInfo: { ...userAdd, skills: skillsList },
+        creativeInfo: { ...creativeAdd, skills: skillsList }
+      };
+    } else if (user.role === 'ARTIST') {
+      const artistAdd = user.artistInfo || {};
+      payload = { 
+        additionalInfo: { ...userAdd, genres: skillsList },
+        artistInfo: { ...artistAdd, genres: skillsList }
+      };
+    } else {
+      const otherAdd = (user as any).artistInfo || (user as any).creativeInfo || (user as any).influencerInfo || {};
+      payload = { 
+        additionalInfo: { ...userAdd, genres: skillsList },
+        artistInfo: { ...otherAdd, genres: skillsList }
+      };
+    }
+
+    const success = await updateProfile(user.id, payload);
+    if (success) {
+      setShowSkillsModal(false);
+    }
+  };
+
+  const detailedInfoItems = [
+    { label: 'Primary Profession', value: additional.primaryProfession || (user.role === 'ARTIST' ? 'Actor' : null) },
+    { label: 'Specialization', value: additional.specialization },
+    { label: 'Experience', value: additional.yearsOfExperience ? `${additional.yearsOfExperience} Years` : additional.experienceLevel },
+    { label: 'Productions', value: additional.numberOfProductions },
+    { label: 'Management', value: additional.managementType },
+    { label: 'Availability', value: additional.availabilityType },
+    { label: 'Email Address', value: user.emailAddress },
+    { label: 'Phone Number', value: user.phoneNumber },
+    { label: 'Total Ad Slots', value: user.totalAdSlots ? `${user.totalAdSlots} Slots` : null },
+    { label: 'Location', value: (user.city || user.state || user.country) ? `${[user.city, user.state, user.country].filter(Boolean).join(', ')}` : null },
+    { label: 'Street Address', value: user.address },
+  ].filter(item => item.value);
+
+  const hasDetailedInfo = detailedInfoItems.length > 0 || !!additional.portfolioLink;
 
   const displayName = additional?.businessName || additional?.displayName || additional?.stageName || user.name;
   const profileUrl = `https://brantro.com/u/${displayName?.toLowerCase().replace(/\s+/g, '-') || user.id}`;
 
 
+  const isAdmin = user.role?.toUpperCase() === 'ADMIN' || user.role?.toUpperCase() === 'SUPER_ADMIN';
+
   return (
+    <>
     <Row>
       <Col xl={8} lg={7}>
-        <Card>
-          <CardHeader>
-            <CardTitle as={'h4'}>About</CardTitle>
-          </CardHeader>
-          <CardBody>
-            <p className="text-muted">
-              {user.bio || "No bio available. Add a bio to tell people more about yourself."}
-            </p>
+        {!isAdmin && (
+          <Card>
+            <CardHeader className="d-flex justify-content-between align-items-center">
+              <CardTitle as={'h4'} className="mb-0">About</CardTitle>
+              {isMine && (
+                <button 
+                  className="btn btn-sm btn-soft-primary d-flex align-items-center gap-1"
+                  onClick={() => setShowBioModal(true)}
+                >
+                  <IconifyIcon icon="solar:pen-2-bold" /> Edit
+                </button>
+              )}
+            </CardHeader>
+            <CardBody>
+              <div className="position-relative">
+                <p className="text-muted">
+                  {user.bio || "No bio available. Add a bio to tell people more about yourself."}
+                  {!user.bio && isMine && (
+                    <button 
+                      className="btn btn-link p-0 ms-1 text-primary text-decoration-none d-inline-flex align-items-center gap-1"
+                      onClick={() => setShowBioModal(true)}
+                    >
+                      <IconifyIcon icon="solar:add-circle-bold" /> Add Description
+                    </button>
+                  )}
+                </p>
+              </div>
 
-            <RoleInfo user={user} />
+              <RoleInfo user={user} />
 
-            <Row className="g-2 mt-4 mb-4">
-              <Col lg={6}>
-                <div className="border p-3 rounded">
-                  <CardTitle as={'h4'}>Expertise</CardTitle>
-                  <div className="d-flex gap-2 flex-wrap mt-3">
-                    {skills.slice(0, 4).length > 0 ? skills.slice(0, 4).map((skill: string, idx: number) => (
-                      <span key={idx} className="badge bg-body text-muted px-2 py-1 fs-12">#{skill}</span>
-                    )) : (
-                      <span className="text-muted small">No expertise listed yet</span>
-                    )}
-                  </div>
+              <div className="d-flex align-items-center justify-content-between mt-4">
+                <CardTitle as={'h4'} className="mb-0">Core Skills :</CardTitle>
+                {isMine && (
+                  <button 
+                    className="btn btn-sm btn-soft-primary d-flex align-items-center gap-1"
+                    onClick={handleOpenSkillsModal}
+                  >
+                    <IconifyIcon icon="solar:add-circle-bold" /> Add / Edit Skills
+                  </button>
+                )}
+              </div>
+              <div className="d-flex flex-wrap gap-2 mt-2">
+                {skills.length > 0 ? (
+                  skills.map((skill: string, idx: number) => (
+                    <span key={idx} className="badge bg-primary-subtle text-primary px-3 py-2 fs-14 text-capitalize">
+                      {skill}
+                    </span>
+                  ))
+                ) : (
+                  <span className="text-muted small">No skills added yet</span>
+                )}
+              </div>
 
-                </div>
-              </Col>
-
-              <Col lg={6}>
-                <div className="border p-3 rounded">
-                  <CardTitle as={'h4'}>Interests</CardTitle>
-                  <div className="d-flex gap-2 flex-wrap mt-3">
-                    {skills.slice(4, 8).length > 0 ? skills.slice(4, 8).map((skill: string, idx: number) => (
-                      <span key={idx} className="badge bg-body text-muted px-2 py-1 fs-12">#{skill}</span>
-                    )) : (
-                      <span className="text-muted small">No interests listed yet</span>
-                    )}
-                  </div>
-
-
-                  <p className="mb-0 text-dark mt-3">
-                    Active Status :<span className="badge bg-success-subtle text-success ms-1">Yes</span>
-                  </p>
-                </div>
-              </Col>
-            </Row>
-            <CardTitle as={'h4'}>Core Skills :</CardTitle>
-            <div className="d-flex flex-wrap gap-2 mt-2">
-              {skills.map((skill: string, idx: number) => (
-                <span key={idx} className="badge bg-primary-subtle text-primary px-3 py-2 fs-14 text-capitalize">
-                  {skill}
-                </span>
-              ))}
-            </div>
-
-          </CardBody>
-        </Card>
+            </CardBody>
+          </Card>
+        )}
 
         {/* User Detailed Information */}
-        <Card className="mt-4">
-          <CardHeader>
-            <CardTitle as={'h4'}>Detailed Information</CardTitle>
-          </CardHeader>
-          <CardBody>
-            <Row className="gy-3">
-              {[
-                { label: 'Primary Profession', value: additional.primaryProfession || (user.role === 'ARTIST' ? 'Actor' : null) },
-                { label: 'Specialization', value: additional.specialization },
-                { label: 'Experience', value: additional.yearsOfExperience ? `${additional.yearsOfExperience} Years` : additional.experienceLevel },
-                { label: 'Productions', value: additional.numberOfProductions },
-                { label: 'Management', value: additional.managementType },
-                { label: 'Availability', value: additional.availabilityType },
-              ].filter(item => item.value).map((item, idx) => (
-                <Col md={6} key={idx}>
-                  <p className="text-muted small mb-1">{item.label}</p>
-                  <p className="text-dark fw-medium mb-0">{item.value}</p>
-                </Col>
-              ))}
-              {additional.portfolioLink && (
-                <Col md={12}>
-                  <p className="text-muted small mb-1">Portfolio</p>
-                  <Link href={additional.portfolioLink} target="_blank" className="text-primary text-truncate d-block">
-                    {additional.portfolioLink}
-                  </Link>
-                </Col>
-              )}
-            </Row>
-          </CardBody>
-        </Card>
+        {hasDetailedInfo && (
+          <Card className={isAdmin ? "mt-0" : "mt-4"}>
+            <CardHeader>
+              <CardTitle as={'h4'}>Detailed Information</CardTitle>
+            </CardHeader>
+            <CardBody>
+              <Row className="gy-3">
+                {detailedInfoItems.map((item, idx) => (
+                  <Col md={6} key={idx}>
+                    <p className="text-muted small mb-1">{item.label}</p>
+                    <p className="text-dark fw-medium mb-0">{item.value}</p>
+                  </Col>
+                ))}
+                {additional.portfolioLink && (
+                  <Col md={12}>
+                    <p className="text-muted small mb-1">Portfolio</p>
+                    <Link href={additional.portfolioLink} target="_blank" className="text-primary text-truncate d-block">
+                      {additional.portfolioLink}
+                    </Link>
+                  </Col>
+                )}
+              </Row>
+            </CardBody>
+          </Card>
+        )}
 
 
         {/* Reviews Section */}
@@ -274,6 +368,100 @@ const ProfileAbout = ({ user, isMine, userId, analytics }: ProfileAboutProps) =>
       </Col>
 
     </Row >
+      <Modal show={showBioModal} onHide={() => setShowBioModal(false)} centered>
+        <Modal.Header closeButton>
+          <Modal.Title>Edit Bio</Modal.Title>
+        </Modal.Header>
+        <Modal.Body>
+          <Form.Group>
+            <Form.Label>Description</Form.Label>
+            <Form.Control
+              as="textarea"
+              rows={5}
+              value={bioText}
+              onChange={(e) => setBioText(e.target.value)}
+              placeholder="Tell people about yourself..."
+            />
+          </Form.Group>
+        </Modal.Body>
+        <Modal.Footer>
+          <Button variant="secondary" onClick={() => setShowBioModal(false)}>
+            Cancel
+          </Button>
+          <Button 
+            style={{ backgroundColor: '#003380', borderColor: '#003380' }}
+            onClick={handleUpdateBio}
+            disabled={loading}
+          >
+            {loading ? 'Saving...' : 'Save Changes'}
+          </Button>
+        </Modal.Footer>
+      </Modal>
+
+      <Modal show={showSkillsModal} onHide={() => setShowSkillsModal(false)} centered size="lg">
+        <Modal.Header closeButton>
+          <Modal.Title>Manage Skills / Genres</Modal.Title>
+        </Modal.Header>
+        <Modal.Body>
+          <Form.Group className="mb-3">
+            <Form.Label className="fw-semibold">Add New Skill or Genre</Form.Label>
+            <div className="d-flex gap-2">
+              <Form.Control
+                type="text"
+                placeholder="e.g. Video Editing, Content Strategy, Afrobeats"
+                value={newSkill}
+                onChange={(e) => setNewSkill(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    e.preventDefault();
+                    handleAddSkill();
+                  }
+                }}
+              />
+              <Button 
+                className="flex-shrink-0 px-4"
+                style={{ backgroundColor: '#003380', borderColor: '#003380', minWidth: '80px' }}
+                onClick={handleAddSkill}
+              >
+                Add
+              </Button>
+            </div>
+          </Form.Group>
+
+          <Form.Label className="fw-semibold">Current Skills</Form.Label>
+          <div className="d-flex flex-wrap gap-2 p-3 border rounded bg-light" style={{ minHeight: '80px', maxHeight: '200px', overflowY: 'auto' }}>
+            {skillsList.length > 0 ? (
+              skillsList.map((skill, idx) => (
+                <span key={idx} className="badge bg-primary-subtle text-primary px-3 py-2 fs-13 d-flex align-items-center gap-1 text-capitalize">
+                  {skill}
+                  <button
+                    type="button"
+                    className="btn-close fs-10 ms-1"
+                    aria-label="Remove"
+                    onClick={() => handleRemoveSkill(skill)}
+                    style={{ filter: 'none', backgroundSize: '10px' }}
+                  />
+                </span>
+              ))
+            ) : (
+              <span className="text-muted small my-auto mx-2">No skills added yet. Use the input above to add some.</span>
+            )}
+          </div>
+        </Modal.Body>
+        <Modal.Footer>
+          <Button variant="secondary" onClick={() => setShowSkillsModal(false)}>
+            Cancel
+          </Button>
+          <Button 
+            style={{ backgroundColor: '#003380', borderColor: '#003380' }}
+            onClick={handleSaveSkills}
+            disabled={loading}
+          >
+            {loading ? 'Saving...' : 'Save Changes'}
+          </Button>
+        </Modal.Footer>
+      </Modal>
+    </>
   )
 }
 

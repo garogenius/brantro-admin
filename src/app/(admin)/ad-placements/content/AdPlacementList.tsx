@@ -1,15 +1,16 @@
 "use client";
 
+import React, { useEffect, useState, useMemo } from 'react'
 import IconifyIcon from '@/components/wrappers/IconifyIcon'
-import { Card, CardHeader, CardTitle, Col, Row, Button, ButtonGroup, Table, Badge } from 'react-bootstrap'
+import { Card, CardHeader, CardBody, CardTitle, Col, Row, Button, ButtonGroup, Table, Badge } from 'react-bootstrap'
 import EmptyState from '@/components/EmptyState'
 import Pagination from '@/components/Pagination'
 import FilterButton from '@/components/FilterButton'
 import SearchInput from '@/components/SearchInput'
 import ConfirmModal from '@/components/ConfirmModal'
-import { useEffect, useState } from 'react'
 import { useSearchParams, useRouter } from 'next/navigation'
 import useAdPlacements from '@/hooks/useAdPlacements'
+import { useAuthStore } from '@/store/auth.store'
 import AdPlacementCard from './components/AdPlacementCard'
 import AdPlacementCardShimmer from './components/AdPlacementCardShimmer'
 import AdPlacementTableShimmer from './components/AdPlacementTableShimmer'
@@ -20,10 +21,106 @@ import FilterSummary from '@/components/FilterSummary'
 import { formatCurrency } from '@/types/utils'
 import { currency } from '@/context/constants'
 
+interface CampaignGroupProps {
+  group: { campaign: any; placements: any[] };
+  onAccept: (id: number) => void;
+  onReject: (id: number) => void;
+  onComplete: (id: number) => void;
+  onView: (id: number) => void;
+  onUploadProof: (id: number) => void;
+}
+
+const CampaignGroupSection = ({
+  group,
+  onAccept,
+  onReject,
+  onComplete,
+  onView,
+  onUploadProof,
+}: CampaignGroupProps) => {
+  const [isOpen, setIsOpen] = useState(true);
+  const { campaign, placements } = group;
+
+  const totalAmount = placements.reduce((sum: number, p: any) => sum + Number(p.amount), 0);
+
+  return (
+    <Card className="border-0 shadow-sm mb-3 overflow-hidden" style={{ borderRadius: '12px' }}>
+      <CardHeader 
+        className="d-flex align-items-center justify-content-between p-3 cursor-pointer bg-light-subtle" 
+        onClick={() => setIsOpen(!isOpen)}
+        style={{ borderBottom: isOpen ? '1px solid rgba(0,0,0,0.08)' : 'none' }}
+      >
+        <div className="d-flex align-items-center gap-3">
+          <div 
+            className="rounded-circle d-flex align-items-center justify-content-center text-primary"
+            style={{ 
+              width: '40px', 
+              height: '40px', 
+              backgroundColor: 'rgba(0, 51, 128, 0.08)',
+              transition: 'transform 0.2s ease',
+              transform: isOpen ? 'rotate(90deg)' : 'none'
+            }}
+          >
+            <IconifyIcon icon="solar:alt-arrow-right-bold" className="fs-16" />
+          </div>
+          <div>
+            <h5 className="mb-1 text-dark fw-bold d-flex align-items-center gap-2">
+              Campaign: {campaign.reference || `#${campaign.id}`}
+              <Badge style={{ backgroundColor: '#003380', color: '#fff', fontSize: '11px' }}>
+                {placements.length} {placements.length === 1 ? 'Placement' : 'Placements'}
+              </Badge>
+            </h5>
+            <small className="text-muted">
+              Advertiser: <span className="fw-medium text-dark">{campaign.advertiser?.name || 'N/A'}</span>
+            </small>
+          </div>
+        </div>
+
+        <div className="d-flex align-items-center gap-4">
+          <div className="text-end">
+            <small className="text-muted d-block" style={{ fontSize: '11px' }}>Total Amount</small>
+            <span className="fw-bold text-success fs-15">{formatCurrency(totalAmount)}</span>
+          </div>
+          <Badge bg={campaign.status === 'ACTIVE' ? 'success' : 'warning'} className="px-2 py-1">
+            {campaign.status || 'PENDING'}
+          </Badge>
+        </div>
+      </CardHeader>
+
+      {isOpen && (
+        <CardBody className="p-3 bg-white">
+          <div className="row g-3">
+            {placements.map((placement: any) => (
+              <div key={placement.id} className="col-md-6 col-xl-4 d-flex">
+                <AdPlacementCard
+                  placement={placement}
+                  onAccept={onAccept}
+                  onReject={onReject}
+                  onComplete={onComplete}
+                  onView={onView}
+                  onUploadProof={onUploadProof}
+                />
+              </div>
+            ))}
+          </div>
+        </CardBody>
+      )}
+    </Card>
+  );
+};
+
 const AdPlacementList = () => {
+  const user = useAuthStore((s) => s.user);
   const searchParams = useSearchParams()
   const typeParam = searchParams.get('type')
   const campaignIdParam = searchParams.get('campaignId')
+  const adSlotIdParam = searchParams.get('adSlotId')
+
+  const initialFilter = useMemo(() => ({
+    ...(typeParam ? { type: typeParam } : {}),
+    ...(campaignIdParam ? { campaignOrderId: Number(campaignIdParam) } : {}),
+    ...(adSlotIdParam ? { adSlotId: Number(adSlotIdParam) } : {})
+  }), [typeParam, campaignIdParam, adSlotIdParam]);
 
   const {
     adPlacements,
@@ -42,10 +139,7 @@ const AdPlacementList = () => {
     setFilter,
     success,
     setSuccess,
-  } = useAdPlacements({
-    ...(typeParam ? { type: typeParam } : {}),
-    ...(campaignIdParam ? { campaignOrderId: Number(campaignIdParam) } : {})
-  } as any)
+  } = useAdPlacements(initialFilter as any)
 
   const router = useRouter()
   const [showCreateModal, setShowCreateModal] = useState(false)
@@ -56,6 +150,31 @@ const AdPlacementList = () => {
   const [showConfirm, setShowConfirm] = useState(false)
   const [confirmAction, setConfirmAction] = useState<{ type: string; id: number } | null>(null)
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid')
+
+  const groupedPlacements = useMemo(() => {
+    const groups: { [key: number]: { campaign: any; placements: any[] } } = {}
+    const ungrouped: any[] = []
+
+    adPlacements.forEach((item) => {
+      const campaign = (item as any).campaign || (item as any).campaignOrder || (item as any).adCampaign;
+      if (campaign && campaign.id) {
+        if (!groups[campaign.id]) {
+          groups[campaign.id] = {
+            campaign,
+            placements: []
+          }
+        }
+        groups[campaign.id].placements.push(item)
+      } else {
+        ungrouped.push(item)
+      }
+    })
+
+    return {
+      grouped: Object.values(groups),
+      ungrouped
+    }
+  }, [adPlacements])
 
   useEffect(() => {
     if (typeParam) {
@@ -80,6 +199,18 @@ const AdPlacementList = () => {
       })
     }
   }, [campaignIdParam, setFilter])
+
+  useEffect(() => {
+    if (adSlotIdParam) {
+      setFilter((prev) => ({ ...prev, adSlotId: Number(adSlotIdParam) }))
+    } else {
+      setFilter((prev) => {
+        const newFilter = { ...prev }
+        delete newFilter.adSlotId
+        return newFilter
+      })
+    }
+  }, [adSlotIdParam, setFilter])
 
   useEffect(() => {
     getAdPlacements()
@@ -259,19 +390,40 @@ const AdPlacementList = () => {
           {!fetching && adPlacements.length > 0 && (
             <>
               {viewMode === 'grid' ? (
-                <div className="row g-2">
-                  {adPlacements.map((item) => (
-                    <div key={item.id} className="col-md-6 col-xl-4 d-flex">
-                      <AdPlacementCard
-                        placement={item}
-                        onAccept={(id) => handleAction('accept', id)}
-                        onReject={(id) => handleAction('reject', id)}
-                        onComplete={(id) => handleAction('complete', id)}
-                        onView={(id) => router.push(`/ad-placements/${id}`)}
-                        onUploadProof={handleUploadProof}
-                      />
-                    </div>
+                <div>
+                  {groupedPlacements.grouped.map((group) => (
+                    <CampaignGroupSection
+                      key={group.campaign.id}
+                      group={group}
+                      onAccept={(id) => handleAction('accept', id)}
+                      onReject={(id) => handleAction('reject', id)}
+                      onComplete={(id) => handleAction('complete', id)}
+                      onView={(id) => router.push(`/ad-placements/${id}`)}
+                      onUploadProof={handleUploadProof}
+                    />
                   ))}
+
+                  {groupedPlacements.ungrouped.length > 0 && (
+                    <div className="mt-4">
+                      {groupedPlacements.grouped.length > 0 && (
+                        <h5 className="mb-3 text-dark fw-bold">Single Ad Placements</h5>
+                      )}
+                      <div className="row g-2">
+                        {groupedPlacements.ungrouped.map((item) => (
+                          <div key={item.id} className="col-md-6 col-xl-4 d-flex">
+                            <AdPlacementCard
+                              placement={item}
+                              onAccept={(id) => handleAction('accept', id)}
+                              onReject={(id) => handleAction('reject', id)}
+                              onComplete={(id) => handleAction('complete', id)}
+                              onView={(id) => router.push(`/ad-placements/${id}`)}
+                              onUploadProof={handleUploadProof}
+                            />
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
                 </div>
               ) : (
                 <Card className="shadow-sm">
@@ -289,71 +441,168 @@ const AdPlacementList = () => {
                         </tr>
                       </thead>
                       <tbody>
-                        {adPlacements.map((item) => {
-                          const statusVariant = item.status === 'ACCEPTED' ? 'success' :
-                            item.status === 'PENDING' || item.status === 'REQUESTED' ? 'warning' :
-                              item.status === 'REJECTED' ? 'danger' :
-                                item.status === 'COMPLETED' ? 'primary' : 'secondary';
+                        {groupedPlacements.grouped.map((group) => {
+                          const { campaign, placements } = group;
+                          const totalCampaignAmount = placements.reduce((sum: number, p: any) => sum + Number(p.amount), 0);
                           return (
-                            <tr key={item.id}>
-                              <td className="fw-medium">#{item.id}</td>
-                              <td>
-                                {item.advertiser ? (
-                                  <div>
-                                    <div className="fw-medium">{item.advertiser.name}</div>
-                                    <small className="text-muted">{item.advertiser.emailAddress}</small>
+                            <React.Fragment key={campaign.id}>
+                              <tr className="table-light">
+                                <td colSpan={7} className="p-3 fw-bold bg-light-subtle">
+                                  <div className="d-flex align-items-center justify-content-between">
+                                    <span className="text-primary fs-14">
+                                      <IconifyIcon icon="solar:clapperboard-edit-bold-duotone" className="me-2 fs-18 align-middle" />
+                                      Campaign: {campaign.reference || `#${campaign.id}`} ({placements.length} {placements.length === 1 ? 'placement' : 'placements'})
+                                    </span>
+                                    <span className="text-success fs-14 fw-bold">
+                                      Total: {formatCurrency(totalCampaignAmount)}
+                                    </span>
                                   </div>
-                                ) : '-'}
-                              </td>
-                              <td>{item.adSlot?.platforms?.join(', ') || '-'}</td>
-                              <td>{formatCurrency(Number(item.amount))}</td>
-                              <td>{new Date(item.scheduledDate).toLocaleDateString()}</td>
-                              <td>
-                                <Badge bg={statusVariant} className={item.status === 'PENDING' || item.status === 'REQUESTED' ? 'text-dark' : ''}>
-                                  {item.status}
-                                </Badge>
-                              </td>
-                              <td>
-                                <div className="d-flex gap-2">
-                                  {(item.status === 'PENDING' || item.status === 'REQUESTED') && (
-                                    <>
-                                      <Button
-                                        size="sm"
-                                        variant="outline-success"
-                                        onClick={() => handleAction('accept', item.id)}
-                                      >
-                                        Accept
-                                      </Button>
-                                      <Button
-                                        size="sm"
-                                        variant="outline-danger"
-                                        onClick={() => handleAction('reject', item.id)}
-                                      >
-                                        Reject
-                                      </Button>
-                                    </>
-                                  )}
-                                  {item.status === 'ACCEPTED' && (
-                                    <Button
-                                      size="sm"
-                                      variant="outline-primary"
-                                      onClick={() => handleAction('complete', item.id)}
-                                    >
-                                      Complete
-                                    </Button>
-                                  )}
-                                  <Button
-                                    size="sm"
-                                    variant="outline-dark"
-                                    onClick={() => router.push(`/ad-placements/${item.id}`)}
-                                  >
-                                    View
-                                  </Button>
-                                </div>
-                              </td>
-                            </tr>
+                                </td>
+                              </tr>
+                              {placements.map((item) => {
+                                const statusVariant = item.status === 'ACCEPTED' ? 'success' :
+                                  item.status === 'PENDING' || item.status === 'REQUESTED' ? 'warning' :
+                                    item.status === 'REJECTED' ? 'danger' :
+                                      item.status === 'COMPLETED' ? 'primary' : 'secondary';
+                                return (
+                                  <tr key={item.id}>
+                                    <td className="fw-medium">#{item.id}</td>
+                                    <td>
+                                      {item.advertiser ? (
+                                        <div>
+                                          <div className="fw-medium">{item.advertiser.name}</div>
+                                          <small className="text-muted">{item.advertiser.emailAddress}</small>
+                                        </div>
+                                      ) : '-'}
+                                    </td>
+                                    <td>{item.adSlot?.platforms?.join(', ') || '-'}</td>
+                                    <td>{formatCurrency(Number(item.amount))}</td>
+                                    <td>{new Date(item.scheduledDate).toLocaleDateString()}</td>
+                                    <td>
+                                      <Badge bg={statusVariant} className={item.status === 'PENDING' || item.status === 'REQUESTED' ? 'text-dark' : ''}>
+                                        {item.status}
+                                      </Badge>
+                                    </td>
+                                    <td>
+                                      <div className="d-flex gap-2">
+                                        {(item.status === 'PENDING' || item.status === 'REQUESTED') && (
+                                          <>
+                                            <Button
+                                              size="sm"
+                                              variant="outline-success"
+                                              onClick={() => handleAction('accept', item.id)}
+                                            >
+                                              Accept
+                                            </Button>
+                                            <Button
+                                              size="sm"
+                                              variant="outline-danger"
+                                              onClick={() => handleAction('reject', item.id)}
+                                            >
+                                              Reject
+                                            </Button>
+                                          </>
+                                        )}
+                                        {item.status === 'ACCEPTED' && (
+                                          <Button
+                                            size="sm"
+                                            variant="outline-primary"
+                                            onClick={() => handleAction('complete', item.id)}
+                                          >
+                                            Complete
+                                          </Button>
+                                        )}
+                                        <Button
+                                          size="sm"
+                                          variant="outline-dark"
+                                          onClick={() => router.push(`/ad-placements/${item.id}`)}
+                                        >
+                                          View
+                                        </Button>
+                                      </div>
+                                    </td>
+                                  </tr>
+                                );
+                              })}
+                            </React.Fragment>
                           );
                         })}
+                        {groupedPlacements.ungrouped.length > 0 && (
+                          <>
+                            {groupedPlacements.grouped.length > 0 && (
+                              <tr className="table-light">
+                                <td colSpan={7} className="p-3 fw-bold bg-light-subtle text-dark">
+                                  Single Ad Placements ({groupedPlacements.ungrouped.length})
+                                </td>
+                              </tr>
+                            )}
+                            {groupedPlacements.ungrouped.map((item) => {
+                              const statusVariant = item.status === 'ACCEPTED' ? 'success' :
+                                item.status === 'PENDING' || item.status === 'REQUESTED' ? 'warning' :
+                                  item.status === 'REJECTED' ? 'danger' :
+                                    item.status === 'COMPLETED' ? 'primary' : 'secondary';
+                              return (
+                                <tr key={item.id}>
+                                  <td className="fw-medium">#{item.id}</td>
+                                  <td>
+                                    {item.advertiser ? (
+                                      <div>
+                                        <div className="fw-medium">{item.advertiser.name}</div>
+                                        <small className="text-muted">{item.advertiser.emailAddress}</small>
+                                      </div>
+                                    ) : '-'}
+                                  </td>
+                                  <td>{item.adSlot?.platforms?.join(', ') || '-'}</td>
+                                  <td>{formatCurrency(Number(item.amount))}</td>
+                                  <td>{new Date(item.scheduledDate).toLocaleDateString()}</td>
+                                  <td>
+                                    <Badge bg={statusVariant} className={item.status === 'PENDING' || item.status === 'REQUESTED' ? 'text-dark' : ''}>
+                                      {item.status}
+                                    </Badge>
+                                  </td>
+                                  <td>
+                                    <div className="d-flex gap-2">
+                                      {(item.status === 'PENDING' || item.status === 'REQUESTED') && (
+                                        <>
+                                          <Button
+                                            size="sm"
+                                            variant="outline-success"
+                                            onClick={() => handleAction('accept', item.id)}
+                                          >
+                                            Accept
+                                          </Button>
+                                          <Button
+                                            size="sm"
+                                            variant="outline-danger"
+                                            onClick={() => handleAction('reject', item.id)}
+                                          >
+                                            Reject
+                                          </Button>
+                                        </>
+                                      )}
+                                      {item.status === 'ACCEPTED' && (
+                                        <Button
+                                          size="sm"
+                                          variant="outline-primary"
+                                          onClick={() => handleAction('complete', item.id)}
+                                        >
+                                          Complete
+                                        </Button>
+                                      )}
+                                      <Button
+                                        size="sm"
+                                        variant="outline-dark"
+                                        onClick={() => router.push(`/ad-placements/${item.id}`)}
+                                      >
+                                        View
+                                      </Button>
+                                    </div>
+                                  </td>
+                                </tr>
+                              );
+                            })}
+                          </>
+                        )}
                       </tbody>
                     </Table>
                   </div>

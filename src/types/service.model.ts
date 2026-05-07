@@ -9,6 +9,7 @@ export interface Service {
   pricingUnit?: string;
   deliveryTime: number;
   deliveryTimeUnit: string;
+  deliveryDays?: number;
   durationDays?: number;
   revisionCount?: number;
   deliveryFormats?: string[];
@@ -21,6 +22,13 @@ export interface Service {
   coverageAreas?: string[];
   estimatedReach?: number;
   tags?: string | string[];
+  status?: string;
+  createdById?: number;
+  averageRating?: number;
+  totalLikes?: number;
+  totalOrders?: number;
+  ordersCount?: number;
+  ratingCount?: number;
   createdAt?: string;
   updatedAt?: string;
 }

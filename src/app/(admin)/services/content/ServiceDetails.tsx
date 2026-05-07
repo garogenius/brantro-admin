@@ -31,7 +31,7 @@ const ServiceDetails = ({ id }: { id: number }) => {
   }, [id, getAnalytics]);
 
   useEffect(() => {
-    const createdById = (service as any)?.createdById;
+    const createdById = service?.createdById;
     if (createdById) {
       (async () => {
         try {
@@ -45,15 +45,15 @@ const ServiceDetails = ({ id }: { id: number }) => {
   }, [service?.id]);
 
   const avgRating = useMemo(() => {
-    return Number(analytics?.averageRating ?? (service as any)?.averageRating ?? 0);
+    return Number(analytics?.averageRating ?? service?.averageRating ?? 0);
   }, [analytics, service]);
 
   const totalReviews = useMemo(() => {
-    return Number(analytics?.totalReviews ?? (service as any)?.ratingCount ?? 0);
+    return Number(analytics?.totalReviews ?? service?.ratingCount ?? 0);
   }, [analytics, service]);
 
   const totalLikes = useMemo(() => {
-    return Number((service as any)?.totalLikes ?? 0);
+    return Number(service?.totalLikes ?? 0);
   }, [service]);
 
   // Loading
@@ -94,9 +94,9 @@ const ServiceDetails = ({ id }: { id: number }) => {
 
                 <div className="mt-3 d-flex gap-2 flex-wrap align-items-center">
                   <Badge bg="info">{service.type}</Badge>
-                  {(service as any)?.status && (
-                    <Badge bg={(service as any).status === "ACTIVE" ? "success" : "secondary"}>
-                      {(service as any).status}
+                  {service.status && (
+                    <Badge bg={service.status === "ACTIVE" ? "success" : "secondary"}>
+                      {service.status}
                     </Badge>
                   )}
                 </div>

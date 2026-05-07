@@ -13,6 +13,7 @@ import FAQCard from "./components/FAQCard";
 import FAQModal from "./components/FAQModal";
 import FAQViewModal from "./components/FAQViewModal";
 import FAQShimmer from "./components/FAQShimmer";
+import { useAuthStore } from "@/store/auth.store";
 import FAQEmptyState from "./components/FAQEmptyState";
 
 const FAQList: React.FC = () => {
@@ -35,6 +36,7 @@ const FAQList: React.FC = () => {
     success,
     setSuccess,
   } = useFaqs();
+  const user = useAuthStore((s) => s.user);
 
   const [showModal, setShowModal] = useState(false);
   const [editingIndex, setEditingIndex] = useState<number | null>(null);
@@ -123,24 +125,30 @@ const FAQList: React.FC = () => {
                 />
 
                 {/* No filter for now to mirror simple schema */}
-
-                <Button 
-                  size="sm" 
-                  onClick={handleAddClick}
-                  style={{ backgroundColor: '#003380', borderColor: '#003380', color: '#fff' }}
-                  onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#002966'; e.currentTarget.style.borderColor = '#002966'; }}
-                  onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#003380'; e.currentTarget.style.borderColor = '#003380'; }}
-                >
-                  <IconifyIcon icon="solar:add-square-bold-duotone" className="me-1" />
-                  Add FAQ
-                </Button>
+                {(user?.role === "ADMIN" || user?.role === "SUPER_ADMIN") && (
+                  <Button 
+                    size="sm" 
+                    onClick={handleAddClick}
+                    style={{ backgroundColor: '#003380', borderColor: '#003380', color: '#fff' }}
+                    onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#002966'; e.currentTarget.style.borderColor = '#002966'; }}
+                    onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#003380'; e.currentTarget.style.borderColor = '#003380'; }}
+                  >
+                    <IconifyIcon icon="solar:add-square-bold-duotone" className="me-1" />
+                    Add FAQ
+                  </Button>
+                )}
               </div>
             </CardHeader>
           </Card>
 
           {fetching && <FAQShimmer />}
 
-          {isEmpty && <FAQEmptyState onAdd={() => setShowModal(true)} />}
+          {isEmpty && (
+            <FAQEmptyState 
+              isAdmin={user?.role === "ADMIN" || user?.role === "SUPER_ADMIN"} 
+              onAdd={() => setShowModal(true)} 
+            />
+          )}
 
           {!fetching && !isEmpty && (
             <Row className="g-2">

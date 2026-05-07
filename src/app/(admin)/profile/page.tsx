@@ -20,10 +20,10 @@ const ProfilePage = () => {
     if (authenticatedUser?.id) {
         getProfile(authenticatedUser.id);
     }
-  }, [getProfile, authenticatedUser]);
+  }, [getProfile, authenticatedUser?.id]);
 
   useEffect(() => {
-    if (user) {
+    if (user?.id) {
       const roleTargetType =
         user.role === "HOST"
           ? "HOST"
@@ -32,7 +32,7 @@ const ProfilePage = () => {
             : "USER";
       getAnalytics({ targetType: roleTargetType as any, targetId: user.id });
     }
-  }, [user, getAnalytics]);
+  }, [user?.id, user?.role, getAnalytics]);
 
   if (fetching && !user) {
     return (
@@ -57,7 +57,7 @@ const ProfilePage = () => {
   return (
     <>
       <PageTItle title="PROFILE" />
-      <ProfileMain user={user!} analytics={analytics} />
+      <ProfileMain user={user!} analytics={analytics} isMine />
 
       <ProfileAbout user={user!} analytics={analytics} isMine />
     </>
