@@ -17,7 +17,7 @@ interface ProfileMainProps {
   isMine?: boolean
 }
 
-const ProfileMain = ({ user, analytics, isMine }: ProfileMainProps) => {
+export const ProfileMainLeft = ({ user, analytics, isMine }: ProfileMainProps) => {
   const isAdmin = user.role?.toUpperCase() === 'ADMIN' || user.role?.toUpperCase() === 'SUPER_ADMIN';
   const { updateProfile, loading } = useProfile()
   const avatarInputRef = useRef<HTMLInputElement>(null)
@@ -38,6 +38,8 @@ const ProfileMain = ({ user, analytics, isMine }: ProfileMainProps) => {
     additional?.stageName ||
     user.name;
 
+  const currentManager = (user as any).manager;
+
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>, type: 'avatar' | 'cover') => {
     const file = e.target.files?.[0]
     if (!file) return
@@ -47,7 +49,7 @@ const ProfileMain = ({ user, analytics, isMine }: ProfileMainProps) => {
   }
 
   return (
-    <Row>
+    <>
       <input
         type="file"
         ref={avatarInputRef}
@@ -62,8 +64,8 @@ const ProfileMain = ({ user, analytics, isMine }: ProfileMainProps) => {
         accept="image/*"
         onChange={(e) => handleFileChange(e, 'cover')}
       />
-      <Col xl={8} lg={7}>
-        <Card className="overflow-hidden">
+      
+<Card className="overflow-hidden">
           <CardBody>
             <div
               className="bg-primary profile-bg rounded-top position-relative mx-n3 mt-n3"
@@ -187,9 +189,15 @@ const ProfileMain = ({ user, analytics, isMine }: ProfileMainProps) => {
 
           </CardBody>
         </Card>
-      </Col>
-      <Col xl={4} lg={5}>
-        <Card>
+</>
+)}
+
+export const ProfileMainRight = ({ user, analytics, isMine }: ProfileMainProps) => {
+  const isAdmin = user.role?.toUpperCase() === "ADMIN" || user.role?.toUpperCase() === "SUPER_ADMIN";
+  const currentManager = (user as any).manager;
+  return (
+<>
+<Card>
           <CardHeader>
             <CardTitle as={'h4'}>Personal Information</CardTitle>
           </CardHeader>
@@ -260,14 +268,60 @@ const ProfileMain = ({ user, analytics, isMine }: ProfileMainProps) => {
           </CardBody>
         </Card>
 
+        {currentManager && (
+          <div className="mt-3">
+            <Card>
+              <CardHeader>
+                <CardTitle as={'h4'}>Talent Manager</CardTitle>
+              </CardHeader>
+              <CardBody>
+                <div className="d-flex align-items-center gap-3 mb-3">
+                  <div className="avatar-md bg-light-subtle rounded-circle d-flex align-items-center justify-content-center overflow-hidden flex-shrink-0">
+                    {currentManager.avatarUrl ? (
+                       <img src={formatUrl(currentManager.avatarUrl)} alt={currentManager.name} className="img-fluid w-100 h-100 object-fit-cover" />
+                    ) : (
+                       <IconifyIcon icon="solar:user-bold-duotone" className="fs-24 text-primary" />
+                    )}
+                  </div>
+                  <div className="overflow-hidden">
+                    <h5 className="mb-1 text-truncate">{currentManager.name}</h5>
+                    <p className="mb-0 text-muted fs-14 text-truncate">{currentManager.emailAddress}</p>
+                  </div>
+                </div>
+
+                <div className="d-flex align-items-center gap-2 mb-3">
+                  <div className="avatar-sm bg-light d-flex align-items-center justify-content-center rounded flex-shrink-0">
+                    <IconifyIcon icon="solar:phone-bold-duotone" className="fs-20 text-secondary" />
+                  </div>
+                  <p className="mb-0 fs-14">
+                    Phone <span className="text-dark fw-semibold">{currentManager.phoneNumber || 'N/A'}</span>
+                  </p>
+                </div>
+                
+                {currentManager.additionalInfo?.serviceTypes && currentManager.additionalInfo.serviceTypes.length > 0 && (
+                  <div className="d-flex align-items-start gap-2">
+                    <div className="avatar-sm bg-light d-flex align-items-center justify-content-center rounded flex-shrink-0 mt-1">
+                      <IconifyIcon icon="solar:star-fall-bold-duotone" className="fs-20 text-secondary" />
+                    </div>
+                    <div>
+                      <p className="mb-1 fs-14 text-muted">Management Services</p>
+                      <div className="d-flex flex-wrap gap-1">
+                        {currentManager.additionalInfo.serviceTypes.map((s: string, idx: number) => (
+                           <span key={idx} className="badge bg-light text-dark border">{s}</span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </CardBody>
+            </Card>
+          </div>
+        )}
+
         {!isAdmin && (
           <div className="mt-3">
             <KYCStatusCard />
           </div>
         )}
-      </Col>
-    </Row>
-  )
-}
-
-export default ProfileMain
+</>
+)}

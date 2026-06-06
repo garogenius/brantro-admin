@@ -1,9 +1,9 @@
+
 "use client";
 
 import React, { useEffect } from "react";
-import ProfileMain from "./components/ProfileMain";
-import ProfileAbout from "./components/ProfileAbout";
-import UserSocialAccounts from "@/app/(admin)/users/content/components/UserSocialAccounts";
+import { ProfileMainLeft, ProfileMainRight } from "./components/ProfileMain";
+import { ProfileAboutLeft, ProfileAboutRight } from "./components/ProfileAbout";
 import PageTItle from "@/components/PageTItle";
 import { Metadata } from "next";
 import useProfile from "@/hooks/useProfile";
@@ -57,15 +57,18 @@ const ProfilePage = () => {
   return (
     <>
       <PageTItle title="PROFILE" />
-      <ProfileMain user={user!} analytics={analytics} isMine />
-
-      <ProfileAbout user={user!} analytics={analytics} isMine />
+      <Row>
+        <Col xl={8} lg={7}>
+          <ProfileMainLeft user={user!} analytics={analytics} isMine />
+          <ProfileAboutLeft user={user!} analytics={analytics} isMine />
+        </Col>
+        <Col xl={4} lg={5}>
+          <ProfileMainRight user={user!} analytics={analytics} isMine />
+          <ProfileAboutRight user={user!} analytics={analytics} isMine />
+        </Col>
+      </Row>
     </>
   );
 };
 
 export default ProfilePage;
-function getProfile() {
-  throw new Error("Function not implemented.");
-}
-

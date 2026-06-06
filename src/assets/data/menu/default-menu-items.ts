@@ -6,4 +6,29 @@ export const DEFAULT_MENU_ITEMS: MenuItemType[] = [
     label: "GENERAL",
     isTitle: true,
   },
+  {
+    key: "wallet-group",
+    label: "Finance",
+    icon: "solar:wallet-money-bold-duotone",
+    children: [
+      {
+        key: "wallet",
+        label: "Transactions",
+        url: "/wallet",
+        parentKey: "wallet-group",
+      },
+      {
+        key: "withdrawal-accounts",
+        label: "Withdrawal Accounts",
+        url: "/withdrawal-accounts",
+        parentKey: "wallet-group",
+      },
+      {
+        key: "withdrawals",
+        label: "Withdrawal Requests",
+        url: "/withdrawals",
+        parentKey: "wallet-group",
+      },
+    ],
+  },
 ];

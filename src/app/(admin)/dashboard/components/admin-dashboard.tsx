@@ -22,7 +22,20 @@ import { ApexOptions } from "apexcharts";
 import WalletStatsShimmer from "../../wallet/content/components/WalletStatsShimmer";
 import TransactionDetailsModal from "../../wallet/content/components/TransactionDetailsModal";
 import WalletTransactionTableShimmer from "../../wallet/content/components/WalletTransactionTableShimmer";
+import { useAuthStore } from "@/store/auth.store";
+import useProfile from "@/hooks/useProfile";
+import ManagerAssignment from "../../profile/settings/components/ManagerAssignment";
+
 const AdminDashboard = () => {
+  const authenticatedUser = useAuthStore((state) => state.user);
+  const isManager = authenticatedUser?.role === "TALENT_MANAGER";
+  const { user: fullUser, getProfile } = useProfile();
+  
+  useEffect(() => {
+    if (authenticatedUser?.id) {
+      getProfile(authenticatedUser.id);
+    }
+  }, [getProfile, authenticatedUser?.id]);
 
   const {
     wallet,
@@ -215,12 +228,24 @@ const AdminDashboard = () => {
         onHide={() => setShowDetailsModal(false)}
       />
 
+      <Row className="mb-4 align-items-end">
+        <Col>
+          <h2 className="text-primary fw-bold mb-1">Executive Dashboard</h2>
+          <p className="text-muted mb-0">Real-time performance metrics and overview.</p>
+        </Col>
+        <Col xs="auto">
+          {fullUser && !isManager && authenticatedUser?.role !== "ADMIN" && authenticatedUser?.role !== "SUPER_ADMIN" && (
+            <ManagerAssignment user={fullUser} asModal={true} />
+          )}
+        </Col>
+      </Row>
+
       <Col lg={12}>
         {/* Stats Cards Row */}
         {fetching ? (
           <WalletStatsShimmer count={3} lg={4} />
         ) : (
-          <Row className="mb-4 g-2">
+          <Row className="mb-2 g-2">
             {/* Total Credits Card */}
             <Col md={6} lg={4}>
               <Card className="border-0 shadow-sm overflow-hidden">
@@ -295,7 +320,7 @@ const AdminDashboard = () => {
         )}
 
         {/* Chart Card */}
-        <Row className="mb-4">
+        <Row className="mb-2">
           <Col lg={12}>
             <Card className="border-0 shadow-sm">
               <CardHeader className="d-flex flex-wrap justify-content-between align-items-center gap-2">

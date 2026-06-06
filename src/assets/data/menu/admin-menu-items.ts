@@ -328,16 +328,35 @@ export const ADMIN_MENU_ITEMS: MenuItemType[] = [
   },
 
   {
-    key: "wallet",
-    label: "Transactions",
+    key: "wallet-group",
+    label: "Finance",
     icon: "solar:wallet-money-bold-duotone",
-    url: "/wallet",
-  },
-  {
-    key: "wallet-list",
-    label: "Wallets",
-    icon: "solar:wallet-money-bold-duotone",
-    url: "/wallet-list",
+    children: [
+      {
+        key: "wallet",
+        label: "Transactions",
+        url: "/wallet",
+        parentKey: "wallet-group",
+      },
+      {
+        key: "wallet-list",
+        label: "Wallets",
+        url: "/wallet-list",
+        parentKey: "wallet-group",
+      },
+      {
+        key: "withdrawals",
+        label: "Withdrawal Requests",
+        url: "/withdrawals",
+        parentKey: "wallet-group",
+      },
+      {
+        key: "withdrawal-accounts",
+        label: "Withdrawal Accounts",
+        url: "/withdrawal-accounts",
+        parentKey: "wallet-group",
+      },
+    ],
   },
   {
     key: "complaints",

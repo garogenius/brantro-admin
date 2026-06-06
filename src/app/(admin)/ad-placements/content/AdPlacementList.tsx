@@ -23,11 +23,11 @@ import { currency } from '@/context/constants'
 
 interface CampaignGroupProps {
   group: { campaign: any; placements: any[] };
-  onAccept: (id: number) => void;
-  onReject: (id: number) => void;
-  onComplete: (id: number) => void;
+  onAccept?: (id: number) => void;
+  onReject?: (id: number) => void;
+  onComplete?: (id: number) => void;
   onView: (id: number) => void;
-  onUploadProof: (id: number) => void;
+  onUploadProof?: (id: number) => void;
 }
 
 const CampaignGroupSection = ({
@@ -395,11 +395,11 @@ const AdPlacementList = () => {
                     <CampaignGroupSection
                       key={group.campaign.id}
                       group={group}
-                      onAccept={(id) => handleAction('accept', id)}
-                      onReject={(id) => handleAction('reject', id)}
-                      onComplete={(id) => handleAction('complete', id)}
+                      onAccept={user?.id !== group.campaign.advertiserId ? (id) => handleAction('accept', id) : undefined}
+                      onReject={user?.id !== group.campaign.advertiserId ? (id) => handleAction('reject', id) : undefined}
+                      onComplete={user?.id === group.campaign.advertiserId ? (id) => handleAction('complete', id) : undefined}
                       onView={(id) => router.push(`/ad-placements/${id}`)}
-                      onUploadProof={handleUploadProof}
+                      onUploadProof={user?.id !== group.campaign.advertiserId ? handleUploadProof : undefined}
                     />
                   ))}
 
@@ -413,11 +413,11 @@ const AdPlacementList = () => {
                           <div key={item.id} className="col-md-6 col-xl-4 d-flex">
                             <AdPlacementCard
                               placement={item}
-                              onAccept={(id) => handleAction('accept', id)}
-                              onReject={(id) => handleAction('reject', id)}
-                              onComplete={(id) => handleAction('complete', id)}
+                              onAccept={user?.id !== item.advertiserId ? (id) => handleAction('accept', id) : undefined}
+                              onReject={user?.id !== item.advertiserId ? (id) => handleAction('reject', id) : undefined}
+                              onComplete={user?.id === item.advertiserId ? (id) => handleAction('complete', id) : undefined}
                               onView={(id) => router.push(`/ad-placements/${id}`)}
-                              onUploadProof={handleUploadProof}
+                              onUploadProof={user?.id !== item.advertiserId ? handleUploadProof : undefined}
                             />
                           </div>
                         ))}
@@ -485,7 +485,7 @@ const AdPlacementList = () => {
                                     </td>
                                     <td>
                                       <div className="d-flex gap-2">
-                                        {(item.status === 'PENDING' || item.status === 'REQUESTED') && (
+                                        {(item.status === 'PENDING' || item.status === 'REQUESTED') && user?.id !== item.advertiserId && (
                                           <>
                                             <Button
                                               size="sm"
@@ -503,13 +503,22 @@ const AdPlacementList = () => {
                                             </Button>
                                           </>
                                         )}
-                                        {item.status === 'ACCEPTED' && (
+                                        {item.status === 'ACCEPTED' && user?.id === item.advertiserId && (
                                           <Button
                                             size="sm"
                                             variant="outline-primary"
                                             onClick={() => handleAction('complete', item.id)}
                                           >
                                             Complete
+                                          </Button>
+                                        )}
+                                        {item.status === 'ACCEPTED' && user?.id !== item.advertiserId && (
+                                          <Button
+                                            size="sm"
+                                            variant="outline-info"
+                                            onClick={() => handleUploadProof(item.id)}
+                                          >
+                                            Upload Proof
                                           </Button>
                                         )}
                                         <Button
@@ -562,7 +571,7 @@ const AdPlacementList = () => {
                                   </td>
                                   <td>
                                     <div className="d-flex gap-2">
-                                      {(item.status === 'PENDING' || item.status === 'REQUESTED') && (
+                                      {(item.status === 'PENDING' || item.status === 'REQUESTED') && user?.id !== item.advertiserId && (
                                         <>
                                           <Button
                                             size="sm"
@@ -580,13 +589,22 @@ const AdPlacementList = () => {
                                           </Button>
                                         </>
                                       )}
-                                      {item.status === 'ACCEPTED' && (
+                                      {item.status === 'ACCEPTED' && user?.id === item.advertiserId && (
                                         <Button
                                           size="sm"
                                           variant="outline-primary"
                                           onClick={() => handleAction('complete', item.id)}
                                         >
                                           Complete
+                                        </Button>
+                                      )}
+                                      {item.status === 'ACCEPTED' && user?.id !== item.advertiserId && (
+                                        <Button
+                                          size="sm"
+                                          variant="outline-info"
+                                          onClick={() => handleUploadProof(item.id)}
+                                        >
+                                          Upload Proof
                                         </Button>
                                       )}
                                       <Button

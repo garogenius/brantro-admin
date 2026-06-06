@@ -18,3 +18,27 @@ export interface WalletTransactionModel {
   createdAt?: string;
   updatedAt?: string;
 }
+
+export interface WithdrawalAccountModel {
+  id: number;
+  userId: number;
+  bankName: string;
+  accountNumber: string;
+  accountName: string;
+  isDefault: boolean;
+  status: string;
+  remark?: string;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+export interface WithdrawalRequestModel {
+  id: number;
+  walletId: number;
+  amount: number;
+  status: string;
+  paymentReference?: string;
+  withdrawalAccount?: WithdrawalAccountModel;
+  createdAt?: string;
+  updatedAt?: string;
+}

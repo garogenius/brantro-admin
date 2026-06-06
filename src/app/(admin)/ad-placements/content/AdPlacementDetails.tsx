@@ -8,6 +8,7 @@ import Link from "next/link";
 import IconifyIcon from "@/components/wrappers/IconifyIcon";
 import useAdPlacements from "@/hooks/useAdPlacements";
 import useCampaignProofs from "@/hooks/useCampaignProofs";
+import { useAuthStore } from "@/store/auth.store";
 import type { AdPlacementModel } from "@/types/ad-placement.model";
 import type { CampaignProofModel } from "@/types/campaign-proof.model";
 import ConfirmModal from "@/components/ConfirmModal";
@@ -24,6 +25,7 @@ import { formatCurrency, formatUrl, isImageUrl } from "@/types/utils";
 const AdPlacementDetails = () => {
   const params = useParams<{ id: string }>();
   const router = useRouter();
+  const { user } = useAuthStore();
   const { getAdPlacementById, acceptPlacement, rejectPlacement, completePlacement, adPlacement, loading, fetching } = useAdPlacements();
   const { getProofsByBooking, updateProofStatus, proofs, fetching: proofsLoading } = useCampaignProofs();
 
@@ -616,7 +618,7 @@ const AdPlacementDetails = () => {
                   </Button>
                 </>
               )}
-              {placement.status === 'ACTIVE' && (
+              {placement.status === 'ACTIVE' && user?.role === 'ADVERTISER' && (
                 <Button variant="info" onClick={() => handleAction('COMPLETE', placement.id)}>
                   Mark as Complete
                 </Button>
