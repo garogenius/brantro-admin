@@ -30,7 +30,7 @@ const STATUS_FILTERS = [
 const OVERRIDE_STATUSES = ["VERIFIED", "REJECTED", "PENDING"];
 
 const KycAdminDashboard = () => {
-  const authenticatedUser = useAuthStore.getState().user;
+  const authenticatedUser = useAuthStore((state) => state.user);
   const isAdmin =
     authenticatedUser?.role === "ADMIN" || authenticatedUser?.role === "SUPER_ADMIN";
 

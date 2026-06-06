@@ -10,11 +10,13 @@ import IconifyIcon from "@/components/wrappers/IconifyIcon";
 import TextFormInput from "@/components/form/TextFormInput";
 import TextAreaFormInput from "@/components/form/TextAreaFormInput";
 import SelectFormInput from "@/components/form/SelectFormInput";
+import PasswordFormInput from "@/components/form/PasswordFormInput";
 import AlertModal from "@/components/AlertModal";
 import { toast } from "react-toastify";
 import { UserAPI } from "@/lib/api/user.api";
 import ThumbnailUpload from "@/components/ThumbnailUpload";
 import { FileAPI } from "@/lib/api/file.api";
+import { useAuthStore } from "@/store/auth.store";
 
 const schema = z.object({
   avatarFile: z.any().optional(),
@@ -26,16 +28,18 @@ const schema = z.object({
   state: z.string().min(1, "State is required"),
   city: z.string().min(1, "City is required"),
   address: z.string().min(1, "Address is required"),
-  rate: z.string().optional(),
+  rate: z.string().optional().refine((val) => !val || !isNaN(Number(val)), {
+    message: "Rate must be a valid number",
+  }),
   artistInfo: z.object({
     stageName: z.string().min(1, "Stage name is required"),
     primaryProfession: z.string().min(1, "Primary profession is required"),
-    specialization: z.string().optional(),
+    specialization: z.array(z.string()).optional(),
     genres: z.array(z.string()).min(1, "Select at least one genre"),
     yearsOfExperience: z.coerce.number().min(0, "Years of experience must be 0 or more"),
     numberOfProductions: z.coerce.number().min(0, "Number of productions must be 0 or more"),
     portfolioLink: z.string().min(1, "Portfolio link is required"),
-    availabilityType: z.string().min(1, "Availability type is required"),
+    availabilityType: z.array(z.string()).min(1, "Select at least one availability type"),
     managementType: z.string().default("TALENT_MANAGER"),
   }),
 });
@@ -44,6 +48,7 @@ type AddArtistValues = z.infer<typeof schema>;
 
 const ArtistAdd = () => {
   const router = useRouter();
+  const { user: currentUser, accessToken } = useAuthStore();
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
 
@@ -62,12 +67,12 @@ const ArtistAdd = () => {
       artistInfo: {
         stageName: "",
         primaryProfession: "",
-        specialization: "",
+        specialization: [],
         genres: [],
         yearsOfExperience: 0,
         numberOfProductions: 0,
         portfolioLink: "",
-        availabilityType: "",
+        availabilityType: [],
         managementType: "TALENT_MANAGER",
       },
     },
@@ -92,6 +97,8 @@ const ArtistAdd = () => {
         artistInfo: {
           ...values.artistInfo,
           genres: values.artistInfo.genres,
+          specialization: values.artistInfo.specialization ? values.artistInfo.specialization.join(", ") : undefined,
+          availabilityType: values.artistInfo.availabilityType ? values.artistInfo.availabilityType.join(", ") : undefined,
         },
         name: values.name,
         emailAddress: values.emailAddress,
@@ -101,10 +108,13 @@ const ArtistAdd = () => {
         state: values.state,
         city: values.city,
         address: values.address,
-        rate: values.rate,
+        rate: values.rate ? Number(values.rate) : undefined,
+        referredById: currentUser?.id,
+        createdById: currentUser?.id,
+        managerId: currentUser?.role === 'TALENT_MANAGER' ? currentUser?.id : undefined,
       };
 
-      const res = await UserAPI.signup(payload);
+      const res = await UserAPI.signup(payload, accessToken || undefined);
       if (res?.success) {
         setSuccess(true);
       } else {
@@ -148,7 +158,7 @@ const ArtistAdd = () => {
                   <TextFormInput control={control} name="phoneNumber" label="Phone Number" placeholder="e.g. 080..." />
                 </Col>
                 <Col md={6}>
-                  <TextFormInput control={control} name="password" label="Password" type="password" placeholder="******" />
+                  <PasswordFormInput control={control} name="password" label="Password" placeholder="******" />
                 </Col>
                 <Col md={6}>
                   <TextFormInput control={control} name="country" label="Country" placeholder="e.g. Nigeria" />
@@ -214,7 +224,22 @@ const ArtistAdd = () => {
                   />
                 </Col>
                 <Col md={6}>
-                  <TextFormInput control={control} name="artistInfo.specialization" label="Specialization" placeholder="e.g. Vocalist" />
+                  <SelectFormInput
+                    control={control as any}
+                    name={"artistInfo.specialization" as any}
+                    label="Specialization"
+                    isMulti={true}
+                    options={[
+                      { value: "Vocalist", label: "Vocalist" },
+                      { value: "Lyricist", label: "Lyricist" },
+                      { value: "Composer", label: "Composer" },
+                      { value: "Choreographer", label: "Choreographer" },
+                      { value: "Beatmaker", label: "Beatmaker" },
+                      { value: "Voice Actor", label: "Voice Actor" },
+                      { value: "Session Musician", label: "Session Musician" },
+                    ]}
+                    placeholder="Select specializations"
+                  />
                 </Col>
                 <Col md={6}>
                   <TextFormInput
@@ -238,7 +263,20 @@ const ArtistAdd = () => {
                   <TextFormInput control={control} name="artistInfo.portfolioLink" label="Portfolio Link" placeholder="https://..." />
                 </Col>
                 <Col md={6}>
-                  <TextFormInput control={control} name="artistInfo.availabilityType" label="Availability Type" placeholder="e.g. Shows, Bookings" />
+                  <SelectFormInput
+                    control={control as any}
+                    name={"artistInfo.availabilityType" as any}
+                    label="Availability Type"
+                    isMulti={true}
+                    options={[
+                      { value: "Full time", label: "Full time" },
+                      { value: "Part time", label: "Part time" },
+                      { value: "On demand", label: "On demand" },
+                      { value: "Contract", label: "Contract" },
+                      { value: "Campaign based", label: "Campaign based" },
+                    ]}
+                    placeholder="Select availabilities"
+                  />
                 </Col>
               </Row>
             </CardBody>

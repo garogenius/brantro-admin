@@ -60,7 +60,7 @@ const RoleBasedUsersList = ({ roleKey }: RoleBasedUsersListProps) => {
 
   const initialFilter: Record<string, any> = roleFilter ? { role: roleFilter } : {}
   if (isTalentManager && currentUser?.id) {
-    initialFilter.referredById = currentUser.id
+    initialFilter.managerId = currentUser.id
   }
 
   const { users, analytics, fetching, loading, getUsers, updateUser, updateUserStatus, deleteUser, currentPage, totalPages, setCurrentPage, search, setSearch, filter, setFilter } = useUsers(initialFilter)
@@ -73,16 +73,14 @@ const RoleBasedUsersList = ({ roleKey }: RoleBasedUsersListProps) => {
   const [confirmDeleteId, setConfirmDeleteId] = useState<number | null>(null)
   const [showConfirm, setShowConfirm] = useState(false)
 
-  const displayedUsers = isTalentManager && currentUser?.id
-    ? users.filter(u => u.referredById === currentUser.id)
-    : users
+  const displayedUsers = users
 
   // Set role filter on mount and when roleKey changes
   useEffect(() => {
     if (roleFilter) {
       const newFilter: Record<string, any> = { role: roleFilter }
       if (isTalentManager && currentUser?.id) {
-        newFilter.referredById = currentUser.id
+        newFilter.managerId = currentUser.id
       }
       setFilter(newFilter)
     }

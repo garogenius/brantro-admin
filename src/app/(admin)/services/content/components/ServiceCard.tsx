@@ -37,6 +37,8 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
     price,
     deliveryDays,
     durationDays,
+    deliveryTime,
+    deliveryTimeUnit,
     estimatedReach,
     pricingUnit,
     tags,
@@ -130,10 +132,10 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
               style={{ fontSize: "16px" }}
             />
             <span
-              className="small text-muted fw-medium"
+              className="small text-muted fw-medium text-capitalize"
               style={{ fontSize: "13px" }}
             >
-              {deliveryDays || 0} Days
+              {deliveryTime || deliveryDays || 0} {deliveryTimeUnit || "Days"}
             </span>
           </div>
         </div>
@@ -148,10 +150,10 @@ const ServiceCard: React.FC<ServiceCardProps> = ({
               {formatCurrency(price)}
             </span>
           )}
-          <span className="text-muted">
+          <span className="text-muted text-capitalize">
             /{" "}
             {service.pricingUnit ||
-              `${service.deliveryDays || durationDays || 0} days`}
+              `${service.deliveryTime || service.deliveryDays || durationDays || 0} ${service.deliveryTimeUnit || "days"}`}
           </span>
         </h4>
 

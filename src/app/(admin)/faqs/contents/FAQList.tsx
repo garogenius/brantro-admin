@@ -156,6 +156,7 @@ const FAQList: React.FC = () => {
                 <Col key={f.id} xs={12} md={6} lg={4}>
                   <FAQCard
                     faq={f}
+                    isAdmin={user?.role === "ADMIN" || user?.role === "SUPER_ADMIN"}
                     onEdit={() => handleEditClick(idx)}
                     onDelete={() => handleDeleteClick(f.id)}
                     onView={() => { setViewIndex(idx); setShowView(true); }}

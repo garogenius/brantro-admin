@@ -14,26 +14,6 @@ export const MANAGER_MENU_ITEMS: MenuItemType[] = [
   },
 
   {
-    key: "adslots-group",
-    label: "Ad Slots",
-    icon: "solar:streets-map-point-bold-duotone",
-    children: [
-      {
-        key: "billboard-slots",
-        label: "Add New Slot",
-        url: "/upload-adslot",
-        parentKey: "billboard-group",
-      },
-      {
-        key: "billboard-slots",
-        label: "All Slots",
-        url: "/ad-slots",
-        parentKey: "billboard-group",
-      },
-    ],
-  },
-
-  {
     key: "artists-group",
     label: "Artists",
     icon: "solar:users-group-two-rounded-bold-duotone",
@@ -54,30 +34,59 @@ export const MANAGER_MENU_ITEMS: MenuItemType[] = [
   },
 
   {
-    key: "services-group",
-    label: "Services",
-    icon: "solar:case-round-bold-duotone",
+    key: "influencers-group",
+    label: "Influencers",
+    icon: "solar:users-group-rounded-bold-duotone",
     children: [
       {
-        key: "services-upload",
-        label: "Add New Service",
-        url: "/services/upload",
-        parentKey: "services-group",
+        key: "influencers-add",
+        label: "Add New Influencer",
+        url: "/users/influencer/upload",
+        parentKey: "influencers-group",
       },
       {
-        key: "services-list",
-        label: "All Services",
-        url: "/services",
-        parentKey: "services-group",
-      },
-      {
-        key: "service-orders",
-        label: "Orders",
-        url: "/service-orders",
-        parentKey: "services-group",
+        key: "influencers-list",
+        label: "All Influencers",
+        url: "/users/influencer",
+        parentKey: "influencers-group",
       },
     ],
   },
+
+  {
+    key: "ad-slots-group",
+    label: "Ad Slots",
+    icon: "solar:layers-bold-duotone",
+    children: [
+      {
+        key: "ad-slots-add",
+        label: "Create Ad Slot",
+        url: "/ad-slots/upload",
+        parentKey: "ad-slots-group",
+      },
+      {
+        key: "ad-slots-list",
+        label: "All Ad Slots",
+        url: "/ad-slots",
+        parentKey: "ad-slots-group",
+      },
+    ],
+  },
+
+  {
+    key: "orders-group",
+    label: "Orders",
+    icon: "solar:cart-large-2-bold-duotone",
+    children: [
+      {
+        key: "ad-campaigns",
+        label: "Campaign Orders",
+        url: "/ad-campaigns",
+        parentKey: "orders-group",
+      },
+    ],
+  },
+
   {
     key: "faqs-admin",
     label: "FAQs",

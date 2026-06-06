@@ -5,7 +5,7 @@ import { Card, CardBody, Badge, Dropdown, DropdownMenu, DropdownToggle, Button }
 import IconifyIcon from "@/components/wrappers/IconifyIcon";
 import { Announcement } from "@/types/announcement.model";
 
-const AnnouncementCard = ({ announcement, onEdit, onDelete, onView }: { announcement: Announcement; onEdit: () => void; onDelete: () => void; onView?: () => void; }) => {
+const AnnouncementCard = ({ announcement, isAdmin, onEdit, onDelete, onView }: { announcement: Announcement; isAdmin?: boolean; onEdit: () => void; onDelete: () => void; onView?: () => void; }) => {
   const created = announcement.createdAt ? new Date(announcement.createdAt).toLocaleString() : "";
   return (
     <Card className="position-relative h-100">
@@ -21,8 +21,8 @@ const AnnouncementCard = ({ announcement, onEdit, onDelete, onView }: { announce
             </DropdownToggle>
             <DropdownMenu>
               {onView && <button className="dropdown-item" onClick={onView}>View</button>}
-              <button className="dropdown-item" onClick={onEdit}>Update</button>
-              <button className="dropdown-item text-danger" onClick={onDelete}>Delete</button>
+              {isAdmin && <button className="dropdown-item" onClick={onEdit}>Update</button>}
+              {isAdmin && <button className="dropdown-item text-danger" onClick={onDelete}>Delete</button>}
             </DropdownMenu>
           </Dropdown>
         </div>

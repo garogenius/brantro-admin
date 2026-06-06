@@ -15,20 +15,34 @@ export const PRODUCER_MENU_ITEMS: MenuItemType[] = [
 
   {
     key: "adslots-group",
-    label: "Ad Slots",
-    icon: "solar:streets-map-point-bold-duotone",
+    label: "Ad Slots (Movies)",
+    icon: "solar:clapperboard-play-bold-duotone",
     children: [
       {
-        key: "billboard-slots",
+        key: "adslots-add",
         label: "Add New Slot",
-        url: "/upload-adslot",
-        parentKey: "billboard-group",
+        url: "/ad-slots/upload",
+        parentKey: "adslots-group",
       },
       {
-        key: "billboard-slots",
+        key: "adslots-list",
         label: "All Slots",
         url: "/ad-slots",
-        parentKey: "billboard-group",
+        parentKey: "adslots-group",
+      },
+    ],
+  },
+  
+  {
+    key: "orders-group",
+    label: "Orders",
+    icon: "solar:cart-large-2-bold-duotone",
+    children: [
+      {
+        key: "ad-campaigns",
+        label: "Campaign Orders",
+        url: "/ad-campaigns",
+        parentKey: "orders-group",
       },
     ],
   },

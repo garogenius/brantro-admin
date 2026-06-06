@@ -22,8 +22,8 @@ import { ApexOptions } from "apexcharts";
 import WalletStatsShimmer from "../../wallet/content/components/WalletStatsShimmer";
 import TransactionDetailsModal from "../../wallet/content/components/TransactionDetailsModal";
 import WalletTransactionTableShimmer from "../../wallet/content/components/WalletTransactionTableShimmer";
-
 const AdminDashboard = () => {
+
   const {
     wallet,
     transactions,

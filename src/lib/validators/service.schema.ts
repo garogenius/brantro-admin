@@ -3,6 +3,7 @@ import { z } from "zod";
 export const serviceSchema = z
   .object({
     title: z.string().min(1, "Title is required"),
+    userId: z.number().optional(),
     categoryId: z.preprocess(
       (val) => Number(val),
       z.number().min(1, "Category is required"),

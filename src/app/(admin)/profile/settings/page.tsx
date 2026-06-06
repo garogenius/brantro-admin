@@ -5,6 +5,7 @@ import PageTItle from '@/components/PageTItle'
 import useProfile from '@/hooks/useProfile'
 import { Spinner, Container } from 'react-bootstrap'
 import EditProfileForm from './components/EditProfileForm'
+import ManagerAssignment from './components/ManagerAssignment'
 import { useAuthStore } from '@/store/auth.store'
 
 const ProfileSettingsPage = () => {
@@ -39,6 +40,9 @@ const ProfileSettingsPage = () => {
             <PageTItle title="PROFILE SETTINGS" />
             <Container fluid>
                 <EditProfileForm user={user!} />
+                {authenticatedUser?.role !== "TALENT_MANAGER" && authenticatedUser?.role !== "ADMIN" && authenticatedUser?.role !== "SUPER_ADMIN" && (
+                    <ManagerAssignment user={user!} />
+                )}
             </Container>
         </>
     )

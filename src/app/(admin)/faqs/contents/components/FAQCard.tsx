@@ -5,7 +5,7 @@ import { Card, CardBody, Button, Dropdown, DropdownMenu, DropdownToggle } from "
 import IconifyIcon from "@/components/wrappers/IconifyIcon";
 import { Faq } from "@/types/faq.model";
 
-const FAQCard = ({ faq, onEdit, onDelete, onView }: { faq: Faq; onEdit: () => void; onDelete: () => void; onView: () => void }) => {
+const FAQCard = ({ faq, isAdmin, onEdit, onDelete, onView }: { faq: Faq; isAdmin?: boolean; onEdit: () => void; onDelete: () => void; onView: () => void }) => {
   return (
     <Card className="position-relative h-100">
       <CardBody className="bg-light-subtle rounded-bottom h-100 d-flex flex-column">
@@ -19,9 +19,9 @@ const FAQCard = ({ faq, onEdit, onDelete, onView }: { faq: Faq; onEdit: () => vo
             </DropdownToggle>
 
             <DropdownMenu>
-              <button className="dropdown-item" onClick={onEdit}>Update</button>
+              {isAdmin && <button className="dropdown-item" onClick={onEdit}>Update</button>}
               <button className="dropdown-item" onClick={onView}>Overview</button>
-              <button className="dropdown-item text-danger" onClick={onDelete}>Delete</button>
+              {isAdmin && <button className="dropdown-item text-danger" onClick={onDelete}>Delete</button>}
             </DropdownMenu>
           </Dropdown>
 

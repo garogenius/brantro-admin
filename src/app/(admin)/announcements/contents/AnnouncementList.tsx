@@ -147,6 +147,7 @@ const AnnouncementList: React.FC = () => {
                     <Col key={a.id} xs={12} md={6} lg={4}>
                       <AnnouncementCard
                         announcement={a}
+                        isAdmin={user?.role === "ADMIN" || user?.role === "SUPER_ADMIN"}
                         onEdit={() => handleEdit(a)}
                         onDelete={() => handleDelete(a)}
                         onView={() => { setActiveIndex(idx); setShowView(true); }}
@@ -177,8 +178,12 @@ const AnnouncementList: React.FC = () => {
                             <td>
                               <div className="d-flex gap-2">
                                 <button className="btn btn-light btn-sm" onClick={() => { setActiveIndex(idx); setShowView(true); }}>View</button>
-                                <button className="btn btn-soft-primary btn-sm" onClick={() => handleEdit(a)}>Update</button>
-                                <button className="btn btn-soft-danger btn-sm" onClick={() => handleDelete(a)}>Delete</button>
+                                {(user?.role === "ADMIN" || user?.role === "SUPER_ADMIN") && (
+                                  <>
+                                    <button className="btn btn-soft-primary btn-sm" onClick={() => handleEdit(a)}>Update</button>
+                                    <button className="btn btn-soft-danger btn-sm" onClick={() => handleDelete(a)}>Delete</button>
+                                  </>
+                                )}
                               </div>
                             </td>
                           </tr>

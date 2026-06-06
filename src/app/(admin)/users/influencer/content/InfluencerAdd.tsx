@@ -15,6 +15,7 @@ import { toast } from "react-toastify";
 import { UserAPI } from "@/lib/api/user.api";
 import ThumbnailUpload from "@/components/ThumbnailUpload";
 import { FileAPI } from "@/lib/api/file.api";
+import { useAuthStore } from "@/store/auth.store";
 
 const schema = z.object({
   avatarFile: z.any().optional(),
@@ -26,7 +27,9 @@ const schema = z.object({
   state: z.string().min(1, "State is required"),
   city: z.string().min(1, "City is required"),
   address: z.string().min(1, "Address is required"),
-  rate: z.string().optional(),
+  rate: z.string().optional().refine((val) => !val || !isNaN(Number(val)), {
+    message: "Rate must be a valid number",
+  }),
   influencerInfo: z.object({
     displayName: z.string().min(1, "Display name is required"),
     primaryPlatform: z.string().min(1, "Primary platform is required"),
@@ -44,6 +47,7 @@ type AddInfluencerValues = z.infer<typeof schema>;
 
 const InfluencerAdd = () => {
   const router = useRouter();
+  const { user: currentUser, accessToken } = useAuthStore();
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
 
@@ -101,10 +105,13 @@ const InfluencerAdd = () => {
         state: values.state,
         city: values.city,
         address: values.address,
-        rate: values.rate,
+        rate: values.rate ? Number(values.rate) : undefined,
+        referredById: currentUser?.id,
+        createdById: currentUser?.id,
+        managerId: currentUser?.role === 'TALENT_MANAGER' ? currentUser?.id : undefined,
       };
 
-      const res = await UserAPI.signup(payload);
+      const res = await UserAPI.signup(payload, accessToken || undefined);
       if (res?.success) {
         setSuccess(true);
       } else {

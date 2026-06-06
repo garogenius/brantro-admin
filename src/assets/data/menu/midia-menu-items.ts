@@ -21,7 +21,7 @@ export const MEDIA_MENU_ITEMS: MenuItemType[] = [
       {
         key: "billboard-slots",
         label: "Add New Slot",
-        url: "/upload-adslot",
+        url: "/ad-slots/upload",
         parentKey: "billboard-group",
       },
       {

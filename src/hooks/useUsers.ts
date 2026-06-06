@@ -5,7 +5,7 @@ import { toast } from "react-toastify";
 import { UserAPI } from "@/lib/api/user.api";
 import { UserModel, UserAnalytics, UsersListResponsePayload, UserStatusUpdatePayload } from "@/types/user.model";
 
-export default function useUsers(initialFilter: Record<string, any> = {}) {
+export default function useUsers(initialFilter: Record<string, any> = {}, initialLimit: number = 15) {
   const [users, setUsers] = useState<UserModel[]>([]);
   const [analytics, setAnalytics] = useState<UserAnalytics | null>(null);
   const [loading, setLoading] = useState(false);
@@ -15,7 +15,7 @@ export default function useUsers(initialFilter: Record<string, any> = {}) {
   const [totalPages, setTotalPages] = useState(1);
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState<Record<string, any>>(initialFilter);
-  const limit = 15;
+  const [limit, setLimit] = useState(initialLimit);
 
   const getUsers = useCallback(async () => {
     try {
@@ -108,6 +108,24 @@ export default function useUsers(initialFilter: Record<string, any> = {}) {
     updateUserStatus,
     deleteUser,
     getUserDetail,
+    assignManager: async (userId: number, managerId: number, remark: string) => {
+      try {
+        setLoading(true);
+        const response = await UserAPI.assignManager(userId, { managerId, remark });
+        if (response.success) {
+          toast.success("Manager assigned successfully");
+          return true;
+        } else {
+          toast.error(response.message || "Failed to assign manager");
+          return false;
+        }
+      } catch (err: any) {
+        toast.error(err.message || "Something went wrong");
+        return false;
+      } finally {
+        setLoading(false);
+      }
+    },
 
     // state
     users,

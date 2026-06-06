@@ -31,14 +31,36 @@ import { SERVICE_REQUIREMENTS } from "@/lib/constants/service-requirements";
 import {
   PRICING_UNIT_OPTIONS,
   SERVICE_TYPE_GROUPED_OPTIONS,
+  SERVICE_TYPE_GROUPS,
+  formatLabel,
 } from "@/lib/constants/service-options";
 import { DELIVERY_FORMAT_GROUPED_OPTIONS } from "../../../../lib/constants/delivery-format-options";
 import { SERVICE_COVERAGE_GROUPED_OPTIONS } from "../../../../lib/constants/service-coverage-options";
 import { SERVICE_TAG_GROUPED_OPTIONS } from "@/lib/constants/service-tags-options";
 import { DELIVERY_TIME_UNIT_OPTIONS } from "@/lib/constants/delivery-time-options";
 import CategorySelectFormInput from "@/components/form/CategorySelectFormInput";
+import { useAuthStore } from "@/store/auth.store";
+import useUsers from "@/hooks/useUsers";
 
 const ServiceAddUpdate = ({ id }: { id?: number }) => {
+  const authenticatedUser = useAuthStore((state) => state.user);
+  const isUgcCreator = authenticatedUser?.role === "UGC_CREATOR";
+
+  const serviceTypeOptions = useMemo(() => {
+    if (isUgcCreator) {
+      return [
+        {
+          label: "Ugc Content",
+          options: SERVICE_TYPE_GROUPS.UGC_CONTENT.map((type) => ({
+            value: type,
+            label: formatLabel(type),
+          })),
+        },
+      ];
+    }
+    return SERVICE_TYPE_GROUPED_OPTIONS;
+  }, [isUgcCreator]);
+
   const {
     addService,
     updateService,
@@ -53,6 +75,17 @@ const ServiceAddUpdate = ({ id }: { id?: number }) => {
     setValue,
     service,
   } = useServices();
+
+  const userRole = authenticatedUser?.role;
+  const isTalentManager = userRole === "TALENT_MANAGER";
+
+  const { users: managedUsers, getUsers: getManagedUsers } = useUsers({ managerId: authenticatedUser?.id }, 100);
+
+  useEffect(() => {
+    if (isTalentManager && authenticatedUser?.id) {
+      getManagedUsers();
+    }
+  }, [isTalentManager, authenticatedUser?.id, getManagedUsers]);
 
   const { categories, getCategories } = useCategories();
 
@@ -161,6 +194,22 @@ const ServiceAddUpdate = ({ id }: { id?: number }) => {
             </CardHeader>
             <CardBody>
               <Row className="g-2">
+                {isTalentManager && !id && (
+                  <Col lg={12}>
+                    <SelectFormInput
+                      name="userId"
+                      label="Select Talent (Artist / Influencer)"
+                      control={control}
+                      options={managedUsers.map((u) => ({
+                        value: String(u.id),
+                        label: `${u.name} (${u.role})`,
+                      }))}
+                      placeholder="Choose artist or influencer"
+                      required={true}
+                      isSearchable
+                    />
+                  </Col>
+                )}
                 <Col lg={6}>
                   <TextFormInput
                     name="title"
@@ -169,24 +218,12 @@ const ServiceAddUpdate = ({ id }: { id?: number }) => {
                     control={control}
                   />
                 </Col>
-                <Col lg={4}>
-                  <SelectFormInput
-                    name="categoryId"
-                    label="Category"
-                    control={control}
-                    options={categories.map(c => ({
-                      value: String(c.id),
-                      label: c.name
-                    }))}
-                    required={true}
-                  />
-                </Col>
-                <Col lg={4}>
+                <Col lg={6}>
                   <SelectFormInput
                     name="type"
                     label="Type"
                     control={control}
-                    options={SERVICE_TYPE_GROUPED_OPTIONS}
+                    options={serviceTypeOptions}
                     required={true}
                   />
                 </Col>

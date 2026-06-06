@@ -62,12 +62,15 @@ const RoleInfo = ({ user }: { user: UserModel }) => {
 
 const ProfileAbout = ({ user, isMine, userId, analytics }: ProfileAboutProps) => {
   const { updateProfile, loading } = useProfile()
+  const additional = (user as any).additionalInfo || {};
+  const displayBio = user.bio || additional.bio || (user as any).influencerInfo?.bio || (user as any).creativeInfo?.bio || (user as any).artistInfo?.bio || (user as any).ugcCreatorInfo?.bio || (user as any).designerInfo?.bio || '';
+
   const [showBioModal, setShowBioModal] = useState(false)
-  const [bioText, setBioText] = useState(user.bio || '')
+  const [bioText, setBioText] = useState(displayBio)
 
   useEffect(() => {
-    setBioText(user.bio || '')
-  }, [user.bio])
+    setBioText(displayBio)
+  }, [displayBio])
 
   const getSkills = () => {
     const additional = (user as any).additionalInfo || {};
@@ -76,15 +79,18 @@ const ProfileAbout = ({ user, isMine, userId, analytics }: ProfileAboutProps) =>
     if (additional.genres) return additional.genres;
 
     // Fallbacks
-    const other = (user as any).additionalInfo || (user as any).artistInfo || (user as any).influencerInfo || (user as any).creativeInfo || {};
+    const other = (user as any).additionalInfo || (user as any).artistInfo || (user as any).influencerInfo || (user as any).creativeInfo || (user as any).ugcCreatorInfo || {};
     if (other.genres) return other.genres;
+    if (other.skills) return other.skills;
+    if (other.contentFormats) return other.contentFormats;
     if ((user as any).influencerInfo?.contentFormats) return (user as any).influencerInfo.contentFormats;
     if ((user as any).creativeInfo?.skills) return (user as any).creativeInfo.skills;
     if ((user as any).artistInfo?.genres) return (user as any).artistInfo.genres;
+    if ((user as any).ugcCreatorInfo?.skills) return (user as any).ugcCreatorInfo.skills;
+    if ((user as any).ugcCreatorInfo?.contentFormats) return (user as any).ugcCreatorInfo.contentFormats;
     return [];
   };
 
-  const additional = (user as any).additionalInfo || {};
   const skills = getSkills();
 
   const [showSkillsModal, setShowSkillsModal] = useState(false)
@@ -130,6 +136,12 @@ const ProfileAbout = ({ user, isMine, userId, analytics }: ProfileAboutProps) =>
         additionalInfo: { ...userAdd, skills: skillsList },
         creativeInfo: { ...creativeAdd, skills: skillsList }
       };
+    } else if (user.role === 'UGC_CREATOR') {
+      const ugcAdd = user.ugcCreatorInfo || {};
+      payload = { 
+        additionalInfo: { ...userAdd, skills: skillsList },
+        ugcCreatorInfo: { ...ugcAdd, skills: skillsList }
+      };
     } else if (user.role === 'ARTIST') {
       const artistAdd = user.artistInfo || {};
       payload = { 
@@ -137,7 +149,7 @@ const ProfileAbout = ({ user, isMine, userId, analytics }: ProfileAboutProps) =>
         artistInfo: { ...artistAdd, genres: skillsList }
       };
     } else {
-      const otherAdd = (user as any).artistInfo || (user as any).creativeInfo || (user as any).influencerInfo || {};
+      const otherAdd = (user as any).artistInfo || (user as any).creativeInfo || (user as any).influencerInfo || (user as any).ugcCreatorInfo || {};
       payload = { 
         additionalInfo: { ...userAdd, genres: skillsList },
         artistInfo: { ...otherAdd, genres: skillsList }
@@ -192,8 +204,8 @@ const ProfileAbout = ({ user, isMine, userId, analytics }: ProfileAboutProps) =>
             <CardBody>
               <div className="position-relative">
                 <p className="text-muted">
-                  {user.bio || "No bio available. Add a bio to tell people more about yourself."}
-                  {!user.bio && isMine && (
+                  {displayBio || "No bio available. Add a bio to tell people more about yourself."}
+                  {!displayBio && isMine && (
                     <button 
                       className="btn btn-link p-0 ms-1 text-primary text-decoration-none d-inline-flex align-items-center gap-1"
                       onClick={() => setShowBioModal(true)}

@@ -3,8 +3,12 @@ import { ApiResponse } from "@/types/api-response";
 import { UsersListResponsePayload, UserStatusUpdatePayload } from "@/types/user.model";
 
 export const UserAPI = {
-  signup: async (payload: Record<string, any>): Promise<ApiResponse> => {
-    const res = await api.post(`/user/signup`, payload);
+  signup: async (payload: Record<string, any>, token?: string): Promise<ApiResponse> => {
+    const config: any = {};
+    if (token) {
+      config.headers = { Authorization: `Bearer ${token}` };
+    }
+    const res = await api.post(`/user/signup`, payload, config);
     return res.data;
   },
 
@@ -80,6 +84,11 @@ export const UserAPI = {
     }
 
     const res = await api.get(url, { headers });
+    return res.data;
+  },
+
+  assignManager: async (userId: number, payload: { managerId: number; remark: string }): Promise<ApiResponse> => {
+    const res = await api.put(`/user/manager/${userId}`, payload);
     return res.data;
   },
 };

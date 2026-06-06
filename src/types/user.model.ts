@@ -30,6 +30,7 @@ export interface UserModel {
   walletId?: number | null;
   referredId?: number | null;
   referredById?: number | null;
+  createdById?: number | null;
   notificationToken?: string | null;
   notificationDeviceType?: string | null;
   rate?: string | null;

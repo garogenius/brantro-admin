@@ -51,9 +51,6 @@ export default function useProfile() {
             if (response.success) {
                 toast.success("Profile updated successfully");
                 await getProfile(id);
-                if (typeof window !== "undefined") {
-                    window.location.reload();
-                }
                 return true;
             } else {
                 toast.error(response.message || "Failed to update profile");

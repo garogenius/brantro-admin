@@ -34,12 +34,15 @@ interface EditProfileFormProps {
 const EditProfileForm = ({ user }: EditProfileFormProps) => {
     const { loading, updateProfile } = useProfile();
 
+    const additional = (user as any).additionalInfo || {};
+    const displayBio = user.bio || additional.bio || (user as any).influencerInfo?.bio || (user as any).creativeInfo?.bio || (user as any).artistInfo?.bio || (user as any).ugcCreatorInfo?.bio || (user as any).designerInfo?.bio || '';
+
     const { control, handleSubmit, reset } = useForm<EditProfileValues>({
         resolver: zodResolver(schema) as any,
         defaultValues: {
             name: user.name || "",
             phoneNumber: user.phoneNumber || "",
-            bio: user.bio || "",
+            bio: displayBio,
             country: user.country || "",
             state: user.state || "",
             city: user.city || "",
@@ -66,7 +69,7 @@ const EditProfileForm = ({ user }: EditProfileFormProps) => {
     return (
         <form onSubmit={onSubmit}>
             <Row>
-                <Col xl={9}>
+                <Col xl={12}>
                     <Card>
                         <CardHeader>
                             <CardTitle as="h4">Edit Profile Information</CardTitle>
@@ -150,45 +153,6 @@ const EditProfileForm = ({ user }: EditProfileFormProps) => {
                                     Save Changes
                                 </Button>
                             </div>
-                        </CardBody>
-                    </Card>
-                </Col>
-
-                <Col xl={3}>
-                    <Card>
-                        <CardHeader>
-                            <CardTitle as="h4">Profile Media</CardTitle>
-                        </CardHeader>
-                        <CardBody>
-                            <Controller
-                                control={control}
-                                name="avatarFile"
-                                render={({ field, fieldState }) => (
-                                    <ThumbnailUpload
-                                        title="Profile Image"
-                                        required={false}
-                                        value={field.value}
-                                        defaultUrl={user.avatarUrl ? formatUrl(user.avatarUrl) : undefined}
-                                        error={fieldState.error?.message}
-                                        onChange={(file) => field.onChange(file)}
-                                    />
-                                )}
-                            />
-
-                            <Controller
-                                control={control}
-                                name="coverFile"
-                                render={({ field, fieldState }) => (
-                                    <ThumbnailUpload
-                                        title="Cover Thumbnail"
-                                        required={false}
-                                        value={field.value}
-                                        defaultUrl={user.coverUrl ? formatUrl(user.coverUrl) : undefined}
-                                        error={fieldState.error?.message}
-                                        onChange={(file) => field.onChange(file)}
-                                    />
-                                )}
-                            />
                         </CardBody>
                     </Card>
                 </Col>

@@ -93,7 +93,7 @@ const TemplateDetails = ({ id }: { id: number }) => {
 
                 <div className="mt-2">
                   {template.tags &&
-                    template.tags.split(",").map((t: string, idx: number) => (
+                    (Array.isArray(template.tags) ? template.tags : template.tags.split(",")).map((t: string, idx: number) => (
                       <Badge key={idx} bg="light" text="dark" className="me-1">
                         #{t.trim()}
                       </Badge>

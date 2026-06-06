@@ -14,21 +14,52 @@ export const UGC_MENU_ITEMS: MenuItemType[] = [
   },
 
   {
-    key: "adslots-group",
-    label: "Ad Slots",
-    icon: "solar:streets-map-point-bold-duotone",
+    key: "templates-group",
+    label: "Templates",
+    icon: "solar:t-shirt-bold-duotone",
     children: [
       {
-        key: "billboard-slots",
-        label: "Add New Slot",
-        url: "/upload-adslot",
-        parentKey: "billboard-group",
+        key: "templates-upload",
+        label: "Upload New Template",
+        url: "/templates/upload",
+        parentKey: "templates-group",
       },
       {
-        key: "billboard-slots",
-        label: "All Slots",
-        url: "/ad-slots",
-        parentKey: "billboard-group",
+        key: "templates-list",
+        label: "All Templates",
+        url: "/templates",
+        parentKey: "templates-group",
+      },
+      {
+        key: "template-orders",
+        label: "Orders",
+        url: "/template-orders",
+        parentKey: "templates-group",
+      },
+    ],
+  },
+  {
+    key: "creatives-group",
+    label: "Creatives",
+    icon: "bx:palette",
+    children: [
+      {
+        key: "creatives-list",
+        label: "Upload New Creative",
+        url: "/creatives/upload",
+        parentKey: "creatives-group",
+      },
+      {
+        key: "creatives-list",
+        label: "All Creatives",
+        url: "/creatives",
+        parentKey: "creatives-group",
+      },
+      {
+        key: "creative-orders",
+        label: "Orders",
+        url: "/creative-orders",
+        parentKey: "creatives-group",
       },
     ],
   },

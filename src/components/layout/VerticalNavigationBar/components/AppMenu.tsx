@@ -171,7 +171,7 @@ export const roleMenuMap: Record<string, MenuItemType[]> = {
 
 const AppMenu = () => {
   const pathname = usePathname();
-  const authenticatedUser = useAuthStore.getState().user;
+  const authenticatedUser = useAuthStore((state) => state.user);
 
   const getMenuItems = () => {
     const role = authenticatedUser?.role;

@@ -25,6 +25,7 @@ import AdSlotFormShimmer from "./components/AdSlotFormShimmer";
 import { AD_SLOT_REQUIREMENTS } from "@/assets/data/ad-slot-requirements";
 import { AD_SLOT_FEATURES } from "@/assets/data/ad-slot-features";
 import { useAuthStore } from "@/store/auth.store";
+import useUsers from "@/hooks/useUsers";
 
 const AdSlotAddUpdate = ({ id }: { id?: number }) => {
   const router = useRouter();
@@ -54,6 +55,25 @@ const AdSlotAddUpdate = ({ id }: { id?: number }) => {
     getValues,
     adSlot,
   } = useAdSlots();
+
+  const { users: managedUsers, getUsers: getManagedUsers } = useUsers({ managerId: authenticatedUser?.id }, 100);
+
+  useEffect(() => {
+    if (userRole === "TALENT_MANAGER" && authenticatedUser?.id) {
+      getManagedUsers();
+    }
+  }, [userRole, authenticatedUser?.id, getManagedUsers]);
+
+  const selectedUserId = watch("userId" as any);
+
+  useEffect(() => {
+    if (selectedUserId && userRole === "TALENT_MANAGER") {
+      const selectedUser = managedUsers.find((u) => u.id === Number(selectedUserId));
+      if (selectedUser) {
+        setValue("partnerType", selectedUser.role as any);
+      }
+    }
+  }, [selectedUserId, managedUsers, userRole, setValue]);
 
   const [customFeatureOptions, setCustomFeatureOptions] = useState<{ value: string; label: string }[]>([]);
   const [cityOptions, setCityOptions] = useState<{ value: string; label: string }[]>([]);
@@ -315,8 +335,26 @@ const AdSlotAddUpdate = ({ id }: { id?: number }) => {
                   />
                 </Col>
 
+                {/* Select Talent for Talent Manager */}
+                {userRole === "TALENT_MANAGER" && !id && (
+                  <Col md={6}>
+                    <SelectFormInput
+                      control={control as any}
+                      name="userId"
+                      label="Select Talent (Artist / Influencer)"
+                      options={managedUsers.map((u) => ({
+                        value: String(u.id),
+                        label: `${u.name} (${u.role})`,
+                      }))}
+                      placeholder="Choose artist or influencer"
+                      required={true}
+                      isSearchable
+                    />
+                  </Col>
+                )}
+
                 {/* Partner Type */}
-                {(isAdmin || !!id) && (!typeParam || !!id) && (
+                {(isAdmin || !!id || userRole === "PRODUCER" || userRole === "TALENT_MANAGER") && (!typeParam || !!id) && (
                   <Col md={6}>
                     <SelectFormInput
                       control={control as any}
@@ -335,10 +373,11 @@ const AdSlotAddUpdate = ({ id }: { id?: number }) => {
                         { value: "UGC_CREATOR", label: "UGC Creator" },
                         { value: "CREATIVE_DESIGNER", label: "Creative Designer" },
                         { value: "EVENT_VENUE", label: "Event / Venue" },
+                        { value: "PRODUCER", label: "Producer" },
                       ]}
                       placeholder="Select partner type"
                       required={true}
-                      isDisabled={!isAdmin || (!!typeParam && !id)}
+                      isDisabled={!isAdmin || (!!typeParam && !id) || userRole === "TALENT_MANAGER"}
                     />
                   </Col>
                 )}
@@ -355,16 +394,44 @@ const AdSlotAddUpdate = ({ id }: { id?: number }) => {
                   />
                 </Col>
 
-                {/* Platforms & Content Types — only for social/influencer types */}
+                {/* Platforms & Content Types — only for social/influencer/producer types */}
                 {showSocialFields && (
                   <>
                     <Col md={6}>
                       <SelectFormInput
                         control={control as any}
                         name="platforms"
-                        label="Platforms"
+                        label="Platforms / Distribution"
                         isMulti={true}
-                        options={[
+                        options={partnerTypeValue === "PRODUCER" ? [
+                          { value: "Cinemas", label: "Cinemas" },
+                          { value: "Netflix", label: "Netflix" },
+                          { value: "Amazon Prime", label: "Amazon Prime" },
+                          { value: "YouTube", label: "YouTube" },
+                          { value: "TV Broadcast", label: "TV Broadcast" },
+                          { value: "Showmax", label: "Showmax" },
+                          { value: "Other Streaming", label: "Other Streaming" },
+                        ] : partnerTypeValue === "RADIO_STATION" ? [
+                          { value: "FM Radio", label: "FM Radio" },
+                          { value: "AM Radio", label: "AM Radio" },
+                          { value: "Online Radio", label: "Online Radio" },
+                          { value: "Podcast", label: "Podcast" },
+                          { value: "App Streaming", label: "App Streaming" },
+                        ] : partnerTypeValue === "TV_STATION" ? [
+                          { value: "Cable TV", label: "Cable TV" },
+                          { value: "Satellite TV", label: "Satellite TV" },
+                          { value: "Digital Terrestrial", label: "Digital Terrestrial" },
+                          { value: "IPTV", label: "IPTV" },
+                          { value: "YouTube", label: "YouTube" },
+                          { value: "Streaming App", label: "Streaming App" },
+                        ] : partnerTypeValue === "MEDIA_HOUSE" ? [
+                          { value: "Print Magazine", label: "Print Magazine" },
+                          { value: "Newspaper", label: "Newspaper" },
+                          { value: "News Website", label: "News Website" },
+                          { value: "Newsletter", label: "Newsletter" },
+                          { value: "Social Media", label: "Social Media" },
+                          { value: "Podcast", label: "Podcast" },
+                        ] : [
                           { value: "Instagram", label: "Instagram" },
                           { value: "TikTok", label: "TikTok" },
                           { value: "YouTube", label: "YouTube" },
@@ -381,9 +448,41 @@ const AdSlotAddUpdate = ({ id }: { id?: number }) => {
                       <SelectFormInput
                         control={control as any}
                         name="contentTypes"
-                        label="Content Types"
+                        label="Category / Content Types"
                         isMulti={true}
-                        options={[
+                        options={partnerTypeValue === "PRODUCER" ? [
+                          { value: "Feature Film", label: "Feature Film" },
+                          { value: "TV Series", label: "TV Series" },
+                          { value: "Web Series", label: "Web Series" },
+                          { value: "Documentary", label: "Documentary" },
+                          { value: "Short Film", label: "Short Film" },
+                          { value: "Music Video", label: "Music Video" },
+                          { value: "Product Placement", label: "Product Placement" },
+                          { value: "Brand Integration", label: "Brand Integration" },
+                        ] : partnerTypeValue === "RADIO_STATION" ? [
+                          { value: "Jingle", label: "Jingle" },
+                          { value: "Live Interview", label: "Live Interview" },
+                          { value: "Sponsorship", label: "Sponsorship" },
+                          { value: "News Mention", label: "News Mention" },
+                          { value: "Giveaway", label: "Giveaway" },
+                          { value: "Spot Ad", label: "Spot Ad" },
+                        ] : partnerTypeValue === "TV_STATION" ? [
+                          { value: "Commercial Break", label: "Commercial Break" },
+                          { value: "Program Sponsorship", label: "Program Sponsorship" },
+                          { value: "Live Mention", label: "Live Mention" },
+                          { value: "Product Placement", label: "Product Placement" },
+                          { value: "Scroll Ad", label: "Scroll Ad" },
+                          { value: "Interview Feature", label: "Interview Feature" },
+                          { value: "Infomercial", label: "Infomercial" },
+                        ] : partnerTypeValue === "MEDIA_HOUSE" ? [
+                          { value: "Featured Article", label: "Featured Article" },
+                          { value: "Press Release", label: "Press Release" },
+                          { value: "Cover Story", label: "Cover Story" },
+                          { value: "Banner Ad", label: "Banner Ad" },
+                          { value: "Newsletter Feature", label: "Newsletter Feature" },
+                          { value: "Social Media Post", label: "Social Media Post" },
+                          { value: "Sponsored Post", label: "Sponsored Post" },
+                        ] : [
                           { value: "Post", label: "Post" },
                           { value: "Story", label: "Story" },
                           { value: "Reel", label: "Reel" },
