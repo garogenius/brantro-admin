@@ -3,7 +3,7 @@
 import React from "react";
 import { Modal, Button, Badge } from "react-bootstrap";
 import { CampaignProofModel } from "@/types/campaign-proof.model";
-import { isImageUrl } from "@/types/utils";
+import { isImageUrl, formatUrl } from "@/types/utils";
 
 interface ProofPreviewModalProps {
   show: boolean;
@@ -57,22 +57,22 @@ const ProofPreviewModal: React.FC<ProofPreviewModalProps> = ({
 
         <div className="mb-3">
           <strong>Proof:</strong>
-          <div className="mt-2">
-            {isImageUrl(proof.proofUrl) ? (
+          <div className="mt-2 text-center">
+            {proof.proofType === 'Screenshot' || isImageUrl(proof.proofUrl) ? (
               <img
-                src={proof.proofUrl}
+                src={formatUrl(proof.proofUrl)}
                 alt="Proof"
-                className="img-fluid rounded"
-                style={{ maxHeight: 400 }}
+                className="img-fluid rounded border"
+                style={{ maxHeight: 500, objectFit: 'contain' }}
               />
             ) : (
               <a
-                href={proof.proofUrl}
+                href={formatUrl(proof.proofUrl)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn btn-outline-primary"
               >
-                View Proof
+                View Proof Document
               </a>
             )}
           </div>

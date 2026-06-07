@@ -44,11 +44,8 @@ const UploadProofForPlacementModal: React.FC<UploadProofForPlacementModalProps> 
 
   const handleFileChange = (file: File | null) => {
     if (file) {
-      // In production, upload to your file storage and get URL
-      // For now, create a temporary URL
       const tempUrl = URL.createObjectURL(file);
       setUploadedFileUrl(tempUrl);
-      setValue("proofUrl", tempUrl);
     }
   };
 
@@ -72,7 +69,7 @@ const UploadProofForPlacementModal: React.FC<UploadProofForPlacementModalProps> 
                     required={true}
                     onChange={(file) => {
                       handleFileChange(file);
-                      onChange(uploadedFileUrl);
+                      onChange(file);
                     }}
                     defaultUrl={value}
                     error={error?.message}

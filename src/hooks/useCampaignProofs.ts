@@ -3,6 +3,7 @@
 import { useCallback, useState } from "react";
 import { useForm } from "react-hook-form";
 import { CampaignProofAPI } from "@/lib/api/campaign-proof.api";
+import { FileAPI } from "@/lib/api/file.api";
 import { toast } from "react-toastify";
 import { CampaignProofModel } from "@/types/campaign-proof.model";
 
@@ -59,10 +60,21 @@ export default function useCampaignProofs() {
   const uploadProof = handleSubmit(async (values: any) => {
     try {
       setLoading(true);
+      
+      let finalProofUrl = values.proofUrl;
+
+      // If proofUrl is a File object, upload it first
+      if (values.proofUrl instanceof File) {
+        const uploaded = await FileAPI.uploadSingle(values.proofUrl, { prefix: "ad-proofs" });
+        finalProofUrl = uploaded.s3Key;
+      }
+      
       // Convert bookingId from string to number for API
       const payload = {
         ...values,
-        bookingId: parseInt(values.bookingId, 10)
+        proofUrl: finalProofUrl,
+        bookingId: parseInt(values.bookingId, 10),
+        placementId: parseInt(values.bookingId, 10)
       };
       const res = await CampaignProofAPI.create(payload);
       if (res.success) {
