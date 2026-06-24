@@ -46,6 +46,7 @@ const CategoryList: React.FC = () => {
     setSuccess,
     filter,
     setFilter,
+    setCategory,
   } = useCategories();
 
   const [showModal, setShowModal] = useState(false);
@@ -73,21 +74,18 @@ const CategoryList: React.FC = () => {
     setShowModal(true);
   };
 
-  const handleEditClick = useCallback(
-    (category: Category) => {
-      setEditingCategory(category);
-      reset({
-        name: category.name || "",
-        type: category.type || "",
-        description: category.description || "",
-      });
-      setShowModal(true);
-    },
-    [reset]
-  );
+  const handleEditClick = (category: Category) => {
+    setEditingCategory(category);
+    setCategory(category);
+    reset({
+      name: category.name || "",
+      type: category.type || "",
+      description: category.description || "",
+    });
+    setShowModal(true);
+  };
 
-  const handleDeleteClick = useCallback(
-    async (category: Category) => {
+  const handleDeleteClick = async (category: Category) => {
       const confirmed = window.confirm(
         `Are you sure you want to delete category "${category.name}"?`
       );
@@ -95,9 +93,7 @@ const CategoryList: React.FC = () => {
 
       await deleteCategory(category.id);
       await getCategories();
-    },
-    [deleteCategory, getCategories]
-  );
+  };
 
   const handlePageChange = (page: number) => {
     // Pagination component is 1-based; state is 0-based

@@ -34,10 +34,13 @@ function CategorySelectFormInput<
   const choicesRef = useRef<HTMLSelectElement>(null);
 
   // Load categories from API and use when available
-  const { categories } = useCategories({ type: subType });
+  const { categories, fetching } = useCategories({ 
+    type: type.toUpperCase(), 
+    subType: subType?.toUpperCase() 
+  }, 1000);
 
   const apiOptions = useMemo(() => {
-    if (!categories || categories.length === 0) return undefined;
+    if (!categories || categories.length === 0) return [];
     return categories.map((c) => ({
       id: c.id,
       value: String(c.id),
@@ -68,10 +71,12 @@ function CategorySelectFormInput<
             onChange={(e: React.ChangeEvent<HTMLSelectElement>) =>
               field.onChange(Number(e.target.value))
             }
-            disabled={!apiOptions || apiOptions.length === 0}
+            disabled={fetching || apiOptions.length === 0}
           >
-            {!apiOptions || apiOptions.length === 0 ? (
+            {fetching ? (
               <option value="">Loading categories...</option>
+            ) : apiOptions.length === 0 ? (
+              <option value="">No categories found</option>
             ) : (
               <option value="">Choose a category</option>
             )}

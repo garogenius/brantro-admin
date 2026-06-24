@@ -32,7 +32,9 @@ export const CategoryAPI = {
     limit?: number;
     filter?: Filter;
   }): Promise<ApiResponse> => {
-    const res = await api.get("/category/list", { params });
+    const { limit, filter, ...rest } = params || {};
+    const apiParams = { ...rest, ...filter, size: limit };
+    const res = await api.get("/category/list", { params: apiParams });
     return res.data;
   },
 
@@ -42,7 +44,9 @@ export const CategoryAPI = {
     search?: string;
     filter?: Filter;
   }): Promise<ApiResponse> => {
-    const res = await api.get("/category/search", { params });
+    const { limit, filter, ...rest } = params || {};
+    const apiParams = { ...rest, ...filter, size: limit };
+    const res = await api.get("/category/search", { params: apiParams });
     return res.data;
   },
 };

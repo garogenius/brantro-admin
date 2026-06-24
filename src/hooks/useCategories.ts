@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { Category } from "@/types/category.model";
 import { CategoryAPI } from "@/lib/api/category.api";
 import {
@@ -13,9 +13,15 @@ import { getDiff } from "@/types/utils";
 import { toast } from "react-toastify";
 import { Filter } from "@/types/filter.model";
 
-export default function useCategories(initialFilter?: Filter) {
+export default function useCategories(initialFilter?: Filter, customLimit?: number) {
   const [categories, setCategories] = useState<Category[]>([]);
-  const [category, setCategory] = useState<Category>();
+  const [category, _setCategory] = useState<Category>();
+  const categoryRef = useRef<Category | undefined>();
+
+  const setCategory = useCallback((c?: Category) => {
+    categoryRef.current = c;
+    _setCategory(c);
+  }, []);
   const [loading, setLoading] = useState(false);
   const [fetching, setFetching] = useState(false);
   const [success, setSuccess] = useState(false);
@@ -25,7 +31,7 @@ export default function useCategories(initialFilter?: Filter) {
 
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState<Filter | undefined>(initialFilter);
-  const limit = 20;
+  const limit = customLimit || 20;
 
   const { control, handleSubmit, setValue, getValues, reset } =
     useForm<CategorySchemaType>({
@@ -49,16 +55,24 @@ export default function useCategories(initialFilter?: Filter) {
             page: currentPage,
             limit,
             search,
-            ...filter,
           })
         : await CategoryAPI.list({
             page: currentPage,
             limit,
-            ...filter,
           });
 
       if (response.success) {
-        setCategories(response.payload?.page || []);
+        let fetchedCategories = response.payload?.page || [];
+
+        // Apply client-side filtering since the backend does not support it
+        if (filter?.type) {
+          const expectedType = String(filter.type).trim().toUpperCase();
+          fetchedCategories = fetchedCategories.filter(
+            (c: Category) => String(c.type || "").trim().toUpperCase() === expectedType
+          );
+        }
+
+        setCategories(fetchedCategories);
         setTotalPages(response.payload?.totalPages || 1);
       }
     } catch (err: any) {
@@ -110,18 +124,19 @@ export default function useCategories(initialFilter?: Filter) {
   // ------------------------------------------
   const updateCategory = handleSubmit(async (values: CategorySchemaType) => {
     try {
-      if (!category) return toast.error("No category selected");
+      const currentCategory = categoryRef.current;
+      if (!currentCategory) return toast.error("No category selected");
 
       setLoading(true);
 
-      const payload = getDiff(category, values);
+      const payload = getDiff(currentCategory, values);
 
       if (!payload) {
         toast.warning("No changes to update");
         return;
       }
 
-      const response = await CategoryAPI.update(category.id, payload);
+      const response = await CategoryAPI.update(currentCategory.id, payload);
 
       if (response.success) {
         toast.success("Category updated!");
@@ -183,6 +198,7 @@ export default function useCategories(initialFilter?: Filter) {
     setSuccess,
     categories,
     category,
+    setCategory,
     currentPage,
     totalPages,
     setCurrentPage,
