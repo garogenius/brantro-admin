@@ -49,7 +49,7 @@ export const ServiceOrderAPI = {
 
   // Get order by ID
   getOne: async (id: number): Promise<ApiResponse> => {
-    const res = await api.get(`/service-order/${id}`);
+    const res = await api.get(`/service-order/details/${id}`);
     return res.data;
   },
 
