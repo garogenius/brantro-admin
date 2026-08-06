@@ -79,7 +79,7 @@ const UploadProofModal: React.FC<UploadProofModalProps> = ({
                     required={true}
                     onChange={(file) => {
                       handleFileChange(file);
-                      onChange(uploadedFileUrl);
+                      onChange(file);
                     }}
                     defaultUrl={value}
                     error={error?.message}
@@ -97,10 +97,10 @@ const UploadProofModal: React.FC<UploadProofModalProps> = ({
                 name="proofType"
                 label="Proof Type"
                 options={[
-                  { value: "Screenshot", label: "Screenshot" },
-                  { value: "Video", label: "Video" },
-                  { value: "Link", label: "Link" },
-                  { value: "Image", label: "Image" },
+                  { value: "SCREENSHOT", label: "Screenshot" },
+                  { value: "VIDEO", label: "Video" },
+                  { value: "LINK", label: "Link" },
+                  { value: "DOCUMENT", label: "Document" },
                 ]}
                 placeholder="Select proof type"
                 required={true}

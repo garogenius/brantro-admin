@@ -17,7 +17,7 @@ const AdCampaignDetails = () => {
     const router = useRouter();
     const { user } = useAuthStore();
     const isAdmin = user?.role === "ADMIN" || user?.role === "SUPER_ADMIN";
-    const { getCampaignById, adCampaign, fetching, loading, pauseCampaign, resumeCampaign, cancelCampaign, adminCancelCampaign, approveCampaign } = useAdCampaigns();
+    const { getCampaignById, adCampaign, fetching, loading, pauseCampaign, resumeCampaign, cancelCampaign, adminCancelCampaign } = useAdCampaigns();
     const [campaign, setCampaign] = useState<AdCampaignModel | null>(null);
     const [showCancelModal, setShowCancelModal] = useState(false);
 
@@ -167,17 +167,7 @@ const AdCampaignDetails = () => {
                                     Pause Campaign
                                 </Button>
                             )}
-                            {campaign.status === "PENDING" && isAdmin && (
-                                <Button
-                                    onClick={() => approveCampaign(campaign.id)}
-                                    disabled={loading}
-                                    style={{ backgroundColor: '#003380', borderColor: '#003380', color: '#fff' }}
-                                    onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = '#002966'; e.currentTarget.style.borderColor = '#002966'; }}
-                                    onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = '#003380'; e.currentTarget.style.borderColor = '#003380'; }}
-                                >
-                                    Approve Campaign
-                                </Button>
-                            )}
+
                             {campaign.status === "PAUSED" && (
                                 <Button variant="success" onClick={() => resumeCampaign(campaign.id)} disabled={loading}>
                                     Resume Campaign

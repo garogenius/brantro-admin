@@ -49,9 +49,9 @@ const StepThree = ({ formData, updateFormData }: Props) => {
     MEDIA_HOUSE: 'Media Details',
     HOST: 'Signage Details',
     PRODUCER: 'Production Details',
-    TALENT_MANAGER: 'Management Details',
-    CREATIVE: 'Portfolio & Skills',
-    UGC_CREATOR: 'Availability & Portfolio',
+    TALENT_MANAGER: 'Service Offering',
+    CREATOR: 'Portfolio & Skills',
+    UGC_CREATOR: 'Portfolio & Niches',
   }
 
   return (
@@ -242,8 +242,8 @@ const StepThree = ({ formData, updateFormData }: Props) => {
           </>
         )}
 
-        {/* ── CREATIVE ── */}
-        {role === 'CREATIVE' && (
+        {/* ── CREATOR ── */}
+        {role === 'CREATOR' && (
           <>
             <div className="col-12 col-md-6">
               <label className="fw-bold small d-block mb-1">Years of Experience</label>

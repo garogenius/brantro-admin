@@ -73,8 +73,8 @@ const accountTypes: { id: SignupRole; label: string; description: string; icon: 
     color: '#dae2ff',
   },
   {
-    id: 'CREATIVE',
-    label: 'Creative',
+    id: 'CREATOR',
+    label: 'Creator',
     description: 'Provide specialized design, writing, and production skills to brands.',
     icon: '/icons/icons8-web-designer-48.png',
     color: '#ffdfd2',

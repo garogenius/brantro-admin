@@ -332,7 +332,7 @@ export default function useSignUp() {
 
   const isStep1Valid = !!formData.role;
   const isStep2Valid = !!(
-    (formData.role === "INFLUENCER" || formData.role === "UGC_CREATOR" || formData.role === "CREATIVE"
+    (formData.role === "INFLUENCER" || formData.role === "UGC_CREATOR" || formData.role === "CREATOR"
       ? !!formData.displayName
       : formData.role === "ARTIST"
       ? !!(formData.stageName || formData.displayName)

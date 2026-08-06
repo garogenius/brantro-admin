@@ -22,19 +22,19 @@ export const TemplateOrderAPI = {
     },
 
     // Buyer - Get my orders
-    getMine: async (params: { page?: number; size?: number }): Promise<ApiResponse> => {
+    getMine: async (params: { page?: number; size?: number; [key: string]: any }): Promise<ApiResponse> => {
         const res = await api.get(`/template-order/mine`, { params });
         return res.data;
     },
 
     // Admin - Get all orders
-    getAll: async (params: { page?: number; size?: number }): Promise<ApiResponse> => {
+    getAll: async (params: { page?: number; size?: number; [key: string]: any }): Promise<ApiResponse> => {
         const res = await api.get(`/template-order/list`, { params });
         return res.data;
     },
 
     // Search orders
-    search: async (params: { q: string; page?: number; size?: number }): Promise<ApiResponse> => {
+    search: async (params: { q: string; page?: number; size?: number; [key: string]: any }): Promise<ApiResponse> => {
         const res = await api.get(`/template-order/search`, { params });
         return res.data;
     },

@@ -39,7 +39,7 @@ const StepTwo = ({ formData, updateFormData }: Props) => {
     HOST: 'Host',
     PRODUCER: 'Producer',
     TALENT_MANAGER: 'Talent Manager',
-    CREATIVE: 'Creative',
+    CREATOR: 'Creator',
     UGC_CREATOR: 'UGC Creator'
   }
 
@@ -262,8 +262,8 @@ const StepTwo = ({ formData, updateFormData }: Props) => {
           </>
         )}
 
-        {/* ── CREATIVE ── */}
-        {role === 'CREATIVE' && (
+        {/* ── CREATOR ── */}
+        {role === 'CREATOR' && (
           <>
             <div className="col-12">
               <label className="fw-bold small d-block mb-1">Display Name <span className="text-danger">*</span></label>

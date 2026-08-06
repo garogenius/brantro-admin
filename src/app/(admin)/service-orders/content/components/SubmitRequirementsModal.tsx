@@ -7,7 +7,7 @@ import Spinner from "@/components/Spinner";
 import TextFormInput from "@/components/form/TextFormInput";
 import TextAreaFormInput from "@/components/form/TextAreaFormInput";
 import FileUpload from "@/components/FileUpload";
-import { SubmitRequirementsSchemaType } from "@/lib/validators/service-order.schema";
+import { SubmitItemRequirementsSchemaType } from "@/lib/validators/service-order.schema";
 import { FileAPI } from "@/lib/api/file.api";
 import { toast } from "react-toastify";
 import IconifyIcon from "@/components/wrappers/IconifyIcon";
@@ -15,12 +15,12 @@ import IconifyIcon from "@/components/wrappers/IconifyIcon";
 interface SubmitRequirementsModalProps {
   show: boolean;
   onHide: () => void;
-  onSubmit: (values: SubmitRequirementsSchemaType) => void;
+  onSubmit: (values: SubmitItemRequirementsSchemaType | any) => void;
   loading: boolean;
-  control: Control<SubmitRequirementsSchemaType>;
-  handleSubmit: (onSubmit: (values: SubmitRequirementsSchemaType) => void) => (e?: React.BaseSyntheticEvent) => Promise<void>;
-  getValues: (name: keyof SubmitRequirementsSchemaType) => any;
-  setValue: (name: keyof SubmitRequirementsSchemaType, value: any) => void;
+  control: Control<SubmitItemRequirementsSchemaType | any> | any;
+  handleSubmit: (onSubmit: (values: any) => void) => (e?: React.BaseSyntheticEvent) => Promise<void>;
+  getValues: any;
+  setValue: any;
 }
 
 const SubmitRequirementsModal: React.FC<SubmitRequirementsModalProps> = ({
@@ -33,9 +33,14 @@ const SubmitRequirementsModal: React.FC<SubmitRequirementsModalProps> = ({
   getValues,
   setValue,
 }) => {
-  const { fields, append, remove } = useFieldArray({
+  const { fields: linkFields, append: appendLink, remove: removeLink } = useFieldArray({
     control,
-    name: "requirements",
+    name: "links",
+  });
+
+  const { fields: fileFields, append: appendFile, remove: removeFile } = useFieldArray({
+    control,
+    name: "files",
   });
 
   const [uploadingFiles, setUploadingFiles] = useState<Record<number, boolean>>({});
@@ -49,13 +54,16 @@ const SubmitRequirementsModal: React.FC<SubmitRequirementsModalProps> = ({
         prefix: "service-order-requirements",
       });
 
-      const currentRequirements = getValues("requirements");
-      const updatedRequirements = [...currentRequirements];
-      updatedRequirements[index] = {
-        ...updatedRequirements[index],
-        fileUrl: response.url,
+      const currentFiles = getValues("files") || [];
+      const updatedFiles = [...currentFiles];
+      updatedFiles[index] = {
+        id: response.id || String(index + 1),
+        name: [file.name],
+        mimeType: file.type || "application/octet-stream",
+        size: file.size || 0,
+        url: response.url,
       };
-      setValue("requirements", updatedRequirements);
+      setValue("files", updatedFiles);
 
       toast.success("File uploaded successfully!");
     } catch (error: any) {
@@ -69,102 +77,126 @@ const SubmitRequirementsModal: React.FC<SubmitRequirementsModalProps> = ({
     <Modal show={show} onHide={loading ? undefined : onHide} centered dialogClassName="modal-600">
       <Form onSubmit={handleSubmit(onSubmit)}>
         <Modal.Header closeButton={!loading}>
-          <Modal.Title className="fs-5">Submit Requirements</Modal.Title>
+          <Modal.Title className="fs-5">Submit Item Requirements</Modal.Title>
         </Modal.Header>
 
-        <Modal.Body style={{ maxHeight: '50vh', overflowY: 'auto', padding: '1rem' }}>
-          <Row className="g-2">
+        <Modal.Body style={{ maxHeight: "65vh", overflowY: "auto", padding: "1.2rem" }}>
+          <Row className="g-3">
+            {/* Description */}
             <Col xs={12}>
-              <label className="form-label fw-semibold">
-                Requirements <span className="text-danger">*</span>
-              </label>
-              {fields.map((field, index) => (
-                <div key={field.id} className="mb-3 p-3 border rounded">
-                  <div className="d-flex justify-content-between align-items-center mb-2">
-                    <span className="fw-medium">Requirement {index + 1}</span>
-                    {fields.length > 1 && (
+              <TextAreaFormInput
+                control={control}
+                name="description"
+                label="Description / Instructions"
+                rows={4}
+                placeholder="Detailed explanation of what needs to be created or delivered..."
+                required={true}
+              />
+            </Col>
+
+            {/* Links Section */}
+            <Col xs={12}>
+              <div className="d-flex justify-content-between align-items-center mb-2">
+                <label className="form-label fw-semibold mb-0">Reference Links (Optional)</label>
+                <Button
+                  type="button"
+                  variant="outline-primary"
+                  size="sm"
+                  onClick={() => appendLink("")}
+                  disabled={loading}
+                >
+                  <IconifyIcon icon="bx:plus" className="me-1" /> Add Link
+                </Button>
+              </div>
+              {linkFields.map((field, idx) => (
+                <div key={field.id} className="d-flex gap-2 mb-2">
+                  <div className="flex-grow-1">
+                    <TextFormInput
+                      control={control}
+                      name={`links.${idx}`}
+                      label=""
+                      placeholder="https://example.com/brand-guidelines"
+                      required={false}
+                    />
+                  </div>
+                  <Button
+                    type="button"
+                    variant="outline-danger"
+                    size="sm"
+                    className="align-self-start"
+                    style={{ marginTop: "2px" }}
+                    onClick={() => removeLink(idx)}
+                    disabled={loading}
+                  >
+                    <IconifyIcon icon="bx:trash" />
+                  </Button>
+                </div>
+              ))}
+            </Col>
+
+            {/* Files Section */}
+            <Col xs={12}>
+              <div className="d-flex justify-content-between align-items-center mb-2">
+                <label className="form-label fw-semibold mb-0">Attached Files & Assets</label>
+                <Button
+                  type="button"
+                  size="sm"
+                  onClick={() => appendFile({ id: String((fileFields?.length || 0) + 1), name: [""], mimeType: "", size: 0, url: "" })}
+                  disabled={loading}
+                  style={{ backgroundColor: "#003380", borderColor: "#003380", color: "#fff" }}
+                >
+                  <IconifyIcon icon="bx:plus" className="me-1" /> Add File
+                </Button>
+              </div>
+
+              {fileFields.map((field, index) => {
+                const currentFiles = getValues("files") || [];
+                const currentFile = currentFiles[index] || {};
+                return (
+                  <div key={field.id} className="mb-3 p-3 border rounded bg-light-subtle">
+                    <div className="d-flex justify-content-between align-items-center mb-2">
+                      <span className="fw-medium small">Attachment #{index + 1}</span>
                       <Button
                         type="button"
                         variant="danger"
                         size="sm"
-                        onClick={() => remove(index)}
+                        onClick={() => removeFile(index)}
                         disabled={loading}
                       >
                         <IconifyIcon icon="bx:trash" />
                       </Button>
+                    </div>
+                    <Controller
+                      control={control}
+                      name={`files.${index}.url`}
+                      render={({ field: fileField, fieldState: fileError }) => (
+                        <FileUpload
+                          title="Upload Asset / File"
+                          type="files"
+                          required={false}
+                          onChange={(file) => {
+                            if (file) {
+                              handleFileUpload(file, index);
+                            }
+                          }}
+                          defaultUrl={fileField.value || currentFile.url}
+                          error={fileError.error?.message}
+                        />
+                      )}
+                    />
+                    {uploadingFiles[index] && (
+                      <div className="text-muted small mt-1 d-flex align-items-center gap-1">
+                        <Spinner size="sm" /> Uploading to server...
+                      </div>
+                    )}
+                    {currentFile.url && (
+                      <div className="small text-success mt-1 text-truncate">
+                        Uploaded: {currentFile.name?.[0] || currentFile.url}
+                      </div>
                     )}
                   </div>
-                  <Row className="g-2">
-                    <Col xs={12} md={6}>
-                      <TextFormInput
-                        control={control}
-                        name={`requirements.${index}.title`}
-                        label="Title"
-                        placeholder="e.g. Brand Name, Logo, Color Scheme"
-                        required={true}
-                      />
-                    </Col>
-                    <Col xs={12} md={6}>
-                      <TextFormInput
-                        control={control}
-                        name={`requirements.${index}.value`}
-                        label="Value (Text)"
-                        placeholder="Enter text value (optional)"
-                        required={false}
-                      />
-                    </Col>
-                    <Col xs={12}>
-                      <Controller
-                        control={control}
-                        name={`requirements.${index}.fileUrl`}
-                        render={({ field: fileField, fieldState: fileError }) => (
-                          <FileUpload
-                            title="File (Optional)"
-                            type="files"
-                            required={false}
-                            onChange={(file) => {
-                              if (file) {
-                                handleFileUpload(file, index);
-                              }
-                            }}
-                            defaultUrl={fileField.value}
-                            error={fileError.error?.message}
-                          />
-                        )}
-                      />
-                      {uploadingFiles[index] && (
-                        <div className="text-muted small mt-1">
-                          <Spinner size="sm" /> Uploading...
-                        </div>
-                      )}
-                    </Col>
-                  </Row>
-                </div>
-              ))}
-              <Button
-                type="button"
-                size="sm"
-                onClick={() => append({ title: "", value: "" })}
-                disabled={loading}
-                className="mt-2"
-                style={{ backgroundColor: '#003380', borderColor: '#003380', color: '#fff' }}
-                onMouseEnter={(e) => { if (!loading) { e.currentTarget.style.backgroundColor = '#002966'; e.currentTarget.style.borderColor = '#002966'; } }}
-                onMouseLeave={(e) => { if (!loading) { e.currentTarget.style.backgroundColor = '#003380'; e.currentTarget.style.borderColor = '#003380'; } }}
-              >
-                <IconifyIcon icon="bx:plus" className="me-1" />
-                Add Requirement
-              </Button>
-            </Col>
-
-            <Col xs={12}>
-              <TextAreaFormInput
-                control={control}
-                name="requirementsNote"
-                label="Requirements Note (Optional)"
-                rows={3}
-                placeholder="Please follow brand tone..."
-                required={false}
-              />
+                );
+              })}
             </Col>
           </Row>
         </Modal.Body>
@@ -175,23 +207,11 @@ const SubmitRequirementsModal: React.FC<SubmitRequirementsModalProps> = ({
           </Button>
           <Button
             type="submit"
-            disabled={loading}
+            disabled={loading || Object.values(uploadingFiles).some((v) => v)}
             style={{
-              backgroundColor: '#003380',
-              borderColor: '#003380',
-              color: '#ffffff',
-            }}
-            onMouseEnter={(e) => {
-              if (!loading) {
-                e.currentTarget.style.backgroundColor = '#002966';
-                e.currentTarget.style.borderColor = '#002966';
-              }
-            }}
-            onMouseLeave={(e) => {
-              if (!loading) {
-                e.currentTarget.style.backgroundColor = '#003380';
-                e.currentTarget.style.borderColor = '#003380';
-              }
+              backgroundColor: "#003380",
+              borderColor: "#003380",
+              color: "#ffffff",
             }}
           >
             {loading && <Spinner />}
@@ -204,4 +224,3 @@ const SubmitRequirementsModal: React.FC<SubmitRequirementsModalProps> = ({
 };
 
 export default SubmitRequirementsModal;
-

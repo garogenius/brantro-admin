@@ -18,6 +18,8 @@ import Link from "next/link";
 import SubmitRequirementsModal from "./components/SubmitRequirementsModal";
 import SubmitDeliveryModal from "./components/SubmitDeliveryModal";
 import CompleteOrderModal from "./components/CompleteOrderModal";
+import DecisionModal from "./components/DecisionModal";
+import ProgressModal from "./components/ProgressModal";
 
 interface ServiceOrderListProps {
   mode?: "admin" | "buyer" | "creator";
@@ -43,12 +45,16 @@ const ServiceOrderList = ({ mode = "admin" }: ServiceOrderListProps) => {
     setFilter,
     success,
     setSuccess,
-    requirementsForm,
-    deliveryForm,
+    itemRequirementsForm,
+    itemDeliveryForm,
     completeForm,
+    decisionForm,
+    progressForm,
     submitRequirements,
     submitDelivery,
     completeOrder,
+    submitDecision,
+    updateProgress,
   } = useServiceOrders(serviceId && !isNaN(Number(serviceId)) ? { serviceId: Number(serviceId) } : undefined);
 
   const router = useRouter();
@@ -56,6 +62,8 @@ const ServiceOrderList = ({ mode = "admin" }: ServiceOrderListProps) => {
   const [showRequirementsModal, setShowRequirementsModal] = useState(false);
   const [showDeliveryModal, setShowDeliveryModal] = useState(false);
   const [showCompleteModal, setShowCompleteModal] = useState(false);
+  const [showDecisionModal, setShowDecisionModal] = useState(false);
+  const [showProgressModal, setShowProgressModal] = useState(false);
   const [selectedOrderId, setSelectedOrderId] = useState<number | null>(null);
 
 
@@ -83,6 +91,8 @@ const ServiceOrderList = ({ mode = "admin" }: ServiceOrderListProps) => {
       setShowRequirementsModal(false);
       setShowDeliveryModal(false);
       setShowCompleteModal(false);
+      setShowDecisionModal(false);
+      setShowProgressModal(false);
       setSelectedOrderId(null);
     }
   }, [success, mode, getAllOrders, getMyOrders, getCreatorOrders, setSuccess]);
@@ -114,6 +124,16 @@ const ServiceOrderList = ({ mode = "admin" }: ServiceOrderListProps) => {
     await completeOrder(selectedOrderId, values);
   };
 
+  const handleSubmitDecision = async (values: any) => {
+    if (!selectedOrderId) return;
+    await submitDecision(selectedOrderId, { ...values, status: "ACCEPTED" });
+  };
+
+  const handleUpdateProgress = async (values: any) => {
+    if (!selectedOrderId) return;
+    await updateProgress(selectedOrderId, values);
+  };
+
   const getStatusBadge = (status: string) => {
     switch (status) {
       case "PENDING":
@@ -142,14 +162,14 @@ const ServiceOrderList = ({ mode = "admin" }: ServiceOrderListProps) => {
         onHide={() => {
           setShowRequirementsModal(false);
           setSelectedOrderId(null);
-          requirementsForm.reset();
+          itemRequirementsForm.reset();
         }}
         onSubmit={handleSubmitRequirements}
         loading={loading}
-        control={requirementsForm.control}
-        handleSubmit={requirementsForm.handleSubmit}
-        getValues={requirementsForm.getValues}
-        setValue={requirementsForm.setValue}
+        control={itemRequirementsForm.control}
+        handleSubmit={itemRequirementsForm.handleSubmit}
+        getValues={itemRequirementsForm.getValues}
+        setValue={itemRequirementsForm.setValue}
       />
 
       <SubmitDeliveryModal
@@ -157,13 +177,14 @@ const ServiceOrderList = ({ mode = "admin" }: ServiceOrderListProps) => {
         onHide={() => {
           setShowDeliveryModal(false);
           setSelectedOrderId(null);
-          deliveryForm.reset();
+          itemDeliveryForm.reset();
         }}
         onSubmit={handleSubmitDelivery}
         loading={loading}
-        control={deliveryForm.control}
-        handleSubmit={deliveryForm.handleSubmit}
-        setValue={deliveryForm.setValue}
+        control={itemDeliveryForm.control}
+        handleSubmit={itemDeliveryForm.handleSubmit}
+        getValues={itemDeliveryForm.getValues}
+        setValue={itemDeliveryForm.setValue}
       />
 
       <CompleteOrderModal
@@ -177,6 +198,32 @@ const ServiceOrderList = ({ mode = "admin" }: ServiceOrderListProps) => {
         loading={loading}
         control={completeForm.control}
         handleSubmit={completeForm.handleSubmit}
+      />
+
+      <DecisionModal
+        show={showDecisionModal}
+        onHide={() => {
+          setShowDecisionModal(false);
+          setSelectedOrderId(null);
+          decisionForm.reset();
+        }}
+        onSubmit={handleSubmitDecision}
+        loading={loading}
+        control={decisionForm.control}
+        handleSubmit={decisionForm.handleSubmit}
+      />
+
+      <ProgressModal
+        show={showProgressModal}
+        onHide={() => {
+          setShowProgressModal(false);
+          setSelectedOrderId(null);
+          progressForm.reset();
+        }}
+        onSubmit={handleUpdateProgress}
+        loading={loading}
+        control={progressForm.control}
+        handleSubmit={progressForm.handleSubmit}
       />
 
       <Col lg={12}>
@@ -278,6 +325,22 @@ const ServiceOrderList = ({ mode = "admin" }: ServiceOrderListProps) => {
                             ? (id) => {
                               setSelectedOrderId(id);
                               setShowCompleteModal(true);
+                            }
+                            : undefined
+                        }
+                        onAccept={
+                          mode === "creator" || mode === "admin"
+                            ? (id) => {
+                              setSelectedOrderId(id);
+                              setShowDecisionModal(true);
+                            }
+                            : undefined
+                        }
+                        onUpdateProgress={
+                          mode === "creator" || mode === "admin"
+                            ? (id) => {
+                              setSelectedOrderId(id);
+                              setShowProgressModal(true);
                             }
                             : undefined
                         }
@@ -395,8 +458,34 @@ const ServiceOrderList = ({ mode = "admin" }: ServiceOrderListProps) => {
                                       <IconifyIcon icon="bx:file" />
                                     </button>
                                   )}
+                                  {/* Accept Order - Creator action */}
+                                  {["PENDING", "REQUIREMENTS_SUBMITTED"].includes(order.status) && (mode === "creator" || mode === "admin") && (
+                                    <button
+                                      onClick={() => {
+                                        setSelectedOrderId(order.id);
+                                        setShowDecisionModal(true);
+                                      }}
+                                      className="btn btn-sm btn-success"
+                                      title="Accept Order"
+                                    >
+                                      <IconifyIcon icon="bx:check" />
+                                    </button>
+                                  )}
+                                  {/* Update Progress - Creator action */}
+                                  {["IN_PROGRESS", "ACCEPTED"].includes(order.status) && (mode === "creator" || mode === "admin") && (
+                                    <button
+                                      onClick={() => {
+                                        setSelectedOrderId(order.id);
+                                        setShowProgressModal(true);
+                                      }}
+                                      className="btn btn-sm btn-info text-white"
+                                      title="Update Progress"
+                                    >
+                                      <IconifyIcon icon="bx:line-chart" />
+                                    </button>
+                                  )}
                                   {/* Submit Delivery - Creator action */}
-                                  {order.status === "PENDING" && order.requirements && (mode === "creator" || mode === "admin") && (
+                                  {["IN_PROGRESS", "ACCEPTED"].includes(order.status) && (mode === "creator" || mode === "admin") && (
                                     <button
                                       onClick={() => {
                                         setSelectedOrderId(order.id);

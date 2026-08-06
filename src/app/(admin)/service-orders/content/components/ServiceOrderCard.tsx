@@ -2,7 +2,7 @@
 
 import IconifyIcon from "@/components/wrappers/IconifyIcon";
 import { formatCurrency, formatUrl, stripHtml } from "@/types/utils";
-import { Card, CardBody, Badge } from "react-bootstrap";
+import { Card, CardBody, Badge, ProgressBar } from "react-bootstrap";
 import { ServiceOrderModel } from "@/types/service-order.model";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
@@ -14,6 +14,8 @@ interface ServiceOrderCardProps {
   onSubmitRequirements?: (id: number) => void;
   onSubmitDelivery?: (id: number) => void;
   onComplete?: (id: number) => void;
+  onAccept?: (id: number) => void;
+  onUpdateProgress?: (id: number) => void;
 }
 
 const ServiceOrderCard = ({
@@ -22,6 +24,8 @@ const ServiceOrderCard = ({
   onSubmitRequirements,
   onSubmitDelivery,
   onComplete,
+  onAccept,
+  onUpdateProgress,
 }: ServiceOrderCardProps) => {
   const router = useRouter();
   const { id, amount, status, buyer, creator, services, createdAt, paymentRef, currency, method, remark } = order;
@@ -43,6 +47,23 @@ const ServiceOrderCard = ({
     if (!type) return '';
     return type.replace(/_/g, ' ').replace(/\b\w/g, (l) => l.toUpperCase());
   };
+
+  // Calculate service progress percentage
+  const calculateProgress = (): number => {
+    if (typeof (order as any).progress?.percent === "number") return (order as any).progress.percent;
+    if (typeof (order as any).percent === "number") return (order as any).percent;
+    if (items && items.length > 0) {
+      const totalPercent = items.reduce((acc: number, item: any) => acc + (item.progress?.percent ?? item.percent ?? 0), 0);
+      return Math.round(totalPercent / items.length);
+    }
+    if (status === "COMPLETED") return 100;
+    if (status === "SUBMITTED") return 90;
+    if (status === "CANCELLED") return 0;
+    return 0;
+  };
+
+  const progressPercent = calculateProgress();
+  const progressRemark = (order as any).progress?.remark || (items && items.length > 0 ? items[0]?.progress?.remark : null);
 
   const getStatusBadge = () => {
     switch (status) {
@@ -227,6 +248,23 @@ const ServiceOrderCard = ({
         )}
 
         {/* Date and Reference - Compact */}
+        <div className="mb-2">
+          <div className="d-flex justify-content-between align-items-center mb-1">
+            <span className="text-muted small" style={{ fontSize: "11px" }}>Service Progress</span>
+            <span className="fw-semibold text-dark small" style={{ fontSize: "12px" }}>{progressPercent}%</span>
+          </div>
+          <ProgressBar
+            now={progressPercent}
+            variant={progressPercent === 100 ? "success" : progressPercent >= 50 ? "info" : "primary"}
+            style={{ height: "6px", borderRadius: "3px" }}
+          />
+          {progressRemark && (
+            <div className="text-muted text-truncate mt-1" style={{ fontSize: "10px" }}>
+              Update: {progressRemark}
+            </div>
+          )}
+        </div>
+
         <div className="mt-auto pt-2 border-top">
           <div className="d-flex align-items-center justify-content-between">
             <div className="text-muted small">
@@ -264,15 +302,37 @@ const ServiceOrderCard = ({
               <IconifyIcon icon="bx:file" className="align-middle" /> Submit Requirements
             </button>
           )}
-          {status === "PENDING" && order.requirements && onSubmitDelivery && (
+          {["PENDING", "REQUIREMENTS_SUBMITTED"].includes(status) && onAccept && (
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                onAccept(id);
+              }}
+              className="btn btn-success d-flex align-items-center justify-content-center gap-1 flex-grow-1"
+            >
+              <IconifyIcon icon="bx:check" className="align-middle" /> Accept
+            </button>
+          )}
+          {["IN_PROGRESS", "ACCEPTED"].includes(status) && onUpdateProgress && (
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                onUpdateProgress(id);
+              }}
+              className="btn btn-info text-white d-flex align-items-center justify-content-center gap-1 flex-grow-1"
+            >
+              <IconifyIcon icon="bx:line-chart" className="align-middle" /> Progress
+            </button>
+          )}
+          {["IN_PROGRESS", "ACCEPTED"].includes(status) && onSubmitDelivery && (
             <button
               onClick={(e) => {
                 e.stopPropagation();
                 onSubmitDelivery(id);
               }}
-              className="btn btn-info d-flex align-items-center justify-content-center gap-1 flex-grow-1"
+              className="btn btn-info text-white d-flex align-items-center justify-content-center gap-1 flex-grow-1"
             >
-              <IconifyIcon icon="bx:upload" className="align-middle" /> Submit Delivery
+              <IconifyIcon icon="bx:upload" className="align-middle" /> Delivery
             </button>
           )}
           {status === "SUBMITTED" && onComplete && (

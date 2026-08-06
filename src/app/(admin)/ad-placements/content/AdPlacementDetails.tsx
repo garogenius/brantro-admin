@@ -300,6 +300,7 @@ const AdPlacementDetails = () => {
                         it.path ||
                         it.preview ||
                         it.src ||
+                        it.name ||
                         null
                       );
                     })
@@ -565,8 +566,46 @@ const AdPlacementDetails = () => {
                   <div className="avatar-sm bg-light d-flex align-items-center justify-content-center rounded">
                     <IconifyIcon icon="solar:map-point-bold-duotone" className="fs-20 text-secondary" />
                   </div>
-                  <p className="mb-0 fs-14">Coverage: {placement.adSlot.coverageArea}</p>
+                  <p className="mb-0 fs-14">Coverage: {placement.adSlot.coverageArea || 'N/A'}</p>
                 </div>
+
+                {placement.adSlot.location && (
+                  <>
+                    <hr className="my-3" />
+                    <h6 className="mb-2">Location Information</h6>
+                    <div className="d-flex align-items-center gap-2 mb-2">
+                      <div className="avatar-sm bg-light d-flex align-items-center justify-content-center rounded">
+                        <IconifyIcon icon="solar:signpost-2-bold-duotone" className="fs-20 text-secondary" />
+                      </div>
+                      <p className="mb-0 fs-14 fw-semibold">{placement.adSlot.location.title}</p>
+                    </div>
+                    
+                    <div className="d-flex align-items-center gap-2 mb-2">
+                      <div className="avatar-sm bg-light d-flex align-items-center justify-content-center rounded">
+                        <IconifyIcon icon="solar:point-on-map-bold-duotone" className="fs-20 text-secondary" />
+                      </div>
+                      <p className="mb-0 fs-14">
+                        {[placement.adSlot.location.address, placement.adSlot.location.city, placement.adSlot.location.state, placement.adSlot.location.country].filter(Boolean).join(', ')}
+                      </p>
+                    </div>
+
+                    <div className="d-flex align-items-center gap-2 mb-2">
+                      <div className="avatar-sm bg-light d-flex align-items-center justify-content-center rounded">
+                        <IconifyIcon icon="solar:tag-bold-duotone" className="fs-20 text-secondary" />
+                      </div>
+                      <p className="mb-0 fs-14">Type: {placement.adSlot.location.type} {placement.adSlot.location.class ? `(${placement.adSlot.location.class})` : ''}</p>
+                    </div>
+
+                    {placement.adSlot.location.estimatedReach && (
+                      <div className="d-flex align-items-center gap-2">
+                        <div className="avatar-sm bg-light d-flex align-items-center justify-content-center rounded">
+                          <IconifyIcon icon="solar:users-group-rounded-bold-duotone" className="fs-20 text-secondary" />
+                        </div>
+                        <p className="mb-0 fs-14">Est. Reach: {Number(placement.adSlot.location.estimatedReach).toLocaleString()}</p>
+                      </div>
+                    )}
+                  </>
+                )}
               </CardBody>
               <CardFooter>
                 <button
@@ -577,6 +616,38 @@ const AdPlacementDetails = () => {
                   View Ad Slot
                 </button>
               </CardFooter>
+            </Card>
+          )}
+
+          {/* Update History */}
+          {placement.updateHistory && Array.isArray(placement.updateHistory) && placement.updateHistory.length > 0 && (
+            <Card className="mt-3">
+              <CardHeader>
+                <CardTitle as="h4">Update History</CardTitle>
+              </CardHeader>
+              <CardBody>
+                <div className="d-flex flex-column gap-3">
+                  {placement.updateHistory.map((history: any, index: number) => (
+                    <div key={index} className="d-flex align-items-start gap-2 border-bottom pb-2 last-border-none">
+                      <div className="avatar-sm bg-light d-flex align-items-center justify-content-center rounded mt-1">
+                        <IconifyIcon icon="solar:history-bold-duotone" className="fs-18 text-primary" />
+                      </div>
+                      <div>
+                        <div className="fw-medium fs-14">{history.action?.replace(/_/g, ' ') || 'UPDATED'}</div>
+                        <div className="text-muted small">
+                          {history.date ? new Date(history.date).toLocaleString() : 'N/A'}
+                        </div>
+                        {history.campaignId && (
+                          <div className="text-muted small">Campaign ID: {history.campaignId}</div>
+                        )}
+                        {history.by && (
+                          <div className="text-muted small">By User ID: {history.by}</div>
+                        )}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </CardBody>
             </Card>
           )}
 

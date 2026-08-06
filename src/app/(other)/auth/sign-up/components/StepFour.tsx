@@ -27,7 +27,7 @@ const MultiSelectDropdown = ({ options, selected, onChange, placeholder }: { opt
 /** Step 4 — Portfolio & Reach: exactly 4 optional fields, role-aware */
 const StepFour = ({ formData, updateFormData }: Props) => {
   const role = formData.role
-  const showPortfolio = ['INFLUENCER', 'ARTIST', 'PRODUCER', 'TALENT_MANAGER', 'CREATIVE'].includes(role)
+  const showPortfolio = ['INFLUENCER', 'ARTIST', 'PRODUCER', 'TALENT_MANAGER', 'CREATOR'].includes(role)
   const showAudienceSize = ['RADIO_STATION', 'TV_STATION', 'MEDIA_HOUSE'].includes(role)
   const showRegions = ['RADIO_STATION', 'TV_STATION', 'MEDIA_HOUSE'].includes(role)
   const showYearsOp = ['RADIO_STATION', 'TV_STATION', 'MEDIA_HOUSE'].includes(role)
@@ -122,7 +122,7 @@ const StepFour = ({ formData, updateFormData }: Props) => {
         )}
 
         {/* Artist / Producer / Creative extras */}
-        {['ARTIST', 'PRODUCER', 'TALENT_MANAGER', 'CREATIVE'].includes(role) && (
+        {['ARTIST', 'PRODUCER', 'TALENT_MANAGER', 'CREATOR'].includes(role) && (
           <>
             <div className="col-12 col-md-6">
               <label className="fw-bold small d-block mb-1">Business Website</label>

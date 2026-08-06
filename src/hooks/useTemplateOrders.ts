@@ -21,10 +21,10 @@ export default function useTemplateOrders() {
         try {
             setFetching(true);
             const response = search
-                ? await TemplateOrderAPI.search({ q: search, page: currentPage, size: limit })
+                ? await TemplateOrderAPI.search({ q: search, page: currentPage, size: limit, ...filter })
                 : filter?.templateId
-                    ? await TemplateOrderAPI.getByTemplate(filter.templateId, { page: currentPage, size: limit })
-                    : await TemplateOrderAPI.getAll({ page: currentPage, size: limit });
+                    ? await TemplateOrderAPI.getByTemplate(filter.templateId, { page: currentPage, size: limit, ...filter })
+                    : await TemplateOrderAPI.getAll({ page: currentPage, size: limit, ...filter });
 
             if (response?.success) {
                 setTemplateOrders((response.payload as any)?.page || []);
@@ -35,14 +35,14 @@ export default function useTemplateOrders() {
         } finally {
             setFetching(false);
         }
-    }, [currentPage, search]);
+    }, [currentPage, search, filter]);
 
     const getMyOrders = useCallback(async () => {
         try {
             setFetching(true);
             const response = search
-                ? await TemplateOrderAPI.search({ q: search, page: currentPage, size: limit })
-                : await TemplateOrderAPI.getMine({ page: currentPage, size: limit });
+                ? await TemplateOrderAPI.search({ q: search, page: currentPage, size: limit, ...filter })
+                : await TemplateOrderAPI.getMine({ page: currentPage, size: limit, ...filter });
 
             if (response?.success) {
                 setTemplateOrders((response.payload as any)?.page || []);
@@ -53,7 +53,7 @@ export default function useTemplateOrders() {
         } finally {
             setFetching(false);
         }
-    }, [currentPage, search]);
+    }, [currentPage, search, filter]);
 
     const getOrderById = useCallback(async (id: number) => {
         try {

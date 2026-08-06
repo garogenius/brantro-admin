@@ -1,9 +1,11 @@
 import { UserModel } from "./user.model";
+import { LocationModel } from "./location.model";
 
 export interface AdSlotModel {
   id: number;
   userId: number;
   locationId?: number | null;
+  location?: LocationModel;
   partnerType: string;
   title: string;
   features: string[];

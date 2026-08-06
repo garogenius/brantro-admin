@@ -84,7 +84,7 @@ const OnboardingLayout = ({
       description: "Leverage your user-generated content for authentic ad campaigns on Brantro.",
       image: '/ugc.jpeg'
     },
-    CREATIVE: { 
+    CREATOR: { 
       title: 'Design & Produce.', 
       description: "Provide specialized design, writing, and production skills to brands on Brantro.",
       image: '/creative.webp'

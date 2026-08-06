@@ -160,7 +160,7 @@ export const talentManagerSignupSchema = baseSignupSchema.extend({
 
 // ─── Creative ─────────────────────────────────────────────────
 export const creativeSignupSchema = baseSignupSchema.extend({
-  role: z.literal("CREATIVE"),
+  role: z.literal("CREATOR"),
   creativeInfo: z.object({
     displayName: z.string().min(1, "Display name is required"),
     creativeType: z.string().min(1, "Creative type is required"),
@@ -193,4 +193,4 @@ export const ugcCreatorSignupSchema = baseSignupSchema.extend({
 export type SignupRole =
   | "INFLUENCER" | "ARTIST" | "RADIO_STATION" | "TV_STATION"
   | "MEDIA_HOUSE" | "HOST" | "PRODUCER" | "TALENT_MANAGER"
-  | "CREATIVE" | "UGC_CREATOR";
+  | "CREATOR" | "UGC_CREATOR";

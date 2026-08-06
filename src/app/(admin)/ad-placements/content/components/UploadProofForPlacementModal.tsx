@@ -87,10 +87,10 @@ const UploadProofForPlacementModal: React.FC<UploadProofForPlacementModalProps> 
                 name="proofType"
                 label="Proof Type"
                 options={[
-                  { value: "Screenshot", label: "Screenshot" },
-                  { value: "Video", label: "Video" },
-                  { value: "Link", label: "Link" },
-                  { value: "Document", label: "Document" },
+                  { value: "SCREENSHOT", label: "Screenshot" },
+                  { value: "VIDEO", label: "Video" },
+                  { value: "LINK", label: "Link" },
+                  { value: "DOCUMENT", label: "Document" },
                 ]}
                 placeholder="Select proof type"
                 required={true}
