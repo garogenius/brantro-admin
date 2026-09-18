@@ -54,6 +54,11 @@ export const WalletAPI = {
   },
 
   // Withdrawal Accounts
+  listWithdrawalAccounts: async (params?: { page?: number; size?: number }): Promise<ApiResponse> => {
+    const res = await api.get(`/wallet/withdrawal-account/list`, { params });
+    return res.data;
+  },
+
   createWithdrawalAccount: async (data: { bankName: string; accountNumber: string; accountName: string; isDefault?: boolean }): Promise<ApiResponse> => {
     const res = await api.post(`/wallet/withdrawal-account`, data);
     return res.data;

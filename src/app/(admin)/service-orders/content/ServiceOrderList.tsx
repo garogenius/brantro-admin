@@ -1,13 +1,14 @@
 "use client";
 
 import IconifyIcon from "@/components/wrappers/IconifyIcon";
-import { Card, CardHeader, CardTitle, Col, Row, Button, ButtonGroup, Table, Badge } from "react-bootstrap";
+import { Card, CardHeader, CardTitle, Col, Row, Button, ButtonGroup, Table, Badge, Dropdown } from "react-bootstrap";
 import EmptyState from "@/components/EmptyState";
 import Pagination from "@/components/Pagination";
 import FilterButton from "@/components/FilterButton";
 import SearchInput from "@/components/SearchInput";
 import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { useAuthStore } from "@/store/auth.store";
 import useServiceOrders from "@/hooks/useServiceOrders";
 import ServiceOrderCard from "./components/ServiceOrderCard";
 import ServiceOrderCardShimmer from "./components/ServiceOrderCardShimmer";
@@ -25,7 +26,9 @@ interface ServiceOrderListProps {
   mode?: "admin" | "buyer" | "creator";
 }
 
-const ServiceOrderList = ({ mode = "admin" }: ServiceOrderListProps) => {
+const ServiceOrderList = ({ mode: propMode }: ServiceOrderListProps) => {
+  const { user } = useAuthStore();
+  const mode = propMode || (user?.role === "SUPER_ADMIN" || user?.role === "ADMIN" ? "admin" : user?.role === "CREATOR" ? "creator" : "buyer");
   const searchParams = useSearchParams();
   const serviceId = searchParams.get("serviceId");
   const serviceName = searchParams.get("serviceName");
@@ -132,6 +135,11 @@ const ServiceOrderList = ({ mode = "admin" }: ServiceOrderListProps) => {
   const handleUpdateProgress = async (values: any) => {
     if (!selectedOrderId) return;
     await updateProgress(selectedOrderId, values);
+  };
+
+  const handleRejectOrder = async (id: number) => {
+    if (!window.confirm("Are you sure you want to decline this order?")) return;
+    await submitDecision(id, { status: "REJECTED" });
   };
 
   const getStatusBadge = (status: string) => {
@@ -299,7 +307,9 @@ const ServiceOrderList = ({ mode = "admin" }: ServiceOrderListProps) => {
             <>
               {viewMode === "grid" ? (
                 <div className="row g-2">
-                  {serviceOrders.map((order) => (
+                  {serviceOrders.map((order) => {
+                    const showProgressAndDelivery = ["IN_PROGRESS", "ACCEPTED"].includes(order.status) || (order as any).items?.some((item: any) => ["IN_PROGRESS", "ACCEPTED"].includes(item.status));
+                    return (
                     <div key={order.id} className="col-md-6 col-xl-4 d-flex">
                       <ServiceOrderCard
                         order={order}
@@ -336,6 +346,7 @@ const ServiceOrderList = ({ mode = "admin" }: ServiceOrderListProps) => {
                             }
                             : undefined
                         }
+
                         onUpdateProgress={
                           mode === "creator" || mode === "admin"
                             ? (id) => {
@@ -346,7 +357,8 @@ const ServiceOrderList = ({ mode = "admin" }: ServiceOrderListProps) => {
                         }
                       />
                     </div>
-                  ))}
+                  );
+                  })}
                 </div>
               ) : (
                 <Card className="shadow-sm">
@@ -436,65 +448,67 @@ const ServiceOrderList = ({ mode = "admin" }: ServiceOrderListProps) => {
                               <td>{getStatusBadge(order.status)}</td>
                               <td>{new Date(order.createdAt).toLocaleDateString()}</td>
                               <td>
-                                <div className="d-flex gap-2">
-                                  <button
-                                    onClick={() => router.push(`/service-orders/${order.id}`)}
-                                    className="btn btn-sm btn-outline-dark"
-                                    title="View Details"
-                                  >
-                                    <IconifyIcon icon="bx:show" />
-                                  </button>
+                                <div className="d-flex gap-2 align-items-center">
                                   {/* Submit Requirements - Buyer action */}
-                                  {order.status === "PENDING" && !order.requirements && (mode === "buyer" || mode === "admin") && (
+                                  {["PENDING", "PAID"].includes(order.status) && !order.requirements && (mode === "buyer" || mode === "admin") && (
                                     <button
                                       onClick={() => {
                                         setSelectedOrderId(order.id);
                                         setShowRequirementsModal(true);
                                       }}
-                                      className="btn btn-sm"
+                                      className="btn btn-sm d-flex align-items-center justify-content-center gap-1"
                                       style={{ backgroundColor: '#003380', borderColor: '#003380', color: '#fff' }}
                                       title="Submit Requirements"
                                     >
-                                      <IconifyIcon icon="bx:file" />
+                                      <IconifyIcon icon="bx:file" /> Submit Req.
                                     </button>
                                   )}
-                                  {/* Accept Order - Creator action */}
-                                  {["PENDING", "REQUIREMENTS_SUBMITTED"].includes(order.status) && (mode === "creator" || mode === "admin") && (
-                                    <button
-                                      onClick={() => {
-                                        setSelectedOrderId(order.id);
-                                        setShowDecisionModal(true);
-                                      }}
-                                      className="btn btn-sm btn-success"
-                                      title="Accept Order"
-                                    >
-                                      <IconifyIcon icon="bx:check" />
-                                    </button>
+                                  {/* Accept/Decline Order - Creator action */}
+                                  {["PENDING", "PAID", "REQUIREMENTS_SUBMITTED"].includes(order.status) && (mode === "creator" || mode === "admin") && (
+                                    <>
+                                      <button
+                                        onClick={() => {
+                                          setSelectedOrderId(order.id);
+                                          setShowDecisionModal(true);
+                                        }}
+                                        className="btn btn-sm btn-primary d-flex align-items-center justify-content-center gap-1"
+                                        title="Accept Order"
+                                      >
+                                        <IconifyIcon icon="bx:check" /> Accept
+                                      </button>
+                                      <button
+                                        onClick={() => handleRejectOrder(order.id)}
+                                        className="btn btn-sm btn-outline-danger d-flex align-items-center justify-content-center gap-1"
+                                        title="Decline Order"
+                                      >
+                                        <IconifyIcon icon="bx:x" /> Decline
+                                      </button>
+                                    </>
                                   )}
                                   {/* Update Progress - Creator action */}
-                                  {["IN_PROGRESS", "ACCEPTED"].includes(order.status) && (mode === "creator" || mode === "admin") && (
+                                  {(["IN_PROGRESS", "ACCEPTED"].includes(order.status) || (order as any).items?.some((item: any) => ["IN_PROGRESS", "ACCEPTED"].includes(item.status))) && (mode === "creator" || mode === "admin") && (
                                     <button
                                       onClick={() => {
                                         setSelectedOrderId(order.id);
                                         setShowProgressModal(true);
                                       }}
-                                      className="btn btn-sm btn-info text-white"
+                                      className="btn btn-sm btn-info text-white d-flex align-items-center justify-content-center gap-1"
                                       title="Update Progress"
                                     >
-                                      <IconifyIcon icon="bx:line-chart" />
+                                      <IconifyIcon icon="bx:line-chart" /> Progress
                                     </button>
                                   )}
                                   {/* Submit Delivery - Creator action */}
-                                  {["IN_PROGRESS", "ACCEPTED"].includes(order.status) && (mode === "creator" || mode === "admin") && (
+                                  {(["IN_PROGRESS", "ACCEPTED"].includes(order.status) || (order as any).items?.some((item: any) => ["IN_PROGRESS", "ACCEPTED"].includes(item.status))) && (mode === "creator" || mode === "admin") && (
                                     <button
                                       onClick={() => {
                                         setSelectedOrderId(order.id);
                                         setShowDeliveryModal(true);
                                       }}
-                                      className="btn btn-sm btn-info"
+                                      className="btn btn-sm btn-info text-white d-flex align-items-center justify-content-center gap-1"
                                       title="Submit Delivery"
                                     >
-                                      <IconifyIcon icon="bx:upload" />
+                                      <IconifyIcon icon="bx:upload" /> Delivery
                                     </button>
                                   )}
                                   {/* Complete Order - Buyer action */}
@@ -504,12 +518,23 @@ const ServiceOrderList = ({ mode = "admin" }: ServiceOrderListProps) => {
                                         setSelectedOrderId(order.id);
                                         setShowCompleteModal(true);
                                       }}
-                                      className="btn btn-sm btn-success"
+                                      className="btn btn-sm btn-success d-flex align-items-center justify-content-center gap-1"
                                       title="Complete Order"
                                     >
-                                      <IconifyIcon icon="bx:check-circle" />
+                                      <IconifyIcon icon="bx:check-circle" /> Complete
                                     </button>
                                   )}
+
+                                  <Dropdown className="ms-auto" align="end">
+                                    <Dropdown.Toggle variant="light" size="sm" className="btn-icon" bsPrefix="p-0 border-0 bg-transparent text-muted">
+                                      <IconifyIcon icon="bx:dots-vertical-rounded" className="fs-24" />
+                                    </Dropdown.Toggle>
+                                    <Dropdown.Menu>
+                                      <Dropdown.Item onClick={() => router.push(`/service-orders/${order.id}`)} className="d-flex align-items-center">
+                                        <IconifyIcon icon="bx:show" className="me-2 text-muted fs-18" /> View Details
+                                      </Dropdown.Item>
+                                    </Dropdown.Menu>
+                                  </Dropdown>
                                 </div>
                               </td>
                             </tr>

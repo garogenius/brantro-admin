@@ -145,11 +145,29 @@ const KycFlow = () => {
         toast.success(res.message || "KYC initiated");
         setDocumentNumber(values.documentNumber);
         faceForm.setValue("documentNumber", values.documentNumber);
-        setActiveStep(2);
-        setResendSeconds(60);
-        setOtpDigits(Array.from({ length: 6 }).map(() => ""));
-        setOtpTouched(false);
-        setCapturedFaceDataUrl(null);
+        
+        const responseStatus = (res as any)?.status || (res as any)?.payload?.status;
+
+        if (responseStatus === "FACE_REQUIRED") {
+           setShowFaceModal(true);
+           await openCamera();
+        } else if (responseStatus === "OTP_REQUIRED") {
+           setActiveStep(2);
+           setResendSeconds(60);
+           setOtpDigits(Array.from({ length: 6 }).map(() => ""));
+           setOtpTouched(false);
+           setCapturedFaceDataUrl(null);
+        } else if (responseStatus === "VERIFIED" || responseStatus === "COMPLETED") {
+           setShowSuccessModal(true);
+        } else {
+           // fallback just in case
+           setActiveStep(2);
+           setResendSeconds(60);
+           setOtpDigits(Array.from({ length: 6 }).map(() => ""));
+           setOtpTouched(false);
+           setCapturedFaceDataUrl(null);
+        }
+
         fetchStatus();
       } else {
         toast.error(res.message || "Unable to initiate KYC");
@@ -334,54 +352,66 @@ const KycFlow = () => {
             </div>
           </CardHeader>
           <CardBody>
-            {activeStep === 1 && (
-              <form onSubmit={onInitiate}>
-                <Row className="g-2">
-                  <Col md={6}>
-                    <TextFormInput
-                      control={initiateForm.control}
-                      name="documentNumber"
-                      label={`${documentType} Number`}
-                      placeholder={documentType === "NIN" ? "e.g. 12345678901" : "e.g. RC1234567"}
-                    />
-                  </Col>
-                  <Col md={6}>
-                    <TextFormInput
-                      control={initiateForm.control}
-                      name="fullName"
-                      label="Full Name"
-                      placeholder={isBusinessAccount ? "Brantro Technologies Limited" : "John Doe"}
-                    />
-                  </Col>
-                  <Col md={6}>
-                    <TextFormInput
-                      control={initiateForm.control}
-                      name="phoneNumber"
-                      label="Phone Number"
-                      placeholder="e.g. 08012345678"
-                    />
-                  </Col>
-                  <Col md={6}>
-                    <TextAreaFormInput
-                      control={initiateForm.control}
-                      name="address"
-                      label="Address"
-                      rows={2}
-                    />
-                  </Col>
-                  <Col xs={12} className="d-flex justify-content-end">
-                    <Button
-                      type="submit"
-                      disabled={loading}
-                      style={{ backgroundColor: "#003380", borderColor: "#003380", color: "#fff" }}
-                    >
-                      {loading && <Spinner size="sm" className="me-2" />}
-                      Continue
-                    </Button>
-                  </Col>
-                </Row>
-              </form>
-            )}
+            {(currentStatus === "VERIFIED" || currentStatus === "PENDING") ? (
+                <div className="text-center py-5">
+                  <IconifyIcon icon={currentStatus === "VERIFIED" ? "solar:shield-check-bold-duotone" : "solar:hourglass-line-duotone"} className={currentStatus === "VERIFIED" ? "text-success" : "text-primary"} style={{ fontSize: '64px' }} />
+                  <h4 className="mt-3">{currentStatus === "VERIFIED" ? "Identity Verified" : "Verification in Progress"}</h4>
+                  <p className="text-muted">
+                    {currentStatus === "VERIFIED" 
+                      ? "Your identity has been successfully verified. You now have full access to all features." 
+                      : "Your KYC application has been submitted and is currently being reviewed by our team. You will be notified once it's approved."}
+                  </p>
+                </div>
+            ) : (
+              <>
+                {activeStep === 1 && (
+                  <form onSubmit={onInitiate}>
+                    <Row className="g-2">
+                      <Col md={6}>
+                        <TextFormInput
+                          control={initiateForm.control}
+                          name="documentNumber"
+                          label={`${documentType} Number`}
+                          placeholder={documentType === "NIN" ? "e.g. 12345678901" : "e.g. RC1234567"}
+                        />
+                      </Col>
+                      <Col md={6}>
+                        <TextFormInput
+                          control={initiateForm.control}
+                          name="fullName"
+                          label="Full Name"
+                          placeholder={isBusinessAccount ? "Brantro Technologies Limited" : "John Doe"}
+                        />
+                      </Col>
+                      <Col md={6}>
+                        <TextFormInput
+                          control={initiateForm.control}
+                          name="phoneNumber"
+                          label="Phone Number"
+                          placeholder="e.g. 08012345678"
+                        />
+                      </Col>
+                      <Col md={6}>
+                        <TextAreaFormInput
+                          control={initiateForm.control}
+                          name="address"
+                          label="Address"
+                          rows={2}
+                        />
+                      </Col>
+                      <Col xs={12} className="d-flex justify-content-end">
+                        <Button
+                          type="submit"
+                          disabled={loading}
+                          style={{ backgroundColor: "#003380", borderColor: "#003380", color: "#fff" }}
+                        >
+                          {loading && <Spinner size="sm" className="me-2" />}
+                          Continue
+                        </Button>
+                      </Col>
+                    </Row>
+                  </form>
+                )}
 
             {activeStep === 2 && (
               <div className="mt-2">
@@ -445,6 +475,8 @@ const KycFlow = () => {
                 </div>
               </div>
             )}
+              </>
+            )}
           </CardBody>
         </Card>
       </Col>
@@ -474,6 +506,12 @@ const KycFlow = () => {
                   <div className="text-muted small">Current Status</div>
                   {getStatusBadge(currentStatus)}
                 </div>
+
+                {currentStatus === "REJECTED" && (statusPayload as any)?.rejectionReason && (
+                  <div className="alert alert-danger p-2 small mb-3 border-danger bg-danger-subtle text-danger" style={{ backdropFilter: 'blur(10px)', animation: 'fadeIn 0.5s ease-in-out' }}>
+                    <strong>Rejection Reason:</strong> {(statusPayload as any).rejectionReason}
+                  </div>
+                )}
 
                 <div className="border rounded p-3 bg-light-subtle">
                   <div className="d-flex justify-content-between mb-2">

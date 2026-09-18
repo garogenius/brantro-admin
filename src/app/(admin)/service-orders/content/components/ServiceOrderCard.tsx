@@ -278,7 +278,7 @@ const ServiceOrderCard = ({
 
         {/* Action buttons */}
         <div className="mt-3 d-flex gap-2 mt-auto">
-          {status === "PENDING" && !order.requirements && onSubmitRequirements && (
+          {["PENDING", "PAID"].includes(status) && !order.requirements && onSubmitRequirements && (
             <button
               onClick={(e) => {
                 e.stopPropagation();
@@ -302,7 +302,7 @@ const ServiceOrderCard = ({
               <IconifyIcon icon="bx:file" className="align-middle" /> Submit Requirements
             </button>
           )}
-          {["PENDING", "REQUIREMENTS_SUBMITTED"].includes(status) && onAccept && (
+          {["PENDING", "PAID", "REQUIREMENTS_SUBMITTED"].includes(status) && onAccept && (
             <button
               onClick={(e) => {
                 e.stopPropagation();
@@ -313,7 +313,7 @@ const ServiceOrderCard = ({
               <IconifyIcon icon="bx:check" className="align-middle" /> Accept
             </button>
           )}
-          {["IN_PROGRESS", "ACCEPTED"].includes(status) && onUpdateProgress && (
+          {(["IN_PROGRESS", "ACCEPTED"].includes(status) || (order as any).items?.some((item: any) => ["IN_PROGRESS", "ACCEPTED"].includes(item.status))) && onUpdateProgress && (
             <button
               onClick={(e) => {
                 e.stopPropagation();
@@ -324,7 +324,7 @@ const ServiceOrderCard = ({
               <IconifyIcon icon="bx:line-chart" className="align-middle" /> Progress
             </button>
           )}
-          {["IN_PROGRESS", "ACCEPTED"].includes(status) && onSubmitDelivery && (
+          {(["IN_PROGRESS", "ACCEPTED"].includes(status) || (order as any).items?.some((item: any) => ["IN_PROGRESS", "ACCEPTED"].includes(item.status))) && onSubmitDelivery && (
             <button
               onClick={(e) => {
                 e.stopPropagation();

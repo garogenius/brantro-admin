@@ -13,6 +13,7 @@ export interface KycStatusPayload {
   documentType?: string;
   documentNumber?: string;
   history?: KycHistoryItem[];
+  rejectionReason?: string;
 }
 
 export interface AdminKycRecord {

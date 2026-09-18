@@ -23,6 +23,10 @@ export interface Service {
   estimatedReach?: number;
   tags?: string | string[];
   status?: string;
+  offeringType?: string;
+  riderRequirements?: string;
+  sampleTracks?: string[];
+  showReels?: string[];
   createdById?: number;
   averageRating?: number;
   totalLikes?: number;

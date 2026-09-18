@@ -195,6 +195,10 @@ export const ProfileMainLeft = ({ user, analytics, isMine }: ProfileMainProps) =
 export const ProfileMainRight = ({ user, analytics, isMine }: ProfileMainProps) => {
   const isAdmin = user.role?.toUpperCase() === "ADMIN" || user.role?.toUpperCase() === "SUPER_ADMIN";
   const currentManager = (user as any).manager;
+  
+  const audienceStats = (user as any).analytics || {};
+  const isInfluencerOrCreator = ['INFLUENCER', 'CREATOR', 'ARTIST', 'UGC_CREATOR'].includes(user.role?.toUpperCase());
+  
   return (
 <>
 <Card>
@@ -267,6 +271,54 @@ export const ProfileMainRight = ({ user, analytics, isMine }: ProfileMainProps) 
             </div>
           </CardBody>
         </Card>
+
+        {isInfluencerOrCreator && (
+          <div className="mt-3">
+            <Card>
+              <CardHeader>
+                <CardTitle as={'h4'}>Audience Analytics</CardTitle>
+              </CardHeader>
+              <CardBody>
+                <div className="d-flex align-items-center gap-2 mb-2">
+                  <div className="avatar-sm bg-primary-subtle d-flex align-items-center justify-content-center rounded">
+                    <IconifyIcon icon="solar:users-group-two-rounded-bold-duotone" className="fs-20 text-primary" />
+                  </div>
+                  <div className="flex-grow-1">
+                    <p className="mb-0 fs-14 text-muted">Followers</p>
+                    <h5 className="mb-0 fw-bold">{audienceStats.followersCount || (user as any).followersCount || 0}</h5>
+                  </div>
+                </div>
+                <div className="d-flex align-items-center gap-2 mb-2">
+                  <div className="avatar-sm bg-info-subtle d-flex align-items-center justify-content-center rounded">
+                    <IconifyIcon icon="solar:eye-bold-duotone" className="fs-20 text-info" />
+                  </div>
+                  <div className="flex-grow-1">
+                    <p className="mb-0 fs-14 text-muted">Profile Views</p>
+                    <h5 className="mb-0 fw-bold">{audienceStats.profileViews || 0}</h5>
+                  </div>
+                </div>
+                <div className="d-flex align-items-center gap-2 mb-2">
+                  <div className="avatar-sm bg-success-subtle d-flex align-items-center justify-content-center rounded">
+                    <IconifyIcon icon="solar:chart-bold-duotone" className="fs-20 text-success" />
+                  </div>
+                  <div className="flex-grow-1">
+                    <p className="mb-0 fs-14 text-muted">Impressions</p>
+                    <h5 className="mb-0 fw-bold">{audienceStats.impressions || 0}</h5>
+                  </div>
+                </div>
+                <div className="d-flex align-items-center gap-2 mb-2">
+                  <div className="avatar-sm bg-warning-subtle d-flex align-items-center justify-content-center rounded">
+                    <IconifyIcon icon="solar:target-bold-duotone" className="fs-20 text-warning" />
+                  </div>
+                  <div className="flex-grow-1">
+                    <p className="mb-0 fs-14 text-muted">Reach</p>
+                    <h5 className="mb-0 fw-bold">{audienceStats.reach || 0}</h5>
+                  </div>
+                </div>
+              </CardBody>
+            </Card>
+          </div>
+        )}
 
         {currentManager && (
           <div className="mt-3">

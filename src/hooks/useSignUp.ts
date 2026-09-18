@@ -303,6 +303,23 @@ function buildPayload(f: SignupFormData): Record<string, any> {
           availabilityType: f.availabilityType || undefined,
         },
       };
+    case "CREATOR":
+      return {
+        ...base,
+        role: "CREATOR",
+        creativeInfo: {
+          displayName: f.displayName,
+          creativeType: f.creativeType,
+          specialization: f.specialization || undefined,
+          toolsUsed: f.toolsUsed,
+          yearsOfExperience: f.yearsOfExperience ? Number(f.yearsOfExperience) : undefined,
+          numberOfProjects: f.numberOfProjects ? Number(f.numberOfProjects) : undefined,
+          portfolioLink: f.portfolioLink || undefined,
+          availabilityType: f.availabilityType || undefined,
+          contactPhone: f.contactPhone || undefined,
+          skills: f.skills,
+        },
+      };
     default:
       return { ...base, role: f.role };
   }
@@ -341,6 +358,8 @@ export default function useSignUp() {
       ? !!(formData.primaryPlatform && formData.niche)
       : formData.role === "ARTIST"
       ? !!formData.primaryProfession
+      : formData.role === "CREATOR"
+      ? !!formData.creativeType
       : true)
   );
   

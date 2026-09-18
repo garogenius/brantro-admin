@@ -11,6 +11,8 @@ import MessageShimmer from "./components/MessageShimmer";
 import MessageEmptyState from "./components/MessageEmptyState";
 import ReplyModal from "./components/ReplyModal";
 import MessageViewModal from "./components/MessageViewModal";
+import CreateMessageModal from "./components/CreateMessageModal";
+import { useAuthStore } from "@/store/auth.store";
 
 const MessagesList: React.FC = () => {
   const {
@@ -21,6 +23,8 @@ const MessagesList: React.FC = () => {
     control,
     reset,
     replyMessage,
+    createNewMessage,
+    updateMessageStatus,
     currentPage,
     totalPages,
     setCurrentPage,
@@ -31,8 +35,12 @@ const MessagesList: React.FC = () => {
     setActiveReplyId,
   } = useMessages();
 
+  const user = useAuthStore((s) => s.user);
+  const isAdmin = user?.role === "ADMIN" || user?.role === "SUPER_ADMIN";
+
   const [showReply, setShowReply] = useState(false);
   const [showView, setShowView] = useState(false);
+  const [showCreate, setShowCreate] = useState(false);
   const [viewIndex, setViewIndex] = useState<number | null>(null);
 
   useEffect(() => {
@@ -42,6 +50,7 @@ const MessagesList: React.FC = () => {
   useEffect(() => {
     if (success) {
       setShowReply(false);
+      setShowCreate(false);
       getMessages();
       setSuccess(false);
     }
@@ -68,13 +77,21 @@ const MessagesList: React.FC = () => {
           <Card className="border-0 shadow-sm mb-3">
             <CardHeader className="d-flex flex-wrap justify-content-between align-items-center gap-2">
               <CardTitle as="h4" className="mb-0">All Messages</CardTitle>
-              <div className="d-flex flex-wrap gap-2">
+              <div className="d-flex flex-wrap gap-2 align-items-center">
                 <SearchInput
                   placeholder="Search messages..."
                   value={search}
                   onChange={(val) => { setSearch(val); setCurrentPage(0); }}
                   onSearch={() => getMessages()}
                 />
+                <Button 
+                  style={{ backgroundColor: "#003380", borderColor: "#003380", color: "#fff" }}
+                  className="d-flex align-items-center gap-2"
+                  onClick={() => setShowCreate(true)}
+                >
+                  <IconifyIcon icon="bx:plus" />
+                  New Message
+                </Button>
               </div>
             </CardHeader>
           </Card>
@@ -90,6 +107,7 @@ const MessagesList: React.FC = () => {
                     message={m}
                     onReply={() => handleReply(m.id, m.subject)}
                     onView={() => { setViewIndex(idx); setShowView(true); }}
+                    onResolve={isAdmin && m.status !== "RESOLVED" && m.status !== "CLOSED" ? () => updateMessageStatus(m.id) : undefined}
                   />
                 </Col>
               ))}
@@ -118,6 +136,13 @@ const MessagesList: React.FC = () => {
         show={showView}
         onHide={() => setShowView(false)}
         message={viewIndex != null ? messages[viewIndex] : undefined}
+      />
+
+      <CreateMessageModal 
+        show={showCreate}
+        onHide={() => setShowCreate(false)}
+        onSubmit={(values) => createNewMessage(values)}
+        loading={loading}
       />
     </>
   );

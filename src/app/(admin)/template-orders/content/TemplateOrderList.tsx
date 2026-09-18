@@ -37,19 +37,10 @@ const TemplateOrderList = ({ mode = "admin" }: TemplateOrderListProps) => {
         filter,
         setFilter,
         confirmPayment,
-    } = useTemplateOrders();
+    } = useTemplateOrders(templateId && !isNaN(Number(templateId)) ? { templateId: Number(templateId) } : undefined);
 
     const router = useRouter();
     const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
-
-    useEffect(() => {
-        if (templateId) {
-            const idNum = Number(templateId);
-            if (!isNaN(idNum)) {
-                setFilter((prev) => ({ ...prev, templateId: idNum }));
-            }
-        }
-    }, [templateId]);
 
     useEffect(() => {
         if (mode === "admin") {

@@ -234,7 +234,7 @@ const AdminDashboard = () => {
           <p className="text-muted mb-0">Real-time performance metrics and overview.</p>
         </Col>
         <Col xs="auto">
-          {fullUser && !isManager && authenticatedUser?.role !== "ADMIN" && authenticatedUser?.role !== "SUPER_ADMIN" && (
+          {fullUser && !isManager && authenticatedUser?.role !== "ADMIN" && authenticatedUser?.role !== "SUPER_ADMIN" && authenticatedUser?.role !== "CREATOR" && authenticatedUser?.role !== "UGC_CREATOR" && (
             <ManagerAssignment user={fullUser} asModal={true} />
           )}
         </Col>

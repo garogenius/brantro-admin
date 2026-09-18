@@ -33,7 +33,17 @@ export const AdCampaignAPI = {
         return res.data;
     },
 
+    // Admin Approve campaign
+    approve: async (id: number): Promise<ApiResponse> => {
+        const res = await api.put(`/ad-campaign/${id}/approve`);
+        return res.data;
+    },
 
+    // Admin Reject campaign
+    reject: async (id: number, payload: { reason: string }): Promise<ApiResponse> => {
+        const res = await api.put(`/ad-campaign/${id}/reject`, payload);
+        return res.data;
+    },
 
     // Get campaign details
     getOne: async (id: number): Promise<ApiResponse> => {

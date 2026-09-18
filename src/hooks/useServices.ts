@@ -52,6 +52,12 @@ export default function useServices() {
     sampleFile: undefined,
     thumbnailFile: undefined,
     galleryFiles: [],
+    offeringType: "",
+    riderRequirements: "",
+    sampleTracks: [],
+    showReels: [],
+    sampleTracksFiles: [],
+    showReelsFiles: [],
   };
   const { control, handleSubmit, reset, setValue, getValues, watch } = useForm<
     ServiceSchemaType | any
@@ -152,6 +158,30 @@ export default function useServices() {
       }
       delete values.galleryFiles;
 
+      // Sample Tracks upload
+      if (values.sampleTracksFiles && values.sampleTracksFiles.length > 0) {
+        const tracksRes: UploadedFileResponse[] = await FileAPI.uploadBulk(
+          values.sampleTracksFiles,
+          {
+            prefix: "service-tracks",
+          },
+        );
+        values.sampleTracks = tracksRes.map((res) => res.s3Key);
+      }
+      delete values.sampleTracksFiles;
+
+      // Show Reels upload
+      if (values.showReelsFiles && values.showReelsFiles.length > 0) {
+        const reelsRes: UploadedFileResponse[] = await FileAPI.uploadBulk(
+          values.showReelsFiles,
+          {
+            prefix: "service-reels",
+          },
+        );
+        values.showReels = reelsRes.map((res) => res.s3Key);
+      }
+      delete values.showReelsFiles;
+
       const response = await ServiceAPI.create(values);
       if (response.success) {
         toast.success("Service uploaded!");
@@ -218,6 +248,30 @@ export default function useServices() {
         values.gallery = galleryRes.map((res) => res.s3Key);
       }
       delete values.galleryFiles;
+
+      // Sample Tracks upload
+      if (values.sampleTracksFiles && values.sampleTracksFiles.length > 0) {
+        const tracksRes: UploadedFileResponse[] = await FileAPI.uploadBulk(
+          values.sampleTracksFiles,
+          {
+            prefix: "service-tracks",
+          },
+        );
+        values.sampleTracks = tracksRes.map((res) => res.s3Key);
+      }
+      delete values.sampleTracksFiles;
+
+      // Show Reels upload
+      if (values.showReelsFiles && values.showReelsFiles.length > 0) {
+        const reelsRes: UploadedFileResponse[] = await FileAPI.uploadBulk(
+          values.showReelsFiles,
+          {
+            prefix: "service-reels",
+          },
+        );
+        values.showReels = reelsRes.map((res) => res.s3Key);
+      }
+      delete values.showReelsFiles;
 
       const payload = getDiff(service, values);
       if (!payload) {

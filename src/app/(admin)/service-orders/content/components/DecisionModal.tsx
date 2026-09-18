@@ -29,7 +29,7 @@ const DecisionModal: React.FC<DecisionModalProps> = ({
     <Modal show={show} onHide={loading ? undefined : onHide} centered>
       <Form onSubmit={handleSubmit(onSubmit)}>
         <Modal.Header closeButton={!loading}>
-          <Modal.Title className="fs-5">Set Item Decision / Schedule</Modal.Title>
+          <Modal.Title className="fs-5">Accept Order</Modal.Title>
         </Modal.Header>
 
         <Modal.Body>
@@ -78,7 +78,7 @@ const DecisionModal: React.FC<DecisionModalProps> = ({
             style={{ backgroundColor: "#003380", borderColor: "#003380", color: "#fff" }}
           >
             {loading && <Spinner />}
-            Save Decision
+            Accept Order
           </Button>
         </Modal.Footer>
       </Form>

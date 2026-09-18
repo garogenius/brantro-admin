@@ -174,8 +174,35 @@ const AppMenu = () => {
   const authenticatedUser = useAuthStore((state) => state.user);
 
   const getMenuItems = () => {
-    const role = authenticatedUser?.role;
-    return roleMenuMap[role] || DEFAULT_MENU_ITEMS;
+    let rolesArray: string[] = [];
+    
+    if (authenticatedUser?.roles) {
+      if (Array.isArray(authenticatedUser.roles)) {
+        rolesArray = authenticatedUser.roles;
+      } else if (typeof authenticatedUser.roles === 'string') {
+        rolesArray = authenticatedUser.roles.split(',').map((r: string) => r.trim());
+      }
+    } else if (authenticatedUser?.role) {
+      rolesArray = [authenticatedUser.role];
+    }
+
+    if (rolesArray.length === 0) return DEFAULT_MENU_ITEMS;
+
+    // Remove duplicates based on item key
+    const allItems: MenuItemType[] = [];
+    const seenKeys = new Set<string>();
+
+    rolesArray.forEach(role => {
+      const items = roleMenuMap[role] || [];
+      items.forEach(item => {
+        if (!seenKeys.has(item.key)) {
+          seenKeys.add(item.key);
+          allItems.push(item);
+        }
+      });
+    });
+
+    return allItems.length > 0 ? allItems : DEFAULT_MENU_ITEMS;
   };
 
   const menuItems = getMenuItems();

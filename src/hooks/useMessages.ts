@@ -65,6 +65,47 @@ export default function useMessages() {
     }
   });
 
+  const createMessage = handleSubmit(async (values: MessageReplySchemaType) => {
+    // This will be overridden by the actual create message form hook. 
+    // Wait, let's keep useMessages clean or add a separate form for creation.
+    // Actually we can just expose a generic create function, and let the component handle the form.
+  });
+
+  const createNewMessage = async (values: any, onSuccess?: () => void) => {
+    try {
+      setLoading(true);
+      const response = await MessageAPI.create(values);
+      if (response.success) {
+        toast.success("Message sent successfully!");
+        setSuccess(true);
+        if (onSuccess) onSuccess();
+      } else {
+        toast.error(response.message || "Unable to send message");
+      }
+    } catch (err: any) {
+      toast.error(err.message || "Something went wrong");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const updateMessageStatus = async (id: number) => {
+    try {
+      setLoading(true);
+      const response = await MessageAPI.updateStatus(id);
+      if (response.success) {
+        toast.success("Message status updated!");
+        setSuccess(true);
+      } else {
+        toast.error(response.message || "Unable to update status");
+      }
+    } catch (err: any) {
+      toast.error(err.message || "Something went wrong");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return {
     // form
     control,
@@ -75,6 +116,8 @@ export default function useMessages() {
     // actions
     getMessages,
     replyMessage,
+    createNewMessage,
+    updateMessageStatus,
 
     // state
     loading,

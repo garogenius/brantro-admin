@@ -17,10 +17,8 @@ const ProfilePage = () => {
   const authenticatedUser = useAuthStore((state) => state.user);
 
   useEffect(() => {
-    if (authenticatedUser?.id) {
-        getProfile(authenticatedUser.id);
-    }
-  }, [getProfile, authenticatedUser?.id]);
+    getProfile();
+  }, [getProfile]);
 
   useEffect(() => {
     if (user?.id) {

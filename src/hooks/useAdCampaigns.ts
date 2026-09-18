@@ -156,7 +156,41 @@ export default function useAdCampaigns(initialFilter?: Filter) {
         }
     }, [getCampaignById]);
 
+    const approveCampaign = useCallback(async (id: number, onSuccess?: () => void) => {
+        try {
+            setLoading(true);
+            const res = await AdCampaignAPI.approve(id);
+            if (res.success) {
+                toast.success("Campaign approved successfully!");
+                await getCampaignById(id);
+                if (onSuccess) onSuccess();
+            } else {
+                toast.error(res.message || "Unable to approve campaign");
+            }
+        } catch (err: any) {
+            toast.error(err.message || "Something went wrong");
+        } finally {
+            setLoading(false);
+        }
+    }, [getCampaignById]);
 
+    const rejectCampaign = useCallback(async (id: number, reason: string, onSuccess?: () => void) => {
+        try {
+            setLoading(true);
+            const res = await AdCampaignAPI.reject(id, { reason });
+            if (res.success) {
+                toast.success("Campaign rejected successfully!");
+                await getCampaignById(id);
+                if (onSuccess) onSuccess();
+            } else {
+                toast.error(res.message || "Unable to reject campaign");
+            }
+        } catch (err: any) {
+            toast.error(err.message || "Something went wrong");
+        } finally {
+            setLoading(false);
+        }
+    }, [getCampaignById]);
 
     return {
         adCampaigns,
@@ -178,5 +212,7 @@ export default function useAdCampaigns(initialFilter?: Filter) {
         resumeCampaign,
         cancelCampaign,
         adminCancelCampaign,
+        approveCampaign,
+        rejectCampaign,
     };
 }

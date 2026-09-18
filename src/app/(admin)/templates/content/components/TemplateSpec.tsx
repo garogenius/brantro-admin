@@ -12,7 +12,7 @@ const TemplateSpec = ({ template }: { template: Template }) => {
     template?.type ||
     (typeof template?.price !== 'undefined' && template?.price !== null) ||
     (typeof template?.discount !== 'undefined' && template?.discount !== null) ||
-    (template?.tags && template?.tags.trim().length > 0) ||
+    (template?.tags && template?.tags.length > 0) ||
     typeof template?.downloads !== 'undefined' ||
     typeof template?.totalLikes !== 'undefined' ||
     typeof template?.createdById !== 'undefined' ||
@@ -64,10 +64,9 @@ const TemplateSpec = ({ template }: { template: Template }) => {
             <li>
               <span className="fw-medium text-dark">Tags</span>
               <span className="mx-2">:</span>
-              {template.tags
-                ? template.tags
-                  .split(",")
-                  .map((t) => t.trim())
+              {template.tags && template.tags.length > 0
+                ? (Array.isArray(template.tags) ? template.tags : String(template.tags).split(","))
+                  .map((t: string) => t.trim())
                   .join(", ")
                 : "N/A"}
             </li>

@@ -105,6 +105,21 @@ export default function useWithdrawals() {
     }
   }, []);
 
+  const listAccounts = useCallback(async () => {
+    try {
+      setFetching(true);
+      const response = await WalletAPI.listWithdrawalAccounts();
+      if (response?.success) {
+        setAccounts((response.payload as any)?.page || []);
+      }
+    } catch (err: any) {
+      console.error("Fetch error", err.message);
+      toast.error(err.response?.data?.message || "Failed to list withdrawal accounts");
+    } finally {
+      setFetching(false);
+    }
+  }, []);
+
   const createAccount = useCallback(async (data: { bankName: string; accountNumber: string; accountName: string; isDefault?: boolean }) => {
     try {
       setLoading(true);
@@ -203,6 +218,7 @@ export default function useWithdrawals() {
     createRequest,
     
     searchAccounts,
+    listAccounts,
     createAccount,
     updateAccount,
     makeDefault,

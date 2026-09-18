@@ -53,6 +53,11 @@ export const UserAPI = {
     return res.data;
   },
 
+  me: async (): Promise<ApiResponse> => {
+    const res = await api.get(`/user/me`);
+    return res.data;
+  },
+
   update: async (
     id: number,
     payload: Partial<Record<string, any>>

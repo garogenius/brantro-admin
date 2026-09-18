@@ -394,4 +394,10 @@ export const ADMIN_MENU_ITEMS: MenuItemType[] = [
     icon: "solar:shield-user-bold-duotone",
     url: "/kyc/admin",
   },
+  {
+    key: "notifications",
+    label: "Notifications",
+    icon: "solar:bell-bing-bold-duotone",
+    url: "/notifications",
+  },
 ];

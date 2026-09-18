@@ -6,7 +6,7 @@ import { toast } from "react-toastify";
 import { TemplateOrderModel } from "@/types/template-order.model";
 import { Filter } from "@/types/filter.model";
 
-export default function useTemplateOrders() {
+export default function useTemplateOrders(initialFilter?: Filter) {
     const [templateOrders, setTemplateOrders] = useState<TemplateOrderModel[]>([]);
     const [templateOrder, setTemplateOrder] = useState<TemplateOrderModel | undefined>(undefined);
     const [loading, setLoading] = useState(false);
@@ -14,7 +14,7 @@ export default function useTemplateOrders() {
     const [currentPage, setCurrentPage] = useState(0);
     const [totalPages, setTotalPages] = useState(1);
     const [search, setSearch] = useState("");
-    const [filter, setFilter] = useState<Filter | undefined>(undefined);
+    const [filter, setFilter] = useState<Filter | undefined>(initialFilter);
     const limit = 10;
 
     const getAllOrders = useCallback(async () => {

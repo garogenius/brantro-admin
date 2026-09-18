@@ -42,7 +42,6 @@ export const ServiceOrderAPI = {
     page?: number;
     size?: number;
     status?: string;
-    serviceId?: number;
   }): Promise<ApiResponse> => {
     const res = await api.get(`/service-order/mine`, { params });
     return res.data;
@@ -53,7 +52,6 @@ export const ServiceOrderAPI = {
     page?: number;
     size?: number;
     status?: string;
-    serviceId?: number;
   }): Promise<ApiResponse> => {
     const res = await api.get(`/service-order/creator`, { params });
     return res.data;
@@ -155,6 +153,12 @@ export const ServiceOrderAPI = {
   // PUT /api/v1/service-order/items/{itemId}/reject
   rejectItem: async (itemId: number, payload: any = {}): Promise<ApiResponse> => {
     const res = await api.put(`/service-order/items/${itemId}/reject`, payload);
+    return res.data;
+  },
+
+  // PUT /api/v1/service-order/items/{itemId}/revision
+  requestRevision: async (itemId: number, payload: any = {}): Promise<ApiResponse> => {
+    const res = await api.put(`/service-order/items/${itemId}/revision`, payload);
     return res.data;
   },
 

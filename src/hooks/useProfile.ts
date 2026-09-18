@@ -16,11 +16,19 @@ export default function useProfile() {
     const getProfile = useCallback(async (id?: number) => {
         try {
             setFetching(true);
-            const response = await UserAPI.detail(id);
+            let response;
+            if (id) {
+               response = await UserAPI.detail(id);
+            } else {
+               response = await UserAPI.me();
+            }
+            
             if (response.success) {
                 const u = response.payload as UserModel;
                 setUser(u);
-                useAuthStore.getState().setUser(u);
+                if (!id) {
+                    useAuthStore.getState().setUser(u);
+                }
             } else {
                 toast.error(response.message || "Failed to load profile");
             }

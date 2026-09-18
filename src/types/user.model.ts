@@ -11,6 +11,7 @@ export interface UserModel {
   emailAddress: string;
   phoneNumber?: string;
   role: string;
+  roles?: string[] | string;
   authProvider?: string;
   authToken?: string | null;
   avatarUrl?: string | null;

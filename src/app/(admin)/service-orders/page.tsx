@@ -8,7 +8,7 @@ const ServiceOrdersPage = () => {
   return (
     <>
       <PageTItle title="SERVICE ORDERS" />
-      <ServiceOrderList mode="admin" />
+      <ServiceOrderList />
     </>
   )
 }

@@ -40,7 +40,7 @@ const ProfileSettingsPage = () => {
             <PageTItle title="PROFILE SETTINGS" />
             <Container fluid>
                 <EditProfileForm user={user!} />
-                {authenticatedUser?.role !== "TALENT_MANAGER" && authenticatedUser?.role !== "ADMIN" && authenticatedUser?.role !== "SUPER_ADMIN" && (
+                {authenticatedUser?.role !== "TALENT_MANAGER" && authenticatedUser?.role !== "ADMIN" && authenticatedUser?.role !== "SUPER_ADMIN" && authenticatedUser?.role !== "CREATOR" && authenticatedUser?.role !== "UGC_CREATOR" && (
                     <ManagerAssignment user={user!} />
                 )}
             </Container>

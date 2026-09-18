@@ -162,8 +162,16 @@ const ServiceAddUpdate = ({ id }: { id?: number }) => {
       sampleFile: undefined,
       thumbnailFile: undefined,
       galleryFiles: [],
+      offeringType: service.offeringType ?? "",
+      riderRequirements: service.riderRequirements ?? "",
+      sampleTracks: service.sampleTracks ?? [],
+      showReels: service.showReels ?? [],
+      sampleTracksFiles: [],
+      showReelsFiles: [],
     });
   }, [service, reset]);
+
+  const isInfluencerOrCreator = ['INFLUENCER', 'CREATOR', 'ARTIST', 'UGC_CREATOR'].includes(userRole?.toUpperCase() || '');
 
   if (id && fetching) {
     return <ServiceFormShimmer />;
@@ -227,6 +235,21 @@ const ServiceAddUpdate = ({ id }: { id?: number }) => {
                     required={true}
                   />
                 </Col>
+                {isInfluencerOrCreator && (
+                  <Col lg={6}>
+                    <SelectFormInput
+                      name="offeringType"
+                      label="Offering Type"
+                      control={control}
+                      options={[
+                        { value: "PHYSICAL_APPEARANCE", label: "Physical Appearance" },
+                        { value: "DIGITAL_ENDORSEMENT", label: "Digital Endorsement" },
+                        { value: "SPONSORED_CONTENT", label: "Sponsored Content" },
+                      ]}
+                      required={false}
+                    />
+                  </Col>
+                )}
                 <Col lg={12}>
                   <CategorySelectFormInput
                     type="service"
@@ -416,6 +439,19 @@ const ServiceAddUpdate = ({ id }: { id?: number }) => {
                     required={false}
                   />
                 </Col>
+                {isInfluencerOrCreator && watch("offeringType") === "PHYSICAL_APPEARANCE" && (
+                  <Col lg={12}>
+                    <RichTextFormInput
+                      name="riderRequirements"
+                      label="Rider Requirements"
+                      placeholder="Enter specific rider requirements..."
+                      control={control}
+                      minHeight={200}
+                      height={250}
+                      required={false}
+                    />
+                  </Col>
+                )}
               </Row>
             </CardBody>
           </Card>
@@ -510,6 +546,46 @@ const ServiceAddUpdate = ({ id }: { id?: number }) => {
                   maxFiles={8}
                 />
               </div>
+
+              {isInfluencerOrCreator && (
+                <>
+                  {/* Sample Tracks upload */}
+                  <div className="mt-4">
+                    <DropzoneFormInput
+                      label="Sample Tracks"
+                      text="Drop audio files here or click to upload."
+                      helpText={
+                        <span className="text-muted fs-13">
+                          Upload up to 5 audio tracks
+                        </span>
+                      }
+                      iconProps={{ icon: "bx:music", height: 36, width: 36 }}
+                      showPreview
+                      accept={{ "audio/*": [] }}
+                      onFileUpload={(files) => setValue("sampleTracksFiles", files)}
+                      maxFiles={5}
+                    />
+                  </div>
+
+                  {/* Show Reels upload */}
+                  <div className="mt-4">
+                    <DropzoneFormInput
+                      label="Show Reels"
+                      text="Drop video files here or click to upload."
+                      helpText={
+                        <span className="text-muted fs-13">
+                          Upload up to 3 video reels
+                        </span>
+                      }
+                      iconProps={{ icon: "bx:video", height: 36, width: 36 }}
+                      showPreview
+                      accept={{ "video/*": [] }}
+                      onFileUpload={(files) => setValue("showReelsFiles", files)}
+                      maxFiles={3}
+                    />
+                  </div>
+                </>
+              )}
             </CardBody>
 
             <CardFooter className="bg-light-subtle d-flex justify-content-end gap-2">

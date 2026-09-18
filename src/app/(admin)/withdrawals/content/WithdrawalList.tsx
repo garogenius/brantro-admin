@@ -24,6 +24,8 @@ const WithdrawalList = () => {
     setCurrentPage,
     search,
     setSearch,
+    accounts,
+    listAccounts,
   } = useWithdrawals();
 
   const [showMarkPaidModal, setShowMarkPaidModal] = useState(false);
@@ -32,7 +34,10 @@ const WithdrawalList = () => {
 
   useEffect(() => {
     getRequests();
-  }, [currentPage, search, getRequests]);
+    listAccounts();
+  }, [currentPage, search, getRequests, listAccounts]);
+
+  const hasVerifiedDefaultAccount = accounts.some(acc => acc.isDefault && acc.status === 'VERIFIED');
 
   const handleMarkPaid = (request: WithdrawalRequestModel) => {
     setSelectedRequest(request);
@@ -87,6 +92,8 @@ const WithdrawalList = () => {
                   variant="primary" 
                   style={{ backgroundColor: '#003380', borderColor: '#003380' }}
                   onClick={() => setShowRequestModal(true)}
+                  disabled={!hasVerifiedDefaultAccount}
+                  title={!hasVerifiedDefaultAccount ? "You need a verified default account to request withdrawal." : ""}
                 >
                   <IconifyIcon icon="bx:plus" className="me-1" /> Request Withdrawal
                 </Button>

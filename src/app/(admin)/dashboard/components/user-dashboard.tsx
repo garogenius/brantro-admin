@@ -116,7 +116,7 @@ const UserDashboard = () => {
           <p className="text-muted mb-0">Real-time performance metrics and overview.</p>
         </Col>
         <Col xs="auto">
-          {fullUser && !isManager && (
+          {fullUser && !isManager && fullUser.role !== "CREATOR" && fullUser.role !== "UGC_CREATOR" && (
             <ManagerAssignment user={fullUser} asModal={true} />
           )}
         </Col>

@@ -17,4 +17,14 @@ export const MessageAPI = {
     const res = await api.post(`/message/reply/${id}`, payload);
     return res.data;
   },
+
+  create: async (payload: any): Promise<ApiResponse> => {
+    const res = await api.post("/message", payload);
+    return res.data;
+  },
+
+  updateStatus: async (id: number): Promise<ApiResponse> => {
+    const res = await api.patch(`/message/${id}`, {});
+    return res.data;
+  },
 };

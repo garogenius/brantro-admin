@@ -148,4 +148,16 @@ export const HOST_MENU_ITEMS: MenuItemType[] = [
       },
     ],
   },
+  {
+    key: "contacts",
+    label: "Contact Messages",
+    icon: "solar:mailbox-bold-duotone",
+    url: "/contacts",
+  },
+  {
+    key: "notifications",
+    label: "Notifications",
+    icon: "solar:bell-bing-bold-duotone",
+    url: "/notifications",
+  },
 ];

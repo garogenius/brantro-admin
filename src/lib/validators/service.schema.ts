@@ -29,6 +29,15 @@ export const serviceSchema = z
     sampleFile: z.any().optional().nullable(),
     thumbnailFile: z.any().optional().nullable(),
     galleryFiles: z.array(z.any()).optional().nullable(),
+    
+    // New fields
+    offeringType: z.string().optional().nullable(),
+    riderRequirements: z.string().optional().nullable(),
+    sampleTracks: z.array(z.string()).optional().nullable(),
+    showReels: z.array(z.string()).optional().nullable(),
+    
+    sampleTracksFiles: z.array(z.any()).optional().nullable(),
+    showReelsFiles: z.array(z.any()).optional().nullable(),
   })
   .refine(
     (data) =>

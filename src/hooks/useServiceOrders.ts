@@ -147,11 +147,10 @@ export default function useServiceOrders(initialFilter?: Filter) {
     try {
       setFetching(true);
       const status = filter?.status as string | undefined;
-      const serviceId = filter?.serviceId as number | undefined;
 
       const response = search
         ? await ServiceOrderAPI.search({ q: search, page: currentPage, size: limit, filter })
-        : await ServiceOrderAPI.getMine({ page: currentPage, size: limit, status, serviceId });
+        : await ServiceOrderAPI.getMine({ page: currentPage, size: limit, status });
 
       if (response?.success) {
         setServiceOrders((response.payload as any)?.page || (response.payload as any)?.items || (Array.isArray(response.payload) ? response.payload : []));
@@ -169,11 +168,10 @@ export default function useServiceOrders(initialFilter?: Filter) {
     try {
       setFetching(true);
       const status = filter?.status as string | undefined;
-      const serviceId = filter?.serviceId as number | undefined;
 
       const response = search
         ? await ServiceOrderAPI.search({ q: search, page: currentPage, size: limit, filter })
-        : await ServiceOrderAPI.getCreatorOrders({ page: currentPage, size: limit, status, serviceId });
+        : await ServiceOrderAPI.getCreatorOrders({ page: currentPage, size: limit, status });
 
       if (response?.success) {
         setServiceOrders((response.payload as any)?.page || (response.payload as any)?.items || (Array.isArray(response.payload) ? response.payload : []));
@@ -384,6 +382,29 @@ export default function useServiceOrders(initialFilter?: Filter) {
     [getOrderById, resolveItemId]
   );
 
+  // Request Revision
+  const requestRevision = useCallback(
+    async (id: number, values: any = {}) => {
+      try {
+        setLoading(true);
+        const targetId = resolveItemId(id);
+        const res = await ServiceOrderAPI.requestRevision(targetId, values);
+        if (res.success) {
+          toast.success("Revision requested successfully!");
+          setSuccess(true);
+          await getOrderById(id);
+        } else {
+          toast.error(res.message || "Unable to request revision");
+        }
+      } catch (err: any) {
+        toast.error(err.message || "Something went wrong");
+      } finally {
+        setLoading(false);
+      }
+    },
+    [getOrderById, resolveItemId]
+  );
+
   // Approve Item explicitly
   const approveItem = useCallback(
     async (id: number, values: any = {}) => {
@@ -456,6 +477,7 @@ export default function useServiceOrders(initialFilter?: Filter) {
     submitDelivery,
     submitItemDelivery: submitDelivery,
     completeOrder,
+    requestRevision,
     submitDecision,
     submitItemDecision: submitDecision,
     updateProgress,

@@ -192,8 +192,9 @@ const ServiceOrderDetails = () => {
 
   const items: ServiceOrderItemModel[] = order.items || [];
   
-  const isProvider = user?.id === order.creatorId;
-  const isBuyer = user?.id === order.buyerId || user?.id === (order as any).userId;
+  const isProvider = Number(user?.id) === Number(order.creatorId);
+  const isBuyer = Number(user?.id) === Number(order.buyerId) || Number(user?.id) === Number((order as any).userId);
+  const isAdmin = user?.role?.toUpperCase() === "SUPER_ADMIN" || user?.role?.toUpperCase() === "ADMIN";
 
   return (
     <>
@@ -352,72 +353,73 @@ const ServiceOrderDetails = () => {
                 <CardTitle as="h4" className="mb-0">Order Items ({items.length})</CardTitle>
               </CardHeader>
               <CardBody>
-                {items.map((item, idx) => {
+                <Row className="g-3">
+                  {items.map((item, idx) => {
                   const service = item.service || services.find((s) => s.id === item.serviceId);
-                  const progressPercent = item.progress?.percent ?? item.percent ?? 0;
+                  const itemStatus = item.status || order.status;
+                  let progressPercent = item.progress?.percent ?? item.percent;
+                  if (typeof progressPercent !== 'number') {
+                    if (itemStatus === "COMPLETED") progressPercent = 100;
+                    else if (itemStatus === "SUBMITTED") progressPercent = 90;
+                    else progressPercent = 0;
+                  }
                   return (
-                    <Card key={item.id || idx} className="border shadow-none mb-3">
-                      <CardBody>
-                        <Row className="align-items-center g-3">
-                          <Col md={3}>
-                            <div className="bg-light rounded overflow-hidden" style={{ height: 100, position: "relative" }}>
-                              {service?.thumbnail ? (
-                                <Image
-                                  src={formatUrl(service.thumbnail)}
-                                  alt={service.title || `Item #${item.id}`}
-                                  fill
-                                  style={{ objectFit: "cover" }}
-                                />
-                              ) : (
-                                <div className="d-flex h-100 align-items-center justify-content-center text-secondary">
-                                  <IconifyIcon icon="solar:case-round-bold-duotone" className="fs-1" />
-                                </div>
-                              )}
-                            </div>
-                          </Col>
-                          <Col md={9}>
-                            <div className="d-flex justify-content-between align-items-start mb-2">
-                              <div>
-                                <div className="d-flex align-items-center gap-2">
-                                  <h5 className="fw-bold text-dark mb-0">{service?.title || `Item #${item.id}`}</h5>
-                                  {getStatusBadge(item.status || order.status)}
-                                </div>
-                                {service?.type && (
-                                  <Badge bg="light" text="dark" className="small mt-1">
-                                    {service.type.replace(/_/g, " ")}
-                                  </Badge>
-                                )}
-                              </div>
-                              <div className="text-end">
-                                <div className="fw-bold text-primary fs-5">
-                                  {formatCurrency(item.amount || service?.price || 0)}
-                                </div>
-                              </div>
-                            </div>
-
-                            {/* Item Decision / Schedule */}
-                            {item.decision && (item.decision.startDate || item.decision.endDate) && (
-                              <div className="mb-2 p-2 bg-light rounded small d-flex flex-wrap gap-3">
-                                <div><strong>Start:</strong> {item.decision.startDate}</div>
-                                <div><strong>End:</strong> {item.decision.endDate}</div>
-                                {item.decision.remark && <div><strong>Remark:</strong> {item.decision.remark}</div>}
+                    <Col lg={4} md={6} key={item.id || idx} className="d-flex">
+                      <Card className="border shadow-none w-100 d-flex flex-column">
+                        <CardBody className="d-flex flex-column p-3">
+                          <div className="bg-light rounded overflow-hidden mb-3" style={{ height: 140, position: "relative" }}>
+                            {service?.thumbnail ? (
+                              <Image
+                                src={formatUrl(service.thumbnail)}
+                                alt={service.title || `Item #${item.id}`}
+                                fill
+                                style={{ objectFit: "cover" }}
+                              />
+                            ) : (
+                              <div className="d-flex h-100 align-items-center justify-content-center text-secondary">
+                                <IconifyIcon icon="solar:case-round-bold-duotone" className="fs-1" />
                               </div>
                             )}
-
-                            {/* Item Progress Bar */}
-                            <div className="mb-2">
-                              <div className="d-flex justify-content-between small mb-1">
-                                <span className="text-muted">Progress</span>
-                                <span className="fw-semibold">{progressPercent}%</span>
-                              </div>
-                              <ProgressBar now={progressPercent} variant="info" style={{ height: "8px" }} />
-                              {item.progress?.remark && (
-                                <div className="small text-muted mt-1">Update: {item.progress.remark}</div>
+                          </div>
+                          
+                          <div className="d-flex justify-content-between align-items-start mb-2">
+                            <div>
+                              <h5 className="fw-bold text-dark mb-1 text-truncate" style={{ maxWidth: '180px' }}>{service?.title || `Item #${item.id}`}</h5>
+                              {service?.type && (
+                                <Badge bg="light" text="dark" className="small">
+                                  {service.type.replace(/_/g, " ")}
+                                </Badge>
                               )}
                             </div>
+                            <div className="text-end">
+                              {getStatusBadge(item.status || order.status)}
+                              <div className="fw-bold text-primary mt-1 fs-5">
+                                {formatCurrency(item.amount || service?.price || 0)}
+                              </div>
+                            </div>
+                          </div>
 
-                            {/* Item Actions Toolbar */}
-                            <div className="d-flex flex-wrap gap-2 mt-3 pt-2 border-top">
+                          {item.decision && (item.decision.startDate || item.decision.endDate) && (
+                            <div className="mb-2 p-2 bg-light rounded small d-flex flex-wrap gap-2">
+                              <div><strong>Start:</strong> {item.decision.startDate}</div>
+                              <div><strong>End:</strong> {item.decision.endDate}</div>
+                              {item.decision.remark && <div><strong>Remark:</strong> {item.decision.remark}</div>}
+                            </div>
+                          )}
+
+                          <div className="mb-2">
+                            <div className="d-flex justify-content-between small mb-1">
+                              <span className="text-muted">Progress</span>
+                              <span className="fw-semibold">{progressPercent}%</span>
+                            </div>
+                            <ProgressBar now={progressPercent} variant="info" style={{ height: "6px" }} />
+                            {item.progress?.remark && (
+                              <div className="small text-muted mt-1 text-truncate">Update: {item.progress.remark}</div>
+                            )}
+                          </div>
+
+                          <div className="d-flex flex-wrap gap-2 mt-auto pt-3 border-top">
+                            {["PENDING", "PAID"].includes(item.status || order.status) && (isBuyer || isAdmin) && (
                               <Button
                                 size="sm"
                                 variant="outline-primary"
@@ -428,16 +430,29 @@ const ServiceOrderDetails = () => {
                               >
                                 <IconifyIcon icon="bx:file" className="me-1" /> Requirements
                               </Button>
-                              <Button
-                                size="sm"
-                                variant="outline-secondary"
-                                onClick={() => {
-                                  setActiveItemId(item.id);
-                                  setShowDecisionModal(true);
-                                }}
-                              >
-                                <IconifyIcon icon="bx:calendar" className="me-1" /> Decision
-                              </Button>
+                            )}
+                            {["PENDING", "PAID", "REQUIREMENTS_SUBMITTED"].includes(item.status || order.status) && (isProvider || isAdmin) && (
+                              <>
+                                <Button
+                                  size="sm"
+                                  variant="outline-primary"
+                                  onClick={() => {
+                                    setActiveItemId(item.id);
+                                    setShowDecisionModal(true);
+                                  }}
+                                >
+                                  <IconifyIcon icon="bx:check" className="me-1" /> Accept
+                                </Button>
+                                <Button
+                                  size="sm"
+                                  variant="outline-danger"
+                                  onClick={() => handleRejectOrder(item.id)}
+                                >
+                                  <IconifyIcon icon="bx:x" className="me-1" /> Decline
+                                </Button>
+                              </>
+                            )}
+                            {["IN_PROGRESS", "ACCEPTED"].includes(item.status || order.status) && (isProvider || isAdmin) && (
                               <Button
                                 size="sm"
                                 variant="outline-info"
@@ -446,8 +461,10 @@ const ServiceOrderDetails = () => {
                                   setShowProgressModal(true);
                                 }}
                               >
-                                <IconifyIcon icon="bx:line-chart" className="me-1" /> Progress
+                                <IconifyIcon icon="bx:line-chart" className="me-1" /> Update Progress
                               </Button>
+                            )}
+                            {["IN_PROGRESS", "ACCEPTED"].includes(item.status || order.status) && (isProvider || isAdmin) && (
                               <Button
                                 size="sm"
                                 variant="outline-dark"
@@ -456,40 +473,34 @@ const ServiceOrderDetails = () => {
                                   setShowDeliveryModal(true);
                                 }}
                               >
-                                <IconifyIcon icon="bx:upload" className="me-1" /> Delivery
+                                <IconifyIcon icon="bx:upload" className="me-1" /> Deliver Work
                               </Button>
-                              {(isBuyer || !isProvider) && (
-                                <>
-                                  <Button
-                                    size="sm"
-                                    variant="outline-success"
-                                    onClick={() => handleApproveDelivery(item.id)}
-                                  >
-                                    <IconifyIcon icon="bx:check" className="me-1" /> Approve
-                                  </Button>
-                                  <Button
-                                    size="sm"
-                                    variant="outline-warning"
-                                    onClick={() => handleRejectDelivery(item.id)}
-                                  >
-                                    <IconifyIcon icon="bx:x" className="me-1" /> Reject
-                                  </Button>
-                                </>
-                              )}
-                              <Button
-                                size="sm"
-                                variant="outline-danger"
-                                onClick={() => handleCancelItem(item.id)}
-                              >
-                                <IconifyIcon icon="bx:trash" className="me-1" /> Cancel
-                              </Button>
-                            </div>
-                          </Col>
-                        </Row>
-                      </CardBody>
-                    </Card>
+                            )}
+                            {["SUBMITTED", "DELIVERED"].includes(item.status || order.status) && (isBuyer || isAdmin) && (
+                              <>
+                                <Button
+                                  size="sm"
+                                  variant="outline-success"
+                                  onClick={() => handleApproveDelivery(item.id)}
+                                >
+                                  <IconifyIcon icon="bx:check" className="me-1" /> Approve
+                                </Button>
+                                <Button
+                                  size="sm"
+                                  variant="outline-warning"
+                                  onClick={() => handleRejectDelivery(item.id)}
+                                >
+                                  <IconifyIcon icon="bx:x" className="me-1" /> Reject
+                                </Button>
+                              </>
+                            )}
+                          </div>
+                        </CardBody>
+                      </Card>
+                    </Col>
                   );
                 })}
+                </Row>
               </CardBody>
             </Card>
           ) : services.length > 0 ? (
@@ -682,9 +693,9 @@ const ServiceOrderDetails = () => {
             <CardBody>
               <div className="d-grid gap-2">
                 {/* BUYER ACTIONS */}
-                {(isBuyer || !isProvider) && (
+                {(isBuyer || isAdmin) && (
                   <>
-                    {order.status === "PENDING" && (
+                    {["PENDING", "PAID"].includes(order.status) && (
                       <Button
                         variant="outline-success"
                         onClick={handleConfirmPayment}
@@ -696,7 +707,7 @@ const ServiceOrderDetails = () => {
                       </Button>
                     )}
 
-                    {["PENDING", "ACCEPTED"].includes(order.status) && (
+                    {["PENDING", "PAID", "ACCEPTED"].includes(order.status) && (
                       <Button
                         variant="primary"
                         onClick={() => {
@@ -738,9 +749,9 @@ const ServiceOrderDetails = () => {
                 )}
 
                 {/* PROVIDER ACTIONS */}
-                {(isProvider || !isBuyer) && (
+                {(isProvider || isAdmin) && (
                   <>
-                    {["PENDING", "REQUIREMENTS_SUBMITTED"].includes(order.status) && (
+                    {["PENDING", "PAID", "REQUIREMENTS_SUBMITTED"].includes(order.status) && (
                       <>
                         <Button
                           variant="success"
@@ -761,12 +772,12 @@ const ServiceOrderDetails = () => {
                           className="d-flex align-items-center justify-content-center gap-2"
                         >
                           <IconifyIcon icon="bx:x" className="fs-18" />
-                          Reject Order
+                          Decline Order
                         </Button>
                       </>
                     )}
 
-                    {["IN_PROGRESS", "ACCEPTED"].includes(order.status) && (
+                    {(["IN_PROGRESS", "ACCEPTED"].includes(order.status) || items.some(item => ["IN_PROGRESS", "ACCEPTED"].includes(item.status || ""))) && (
                       <>
                         <Button
                           variant="info"
@@ -791,24 +802,11 @@ const ServiceOrderDetails = () => {
                           style={{ backgroundColor: "#003380", borderColor: "#003380", color: "#fff" }}
                         >
                           <IconifyIcon icon="bx:upload" className="fs-18" />
-                          Submit Delivery
+                          Deliver Work
                         </Button>
                       </>
                     )}
                   </>
-                )}
-
-                {/* COMMON ACTIONS */}
-                {order.status !== "COMPLETED" && order.status !== "CANCELLED" && (
-                  <Button
-                    variant="outline-danger"
-                    onClick={() => handleCancelItem()}
-                    disabled={loading}
-                    className="d-flex align-items-center justify-content-center gap-2"
-                  >
-                    <IconifyIcon icon="bx:trash" className="fs-18" />
-                    Cancel Order
-                  </Button>
                 )}
 
                 <hr className="my-2" />
