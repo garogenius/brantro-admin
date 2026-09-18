@@ -74,6 +74,7 @@ const ServiceAddUpdate = ({ id }: { id?: number }) => {
     getValues,
     setValue,
     service,
+    watch,
   } = useServices();
 
   const userRole = authenticatedUser?.role;
